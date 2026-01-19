@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: carbon-fl-xgboost
+Version: 0.1.0
+Summary: Federated XGBoost (Flower) for carbon credit tier ratings
+Requires-Python: >=3.10
+Requires-Dist: flwr>=1.5.0
+Requires-Dist: flwr-datasets>=0.1.0
+Requires-Dist: datasets>=2.18.0
+Requires-Dist: xgboost>=1.7.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: numpy>=1.23.0
+Requires-Dist: scikit-learn>=1.2.0
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: joblib>=1.3.0
+Requires-Dist: matplotlib>=3.7.0
