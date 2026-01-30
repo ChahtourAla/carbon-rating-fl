@@ -85,6 +85,28 @@ python scripts/plot_metrics.py
 What each command does:
 - `python scripts/plot_metrics.py`: read `artifacts/metrics_history.csv` and save plots to `artifacts/plots/`.
 
+## Compare multiple runs (optional)
+After each run, save the metrics CSV with a unique name (so it won't be overwritten).
+
+Windows PowerShell:
+```bash
+copy artifacts\metrics_history.csv artifacts\metrics_rounds_28_epoch_8_nodes_5.csv
+```
+
+macOS/Linux:
+```bash
+cp artifacts/metrics_history.csv artifacts/metrics_rounds_28_epoch_8_nodes_5.csv
+```
+
+Then generate comparison plots:
+```bash
+python scripts/plot_metrics.py --glob "artifacts/metrics_*.csv" --compare
+```
+
+What each command does:
+- The `copy`/`cp` command preserves the results from each run.
+- `python scripts/plot_metrics.py --glob "artifacts/metrics_*.csv" --compare`: read all matching CSVs and save comparison plots to `artifacts/plots/` (files named `compare_*`).
+
 ## Configuration notes
 - Federated simulation settings live in `pyproject.toml` under `[tool.flwr.federations.local-simulation]`.
 - Training hyperparameters live in `pyproject.toml` under `[tool.flwr.app.config]`.

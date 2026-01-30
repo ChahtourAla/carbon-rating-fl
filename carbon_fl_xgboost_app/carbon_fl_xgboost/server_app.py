@@ -92,8 +92,8 @@ def main(grid: Grid, context: Context) -> None:
 
     # Save final model.
     bst = xgb.Booster(params=params)
-    final_bytes = bytearray(result.arrays["0"].numpy().tobytes())
-    bst.load_model(final_bytes)
+    final_bytes = result.arrays["0"].numpy().tobytes()
+    bst.load_model(bytearray(final_bytes))
     bst.save_model("final_model.json")
 
     # Save metrics history for plotting.

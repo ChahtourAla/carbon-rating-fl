@@ -4,3 +4,11 @@ venv/
 */venv/
 */.venv/
 */env/
+*/.env/
+__pycache__/
+*.py[cod]
+
+# Large artifacts
+carbon_fl_xgboost_app.7z
+generate_synth_data/rtf_checkpoints/
+generate_synth_data/rtf_model/

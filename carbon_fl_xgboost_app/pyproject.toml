@@ -33,10 +33,10 @@ serverapp = "carbon_fl_xgboost.server_app:app"
 clientapp = "carbon_fl_xgboost.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 28
+num-server-rounds = 16
 fraction-train = 1.0
 fraction-evaluate = 1.0
-local-epochs = 8
+local-epochs = 14
 
 params.objective = "multi:softprob"
 params.num_class = 3

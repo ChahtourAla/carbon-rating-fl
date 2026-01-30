@@ -23,6 +23,7 @@ TARGET_COL = "final_rating"
 LABEL_COL = "label"
 
 
+@lru_cache(maxsize=1)
 def _load_artifacts() -> tuple[Any, dict[str, int]]:
     """Load preprocessing pipeline and class mapping from disk."""
     preproc = joblib.load(DATA_DIR / "preprocess.joblib")
@@ -70,6 +71,7 @@ def transform_to_dmatrix(df: pd.DataFrame, preproc, mapping: dict[str, int]) -> 
     return xgb.DMatrix(X_trans, label=y)
 
 
+@lru_cache(maxsize=16)
 def load_data(
     partition_id: int,
     num_partitions: int,
@@ -107,8 +109,19 @@ def load_global_test() -> xgb.DMatrix:
 
 def _pred_to_labels(pred: np.ndarray, num_class: int) -> np.ndarray:
     """Convert raw prediction scores into class indices."""
-    if pred.ndim == 1 and pred.size % num_class == 0:
-        pred = pred.reshape(-1, num_class)
+    if pred.ndim == 1:
+        if num_class > 1 and pred.size % num_class == 0:
+            reshaped = pred.reshape(-1, num_class)
+            # Softprob outputs sum to ~1; detect and use argmax.
+            if np.allclose(reshaped.sum(axis=1), 1.0, atol=1e-3):
+                return reshaped.argmax(axis=1)
+        if num_class <= 2:
+            # Binary: treat as probability/logit output (or labels if already int).
+            if np.issubdtype(pred.dtype, np.integer):
+                return pred.astype(int)
+            return (pred >= 0.5).astype(int)
+        # Multi-class softmax can return class labels as a 1D vector.
+        return pred.astype(int)
     return pred.argmax(axis=1)
 
 
