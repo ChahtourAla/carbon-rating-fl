@@ -17,7 +17,7 @@ except Exception:  # pragma: no cover
 
 from flwr.serverapp.strategy import FedXgbBagging
 
-from .task import unflatten_dict, replace_keys, load_global_test, evaluate_booster
+from .task import unflatten_dict, replace_keys, load_global_test, evaluate_booster, ensure_num_class
 
 app = ServerApp()
 
@@ -25,7 +25,7 @@ app = ServerApp()
 def make_central_eval(params: dict, history: list[dict[str, float | int]]):
     """Build a server-side evaluation function that appends metrics history."""
     dtest = load_global_test()
-    num_class = int(params.get("num_class", 3))
+    num_class = ensure_num_class(params)
 
     def _evaluate(server_round: int, arrays: ArrayRecord) -> MetricRecord | None:
         raw = arrays["0"].numpy().tobytes()
@@ -67,6 +67,7 @@ def main(grid: Grid, context: Context) -> None:
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
+    ensure_num_class(params)
 
     # Start with an empty model; clients build the first round update.
     arrays = ArrayRecord([np.frombuffer(b"", dtype=np.uint8)])

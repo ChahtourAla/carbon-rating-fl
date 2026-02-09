@@ -6,6 +6,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+import warnings
 
 import joblib
 import numpy as np
@@ -60,7 +61,14 @@ def load_client_dataframe(partition_id: int, num_partitions: int, seed: int) -> 
 def transform_to_dmatrix(df: pd.DataFrame, preproc, mapping: dict[str, int]) -> xgb.DMatrix:
     """Apply preprocessing and convert a dataframe into an XGBoost DMatrix."""
     df = df.dropna(subset=[TARGET_COL]).copy()
-    y = df[TARGET_COL].map(mapping).astype("int64").to_numpy()
+    y = df[TARGET_COL].map(mapping)
+    if y.isna().any():
+        missing = sorted(set(df.loc[y.isna(), TARGET_COL].astype(str).tolist()))
+        raise ValueError(
+            "Found labels in data that are missing from label_mapping.json: "
+            f"{missing}. Recreate artifacts with scripts/make_partitions.py."
+        )
+    y = y.astype("int64").to_numpy()
     X = df.drop(columns=[TARGET_COL, LABEL_COL], errors="ignore")
 
     # Cast bool to int for stable numeric handling.
@@ -88,12 +96,25 @@ def load_data(
         df = df.dropna(subset=[TARGET_COL]).copy()
         df[LABEL_COL] = df[TARGET_COL].map(mapping).astype("int64")
 
-    df_train, df_valid = train_test_split(
-        df,
-        test_size=valid_fraction,
-        random_state=seed,
-        stratify=df[LABEL_COL],
-    )
+    try:
+        df_train, df_valid = train_test_split(
+            df,
+            test_size=valid_fraction,
+            random_state=seed,
+            stratify=df[LABEL_COL],
+        )
+    except ValueError as exc:
+        warnings.warn(
+            "Stratified split failed for this client partition "
+            f"(partition_id={partition_id}). Falling back to an unstratified "
+            f"split. Reason: {exc}"
+        )
+        df_train, df_valid = train_test_split(
+            df,
+            test_size=valid_fraction,
+            random_state=seed,
+            stratify=None,
+        )
 
     dtrain = transform_to_dmatrix(df_train, preproc, mapping)
     dvalid = transform_to_dmatrix(df_valid, preproc, mapping)
@@ -161,6 +182,27 @@ def replace_keys(obj: Any) -> Any:
     if isinstance(obj, list):
         return [replace_keys(x) for x in obj]
     return obj
+
+
+def ensure_num_class(params: dict[str, Any]) -> int:
+    """Validate or set num_class based on the label mapping."""
+    _, mapping = _load_artifacts()
+    expected = len(mapping)
+    current = params.get("num_class")
+    if current is None:
+        params["num_class"] = expected
+        return expected
+    try:
+        current_int = int(current)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"num_class must be an int-like value, got {current!r}") from exc
+    if current_int != expected:
+        raise ValueError(
+            f"num_class ({current_int}) does not match label_mapping.json ({expected}). "
+            "Update pyproject.toml or regenerate artifacts."
+        )
+    params["num_class"] = current_int
+    return current_int
 
 
 def local_boost_and_slice(

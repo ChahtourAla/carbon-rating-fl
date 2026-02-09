@@ -11,6 +11,7 @@ from .task import (
     evaluate_booster,
     load_data,
     local_boost_and_slice,
+    ensure_num_class,
     replace_keys,
     unflatten_dict,
 )
@@ -29,6 +30,7 @@ def train(msg: Message, context: Context) -> Message:
     num_local_round = int(context.run_config["local-epochs"])
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
+    ensure_num_class(params)
 
     global_round = int(msg.content["config"]["server-round"])
 
@@ -61,7 +63,7 @@ def evaluate(msg: Message, context: Context) -> Message:
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    num_class = int(params.get("num_class", 3))
+    num_class = ensure_num_class(params)
 
     bst = xgb.Booster(params=params)
     global_model = bytearray(msg.content["arrays"]["0"].numpy().tobytes())

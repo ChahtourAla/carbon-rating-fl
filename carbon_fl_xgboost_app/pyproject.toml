@@ -33,22 +33,25 @@ serverapp = "carbon_fl_xgboost.server_app:app"
 clientapp = "carbon_fl_xgboost.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 16
+num-server-rounds = 50
 fraction-train = 1.0
 fraction-evaluate = 1.0
-local-epochs = 14
+local-epochs = 5
 
 params.objective = "multi:softprob"
 params.num_class = 3
 params.eval_metric = "mlogloss"
-params.eta = 0.1
-params.max_depth = 6
+params.eta = 0.070977781795971
+params.max_depth = 5
+params.subsample = 0.6452795869852418
+params.colsample_bytree = 0.7101788821133994
+params.min_child_weight = 4.731932850728587
+params.gamma = 0.25704461757260577
+params.reg_alpha = 0.39911062701679384
+params.reg_lambda = 2.469970534875945
 
-# 🔒 remove stochasticity
-params.subsample = 1.0
-params.colsample_bytree = 1.0
 
-# 🔒 reduce non-determinism from parallel threads
+# reduce non-determinism from parallel threads
 params.nthread = 1
 
 params.tree_method = "hist"
@@ -59,3 +62,28 @@ default = "local-simulation"
 
 [tool.flwr.federations.local-simulation]
 options.num-supernodes = 5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

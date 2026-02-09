@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import warnings
 from pathlib import Path
 
 import joblib
@@ -11,6 +12,29 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+DROP_COLS_MANUAL = [
+    "project_name_canonical",
+    "calyx_project_name",
+    "bezero_description",
+    "bezero_summary_analysis",
+]
+
+
+def detect_text_like_cols(frame, cols, max_unique_ratio=0.6, min_avg_len=60):
+    """Heuristic to drop high-cardinality or long-text object columns."""
+    text_like = []
+    n_rows = len(frame)
+    for c in cols:
+        if frame[c].dtype != "object":
+            continue
+        s = frame[c].astype(str)
+        nunique = s.nunique(dropna=False)
+        avg_len = s.str.len().replace([float("inf"), float("-inf")], pd.NA).mean()
+        if (nunique / max(n_rows, 1) > max_unique_ratio) or (avg_len >= min_avg_len):
+            text_like.append(c)
+    return text_like
+
 
 def build_preprocessor(X):
     """Build a preprocessing pipeline for numeric and categorical columns."""
@@ -35,7 +59,14 @@ def build_preprocessor(X):
     categorical_transformer = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="most_frequent")),
-            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=True)),
+            (
+                "onehot",
+                OneHotEncoder(
+                    handle_unknown="infrequent_if_exist",
+                    min_frequency=0.01,
+                    sparse_output=True,
+                ),
+            ),
         ]
     )
 
@@ -49,6 +80,27 @@ def build_preprocessor(X):
         sparse_threshold=0.3,
     )
     return preprocessor
+
+def safe_train_test_split(df, target_col, test_size, seed):
+    """Stratified split with fallback to unstratified on small/imbalanced data."""
+    try:
+        return train_test_split(
+            df,
+            test_size=test_size,
+            random_state=seed,
+            stratify=df[target_col],
+        )
+    except ValueError as exc:
+        warnings.warn(
+            "Stratified split failed; falling back to unstratified split. "
+            f"Reason: {exc}"
+        )
+        return train_test_split(
+            df,
+            test_size=test_size,
+            random_state=seed,
+            stratify=None,
+        )
 
 def main():
     p = argparse.ArgumentParser()
@@ -68,19 +120,44 @@ def main():
     # Keep only rows with a target to prevent stratify errors.
     df = df.dropna(subset=[target_col]).copy()
 
-    # Create a stable mapping (e.g., Tier 1/2/3 -> 0/1/2).
-    classes = sorted(df[target_col].dropna().unique().tolist())
+    # Drop high-cardinality / long-text columns (matches notebook logic).
+    feature_cols = [c for c in df.columns if c != target_col]
+    drop_cols = sorted(
+        {c for c in DROP_COLS_MANUAL if c in feature_cols}
+        | set(detect_text_like_cols(df, feature_cols))
+    )
+    if drop_cols:
+        print("Dropping text-like/high-cardinality columns:", drop_cols)
+        df = df.drop(columns=drop_cols)
+
+    train_df, test_df = safe_train_test_split(
+        df,
+        target_col=target_col,
+        test_size=args.test_size,
+        seed=args.seed,
+    )
+
+    # Create a stable mapping from TRAIN only (avoid label leakage).
+    classes = sorted(train_df[target_col].dropna().unique().tolist())
     mapping = {c: i for i, c in enumerate(classes)}
 
-    # Add numeric label column to enable stratified splitting.
-    df["label"] = df[target_col].map(mapping).astype("int64")
+    # Add numeric label columns using the training mapping.
+    train_df["label"] = train_df[target_col].map(mapping).astype("int64")
 
-    train_df, test_df = train_test_split(
-        df,
-        test_size=args.test_size,
-        random_state=args.seed,
-        stratify=df["label"],
-    )
+    test_df = test_df.copy()
+    unknown = set(test_df[target_col].dropna().unique()) - set(mapping)
+    if unknown:
+        warnings.warn(
+            "Dropping test rows with labels not present in the training split: "
+            f"{sorted(unknown)}"
+        )
+        test_df = test_df[~test_df[target_col].isin(unknown)].copy()
+    if test_df.empty:
+        raise ValueError(
+            "Test split is empty after removing unseen labels. "
+            "Increase dataset size or adjust split."
+        )
+    test_df["label"] = test_df[target_col].map(mapping).astype("int64")
 
     # Fit preprocessing ONLY on train to avoid test leakage.
     X_train = train_df.drop(columns=[target_col, "label"], errors="ignore")
