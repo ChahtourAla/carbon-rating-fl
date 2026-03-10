@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+xgboost>=2.0
+lightgbm>=4.3
+torch>=2.2
+imbalanced-learn>=0.12
+jupyter>=1.0
+ipykernel>=6.29

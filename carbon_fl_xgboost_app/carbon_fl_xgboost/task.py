@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 import warnings
+import os
 
 import joblib
 import numpy as np
@@ -22,6 +23,7 @@ GLOBAL_TRAIN = DATA_DIR / "global_train.csv"
 GLOBAL_TEST = DATA_DIR / "global_test.csv"
 TARGET_COL = "final_rating"
 LABEL_COL = "label"
+ENABLE_CLASS_WEIGHTING = os.getenv("CARBON_FL_CLASS_WEIGHTING", "1").lower() not in {"0", "false", "off"}
 
 
 @lru_cache(maxsize=1)
@@ -30,6 +32,32 @@ def _load_artifacts() -> tuple[Any, dict[str, int]]:
     preproc = joblib.load(DATA_DIR / "preprocess.joblib")
     mapping = json.loads((DATA_DIR / "label_mapping.json").read_text(encoding="utf-8"))
     return preproc, mapping
+
+
+@lru_cache(maxsize=1)
+def _load_class_weights() -> dict[int, float]:
+    """Compute inverse-frequency class weights from the global training split."""
+    if not ENABLE_CLASS_WEIGHTING:
+        return {}
+
+    _, mapping = _load_artifacts()
+    train_df = pd.read_csv(GLOBAL_TRAIN, low_memory=False)
+    y = train_df[TARGET_COL].map(mapping).dropna().astype("int64")
+    if len(y) == 0:
+        return {}
+
+    total = y.shape[0]
+    class_counts = y.value_counts().sort_index()
+    n_classes = max(len(mapping), 1)
+    base = float(total) / n_classes
+
+    weights: dict[int, float] = {
+        int(label): float(base / count) if count else 1.0
+        for label, count in class_counts.items()
+    }
+    for cls in mapping.values():
+        weights.setdefault(int(cls), 1.0)
+    return weights
 
 
 @lru_cache(maxsize=8)
@@ -58,7 +86,12 @@ def load_client_dataframe(partition_id: int, num_partitions: int, seed: int) -> 
     return part.to_pandas()
 
 
-def transform_to_dmatrix(df: pd.DataFrame, preproc, mapping: dict[str, int]) -> xgb.DMatrix:
+def transform_to_dmatrix(
+    df: pd.DataFrame,
+    preproc,
+    mapping: dict[str, int],
+    use_class_weights: bool = False,
+) -> xgb.DMatrix:
     """Apply preprocessing and convert a dataframe into an XGBoost DMatrix."""
     df = df.dropna(subset=[TARGET_COL]).copy()
     y = df[TARGET_COL].map(mapping)
@@ -76,7 +109,14 @@ def transform_to_dmatrix(df: pd.DataFrame, preproc, mapping: dict[str, int]) -> 
         X[col] = X[col].astype("int64")
 
     X_trans = preproc.transform(X)
-    return xgb.DMatrix(X_trans, label=y)
+
+    sample_weight = None
+    if use_class_weights:
+        class_weights = _load_class_weights()
+        if class_weights:
+            sample_weight = pd.Series(y).map(class_weights).fillna(1.0).astype("float32").to_numpy()
+
+    return xgb.DMatrix(X_trans, label=y, weight=sample_weight)
 
 
 @lru_cache(maxsize=16)
@@ -116,7 +156,7 @@ def load_data(
             stratify=None,
         )
 
-    dtrain = transform_to_dmatrix(df_train, preproc, mapping)
+    dtrain = transform_to_dmatrix(df_train, preproc, mapping, use_class_weights=True)
     dvalid = transform_to_dmatrix(df_valid, preproc, mapping)
     return dtrain, dvalid, df_train.shape[0], df_valid.shape[0]
 

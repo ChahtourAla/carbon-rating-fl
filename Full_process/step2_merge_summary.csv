@@ -1,0 +1,12 @@
+﻿metric,value
+total_merged_rows,4190
+unique_project_groups,3747
+projects_with_multiple_ratings,348
+projects_with_tier1,270
+projects_with_tier2,2469
+projects_with_tier3,1008
+projects_without_final_tier,0
+calyx_weight,0.5
+bezero_weight,0.3
+sylvera_weight,0.2
+country_mode,short_uppercase_codes_with_aliases_ind_for_india

@@ -12,8 +12,8 @@ if (-not (Test-Path $flwr)) {
   throw "flwr.exe not found at $flwr (activate the venv or install dependencies)"
 }
 
-$roundsList = @(10, 15, 20, 25, 30, 35, 40, 45, 50)
-$epochsList = @(1, 2, 3, 4, 5)
+$roundsList = @(50, 100, 150,200,250)
+$epochsList = @(1,2,3,4,5,6,7,8,9,10)
 
 $grid = @()
 foreach ($r in $roundsList) {

@@ -1,0 +1,20 @@
+﻿master_feature,role,calyx_source_col,calyx_rows,calyx_non_null,calyx_non_null_pct,bezero_source_col,bezero_rows,bezero_non_null,bezero_non_null_pct,sylvera_source_col,sylvera_rows,sylvera_non_null,sylvera_non_null_pct,present_in_sources,rationale
+project_key,mandatory,project_key,1007,1007,100.0%,project_key,629,629,100.0%,project_key,3168,3168,100.0%,3,Unified project identifier created as registry|registry_project_id
+agency,mandatory,agency,1007,1007,100.0%,agency,629,629,100.0%,agency,3168,3168,100.0%,3,Source identifier; required for modeling weights and traceability
+project_name,mandatory,project_name,1007,1007,100.0%,name,629,629,100.0%,name,3168,3168,100.0%,3,Project title across agencies
+registry_name,mandatory,registry_name,1007,1007,100.0%,accreditorName,629,629,100.0%,registry_name,3168,3166,99.9%,3,Source registry/issuer name
+registry_project_id,mandatory,registry_project_id,1007,1007,100.0%,registry_id,629,628,99.8%,registry_project_id,3168,3166,99.9%,3,Registry-level project ID within source
+country,mandatory,country,1007,1007,100.0%,countryIso,629,629,100.0%,country,3168,3168,100.0%,3,Country (code/name depending source). Normalize to ISO-2 or uppercase name later
+project_type,mandatory,project_type,1007,1007,100.0%,creditType,629,629,100.0%,project_type,3168,3149,99.4%,3,Core project technology/type field
+project_subtype,mandatory,project_type_display,1007,1007,100.0%,sector,629,629,100.0%,project_type_short,3168,3149,99.4%,3,Subtype-level text; useful for model signal
+status,mandatory,project_workflow_state,1007,1007,100.0%,rating_status,629,629,100.0%,status,3168,3114,98.3%,3,Project / rating status snapshot
+start_date_like,mandatory,first_live_date,1007,1007,100.0%,startDate,629,629,100.0%,latest_assessment_date,3168,3168,100.0%,3,Any available temporal start signal; normalize to start_year/start_date
+source_tier_raw,optional,ghg_rating,1007,1007,100.0%,rating_headline,629,629,100.0%,latest_rating_score,3168,674,21.3%,3,Raw agency rating before normalization
+source_range_min,derived/extra,,1007,0,0.0%,,629,0,0.0%,latest_rating_range_min,3168,2494,78.7%,1,Sylvera rating range lower bound (optional)
+source_range_max,derived/extra,,1007,0,0.0%,,629,0,0.0%,latest_rating_range_max,3168,2494,78.7%,1,Sylvera rating range upper bound (optional)
+target_tier,mandatory,tier,1007,1007,100.0%,tier,629,629,100.0%,tier,3168,3168,100.0%,3,Final unified target tier (1/2/3)
+methodology,optional,methodology,1007,1007,100.0%,,629,0,0.0%,methodologies_json,3168,3168,100.0%,2,Methodology details; available in Calyx and Sylvera
+proponent,optional,proponent_name,1007,1007,100.0%,,629,0,0.0%,proponents_json,3168,3168,100.0%,2,Project owner/implementer info
+credits_amount_hint,optional,,1007,0,0.0%,credits_remaining,629,587,93.3%,estimated_credits_supply,3168,3148,99.4%,2,Credit supply/volume indicator
+region,derived/extra,region,1007,1007,100.0%,,629,0,0.0%,,3168,0,0.0%,1,"Geography region, not consistently available"
+risk_score_like,derived/extra,esr_max_risk_level,1007,0,0.0%,,629,0,0.0%,,3168,0,0.0%,1,Risk/quality numeric fields mostly only in Calyx
