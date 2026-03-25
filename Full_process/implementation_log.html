@@ -280,7 +280,7 @@
         <li>
           BeZero: mapped letter ratings to three buckets:
           <br />
-          AAA/AA/A → Tier 1, BBB/BB/B → Tier 2, C/D → Tier 3.
+          AAA/AA/A â†’ Tier 1, BBB/BB/B â†’ Tier 2, C/D â†’ Tier 3.
         </li>
         <li>
           Sylvera: converted using the order <code>D &lt; C &lt; B &lt; BB &lt; BBB &lt; A &lt; AA &lt; AAA</code>.
@@ -472,7 +472,7 @@
             <li>Otherwise apply agency weights: Calyx 0.5, BeZero 0.3, Sylvera 0.2.</li>
             <li>Reason:
               Calyx is the original source with direct Tier ratings, so it is the most direct and reliable label format.
-              A simple baseline model test run separately on each agency’s data also showed better predictive quality when trained on
+              A simple baseline model test run separately on each agencyâ€™s data also showed better predictive quality when trained on
               Calyx data only, so Calyx gets the strongest weight.</li>
             <li>Weighted score <= 1.5 -> Tier 1; <= 2.5 -> Tier 2; else Tier 3.</li>
           </ul>
@@ -545,10 +545,10 @@
       <ul>
         <li>Built a normalized dataset from <code>step2_project_level_final.csv</code>.</li>
         <li>Normalized <code>registry_name</code> abbreviations to full lowercase names:
-          <code>vcs</code> / <code>verra</code> → <code>verified carbon standard</code>,
-          <code>gs</code> → <code>gold standard</code>,
-          <code>acr</code> → <code>american carbon registry</code>,
-          <code>cdm</code> → <code>clean development mechanism</code>, etc.
+          <code>vcs</code> / <code>verra</code> â†’ <code>verified carbon standard</code>,
+          <code>gs</code> â†’ <code>gold standard</code>,
+          <code>acr</code> â†’ <code>american carbon registry</code>,
+          <code>cdm</code> â†’ <code>clean development mechanism</code>, etc.
         </li>
         <li>Normalized <code>project_type</code> and <code>project_subtype</code> variants:
           <ul>
@@ -1580,7 +1580,7 @@
 
     </section>
     <section class="card">
-      <h2>Step 8 Final enhancement loop: targeted FL auto-tuning with FedXgbBagging</h2>
+      <h2>Step 8 Enhancement loop: targeted FL auto-tuning with FedXgbBagging</h2>
       <p>
         After the first FL trials, we observed unstable convergence: scores rose quickly in the first rounds and then dropped.
         The final step was to implement a focused automatic tuning process around this behavior.
@@ -1653,16 +1653,16 @@
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_accuracy.png" alt="3 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients — Test Accuracy</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_accuracy.png" alt="3 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients â€” Test Accuracy</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_f1_macro.png" alt="3 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients — Test F1 Macro</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_f1_macro.png" alt="3 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients â€” Test F1 Macro</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_f1_weighted.png" alt="3 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients — Test F1 Weighted</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_f1_weighted.png" alt="3 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients â€” Test F1 Weighted</figcaption>
         </figure>
       </div>
       <p>
@@ -1679,16 +1679,16 @@
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_accuracy.png" alt="4 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients — Test Accuracy</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_accuracy.png" alt="4 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients â€” Test Accuracy</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_f1_macro.png" alt="4 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients — Test F1 Macro</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_f1_macro.png" alt="4 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients â€” Test F1 Macro</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_f1_weighted.png" alt="4 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients — Test F1 Weighted</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_f1_weighted.png" alt="4 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients â€” Test F1 Weighted</figcaption>
         </figure>
       </div>
       <p>
@@ -1705,16 +1705,16 @@
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_accuracy.png" alt="5 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients — Test Accuracy</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_accuracy.png" alt="5 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients â€” Test Accuracy</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_f1_macro.png" alt="5 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients — Test F1 Macro</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_f1_macro.png" alt="5 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients â€” Test F1 Macro</figcaption>
         </figure>
         <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_f1_weighted.png" alt="5 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients — Test F1 Weighted</figcaption>
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_f1_weighted.png" alt="5 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients â€” Test F1 Weighted</figcaption>
         </figure>
       </div>
       <p>
@@ -1761,15 +1761,213 @@
       </p>
       <ul>
         <li><strong>3 clients:</strong> all three metrics improved (+4.53% accuracy, +0.88% F1-macro, +2.57% F1-weighted), which is a strong sign that this client setup was suffering from quick early overfitting and the new stopping-focused strategy fixed it well.</li>
-        <li><strong>4 clients:</strong> accuracy improved (+2.00%), but F1-macro and F1-weighted changed only slightly negative (−1.63% and −0.31%), indicating the new technique still helps class-averaged and weighted quality only marginally, or can still trade precision on minority classes for accuracy in this topology.</li>
+        <li><strong>4 clients:</strong> accuracy improved (+2.00%), but F1-macro and F1-weighted changed only slightly negative (âˆ’1.63% and âˆ’0.31%), indicating the new technique still helps class-averaged and weighted quality only marginally, or can still trade precision on minority classes for accuracy in this topology.</li>
         <li><strong>5 clients:</strong> all three metrics dropped (-1.73% accuracy, -1.38% F1-macro, -1.47% F1-weighted), suggesting that this configuration needs more rounds to stabilize, so an early-round-focused selection is not ideal when convergence is slower.</li>
       </ul>
       <p>
         In simple terms, this means the enhancement is most effective when overfitting appears in the first rounds (like the 3-client case), and less effective when the model needs longer training (like the 5-client case).
       </p>
     </section>
+    <section class="card">
+      <h2>Step 9 Add non-IID partitioning for realistic federated experiments</h2>
+      <p>
+        After completing the IID federated learning experiments, we added a second partitioning mode:
+        <strong>non-IID partitioning</strong>. The objective was not to replace IID, but to support both
+        a clean baseline setting and a more realistic federated setting in the same project.
+      </p>
+
+      <h3>What non-IID means</h3>
+      <p>
+        In IID partitioning, each client receives data that looks similar to the global dataset.
+        In non-IID partitioning, clients do not all receive the same class distribution.
+        For example, one client can contain mostly one rating class, while another client can contain
+        a different mix of classes. This makes federated learning more realistic, but also more difficult.
+      </p>
+
+      <h3>Why we added this mode</h3>
+      <ul>
+        <li>IID was useful as a baseline because it gives a stable and easy-to-interpret FL setup.</li>
+        <li>Real federated learning systems are rarely IID in practice.</li>
+        <li>To evaluate the model under more realistic client heterogeneity, we added non-IID as a second runtime option.</li>
+        <li>This allowed the project to compare IID and non-IID behavior using the same Flower and XGBoost pipeline.</li>
+      </ul>
+
+      <h3>Implementation strategy</h3>
+      <ul>
+        <li>We kept the original IID mode unchanged.</li>
+        <li>We added non-IID as an optional mode that can be selected at runtime.</li>
+        <li>Partitioning is now controlled through Flower run configuration instead of being hard-coded.</li>
+        <li>The same codebase can therefore run both IID and non-IID experiments without rewriting the training pipeline.</li>
+      </ul>
+
+      <h3>Partitioning modes supported</h3>
+      <ul>
+        <li><strong>IID mode:</strong> uses <code>IidPartitioner</code>, so each client gets a dataset close to the global distribution.</li>
+        <li><strong>Non-IID mode:</strong> uses <code>DirichletPartitioner</code>, so each client receives a different class distribution.</li>
+      </ul>
+
+      <h3>Why we chose Dirichlet partitioning</h3>
+      <p>
+        We selected <strong>Dirichlet partitioning</strong> because it is one of the standard ways to simulate
+        non-IID federated learning. It is flexible and allows us to control how different the clients are
+        using a single parameter: <code>alpha</code>.
+      </p>
+      <ul>
+        <li>Small <code>alpha</code> means stronger non-IID behavior, so clients become very different.</li>
+        <li>Larger <code>alpha</code> means milder non-IID behavior, so clients are still different but closer to IID.</li>
+        <li>In simple terms, <code>alpha</code> controls how uneven the client label distributions are.</li>
+      </ul>
+
+      <h3>Configuration added to the project</h3>
+      <ul>
+        <li><code>partition-type</code>: selects the partition mode. Supported values are <code>iid</code> and <code>dirichlet</code>.</li>
+        <li><code>partition-label-column</code>: defines which label column is used to build the non-IID split. In this project, the label column is <code>label</code>.</li>
+        <li><code>partition-alpha</code>: controls the strength of the non-IID effect.</li>
+        <li><code>partition-min-size</code>: guarantees that each client receives at least a minimum number of samples.</li>
+        <li><code>partition-seed</code>: keeps the client split reproducible across runs.</li>
+      </ul>
+
+      <h3>How it works during execution</h3>
+      <ul>
+        <li>The Flower client reads the partition configuration at runtime.</li>
+        <li>The shared data-loading layer checks whether the selected mode is IID or non-IID.</li>
+        <li>If IID is selected, the client data are created with <code>IidPartitioner</code>.</li>
+        <li>If non-IID is selected, the client data are created with <code>DirichletPartitioner</code>.</li>
+        <li>The selected client partition is then loaded and converted into the XGBoost training and validation matrices.</li>
+        <li>The federated learning strategy itself does not change: we still use <code>FedXgbBagging</code>.</li>
+        <li>Therefore, the main change in this step is the data distribution across clients, not the learning algorithm.</li>
+      </ul>
+
+      <h3>How this affected hyperparameter optimization</h3>
+      <p>
+        After adding non-IID partitioning, we observed that non-IID training was harder than IID training.
+        Some early non-IID trials produced repeated accuracy values, which showed that non-IID client imbalance
+        can make training collapse toward majority-class predictions.
+        For this reason, the HPO policy was adapted specifically for non-IID experiments.
+      </p>
+      <ul>
+        <li>IID HPO was kept unchanged.</li>
+        <li>Non-IID HPO was allowed to use longer server-round schedules.</li>
+        <li>Non-IID HPO was constrained to <code>fraction-train = 1.0</code> so all clients contribute in each round.</li>
+        <li>Non-IID HPO used longer early-stopping settings to give the model more time to improve.</li>
+        <li>Non-IID HPO searched multiple <code>partition-alpha</code> values to control the severity of client heterogeneity.</li>
+        <li>Non-IID HPO used <code>test_f1_macro</code> for early stopping and <code>final_f1_macro</code> for ranking, because accuracy alone can favor majority-class behavior under skewed data.</li>
+      </ul>
+
+      <h3>Why this distinction was important</h3>
+      <p>
+        Non-IID partitioning makes the federated setting more realistic, but it also makes optimization more difficult.
+        Under IID, clients look similar, so convergence is usually easier.
+        Under non-IID, clients can have very different local label distributions, so convergence can be slower
+        and the model can become biased toward dominant classes if tuning is not adjusted carefully.
+      </p>
+
+            <h3>Experiment outputs and traceability</h3>
+      <ul>
+        <li>The non-IID experiments were executed for 3-client, 4-client, and 5-client settings.</li>
+        <li>The corresponding artifacts were stored under <code>artifacts/auto_hpo/3_clients_NON_IID</code>, <code>artifacts/auto_hpo/4_clients_NON_IID</code>, and <code>artifacts/auto_hpo/5_clients_NON_IID</code>.</li>
+        <li>Each folder contains the run log, the best-run summary, and the per-trial metric histories.</li>
+        <li>The comparison plots used in this section were generated under <code>artifacts/auto_hpo/plots_top3_NON_IID_by_client</code>.</li>
+      </ul>
+
+      <h4>Top-3 non-IID runs by final_f1_macro</h4>
+      <p>
+        The plots below compare the top 3 runs for each client setting, ranked by <code>final_f1_macro</code>.
+        We used macro-F1 for the non-IID ranking because it gives a better view of class-level performance than accuracy alone when client data are imbalanced.
+      </p>
+
+      <h4>3 clients</h4>
+      <ul>
+        <li><strong>trial_0030</strong>: accuracy=0.7013, f1_macro=0.5976, f1_weighted=0.7168</li>
+        <li><strong>trial_0006</strong>: accuracy=0.6613, f1_macro=0.5894, f1_weighted=0.6853</li>
+        <li><strong>trial_0013</strong>: accuracy=0.7013, f1_macro=0.5873, f1_weighted=0.7090</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_accuracy.png" alt="3 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_f1_macro.png" alt="3 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_f1_weighted.png" alt="3 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Analysis: the 3-client non-IID case is the most uneven. <strong>trial_0030</strong> and <strong>trial_0013</strong> started with strong early scores and reached their best macro-F1 around round 2, then finished lower. In contrast, <strong>trial_0006</strong> started much lower and improved gradually until the late rounds. This shows that with only 3 non-IID clients, some runs overfit very early while others need more time to stabilize.
+      </p>
+      <p>
+        Best trial by <code>final_f1_macro</code>: <strong>trial_0030</strong>, with <code>num-server-rounds=20</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=5.0</code>.
+        Parameters: <code>eta=0.03</code>, <code>max_depth=4</code>, <code>subsample=0.8</code>, <code>colsample_bytree=0.7</code>.
+      </p>
+
+      <h4>4 clients</h4>
+      <ul>
+        <li><strong>trial_0028</strong>: accuracy=0.6933, f1_macro=0.5814, f1_weighted=0.6977</li>
+        <li><strong>trial_0021</strong>: accuracy=0.7000, f1_macro=0.5636, f1_weighted=0.6991</li>
+        <li><strong>trial_0006</strong>: accuracy=0.6867, f1_macro=0.5619, f1_weighted=0.6880</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_accuracy.png" alt="4 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_f1_macro.png" alt="4 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_f1_weighted.png" alt="4 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Analysis: the 4-client non-IID case is more compact than the 3-client case. The top runs finish in a narrow band, and the gap between them is small. <strong>trial_0028</strong> and <strong>trial_0021</strong> reached their best macro-F1 early, while <strong>trial_0006</strong> improved more gradually and ended close to its best round. This suggests a more stable compromise, but still with moderate separation between the top runs.
+      </p>
+      <p>
+        Best trial by <code>final_f1_macro</code>: <strong>trial_0028</strong>, with <code>num-server-rounds=50</code>, <code>local-epochs=2</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=5.0</code>.
+        Parameters: <code>eta=0.02</code>, <code>max_depth=4</code>, <code>subsample=1.0</code>, <code>colsample_bytree=0.9</code>.
+      </p>
+
+      <h4>5 clients</h4>
+      <ul>
+        <li><strong>trial_0013</strong>: accuracy=0.7160, f1_macro=0.6078, f1_weighted=0.7091</li>
+        <li><strong>trial_0006</strong>: accuracy=0.6960, f1_macro=0.5871, f1_weighted=0.7006</li>
+        <li><strong>trial_0026</strong>: accuracy=0.6800, f1_macro=0.5582, f1_weighted=0.6783</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_accuracy.png" alt="5 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_f1_macro.png" alt="5 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_f1_weighted.png" alt="5 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Analysis: the 5-client non-IID case gives the strongest overall result. <strong>trial_0013</strong> kept improving for many rounds and reached its best macro-F1 around round 37, which is much later than the early peaks seen in the smaller client settings. The other top runs also improved over time instead of collapsing immediately. This indicates that with 5 non-IID clients, longer training gives the model more opportunity to converge well.
+      </p>
+      <p>
+        Best trial by <code>final_f1_macro</code>: <strong>trial_0013</strong>, with <code>num-server-rounds=50</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=2.0</code>.
+        Parameters: <code>eta=0.02</code>, <code>max_depth=6</code>, <code>subsample=1.0</code>, <code>colsample_bytree=1.0</code>.
+      </p>
+
+      <h3>Conclusion</h3>
+      <p>
+        In summary, this step extended the project from a single IID federated setting to a dual-mode design
+        that supports both IID and non-IID experiments. This improved the realism of the federated evaluation,
+        preserved comparability with the IID baseline, and made it possible to study how client heterogeneity
+        affects the final XGBoost federated model.
+      </p>
+    </section>
   </div>
 </body>
 </html>
-
-
