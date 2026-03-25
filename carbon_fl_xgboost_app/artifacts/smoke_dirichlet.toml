@@ -1,0 +1,7 @@
+num-server-rounds = 1
+local-epochs = 1
+fraction-train = 1.0
+fraction-evaluate = 1.0
+partition-type = "dirichlet"
+partition-alpha = 0.5
+partition-seed = 42

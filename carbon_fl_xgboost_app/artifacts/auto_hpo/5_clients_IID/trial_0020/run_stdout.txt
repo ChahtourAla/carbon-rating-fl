@@ -1,0 +1,6 @@
+Loading project configuration... 
+Success
+Early stopping: not triggered | best_round=8, metric='test_accuracy', total_client_rounds=8
+
+Saved final model to final_model.json (trained for 8 rounds)
+Saved metrics history to artifacts\metrics_history.csv

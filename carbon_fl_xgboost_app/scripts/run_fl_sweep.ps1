@@ -2,14 +2,14 @@ $ErrorActionPreference = "Stop"
 
 $root = "C:\Users\AV11150\Desktop\RESEARCH\DATA\carbon_fl_xgboost_app"
 $py = Join-Path $root "pyproject.toml"
-$flwr = Join-Path $root ".venv\Scripts\flwr.exe"
+$venvPython = Join-Path $root ".venv\Scripts\python.exe"
 $venvScripts = Join-Path $root ".venv\Scripts"
 
 if (-not (Test-Path $py)) {
   throw "pyproject.toml not found at $py"
 }
-if (-not (Test-Path $flwr)) {
-  throw "flwr.exe not found at $flwr (activate the venv or install dependencies)"
+if (-not (Test-Path $venvPython)) {
+  throw "python.exe not found at $venvPython (activate the venv or install dependencies)"
 }
 
 $roundsList = @(50, 100, 150,200,250)
@@ -35,7 +35,7 @@ foreach ($g in $grid) {
     $oldPath = $env:PATH
     $env:PATH = "$venvScripts;$env:PATH"
     try {
-      & $flwr run .
+      & $venvPython -m flwr.cli.app run .
     } finally {
       $env:PATH = $oldPath
     }
@@ -45,7 +45,12 @@ foreach ($g in $grid) {
 
   $src = Join-Path $root "artifacts\metrics_history.csv"
   $dst = Join-Path $root ("artifacts\metrics_r{0}_e{1}.csv" -f $g.rounds, $g.epochs)
-  Copy-Item $src $dst -Force
+  if (Test-Path $src) {
+    Copy-Item $src $dst -Force
+  }
+  else {
+    Write-Host "Warning: $src not found after run (possible early-stop failure). Skipping artifact copy."
+  }
 }
 
 Write-Host "Sweep complete."

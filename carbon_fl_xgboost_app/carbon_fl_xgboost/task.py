@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 from datasets import load_dataset
-from flwr_datasets.partitioner import IidPartitioner
+from flwr_datasets.partitioner import DirichletPartitioner, IidPartitioner, Partitioner
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
@@ -61,25 +61,69 @@ def _load_class_weights() -> dict[int, float]:
 
 
 @lru_cache(maxsize=8)
-def _get_partitioner(num_partitions: int, seed: int) -> IidPartitioner:
-    """Create or reuse a partitioner for the global training dataset."""
+def _get_partitioner(
+    num_partitions: int,
+    seed: int,
+    partition_type: str,
+    partition_label_column: str,
+    partition_alpha: float,
+    partition_min_size: int,
+) -> Partitioner:
+    """Create or reuse the configured partitioner for the global training dataset."""
     ds = load_dataset("csv", data_files=str(GLOBAL_TRAIN))
     hf_ds = ds["train"] if isinstance(ds, dict) and "train" in ds else ds
 
     # Shuffle once so partitions are stable across runs.
     hf_ds = hf_ds.shuffle(seed=seed)
 
-    partitioner = IidPartitioner(num_partitions=num_partitions)
+    normalized_type = str(partition_type).strip().lower().replace("_", "-")
+
+    if normalized_type == "iid":
+        partitioner = IidPartitioner(num_partitions=num_partitions)
+    elif normalized_type in {"dirichlet", "non-iid", "noniid"}:
+        if partition_label_column not in hf_ds.column_names:
+            raise ValueError(
+                f"partition-label-column '{partition_label_column}' not found in dataset columns "
+                f"{hf_ds.column_names}"
+            )
+        partitioner = DirichletPartitioner(
+            num_partitions=num_partitions,
+            partition_by=partition_label_column,
+            alpha=partition_alpha,
+            min_partition_size=partition_min_size,
+            seed=seed,
+        )
+    else:
+        raise ValueError(
+            "Unsupported partition-type. Use 'iid' or 'dirichlet' "
+            "(alias 'non-iid' is also accepted)."
+        )
+
     partitioner.dataset = hf_ds
     return partitioner
 
 
-def load_client_dataframe(partition_id: int, num_partitions: int, seed: int) -> pd.DataFrame:
+def load_client_dataframe(
+    partition_id: int,
+    num_partitions: int,
+    seed: int,
+    partition_type: str = "iid",
+    partition_label_column: str = LABEL_COL,
+    partition_alpha: float = 0.5,
+    partition_min_size: int = 10,
+) -> pd.DataFrame:
     """Load a single client partition as a pandas DataFrame."""
     if not GLOBAL_TRAIN.exists():
         raise FileNotFoundError(f"Missing {GLOBAL_TRAIN}. Run scripts/make_partitions.py first.")
 
-    partitioner = _get_partitioner(num_partitions=num_partitions, seed=seed)
+    partitioner = _get_partitioner(
+        num_partitions=num_partitions,
+        seed=seed,
+        partition_type=partition_type,
+        partition_label_column=partition_label_column,
+        partition_alpha=partition_alpha,
+        partition_min_size=partition_min_size,
+    )
     part = partitioner.load_partition(partition_id=partition_id)
 
     # Convert to pandas to keep preprocessing logic consistent.
@@ -125,11 +169,23 @@ def load_data(
     num_partitions: int,
     valid_fraction: float = 0.2,
     seed: int = 42,
+    partition_type: str = "iid",
+    partition_label_column: str = LABEL_COL,
+    partition_alpha: float = 0.5,
+    partition_min_size: int = 10,
 ) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
     """Load a client partition and split it into train/validation DMatrices."""
     preproc, mapping = _load_artifacts()
 
-    df = load_client_dataframe(partition_id=partition_id, num_partitions=num_partitions, seed=seed)
+    df = load_client_dataframe(
+        partition_id=partition_id,
+        num_partitions=num_partitions,
+        seed=seed,
+        partition_type=partition_type,
+        partition_label_column=partition_label_column,
+        partition_alpha=partition_alpha,
+        partition_min_size=partition_min_size,
+    )
 
     # Ensure label exists for stratified splitting.
     if LABEL_COL not in df.columns:

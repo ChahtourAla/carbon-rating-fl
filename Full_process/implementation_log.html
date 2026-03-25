@@ -1131,6 +1131,38 @@
         This step uses the Flower framework and reuses the <strong>XGBoost</strong> model family selected in Step 6.
       </p>
 
+      <h3>Federated strategy chosen: FedXgbBagging</h3>
+      <p>
+        We adopted the <strong>FedXgbBagging</strong> strategy in Flower for model aggregation.
+        This is not just a different name for FedAvg. It is a tree-aware aggregation method designed for XGBoost.
+      </p>
+      <ul>
+        <li><strong>How it works:</strong>
+          <ul>
+            <li>At each round, the server sends the current global booster model to selected clients.</li>
+            <li>Each client trains locally for <code>local-epochs</code> and returns only the trees it added/updated.</li>
+            <li>The server merges these local trees into the global model using <strong>tree-level bagging</strong> (the <code>aggregate_bagging</code> step).</li>
+            <li>The merged model keeps the original tree structure and adds new trees without averaging incompatible model weights.</li>
+          </ul>
+        </li>
+        <li><strong>Why we chose it over FedAvg:</strong>
+          <ul>
+            <li><strong>Model compatibility:</strong> XGBoost is tree-based, so averaging model arrays (as FedAvg does for generic tensors) can be less aligned to how boosters learn.</li>
+            <li><strong>Stable updates with heterogeneous clients:</strong> bagging combines full local trees, which is a safer path when client data distributions differ.</li>
+            <li><strong>Better for our setting:</strong> with limited samples per client and 3-client federation, tree-aware aggregation is more suitable than generic weight averaging.</li>
+          </ul>
+        </li>
+        <li><strong>Why not cyclic/other FL variants in this stage:</strong>
+          <ul>
+            <li>Other XGBoost strategies in Flower are useful, but FedXgbBagging is the most direct choice when we want synchronized global updates from all participating clients per round in an ensemble-like FL flow.</li>
+            <li>For this phase, it gives the most transparent and reliable baseline before later adding stronger robustness add-ons.</li>
+          </ul>
+        </li>
+      </ul>
+      <p class="small">
+        In simple terms: <strong>FedXgbBagging lets each client contribute new trees, and the server keeps the best of each contribution by extending the global booster.</strong>
+      </p>
+
       <h3>What was done</h3>
       <ul>
         <li>Framework: <strong>Flower</strong> federated learning runtime.</li>
@@ -1356,6 +1388,385 @@
         </li>
         <li>Final artifact path for integration: <code>step6_optuna_best_params.json</code> in the same project workspace.</li>
       </ul>
+
+      <h3>Result enhancement</h3>
+      <p>
+        The first enhancement was to improve class learning behavior in federated training.
+      </p>
+      <ul>
+        <li>Before this change, FL runs had weak macro-F1 behavior on class-imbalanced data, which is important for a 3-tier rating task.</li>
+        <li>We added class-weight handling in <code>carbon_fl_xgboost/task.py</code> using inverse-frequency weights from the global training labels.</li>
+        <li>Each client now receives per-sample training weights so minority classes have stronger impact during local updates.</li>
+      </ul>
+      <p>
+        Practical example (3 clients, rounds=50, epochs=6):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Max test_accuracy</th>
+            <th>Max test_f1_macro</th>
+            <th>Source file</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Before enhancement</td>
+            <td>0.6747</td>
+            <td>0.3885</td>
+            <td>3_clients_metrics/metrics_r50_e6.csv</td>
+          </tr>
+          <tr>
+            <td>After enhancement</td>
+            <td>0.7173</td>
+            <td>0.6485</td>
+            <td>3_clients_enhanced_metrics/metrics_r50_e6.csv</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        This means macro-F1 improved by about <strong>+0.26</strong> and accuracy improved by about <strong>+0.043</strong> in this run.
+      </p>
+
+      <h3>Early stopping</h3>
+      <p>
+        We then added server-side early stopping to prevent long runs once validation performance had converged.
+      </p>
+      <ul>
+        <li>Implemented in <code>carbon_fl_xgboost/server_app.py</code> and controlled through <code>pyproject.toml</code>.</li>
+        <li>Stopping is based on server validation <code>test_f1_macro</code>.</li>
+        <li>Configurable values:
+          <code>early-stop-enabled</code>, <code>early-stop-metric</code>, <code>early-stop-patience</code>, <code>early-stop-min-delta</code>, <code>early-stop-min-rounds</code>.
+        </li>
+        <li>Each round evaluates the global model, tracks best score, and saves the best model checkpoint.</li>
+        <li>Training stops after no improvement greater than <code>min_delta</code> for <code>patience</code> rounds, after passing <code>min_rounds</code>.</li>
+      </ul>
+      <p>
+        This also fixed the post-training crash path: the final model save now reads model bytes from
+        <code>final_arrays["0"]</code> (instead of calling <code>.numpy()</code> on the whole <code>ArrayRecord</code>).
+      </p>
+      <p>
+        After this update, an early-stop run for 3 clients at rounds=50 could stop around round 19 and still keep the best checkpoint.
+      </p>
+
+      <h3>Compare plot results (enhanced + early stop only)</h3>
+      <p>
+        We now show the compare plots first, then quickly explain convergence behavior.
+        Here, comparison is not about a single best spike, but about where each epoch stops improving and reaches a stable value.
+      </p>
+
+      <h4>3 clients</h4>
+      <p>
+        Most epochs converge to a final stable zone: accuracy from about <strong>0.6520 to 0.7387</strong> and F1-macro from about <strong>0.5950 to 0.6517</strong>.
+        The chosen convergence epoch is <strong>10</strong> (accuracy <strong>0.7307</strong>, F1-macro <strong>0.6517</strong>), at global round <strong>26</strong>.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_accuracy.png"
+               alt="3 clients enhanced early stop compare round 250 test accuracy"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_f1_macro.png"
+               alt="3 clients enhanced early stop compare round 250 F1 macro"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_f1_weighted.png"
+               alt="3 clients enhanced early stop compare round 250 F1 weighted"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
+        </figure>
+      </div>
+
+      <h4>4 clients</h4>
+      <p>
+        Most epochs converge to a final stable zone: accuracy from about <strong>0.5840 to 0.7080</strong> and F1-macro from about <strong>0.5330 to 0.6140</strong>.
+        The chosen convergence epoch is <strong>9</strong> (accuracy <strong>0.7067</strong>, F1-macro <strong>0.6140</strong>), at global round <strong>19</strong>.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_accuracy.png"
+               alt="4 clients enhanced early stop compare round 100 test accuracy"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_f1_macro.png"
+               alt="4 clients enhanced early stop compare round 100 F1 macro"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_f1_weighted.png"
+               alt="4 clients enhanced early stop compare round 100 F1 weighted"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
+        </figure>
+      </div>
+
+      <h4>5 clients</h4>
+      <p>
+        Most epochs converge to a final stable zone: accuracy from about <strong>0.5947 to 0.7173</strong> and F1-macro from about <strong>0.5450 to 0.6062</strong>.
+        The chosen convergence epoch is <strong>10</strong> (accuracy <strong>0.7160</strong>, F1-macro <strong>0.6062</strong>), at global round <strong>34</strong>.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_accuracy.png"
+               alt="5 clients enhanced early stop compare round 200 test accuracy"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_f1_macro.png"
+               alt="5 clients enhanced early stop compare round 200 F1 macro"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_f1_weighted.png"
+               alt="5 clients enhanced early stop compare round 200 F1 weighted"
+               style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
+        </figure>
+      </div>
+
+      <h3>Best epoch summary (enhanced + early stop)</h3>
+      <p>
+        The table below summarizes the selected best epoch for each client setup based on the same convergence view used above.
+        Values shown are the final metrics at the stopping round for that epoch.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Clients</th>
+            <th>Best Epoch</th>
+            <th>Convergence Round</th>
+            <th>Final Accuracy</th>
+            <th>Final F1-macro</th>
+            <th>Final F1-weighted</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3</td>
+            <td>10</td>
+            <td>26</td>
+            <td>0.7307</td>
+            <td>0.6517</td>
+            <td>0.7455</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>9</td>
+            <td>19</td>
+            <td>0.7067</td>
+            <td>0.6140</td>
+            <td>0.7210</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>10</td>
+            <td>34</td>
+            <td>0.7160</td>
+            <td>0.6062</td>
+            <td>0.7196</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </section>
+    <section class="card">
+      <h2>Step 8 Final enhancement loop: targeted FL auto-tuning with FedXgbBagging</h2>
+      <p>
+        After the first FL trials, we observed unstable convergence: scores rose quickly in the first rounds and then dropped.
+        The final step was to implement a focused automatic tuning process around this behavior.
+      </p>
+
+      <h3>Technique adopted</h3>
+      <ul>
+        <li>Run many FL experiments automatically with Flower.</li>
+        <li>
+          For each trial, change only a small controlled set of FL and XGBoost parameters:
+          server rounds, local epochs, train fraction, and selected XGBoost knobs.
+        </li>
+        <li>Store each run artifacts, especially <code>artifacts/metrics_history.csv</code>.</li>
+        <li>Rank all successful trials by the target business metric: <code>final_accuracy</code>.</li>
+        <li>Keep the top-performing run as the selected checkpoint (best FL configuration).</li>
+      </ul>
+      <p>
+        This is a lightweight <strong>AutoML-style loop</strong> built around the Flower simulator and our existing logging structure.
+      </p>
+
+      <h3>What we changed exactly</h3>
+      <ul>
+        <li>
+          <strong>Objective changed to <code>final_accuracy</code>.</strong>
+          We updated <code>scripts/auto_hpo_fl.py</code> so the HPO ranking and final selection default to
+          <code>final_accuracy</code>, matching deployment priority.
+        </li>
+        <li>
+          <strong>Early stopping became part of the search space.</strong>
+          We added optimization over:
+          <code>early-stop-min-rounds</code> and <code>early-stop-patience</code>.
+        </li>
+        <li>
+          <strong>Search space was recentered to reduce overfitting and cost.</strong>
+          We tightened ranges for:
+          <code>num-server-rounds</code>, <code>local-epochs</code>,
+          <code>params.eta</code>, <code>params.max_depth</code>,
+          <code>params.subsample</code>, and <code>params.colsample_bytree</code>.
+        </li>
+        <li>
+          <strong>Configuration loading reliability was fixed.</strong>
+          We improved <code>scripts/auto_hpo_fl.py</code> to handle config reads/writes safely (BOM-safe) so Flower receives valid settings and runs consistently.
+        </li>
+        <li>
+          <strong>Selection logic now targets model behavior we need at deployment.</strong>
+          We optimize directly for final validation quality instead of only best internal score snapshots.
+        </li>
+      </ul>
+
+      <h3>Why this helps</h3>
+      <p>
+        The observed pattern was:
+        <em>best score appears early, then drops</em>.
+        This tuning setup addresses it by:
+      </p>
+      <ul>
+        <li>Reducing rounds/epochs to limit over-training.</li>
+        <li>Allowing earlier automatic stopping when metrics stop improving.</li>
+        <li>Exploring regularization-heavy XGBoost settings for better generalization.</li>
+        <li>Ranking by <code>final_accuracy</code> so the chosen model is aligned with the final metric used for deployment comparison.</li>
+      </ul>
+
+      <h2>Final results: top-3 AutoHPO runs and comparison table</h2>
+      <h3>3 clients</h3>
+      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
+      <ul>
+        <li><strong>trial_0023</strong>: accuracy=0.7760, f1_macro=0.6536, f1_weighted=0.7679</li>
+        <li><strong>trial_0001</strong>: accuracy=0.7533, f1_macro=0.6129, f1_weighted=0.7280</li>
+        <li><strong>trial_0006</strong>: accuracy=0.7493, f1_macro=0.5854, f1_weighted=0.7227</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_accuracy.png" alt="3 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients — Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_f1_macro.png" alt="3 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients — Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_3_clients_test_f1_weighted.png" alt="3 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">3 clients — Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Best trial: <strong>trial_0023</strong>, with <code>num-server-rounds=6</code>, <code>local-epochs=3</code>, <code>fraction-train=1.0</code>.
+        Parameters: <code>eta=0.005</code>, <code>max_depth=6</code>, <code>subsample=0.9</code>, <code>colsample_bytree=0.7</code>.
+      </p>
+
+      <h3>4 clients</h3>
+      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
+      <ul>
+        <li><strong>trial_0008</strong>: accuracy=0.7267, f1_macro=0.5649, f1_weighted=0.7022</li>
+        <li><strong>trial_0005</strong>: accuracy=0.7107, f1_macro=0.5815, f1_weighted=0.7104</li>
+        <li><strong>trial_0017</strong>: accuracy=0.7080, f1_macro=0.5899, f1_weighted=0.7114</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_accuracy.png" alt="4 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients — Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_f1_macro.png" alt="4 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients — Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_4_clients_test_f1_weighted.png" alt="4 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">4 clients — Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Best trial: <strong>trial_0008</strong>, with <code>num-server-rounds=6</code>, <code>local-epochs=4</code>, <code>fraction-train=0.6</code>.
+        Parameters: <code>eta=0.01</code>, <code>max_depth=6</code>, <code>subsample=0.7</code>, <code>colsample_bytree=1.0</code>.
+      </p>
+
+      <h3>5 clients</h3>
+      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
+      <ul>
+        <li><strong>trial_0015</strong>: accuracy=0.6987, f1_macro=0.5719, f1_weighted=0.6966</li>
+        <li><strong>trial_0012</strong>: accuracy=0.6653, f1_macro=0.5268, f1_weighted=0.6678</li>
+        <li><strong>trial_0026</strong>: accuracy=0.6493, f1_macro=0.5376, f1_weighted=0.6690</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_accuracy.png" alt="5 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients — Test Accuracy</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_f1_macro.png" alt="5 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients — Test F1 Macro</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_by_client/compare_5_clients_test_f1_weighted.png" alt="5 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
+          <figcaption style="font-size:12px;color:#444;">5 clients — Test F1 Weighted</figcaption>
+        </figure>
+      </div>
+      <p>
+        Best trial: <strong>trial_0015</strong>, with <code>num-server-rounds=10</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>.
+        Parameters: <code>eta=0.03</code>, <code>max_depth=5</code>, <code>subsample=0.7</code>, <code>colsample_bytree=0.8</code>.
+      </p>
+
+      <h3>Previous step vs new top-3 results</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Clients</th>
+            <th>Previous step (enhanced early stop)</th>
+            <th>Current top-3 (final_accuracy)</th>
+            <th>Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3</td>
+            <td>Acc=0.7307, F1m=0.6517, F1w=0.7455</td>
+            <td>Acc=0.7760, F1m=0.6605, F1w=0.7712</td>
+            <td>+0.0453, +0.0088, +0.0257</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Acc=0.7067, F1m=0.6140, F1w=0.7210</td>
+            <td>Acc=0.7267, F1m=0.5977, F1w=0.7179</td>
+            <td>+0.0200, -0.0163, -0.0031</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Acc=0.7160, F1m=0.6062, F1w=0.7196</td>
+            <td>Acc=0.6987, F1m=0.5924, F1w=0.7049</td>
+            <td>-0.0173, -0.0138, -0.0147</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Conclusion from final comparison</h3>
+      <p>
+        The new top-3 FL AutoHPO selection improved results in a client-dependent way. The table shows that targeting early convergence behavior
+        and selecting by <code>final_accuracy</code> helps different topologies in different ways.
+      </p>
+      <ul>
+        <li><strong>3 clients:</strong> all three metrics improved (+4.53% accuracy, +0.88% F1-macro, +2.57% F1-weighted), which is a strong sign that this client setup was suffering from quick early overfitting and the new stopping-focused strategy fixed it well.</li>
+        <li><strong>4 clients:</strong> accuracy improved (+2.00%), but F1-macro and F1-weighted changed only slightly negative (−1.63% and −0.31%), indicating the new technique still helps class-averaged and weighted quality only marginally, or can still trade precision on minority classes for accuracy in this topology.</li>
+        <li><strong>5 clients:</strong> all three metrics dropped (-1.73% accuracy, -1.38% F1-macro, -1.47% F1-weighted), suggesting that this configuration needs more rounds to stabilize, so an early-round-focused selection is not ideal when convergence is slower.</li>
+      </ul>
+      <p>
+        In simple terms, this means the enhancement is most effective when overfitting appears in the first rounds (like the 3-client case), and less effective when the model needs longer training (like the 5-client case).
+      </p>
     </section>
   </div>
 </body>

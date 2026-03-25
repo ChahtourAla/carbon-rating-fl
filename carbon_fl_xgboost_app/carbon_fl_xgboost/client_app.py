@@ -24,8 +24,21 @@ def train(msg: Message, context: Context) -> Message:
     """Train locally and return the model update for aggregation."""
     partition_id = int(context.node_config["partition-id"])
     num_partitions = int(context.node_config["num-partitions"])
+    partition_type = str(context.run_config.get("partition-type", "iid"))
+    partition_label_column = str(context.run_config.get("partition-label-column", "label"))
+    partition_alpha = float(context.run_config.get("partition-alpha", 0.5))
+    partition_min_size = int(context.run_config.get("partition-min-size", 10))
+    partition_seed = int(context.run_config.get("partition-seed", 42))
 
-    dtrain, _dvalid, num_train, _ = load_data(partition_id, num_partitions)
+    dtrain, _dvalid, num_train, _ = load_data(
+        partition_id,
+        num_partitions,
+        seed=partition_seed,
+        partition_type=partition_type,
+        partition_label_column=partition_label_column,
+        partition_alpha=partition_alpha,
+        partition_min_size=partition_min_size,
+    )
 
     num_local_round = int(context.run_config["local-epochs"])
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
@@ -58,8 +71,21 @@ def evaluate(msg: Message, context: Context) -> Message:
     """Evaluate the received global model on local validation data."""
     partition_id = int(context.node_config["partition-id"])
     num_partitions = int(context.node_config["num-partitions"])
+    partition_type = str(context.run_config.get("partition-type", "iid"))
+    partition_label_column = str(context.run_config.get("partition-label-column", "label"))
+    partition_alpha = float(context.run_config.get("partition-alpha", 0.5))
+    partition_min_size = int(context.run_config.get("partition-min-size", 10))
+    partition_seed = int(context.run_config.get("partition-seed", 42))
 
-    _dtrain, dvalid, _num_train, num_val = load_data(partition_id, num_partitions)
+    _dtrain, dvalid, _num_train, num_val = load_data(
+        partition_id,
+        num_partitions,
+        seed=partition_seed,
+        partition_type=partition_type,
+        partition_label_column=partition_label_column,
+        partition_alpha=partition_alpha,
+        partition_min_size=partition_min_size,
+    )
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
