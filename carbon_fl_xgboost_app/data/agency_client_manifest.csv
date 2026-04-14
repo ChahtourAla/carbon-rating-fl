@@ -1,0 +1,3300 @@
+agency_record_id,project_key_primary,agency_name,label,split
+942,American Carbon Registry|ACR1064,bezero,0,train
+930,American Carbon Registry|ACR1088,bezero,0,train
+1402,American Carbon Registry|ACR117,bezero,2,train
+1403,American Carbon Registry|ACR121,bezero,2,train
+1404,American Carbon Registry|ACR123,bezero,2,train
+1115,American Carbon Registry|ACR126,bezero,1,train
+1363,American Carbon Registry|ACR153,bezero,2,train
+1323,American Carbon Registry|ACR212,bezero,2,train
+938,American Carbon Registry|ACR222,bezero,0,train
+1324,American Carbon Registry|ACR368,bezero,2,train
+1394,American Carbon Registry|ACR386,bezero,2,train
+1116,American Carbon Registry|ACR411,bezero,1,train
+1371,American Carbon Registry|ACR454,bezero,2,train
+1372,American Carbon Registry|ACR455,bezero,2,train
+1325,American Carbon Registry|ACR459,bezero,2,train
+1373,American Carbon Registry|ACR556,bezero,2,train
+1405,American Carbon Registry|ACR573,bezero,2,train
+1039,American Carbon Registry|ACR588,bezero,1,train
+1134,American Carbon Registry|ACR590,bezero,1,train
+955,American Carbon Registry|ACR617,bezero,0,train
+1141,American Carbon Registry|ACR629,bezero,1,train
+1326,American Carbon Registry|ACR637,bezero,2,train
+1135,American Carbon Registry|ACR643,bezero,1,train
+1142,American Carbon Registry|ACR648,bezero,1,train
+1327,American Carbon Registry|ACR672,bezero,2,train
+972,American Carbon Registry|ACR742,bezero,0,train
+1374,American Carbon Registry|ACR764,bezero,2,train
+1143,American Carbon Registry|ACR805,bezero,1,train
+1144,American Carbon Registry|ACR819,bezero,1,train
+931,American Carbon Registry|ACR823,bezero,0,train
+1145,American Carbon Registry|ACR847,bezero,1,train
+929,American Carbon Registry|ACR850,bezero,0,train
+966,American Carbon Registry|ACR890,bezero,0,train
+961,American Carbon Registry|ACR904,bezero,0,train
+941,American Carbon Registry|ACR934,bezero,0,train
+1146,American Carbon Registry|ACR945,bezero,1,train
+1051,American Carbon Registry|ACR966,bezero,1,train
+1147,American Carbon Registry|ACR992,bezero,1,train
+1148,American Carbon Registry|ACR993,bezero,1,train
+1239,BC Emissions Offset Regulation|1.04E+14,bezero,1,train
+642,CDM|10077,bezero,0,train
+1150,CDM|10398,bezero,1,train
+1139,CDM|10472,bezero,1,train
+1329,CDM|10512,bezero,2,train
+68,CDM|10559,bezero,0,train
+965,CDM|10560,bezero,0,train
+525,CDM|10561,bezero,0,train
+1021,CDM|1254,bezero,1,train
+1101,CDM|1787,bezero,1,train
+1286,CDM|24,bezero,1,train
+1140,CDM|2746,bezero,1,train
+976,CDM|2834,bezero,0,train
+1025,CDM|290,bezero,1,train
+1282,CDM|297,bezero,1,train
+1017,CDM|3462,bezero,1,train
+1016,CDM|3464,bezero,1,train
+1104,CDM|363,bezero,1,train
+1280,CDM|4653,bezero,1,train
+969,CDM|490,bezero,0,train
+970,CDM|5461,bezero,0,train
+1138,CDM|5482,bezero,1,train
+1130,CDM|5773,bezero,1,train
+1085,CDM|6381,bezero,1,train
+1252,CDM|6426,bezero,1,train
+1207,CDM|6817,bezero,1,train
+1267,CDM|6848,bezero,1,train
+977,CDM|6922,bezero,0,train
+1377,CDM|7053,bezero,2,train
+1155,CDM|7962,bezero,1,train
+1151,CDM|8438,bezero,1,train
+1364,CDM|8598,bezero,2,train
+1260,CDM|9251,bezero,1,train
+1024,CDM|941,bezero,1,train
+1038,CDM|9741,bezero,1,train
+513,CDM|CDM4550,bezero,2,train
+1057,CSA|1399-0035,bezero,1,train
+1385,CSA|2178-7707,bezero,2,train
+971,CSA|5080-7462,bezero,0,train
+1289,CSA|6393-7288,bezero,1,train
+1036,CarbonPath|2510110239,bezero,1,train
+1320,Carbonsafe|BCCR-00003-CSBG-33NE-22/27-AGRI-0004,bezero,2,train
+1321,Carbonsafe|BCCR-00005- CSBG-41SW-22/27-AGRI-0006,bezero,2,train
+1393,Carbonsafe|BCCR-00006-CSBG-41SW-22/27-AGRI-0007,bezero,2,train
+1322,Carbonsafe|BCCR-00007-CSBG-41SW-22/27-AGRI-0008,bezero,2,train
+1366,Cercarbono|125,bezero,2,train
+1230,Cercarbono|143,bezero,1,train
+1367,Cercarbono|153,bezero,2,train
+1399,Cercarbono|46,bezero,2,train
+1347,Cercarbono|64,bezero,2,train
+1332,Cercarbono|73,bezero,2,train
+1073,Cercarbono|82,bezero,1,train
+1122,Cercarbono|99,bezero,1,train
+1028,City Forest Credits|38,bezero,1,train
+1125,City Forest Credits|44,bezero,1,train
+968,City Forest Credits|9,bezero,0,train
+933,Clean Development Mechanism|2712,bezero,0,train
+146,Clean Development Mechanism|4851,bezero,1,train
+1231,Climate Action Reserve|1497,bezero,1,train
+1127,Climate Action Reserve|1569,bezero,1,train
+1075,Climate Action Reserve|CAR1008,bezero,1,train
+1354,Climate Action Reserve|CAR1425,bezero,2,train
+995,Climate Action Reserve|CAR1480,bezero,1,train
+1235,Climate Action Reserve|CAR1507,bezero,1,train
+949,Climate Action Reserve|CAR1513,bezero,0,train
+1236,Climate Action Reserve|CAR1514,bezero,1,train
+1237,Climate Action Reserve|CAR1584,bezero,1,train
+1117,Climate Action Reserve|CAR1620,bezero,1,train
+1052,Climate Action Reserve|CAR1648,bezero,1,train
+1063,Climate Action Reserve|CAR1663,bezero,1,train
+978,Climate Action Reserve|CAR1863,bezero,1,train
+1113,Climate Action Reserve|CAR1864,bezero,1,train
+1124,Climate Action Reserve|CAR1946,bezero,1,train
+1118,Climate Action Reserve|CAR398,bezero,1,train
+1119,Climate Action Reserve|CAR400,bezero,1,train
+1328,Climate Action Reserve|CAR408,bezero,2,train
+1029,Climate Action Reserve|CAR422,bezero,1,train
+1395,Climate Action Reserve|CAR429,bezero,2,train
+1120,Climate Action Reserve|CAR445,bezero,1,train
+1121,Climate Action Reserve|CAR473,bezero,1,train
+1299,Climate Action Reserve|CAR516,bezero,2,train
+979,Climate Action Reserve|CAR621,bezero,1,train
+1030,Climate Action Reserve|CAR635,bezero,1,train
+954,Climate Action Reserve|CAR639,bezero,0,train
+943,Climate Action Reserve|CAR838,bezero,0,train
+1031,Climate Action Reserve|CAR911,bezero,1,train
+945,Climate Action Reserve|CAR981,bezero,0,train
+1066,Climate Action Reserve|CAR996,bezero,1,train
+658,GS|GS1016,bezero,1,train
+21,GS|GS10798,bezero,2,train
+144,GS|GS11209,bezero,1,train
+238,GS|GS11251,bezero,2,train
+376,GS|GS4813,bezero,1,train
+191,GS|GS5642,bezero,1,train
+672,GS|GS7312,bezero,1,train
+645,GS|GS7745,bezero,1,train
+8,GS|GS935,bezero,0,train
+1212,Global Carbon Council|S00017,bezero,1,train
+1213,Global Carbon Council|S00086,bezero,1,train
+1369,Global Carbon Council|S00115,bezero,2,train
+1358,Global Carbon Council|S00128,bezero,2,train
+1214,Global Carbon Council|S00174,bezero,1,train
+1087,Gold Standard|1068,bezero,1,train
+1161,Gold Standard|10920,bezero,1,train
+1045,Gold Standard|11901,bezero,1,train
+1163,Gold Standard|2295,bezero,1,train
+1210,Gold Standard|2898,bezero,1,train
+1240,Gold Standard|5012,bezero,1,train
+1059,Gold Standard|6604,bezero,1,train
+1269,Gold Standard|6753,bezero,1,train
+1334,Gold Standard|7071,bezero,2,train
+1041,Gold Standard|7468,bezero,1,train
+1302,Gold Standard|7760,bezero,2,train
+1253,Gold Standard|GS1017,bezero,1,train
+1368,Gold Standard|GS10782,bezero,2,train
+1055,Gold Standard|GS10790,bezero,1,train
+1027,Gold Standard|GS1083,bezero,1,train
+1348,Gold Standard|GS10975,bezero,2,train
+1047,Gold Standard|GS11140,bezero,1,train
+1159,Gold Standard|GS11196,bezero,1,train
+1330,Gold Standard|GS11202,bezero,2,train
+1257,Gold Standard|GS11222,bezero,1,train
+1258,Gold Standard|GS11238,bezero,1,train
+1259,Gold Standard|GS11255,bezero,1,train
+1349,Gold Standard|GS11314,bezero,2,train
+1177,Gold Standard|GS11903,bezero,1,train
+1178,Gold Standard|GS11904,bezero,1,train
+1179,Gold Standard|GS11905,bezero,1,train
+1180,Gold Standard|GS11906,bezero,1,train
+1181,Gold Standard|GS11907,bezero,1,train
+1182,Gold Standard|GS11908,bezero,1,train
+1183,Gold Standard|GS11909,bezero,1,train
+1184,Gold Standard|GS11910,bezero,1,train
+1185,Gold Standard|GS11912,bezero,1,train
+1186,Gold Standard|GS11913,bezero,1,train
+1187,Gold Standard|GS11915,bezero,1,train
+1188,Gold Standard|GS11916,bezero,1,train
+1189,Gold Standard|GS11917,bezero,1,train
+1190,Gold Standard|GS11918,bezero,1,train
+1191,Gold Standard|GS11919,bezero,1,train
+1192,Gold Standard|GS11920,bezero,1,train
+1193,Gold Standard|GS11922,bezero,1,train
+1194,Gold Standard|GS11923,bezero,1,train
+1195,Gold Standard|GS11924,bezero,1,train
+1196,Gold Standard|GS11925,bezero,1,train
+1197,Gold Standard|GS11927,bezero,1,train
+1198,Gold Standard|GS11928,bezero,1,train
+1199,Gold Standard|GS11930,bezero,1,train
+1200,Gold Standard|GS11931,bezero,1,train
+1054,Gold Standard|GS11994,bezero,1,train
+944,Gold Standard|GS12082,bezero,0,train
+1091,Gold Standard|GS2290,bezero,1,train
+1078,Gold Standard|GS2435,bezero,1,train
+1129,Gold Standard|GS2441,bezero,1,train
+1201,Gold Standard|GS2446,bezero,1,train
+1333,Gold Standard|GS2501,bezero,2,train
+1015,Gold Standard|GS2525,bezero,1,train
+1380,Gold Standard|GS2664,bezero,2,train
+1079,Gold Standard|GS2684,bezero,1,train
+1080,Gold Standard|GS2686,bezero,1,train
+1375,Gold Standard|GS2688,bezero,2,train
+1064,Gold Standard|GS3023,bezero,1,train
+1105,Gold Standard|GS3306,bezero,1,train
+1379,Gold Standard|GS3409,bezero,2,train
+1254,Gold Standard|GS3410,bezero,1,train
+1219,Gold Standard|GS3969,bezero,1,train
+1152,Gold Standard|GS407,bezero,1,train
+939,Gold Standard|GS4210,bezero,0,train
+1065,Gold Standard|GS4290,bezero,1,train
+1268,Gold Standard|GS449,bezero,1,train
+1019,Gold Standard|GS472,bezero,1,train
+1300,Gold Standard|GS5519,bezero,2,train
+1013,Gold Standard|GS5618,bezero,1,train
+1108,Gold Standard|GS566,bezero,1,train
+1208,Gold Standard|GS567,bezero,1,train
+1288,Gold Standard|GS6414,bezero,1,train
+1392,Gold Standard|GS6443,bezero,2,train
+1106,Gold Standard|GS6752,bezero,1,train
+1107,Gold Standard|GS6787,bezero,1,train
+1084,Gold Standard|GS707,bezero,1,train
+1040,Gold Standard|GS7152,bezero,1,train
+1081,Gold Standard|GS7531,bezero,1,train
+1301,Gold Standard|GS7538,bezero,2,train
+1307,Gold Standard|GS7637,bezero,2,train
+1308,Gold Standard|GS7638,bezero,2,train
+1309,Gold Standard|GS7640,bezero,2,train
+1310,Gold Standard|GS7641,bezero,2,train
+1311,Gold Standard|GS7642,bezero,2,train
+1312,Gold Standard|GS7643,bezero,2,train
+1313,Gold Standard|GS7644,bezero,2,train
+1314,Gold Standard|GS7645,bezero,2,train
+1315,Gold Standard|GS7646,bezero,2,train
+1316,Gold Standard|GS7647,bezero,2,train
+1317,Gold Standard|GS7648,bezero,2,train
+1318,Gold Standard|GS7649,bezero,2,train
+1319,Gold Standard|GS7651,bezero,2,train
+1034,Gold Standard|GS7678,bezero,1,train
+1247,Gold Standard|GS816,bezero,1,train
+1209,Gold Standard|GS828,bezero,1,train
+1406,Gold Standard|GS886,bezero,2,train
+1153,Gold Standard|GS966,bezero,1,train
+999,International Carbon Registry|48,bezero,1,train
+963,Isometric|7BDE,bezero,0,train
+956,Isometric|EN4R,bezero,0,train
+932,Isometric|V093,bezero,0,train
+987,OxCarbon Principles|001-OxC,bezero,1,train
+208,PE|PE175613,bezero,0,train
+724,PE|PE292788,bezero,0,train
+1012,Plan Vivo|PV_2016_015,bezero,1,train
+962,Plan Vivo|PV_2020_023,bezero,0,train
+1306,Puro.Earth|320449,bezero,2,train
+1407,VCS|,bezero,2,train
+736,VCS|10,bezero,1,train
+1376,VCS|1002,bezero,2,train
+1246,VCS|1037,bezero,1,train
+1022,VCS|1055,bezero,1,train
+1331,VCS|1060,bezero,2,train
+1053,VCS|1067,bezero,1,train
+1283,VCS|1068,bezero,1,train
+992,VCS|1085,bezero,1,train
+197,VCS|1094,bezero,2,train
+301,VCS|1112,bezero,1,train
+607,VCS|1113,bezero,1,train
+1290,VCS|1114,bezero,1,train
+649,VCS|1115,bezero,2,train
+1264,VCS|1121,bezero,1,train
+898,VCS|1141,bezero,2,train
+1228,VCS|1146,bezero,1,train
+1378,VCS|1162,bezero,2,train
+1110,VCS|1168,bezero,1,train
+1271,VCS|1188,bezero,1,train
+957,VCS|1201,bezero,0,train
+1068,VCS|1218,bezero,1,train
+1291,VCS|1241,bezero,1,train
+1098,VCS|1311,bezero,1,train
+1004,VCS|1318,bezero,0,train
+1401,VCS|1329,bezero,2,train
+174,VCS|1340,bezero,2,train
+1220,VCS|1353,bezero,1,train
+1070,VCS|1360,bezero,0,train
+213,VCS|1362,bezero,2,train
+43,VCS|1380,bezero,2,train
+1026,VCS|1382,bezero,1,train
+791,VCS|1400,bezero,1,train
+1336,VCS|1406,bezero,2,train
+1109,VCS|1408,bezero,1,train
+1216,VCS|142,bezero,1,train
+1160,VCS|144,bezero,1,train
+1337,VCS|1444,bezero,2,train
+1202,VCS|1464,bezero,1,train
+1221,VCS|1481,bezero,1,train
+1003,VCS|1493,bezero,1,train
+912,VCS|1529,bezero,1,train
+1171,VCS|1541,bezero,1,train
+1248,VCS|1542,bezero,1,train
+1074,VCS|1549,bezero,1,train
+1243,VCS|1566,bezero,0,train
+550,VCS|1569,bezero,2,train
+403,VCS|1571,bezero,1,train
+96,VCS|1577,bezero,1,train
+1061,VCS|1622,bezero,1,train
+1000,VCS|1650,bezero,1,train
+138,VCS|1654,bezero,1,train
+389,VCS|1686,bezero,2,train
+1398,VCS|1689,bezero,2,train
+1233,VCS|1715,bezero,1,train
+1006,VCS|1716,bezero,1,train
+1250,VCS|1718,bezero,1,train
+1223,VCS|1728,bezero,1,train
+1293,VCS|173,bezero,1,train
+1255,VCS|1732,bezero,1,train
+1263,VCS|1740,bezero,1,train
+1294,VCS|1742,bezero,1,train
+564,VCS|1748,bezero,2,train
+577,VCS|1753,bezero,1,train
+1050,VCS|1759,bezero,1,train
+1339,VCS|1762,bezero,2,train
+937,VCS|1764,bezero,0,train
+1340,VCS|1786,bezero,2,train
+1341,VCS|1792,bezero,2,train
+1359,VCS|1820,bezero,2,train
+224,VCS|1826,bezero,1,train
+1342,VCS|1851,bezero,2,train
+1165,VCS|1863,bezero,1,train
+1386,VCS|1867,bezero,2,train
+1056,VCS|1882,bezero,1,train
+1011,VCS|1883,bezero,1,train
+1353,VCS|1884,bezero,2,train
+319,VCS|1903,bezero,2,train
+1217,VCS|1904,bezero,1,train
+1388,VCS|191,bezero,2,train
+1156,VCS|1914,bezero,1,train
+1343,VCS|1931,bezero,2,train
+1089,VCS|1935,bezero,1,train
+1295,VCS|1943,bezero,1,train
+1272,VCS|1947,bezero,1,train
+1356,VCS|1949,bezero,2,train
+1357,VCS|1950,bezero,2,train
+940,VCS|1960,bezero,0,train
+748,VCS|1964,bezero,2,train
+1058,VCS|1970,bezero,1,train
+1114,VCS|1972,bezero,1,train
+488,VCS|1996,bezero,2,train
+1035,VCS|2019,bezero,1,train
+1158,VCS|2038,bezero,1,train
+710,VCS|2069,bezero,1,train
+34,VCS|2070,bezero,2,train
+967,VCS|2072,bezero,0,train
+37,VCS|2079,bezero,2,train
+31,VCS|2082,bezero,2,train
+1099,VCS|2085,bezero,1,train
+415,VCS|2087,bezero,1,train
+1204,VCS|2095,bezero,1,train
+1251,VCS|2098,bezero,1,train
+637,VCS|2099,bezero,0,train
+1043,VCS|2250,bezero,1,train
+475,VCS|2252,bezero,1,train
+1020,VCS|2290,bezero,1,train
+267,VCS|2293,bezero,2,train
+558,VCS|2297,bezero,2,train
+993,VCS|2299,bezero,1,train
+584,VCS|2310,bezero,2,train
+1391,VCS|2324,bezero,2,train
+1048,VCS|2335,bezero,1,train
+973,VCS|2338,bezero,0,train
+975,VCS|2339,bezero,0,train
+1396,VCS|2342,bezero,2,train
+1123,VCS|2343,bezero,1,train
+950,VCS|2352,bezero,0,train
+952,VCS|2353,bezero,0,train
+1111,VCS|2355,bezero,1,train
+990,VCS|2358,bezero,1,train
+1245,VCS|2361,bezero,1,train
+1397,VCS|2372,bezero,2,train
+1037,VCS|2384,bezero,1,train
+696,VCS|2402,bezero,0,train
+571,VCS|2455,bezero,0,train
+236,VCS|2458,bezero,2,train
+179,VCS|2464,bezero,0,train
+996,VCS|2465,bezero,1,train
+981,VCS|2468,bezero,1,train
+964,VCS|2478,bezero,0,train
+1224,VCS|249,bezero,1,train
+983,VCS|2499,bezero,1,train
+718,VCS|2508,bezero,1,train
+1304,VCS|2512,bezero,2,train
+959,VCS|2551,bezero,0,train
+1076,VCS|2558,bezero,0,train
+1082,VCS|2566,bezero,1,train
+1167,VCS|2581,bezero,1,train
+1086,VCS|2588,bezero,1,train
+591,VCS|2600,bezero,0,train
+796,VCS|2609,bezero,0,train
+1094,VCS|2615,bezero,1,train
+1400,VCS|2634,bezero,2,train
+1205,VCS|264,bezero,1,train
+1242,VCS|2748,bezero,1,train
+988,VCS|2750,bezero,0,train
+998,VCS|2897,bezero,1,train
+1169,VCS|2923,bezero,1,train
+1350,VCS|2939,bezero,2,train
+1351,VCS|2942,bezero,2,train
+985,VCS|3016,bezero,1,train
+958,VCS|3021,bezero,0,train
+1131,VCS|3131,bezero,1,train
+1132,VCS|3134,bezero,1,train
+1133,VCS|3135,bezero,1,train
+1032,VCS|318,bezero,1,train
+947,VCS|3207,bezero,0,train
+1095,VCS|335,bezero,1,train
+1096,VCS|336,bezero,1,train
+1097,VCS|337,bezero,1,train
+1126,VCS|3669,bezero,1,train
+1149,VCS|3677,bezero,1,train
+1136,VCS|3739,bezero,1,train
+946,VCS|3762,bezero,0,train
+948,VCS|4018,bezero,0,train
+984,VCS|4019,bezero,1,train
+1154,VCS|403,bezero,1,train
+1225,VCS|412,bezero,1,train
+1265,VCS|426,bezero,1,train
+1273,VCS|438,bezero,1,train
+350,VCS|4784,bezero,1,train
+1092,VCS|487,bezero,1,train
+1390,VCS|494,bezero,2,train
+980,VCS|4950,bezero,1,train
+1226,VCS|499,bezero,1,train
+1381,VCS|513,bezero,2,train
+1206,VCS|535,bezero,1,train
+1007,VCS|562,bezero,1,train
+1002,VCS|576,bezero,1,train
+535,VCS|594,bezero,1,train
+168,VCS|595,bezero,0,train
+369,VCS|596,bezero,0,train
+774,VCS|597,bezero,0,train
+1009,VCS|612,bezero,1,train
+1285,VCS|620,bezero,1,train
+1389,VCS|653,bezero,2,train
+1274,VCS|670,bezero,1,train
+1102,VCS|673,bezero,0,train
+935,VCS|674,bezero,0,train
+1261,VCS|717,bezero,1,train
+355,VCS|728,bezero,2,train
+11,VCS|737,bezero,1,train
+1215,VCS|749,bezero,1,train
+1355,VCS|762,bezero,2,train
+1296,VCS|766,bezero,1,train
+1229,VCS|786,bezero,1,train
+812,VCS|799,bezero,1,train
+1266,VCS|810,bezero,1,train
+1275,VCS|814,bezero,1,train
+825,VCS|817,bezero,2,train
+472,VCS|824,bezero,0,train
+767,VCS|825,bezero,1,train
+850,VCS|826,bezero,0,train
+693,VCS|827,bezero,1,train
+1067,VCS|832,bezero,1,train
+1033,VCS|834,bezero,1,train
+1287,VCS|836,bezero,1,train
+1360,VCS|844,bezero,2,train
+1014,VCS|852,bezero,1,train
+1361,VCS|868,bezero,2,train
+1276,VCS|884,bezero,1,train
+1277,VCS|887,bezero,1,train
+1383,VCS|896,bezero,2,train
+654,VCS|899,bezero,1,train
+1278,VCS|903,bezero,1,train
+1345,VCS|904,bezero,2,train
+297,VCS|92,bezero,2,train
+1227,VCS|926,bezero,1,train
+1279,VCS|928,bezero,1,train
+1365,VCS|929,bezero,2,train
+1297,VCS|93,bezero,1,train
+1100,VCS|934,bezero,1,train
+1072,VCS|944,bezero,1,train
+1172,VCS|960,bezero,1,train
+1174,VCS|961,bezero,1,train
+1175,VCS|962,bezero,1,train
+509,VCS|963,bezero,1,train
+1370,VCS|977,bezero,2,train
+363,VCS|981,bezero,2,train
+333,VCS|987,bezero,2,train
+379,VCS|995,bezero,0,train
+1238,Woodland Carbon Code|1.03E+14,bezero,1,train
+860,ACR|ACR1039,calyx,0,train
+28,ACR|ACR1045,calyx,0,train
+294,ACR|ACR106,calyx,2,train
+240,ACR|ACR1108,calyx,0,train
+903,ACR|ACR1129,calyx,0,train
+346,ACR|ACR114,calyx,2,train
+557,ACR|ACR126,calyx,1,train
+705,ACR|ACR184,calyx,0,train
+837,ACR|ACR222,calyx,1,train
+25,ACR|ACR411,calyx,1,train
+372,ACR|ACR459,calyx,1,train
+576,ACR|ACR499,calyx,1,train
+227,ACR|ACR508,calyx,2,train
+657,ACR|ACR534,calyx,2,train
+395,ACR|ACR586,calyx,2,train
+759,ACR|ACR592,calyx,1,train
+437,ACR|ACR634,calyx,2,train
+400,ACR|ACR668,calyx,2,train
+916,ACR|ACR716,calyx,1,train
+610,ACR|ACR729,calyx,2,train
+414,ACR|ACR736,calyx,0,train
+667,ACR|ACR758,calyx,0,train
+263,ACR|ACR783,calyx,2,train
+923,ACR|ACR793,calyx,0,train
+248,ACR|ACR799,calyx,0,train
+911,ACR|ACR812,calyx,0,train
+544,ACR|ACR814,calyx,0,train
+886,ACR|ACR839,calyx,0,train
+732,ACR|ACR844,calyx,0,train
+528,ACR|ACR849,calyx,0,train
+393,ACR|ACR875,calyx,0,train
+538,ACR|ACR882,calyx,0,train
+426,ACR|ACR890,calyx,1,train
+328,ACR|ACR893,calyx,0,train
+599,ACR|ACR903,calyx,0,train
+304,ACR|ACR915,calyx,1,train
+132,ACR|ACR924,calyx,0,train
+29,ACR|ACR936,calyx,0,train
+102,ACR|ACR966,calyx,1,train
+819,ART|ART102,calyx,2,train
+78,CAR|CAR1019,calyx,1,train
+906,CAR|CAR1542,calyx,0,train
+285,CAR|CAR1545,calyx,0,train
+878,CAR|CAR406,calyx,1,train
+62,CAR|CAR435,calyx,1,train
+794,CAR|CAR436,calyx,1,train
+616,CAR|CAR443,calyx,2,train
+501,CAR|CAR444,calyx,2,train
+56,CAR|CAR462,calyx,1,train
+757,CAR|CAR465,calyx,2,train
+288,CAR|CAR473,calyx,2,train
+261,CAR|CAR475,calyx,1,train
+835,CAR|CAR476,calyx,1,train
+216,CAR|CAR491,calyx,1,train
+569,CAR|CAR498,calyx,2,train
+433,CAR|CAR502,calyx,2,train
+117,CAR|CAR512,calyx,2,train
+274,CAR|CAR521,calyx,2,train
+155,CAR|CAR560,calyx,2,train
+270,CAR|CAR588,calyx,1,train
+122,CAR|CAR592,calyx,1,train
+461,CAR|CAR621,calyx,1,train
+830,CAR|CAR674,calyx,2,train
+783,CAR|CAR785,calyx,1,train
+322,CAR|CAR790,calyx,2,train
+161,CAR|CAR807,calyx,2,train
+449,CAR|CAR829,calyx,0,train
+17,CAR|CAR838,calyx,0,train
+106,CAR|CAR887,calyx,1,train
+271,CAR|CAR888,calyx,2,train
+95,CAR|CAR892,calyx,1,train
+820,CAR|CAR911,calyx,1,train
+386,CAR|CAR955,calyx,0,train
+185,CAR|CAR972,calyx,0,train
+643,CDM|10077,calyx,0,train
+69,CDM|10559,calyx,0,train
+526,CDM|10561,calyx,0,train
+116,CDM|CDM10239,calyx,1,train
+307,CDM|CDM10415,calyx,2,train
+897,CDM|CDM10576-P1-0002-CP1,calyx,1,train
+918,CDM|CDM10576-P1-0007-CP1,calyx,1,train
+920,CDM|CDM10576-P1-0009-CP1,calyx,1,train
+921,CDM|CDM10576-P1-0014-CP1,calyx,1,train
+919,CDM|CDM10576-P1-0017-CP1,calyx,1,train
+915,CDM|CDM10576-P1-0018-CP1,calyx,1,train
+859,CDM|CDM1134,calyx,0,train
+114,CDM|CDM171,calyx,0,train
+504,CDM|CDM1743,calyx,1,train
+548,CDM|CDM2141,calyx,0,train
+340,CDM|CDM2556,calyx,0,train
+430,CDM|CDM2834,calyx,0,train
+143,CDM|CDM3442,calyx,2,train
+447,CDM|CDM3532,calyx,2,train
+219,CDM|CDM3958,calyx,0,train
+19,CDM|CDM4026,calyx,1,train
+480,CDM|CDM4359,calyx,1,train
+514,CDM|CDM4550,calyx,2,train
+728,CDM|CDM4974,calyx,2,train
+505,CDM|CDM5310,calyx,2,train
+250,CDM|CDM5311,calyx,2,train
+629,CDM|CDM5393,calyx,0,train
+729,CDM|CDM5461,calyx,0,train
+619,CDM|CDM5727,calyx,2,train
+688,CDM|CDM6083,calyx,0,train
+336,CDM|CDM6095-P1-0007-CP1,calyx,2,train
+444,CDM|CDM6553,calyx,0,train
+603,CDM|CDM6637,calyx,0,train
+290,CDM|CDM6922,calyx,0,train
+620,CDM|CDM7196,calyx,2,train
+506,Clean Development Mechanism|3127,calyx,0,train
+147,Clean Development Mechanism|4851,calyx,1,train
+83,Clean Development Mechanism|9708,calyx,1,train
+910,GCC|GCCS00559,calyx,2,train
+47,GCSP|GCSP1011,calyx,2,train
+129,GCSP|GCSP1029,calyx,0,train
+265,GCSP|GCSP1035,calyx,0,train
+701,GCSP|GCSP1036,calyx,2,train
+194,GCSP|GCSP1039,calyx,2,train
+459,GCSP|GCSP1148,calyx,2,train
+659,GS|GS1016,calyx,1,train
+91,GS|GS10220,calyx,1,train
+490,GS|GS1033,calyx,1,train
+92,GS|GS1044,calyx,2,train
+781,GS|GS10457,calyx,2,train
+909,GS|GS1061,calyx,0,train
+367,GS|GS1064,calyx,1,train
+595,GS|GS1067,calyx,1,train
+20,GS|GS1068,calyx,0,train
+338,GS|GS10739,calyx,1,train
+744,GS|GS10788,calyx,2,train
+260,GS|GS10790,calyx,1,train
+154,GS|GS10797,calyx,2,train
+22,GS|GS10798,calyx,2,train
+111,GS|GS1083,calyx,2,train
+634,GS|GS10866,calyx,2,train
+204,GS|GS10885,calyx,1,train
+522,GS|GS10900,calyx,2,train
+438,GS|GS10901,calyx,2,train
+295,GS|GS10902,calyx,2,train
+109,GS|GS10903,calyx,2,train
+627,GS|GS10905,calyx,2,train
+264,GS|GS10909,calyx,2,train
+244,GS|GS10911,calyx,2,train
+467,GS|GS10912,calyx,2,train
+760,GS|GS10913,calyx,2,train
+442,GS|GS10914,calyx,2,train
+683,GS|GS10915,calyx,2,train
+221,GS|GS10916,calyx,2,train
+834,GS|GS10917,calyx,2,train
+15,GS|GS10918,calyx,2,train
+508,GS|GS10919,calyx,2,train
+396,GS|GS10920,calyx,2,train
+429,GS|GS10921,calyx,2,train
+515,GS|GS1097,calyx,2,train
+361,GS|GS10988,calyx,2,train
+211,GS|GS11041,calyx,1,train
+466,GS|GS11042,calyx,1,train
+858,GS|GS11043,calyx,1,train
+158,GS|GS11044,calyx,1,train
+313,GS|GS11195,calyx,2,train
+178,GS|GS11197,calyx,2,train
+145,GS|GS11209,calyx,1,train
+841,GS|GS11238,calyx,2,train
+239,GS|GS11251,calyx,2,train
+272,GS|GS11333,calyx,2,train
+353,GS|GS11337,calyx,2,train
+427,GS|GS11394,calyx,1,train
+60,GS|GS11404,calyx,1,train
+134,GS|GS11440,calyx,1,train
+419,GS|GS11455,calyx,2,train
+67,GS|GS11507,calyx,2,train
+471,GS|GS11551,calyx,2,train
+822,GS|GS11557,calyx,1,train
+397,GS|GS11596,calyx,2,train
+924,GS|GS11728,calyx,0,train
+601,GS|GS11744,calyx,1,train
+163,GS|GS11745,calyx,1,train
+828,GS|GS11747,calyx,1,train
+358,GS|GS11748,calyx,1,train
+40,GS|GS11751,calyx,1,train
+827,GS|GS11752,calyx,1,train
+61,GS|GS11753,calyx,1,train
+157,GS|GS11754,calyx,1,train
+742,GS|GS11756,calyx,1,train
+777,GS|GS11757,calyx,1,train
+410,GS|GS11758,calyx,1,train
+337,GS|GS11759,calyx,1,train
+772,GS|GS11760,calyx,1,train
+59,GS|GS11761,calyx,1,train
+739,GS|GS11762,calyx,1,train
+691,GS|GS11763,calyx,1,train
+883,GS|GS11764,calyx,1,train
+173,GS|GS11766,calyx,1,train
+839,GS|GS11767,calyx,1,train
+401,GS|GS11768,calyx,1,train
+368,GS|GS11769,calyx,1,train
+305,GS|GS11771,calyx,1,train
+440,GS|GS11772,calyx,1,train
+680,GS|GS11773,calyx,1,train
+553,GS|GS11774,calyx,1,train
+847,GS|GS11777,calyx,1,train
+521,GS|GS11778,calyx,1,train
+463,GS|GS11780,calyx,1,train
+465,GS|GS11781,calyx,1,train
+788,GS|GS11782,calyx,1,train
+317,GS|GS11783,calyx,1,train
+838,GS|GS11784,calyx,1,train
+233,GS|GS11807,calyx,1,train
+815,GS|GS11835,calyx,1,train
+492,GS|GS11836,calyx,1,train
+824,GS|GS11837,calyx,1,train
+807,GS|GS11838,calyx,1,train
+388,GS|GS11840,calyx,1,train
+855,GS|GS11842,calyx,1,train
+443,GS|GS11843,calyx,1,train
+292,GS|GS11844,calyx,1,train
+873,GS|GS11846,calyx,1,train
+6,GS|GS11847,calyx,1,train
+316,GS|GS11848,calyx,1,train
+829,GS|GS11849,calyx,1,train
+754,GS|GS11851,calyx,1,train
+327,GS|GS11852,calyx,1,train
+652,GS|GS11853,calyx,1,train
+862,GS|GS11902,calyx,1,train
+27,GS|GS11903,calyx,1,train
+254,GS|GS11904,calyx,1,train
+764,GS|GS11906,calyx,1,train
+524,GS|GS11907,calyx,1,train
+392,GS|GS11909,calyx,1,train
+206,GS|GS1191,calyx,1,train
+893,GS|GS11913,calyx,1,train
+685,GS|GS11914,calyx,1,train
+164,GS|GS11915,calyx,1,train
+255,GS|GS11916,calyx,1,train
+332,GS|GS11917,calyx,1,train
+926,GS|GS11918,calyx,1,train
+641,GS|GS11919,calyx,1,train
+231,GS|GS11922,calyx,1,train
+894,GS|GS11923,calyx,1,train
+581,GS|GS11924,calyx,1,train
+927,GS|GS11925,calyx,1,train
+196,GS|GS11926,calyx,1,train
+818,GS|GS11927,calyx,1,train
+278,GS|GS11928,calyx,1,train
+470,GS|GS11929,calyx,1,train
+135,GS|GS11930,calyx,1,train
+665,GS|GS11931,calyx,1,train
+218,GS|GS11984,calyx,2,train
+24,GS|GS11994,calyx,1,train
+171,GS|GS12045,calyx,0,train
+251,GS|GS12047,calyx,0,train
+382,GS|GS12062,calyx,0,train
+832,GS|GS12067,calyx,2,train
+283,GS|GS12069,calyx,0,train
+713,GS|GS1237,calyx,1,train
+339,GS|GS1239,calyx,0,train
+631,GS|GS1253,calyx,0,train
+846,GS|GS1364,calyx,1,train
+618,GS|GS1371,calyx,1,train
+64,GS|GS1890,calyx,1,train
+709,GS|GS2295,calyx,2,train
+902,GS|GS2394,calyx,2,train
+100,GS|GS2395,calyx,2,train
+342,GS|GS2429,calyx,2,train
+133,GS|GS2457,calyx,2,train
+733,GS|GS2483,calyx,1,train
+773,GS|GS2499,calyx,2,train
+763,GS|GS2519,calyx,2,train
+149,GS|GS2940,calyx,2,train
+500,GS|GS3018,calyx,2,train
+5,GS|GS3025,calyx,2,train
+579,GS|GS3039,calyx,0,train
+491,GS|GS3072,calyx,0,train
+817,GS|GS3109,calyx,1,train
+222,GS|GS3113,calyx,1,train
+153,GS|GS3114,calyx,1,train
+86,GS|GS3116,calyx,1,train
+385,GS|GS3260,calyx,2,train
+863,GS|GS3434,calyx,0,train
+892,GS|GS3482,calyx,1,train
+399,GS|GS3512,calyx,1,train
+750,GS|GS3566,calyx,1,train
+752,GS|GS3619,calyx,1,train
+778,GS|GS3620,calyx,1,train
+176,GS|GS3852,calyx,2,train
+493,GS|GS3906,calyx,2,train
+72,GS|GS397,calyx,1,train
+223,GS|GS3976,calyx,0,train
+888,GS|GS3992,calyx,0,train
+434,GS|GS4210,calyx,2,train
+366,GS|GS4220,calyx,2,train
+276,GS|GS4221,calyx,1,train
+45,GS|GS4233,calyx,2,train
+124,GS|GS4264,calyx,1,train
+640,GS|GS4372,calyx,1,train
+574,GS|GS4374,calyx,1,train
+3,GS|GS4375,calyx,1,train
+112,GS|GS4376,calyx,1,train
+543,GS|GS4377,calyx,1,train
+373,GS|GS4378,calyx,1,train
+756,GS|GS4379,calyx,1,train
+519,GS|GS4380,calyx,1,train
+809,GS|GS4382,calyx,1,train
+845,GS|GS4383,calyx,1,train
+321,GS|GS4384,calyx,1,train
+872,GS|GS4385,calyx,1,train
+889,GS|GS4386,calyx,1,train
+293,GS|GS4387,calyx,1,train
+816,GS|GS4388,calyx,1,train
+205,GS|GS4389,calyx,1,train
+877,GS|GS4390,calyx,1,train
+562,GS|GS4391,calyx,1,train
+787,GS|GS4393,calyx,1,train
+717,GS|GS440,calyx,0,train
+575,GS|GS4400,calyx,1,train
+707,GS|GS4401,calyx,1,train
+439,GS|GS4425,calyx,1,train
+85,GS|GS4533,calyx,2,train
+746,GS|GS4536,calyx,2,train
+324,GS|GS4702,calyx,2,train
+377,GS|GS4813,calyx,1,train
+560,GS|GS4822,calyx,1,train
+152,GS|GS5003,calyx,2,train
+611,GS|GS5012,calyx,1,train
+533,GS|GS5444,calyx,1,train
+545,GS|GS5463,calyx,2,train
+675,GS|GS5519,calyx,1,train
+192,GS|GS5642,calyx,1,train
+51,GS|GS566,calyx,2,train
+823,GS|GS5660,calyx,2,train
+42,GS|GS5661,calyx,2,train
+664,GS|GS5662,calyx,2,train
+539,GS|GS5698,calyx,1,train
+460,GS|GS6129,calyx,2,train
+341,GS|GS6212,calyx,1,train
+624,GS|GS6256,calyx,2,train
+387,GS|GS6275,calyx,2,train
+745,GS|GS6338,calyx,2,train
+840,GS|GS6344,calyx,2,train
+453,GS|GS6394,calyx,1,train
+101,GS|GS6597,calyx,1,train
+928,GS|GS6599,calyx,2,train
+730,GS|GS6600,calyx,2,train
+908,GS|GS675,calyx,0,train
+555,GS|GS6832,calyx,2,train
+660,GS|GS6861,calyx,2,train
+279,GS|GS7002,calyx,0,train
+287,GS|GS707,calyx,0,train
+636,GS|GS7071,calyx,2,train
+699,GS|GS715,calyx,1,train
+656,GS|GS7153,calyx,2,train
+673,GS|GS7312,calyx,1,train
+230,GS|GS7317,calyx,2,train
+245,GS|GS7318,calyx,2,train
+99,GS|GS7343,calyx,2,train
+861,GS|GS7345,calyx,2,train
+606,GS|GS7394,calyx,2,train
+54,GS|GS7438,calyx,2,train
+704,GS|GS745,calyx,0,train
+600,GS|GS7465,calyx,2,train
+291,GS|GS7468,calyx,2,train
+661,GS|GS7508,calyx,1,train
+182,GS|GS7509,calyx,1,train
+782,GS|GS7512,calyx,2,train
+409,GS|GS7534,calyx,1,train
+785,GS|GS7539,calyx,2,train
+412,GS|GS7544,calyx,1,train
+354,GS|GS7572,calyx,1,train
+682,GS|GS7587,calyx,2,train
+127,GS|GS764,calyx,2,train
+411,GS|GS768,calyx,2,train
+167,GS|GS769,calyx,2,train
+646,GS|GS7745,calyx,1,train
+312,GS|GS7783,calyx,2,train
+131,GS|GS828,calyx,1,train
+296,GS|GS879,calyx,2,train
+151,GS|GS880,calyx,2,train
+9,GS|GS935,calyx,0,train
+666,Isometric|Isometric7BDE,calyx,0,train
+141,PE|PE133206,calyx,2,train
+209,PE|PE175613,calyx,0,train
+725,PE|PE292788,calyx,0,train
+512,PE|PE507468,calyx,1,train
+737,VCS|10,calyx,1,train
+198,VCS|1094,calyx,2,train
+302,VCS|1112,calyx,1,train
+608,VCS|1113,calyx,1,train
+650,VCS|1115,calyx,2,train
+899,VCS|1141,calyx,2,train
+175,VCS|1340,calyx,2,train
+214,VCS|1362,calyx,2,train
+44,VCS|1380,calyx,2,train
+792,VCS|1400,calyx,1,train
+913,VCS|1529,calyx,1,train
+551,VCS|1569,calyx,2,train
+404,VCS|1571,calyx,1,train
+97,VCS|1577,calyx,1,train
+139,VCS|1654,calyx,1,train
+390,VCS|1686,calyx,2,train
+565,VCS|1748,calyx,2,train
+578,VCS|1753,calyx,1,train
+225,VCS|1826,calyx,1,train
+320,VCS|1903,calyx,2,train
+749,VCS|1964,calyx,2,train
+489,VCS|1996,calyx,2,train
+711,VCS|2069,calyx,1,train
+35,VCS|2070,calyx,2,train
+38,VCS|2079,calyx,2,train
+32,VCS|2082,calyx,2,train
+416,VCS|2087,calyx,1,train
+638,VCS|2099,calyx,0,train
+476,VCS|2252,calyx,1,train
+268,VCS|2293,calyx,2,train
+559,VCS|2297,calyx,2,train
+585,VCS|2310,calyx,2,train
+697,VCS|2402,calyx,0,train
+572,VCS|2455,calyx,0,train
+237,VCS|2458,calyx,2,train
+180,VCS|2464,calyx,0,train
+719,VCS|2508,calyx,1,train
+592,VCS|2600,calyx,0,train
+797,VCS|2609,calyx,0,train
+351,VCS|4784,calyx,1,train
+536,VCS|594,calyx,1,train
+169,VCS|595,calyx,0,train
+370,VCS|596,calyx,0,train
+775,VCS|597,calyx,0,train
+356,VCS|728,calyx,2,train
+12,VCS|737,calyx,1,train
+813,VCS|799,calyx,1,train
+826,VCS|817,calyx,2,train
+473,VCS|824,calyx,0,train
+768,VCS|825,calyx,1,train
+851,VCS|826,calyx,0,train
+694,VCS|827,calyx,1,train
+655,VCS|899,calyx,1,train
+298,VCS|92,calyx,2,train
+510,VCS|963,calyx,1,train
+364,VCS|981,calyx,2,train
+334,VCS|987,calyx,2,train
+380,VCS|995,calyx,0,train
+487,VCS|VCS1015,calyx,1,train
+394,VCS|VCS1055,calyx,2,train
+605,VCS|VCS1067,calyx,2,train
+582,VCS|VCS1071,calyx,2,train
+110,VCS|VCS1085,calyx,2,train
+94,VCS|VCS1161,calyx,2,train
+123,VCS|VCS1187,calyx,2,train
+402,VCS|VCS1200,calyx,2,train
+120,VCS|VCS1201,calyx,0,train
+70,VCS|VCS1202,calyx,0,train
+687,VCS|VCS1215,calyx,1,train
+762,VCS|VCS1218,calyx,2,train
+232,VCS|VCS1233,calyx,2,train
+723,VCS|VCS124,calyx,2,train
+670,VCS|VCS1258,calyx,2,train
+423,VCS|VCS1317,calyx,2,train
+549,VCS|VCS1325,calyx,2,train
+702,VCS|VCS1328,calyx,2,train
+765,VCS|VCS1332,calyx,2,train
+58,VCS|VCS1344,calyx,2,train
+540,VCS|VCS1353,calyx,2,train
+425,VCS|VCS1356,calyx,2,train
+800,VCS|VCS1359,calyx,2,train
+229,VCS|VCS1360,calyx,2,train
+189,VCS|VCS1361,calyx,2,train
+632,VCS|VCS138,calyx,2,train
+799,VCS|VCS1384,calyx,2,train
+448,VCS|VCS1389,calyx,2,train
+740,VCS|VCS1390,calyx,2,train
+789,VCS|VCS1392,calyx,2,train
+0,VCS|VCS1395,calyx,2,train
+89,VCS|VCS1396,calyx,2,train
+895,VCS|VCS1398,calyx,1,train
+712,VCS|VCS1399,calyx,2,train
+854,VCS|VCS1404,calyx,1,train
+104,VCS|VCS1408,calyx,2,train
+751,VCS|VCS142,calyx,1,train
+869,VCS|VCS1424,calyx,2,train
+842,VCS|VCS1440,calyx,0,train
+630,VCS|VCS1444,calyx,2,train
+644,VCS|VCS1468,calyx,2,train
+686,VCS|VCS1477,calyx,1,train
+885,VCS|VCS1481,calyx,1,train
+407,VCS|VCS1482,calyx,1,train
+857,VCS|VCS1514,calyx,0,train
+300,VCS|VCS1522,calyx,2,train
+80,VCS|VCS1523,calyx,1,train
+741,VCS|VCS1530,calyx,2,train
+108,VCS|VCS1532,calyx,2,train
+727,VCS|VCS1543,calyx,2,train
+14,VCS|VCS1558,calyx,1,train
+875,VCS|VCS1559,calyx,1,train
+93,VCS|VCS1560,calyx,2,train
+199,VCS|VCS1564,calyx,0,train
+802,VCS|VCS1580,calyx,2,train
+648,VCS|VCS1582,calyx,2,train
+458,VCS|VCS1622,calyx,2,train
+220,VCS|VCS1644,calyx,2,train
+23,VCS|VCS1650,calyx,2,train
+452,VCS|VCS1663,calyx,2,train
+435,VCS|VCS1664,calyx,2,train
+142,VCS|VCS1679,calyx,1,train
+494,VCS|VCS1682,calyx,1,train
+801,VCS|VCS1684,calyx,2,train
+1,VCS|VCS1689,calyx,2,train
+771,VCS|VCS1695,calyx,1,train
+234,VCS|VCS1718,calyx,2,train
+677,VCS|VCS1720,calyx,2,train
+52,VCS|VCS1721,calyx,2,train
+441,VCS|VCS1728,calyx,2,train
+348,VCS|VCS1740,calyx,2,train
+243,VCS|VCS1742,calyx,1,train
+4,VCS|VCS1746,calyx,1,train
+803,VCS|VCS1752,calyx,0,train
+567,VCS|VCS1762,calyx,2,train
+446,VCS|VCS1767,calyx,1,train
+628,VCS|VCS1768,calyx,1,train
+901,VCS|VCS1769,calyx,2,train
+594,VCS|VCS1771,calyx,1,train
+523,VCS|VCS1782,calyx,1,train
+242,VCS|VCS1786,calyx,1,train
+215,VCS|VCS1792,calyx,2,train
+541,VCS|VCS1793,calyx,1,train
+347,VCS|VCS1805,calyx,2,train
+602,VCS|VCS1811,calyx,2,train
+871,VCS|VCS1812,calyx,2,train
+126,VCS|VCS1815,calyx,2,train
+136,VCS|VCS1847,calyx,2,train
+868,VCS|VCS1851,calyx,2,train
+282,VCS|VCS1864,calyx,1,train
+165,VCS|VCS1865,calyx,2,train
+308,VCS|VCS1866,calyx,2,train
+635,VCS|VCS1891,calyx,2,train
+344,VCS|VCS1895,calyx,2,train
+698,VCS|VCS1896,calyx,2,train
+485,VCS|VCS1898,calyx,2,train
+589,VCS|VCS1899,calyx,2,train
+482,VCS|VCS1902,calyx,0,train
+881,VCS|VCS1904,calyx,2,train
+527,VCS|VCS1910,calyx,0,train
+531,VCS|VCS1930,calyx,2,train
+623,VCS|VCS1943,calyx,1,train
+679,VCS|VCS1950,calyx,2,train
+374,VCS|VCS1953,calyx,2,train
+125,VCS|VCS1958,calyx,2,train
+280,VCS|VCS1960,calyx,2,train
+844,VCS|VCS1970,calyx,1,train
+464,VCS|VCS1976,calyx,2,train
+13,VCS|VCS1998,calyx,2,train
+481,VCS|VCS2052,calyx,2,train
+848,VCS|VCS2059,calyx,2,train
+597,VCS|VCS2077,calyx,1,train
+587,VCS|VCS2083,calyx,2,train
+876,VCS|VCS2085,calyx,1,train
+359,VCS|VCS2095,calyx,2,train
+77,VCS|VCS2250,calyx,1,train
+715,VCS|VCS2260,calyx,0,train
+65,VCS|VCS2306,calyx,1,train
+625,VCS|VCS2319,calyx,2,train
+309,VCS|VCS2324,calyx,2,train
+780,VCS|VCS2326,calyx,2,train
+329,VCS|VCS2333,calyx,1,train
+486,VCS|VCS2335,calyx,1,train
+483,VCS|VCS2337,calyx,1,train
+468,VCS|VCS2338,calyx,1,train
+273,VCS|VCS2339,calyx,1,train
+761,VCS|VCS2340,calyx,2,train
+856,VCS|VCS2341,calyx,2,train
+210,VCS|VCS2342,calyx,2,train
+235,VCS|VCS2349,calyx,2,train
+810,VCS|VCS2351,calyx,2,train
+66,VCS|VCS2352,calyx,1,train
+406,VCS|VCS2353,calyx,1,train
+833,VCS|VCS2354,calyx,1,train
+676,VCS|VCS2355,calyx,2,train
+887,VCS|VCS2357,calyx,2,train
+186,VCS|VCS2361,calyx,2,train
+421,VCS|VCS2365,calyx,2,train
+310,VCS|VCS2366,calyx,2,train
+734,VCS|VCS2370,calyx,2,train
+520,VCS|VCS2371,calyx,2,train
+882,VCS|VCS2372,calyx,2,train
+241,VCS|VCS2373,calyx,1,train
+200,VCS|VCS2375,calyx,2,train
+529,VCS|VCS2379,calyx,2,train
+30,VCS|VCS2387,calyx,1,train
+212,VCS|VCS2391,calyx,2,train
+721,VCS|VCS2401,calyx,2,train
+626,VCS|VCS2404,calyx,2,train
+256,VCS|VCS2405,calyx,2,train
+786,VCS|VCS2411,calyx,2,train
+617,VCS|VCS2412,calyx,1,train
+662,VCS|VCS2414,calyx,1,train
+87,VCS|VCS2418,calyx,2,train
+849,VCS|VCS2449,calyx,0,train
+330,VCS|VCS2451,calyx,2,train
+422,VCS|VCS2457,calyx,1,train
+621,VCS|VCS2469,calyx,2,train
+731,VCS|VCS2479,calyx,1,train
+890,VCS|VCS2481,calyx,0,train
+706,VCS|VCS249,calyx,1,train
+681,VCS|VCS2497,calyx,1,train
+811,VCS|VCS2498,calyx,2,train
+456,VCS|VCS2499,calyx,1,train
+246,VCS|VCS2501,calyx,0,train
+258,VCS|VCS2503,calyx,0,train
+424,VCS|VCS2510,calyx,2,train
+614,VCS|VCS2511,calyx,0,train
+160,VCS|VCS2512,calyx,2,train
+432,VCS|VCS2521,calyx,2,train
+46,VCS|VCS2525,calyx,1,train
+596,VCS|VCS253,calyx,0,train
+81,VCS|VCS2532,calyx,2,train
+896,VCS|VCS2538,calyx,1,train
+843,VCS|VCS2552,calyx,1,train
+864,VCS|VCS2555,calyx,1,train
+484,VCS|VCS2639,calyx,2,train
+770,VCS|VCS2676,calyx,2,train
+362,VCS|VCS2680,calyx,0,train
+7,VCS|VCS2696,calyx,2,train
+884,VCS|VCS2762,calyx,2,train
+249,VCS|VCS2833,calyx,1,train
+318,VCS|VCS2840,calyx,1,train
+904,VCS|VCS2897,calyx,2,train
+853,VCS|VCS2913,calyx,1,train
+418,VCS|VCS292,calyx,1,train
+647,VCS|VCS2992,calyx,2,train
+806,VCS|VCS30,calyx,2,train
+306,VCS|VCS3010,calyx,0,train
+378,VCS|VCS3056,calyx,0,train
+41,VCS|VCS3154,calyx,2,train
+612,VCS|VCS3160,calyx,2,train
+653,VCS|VCS318,calyx,1,train
+326,VCS|VCS3207,calyx,2,train
+428,VCS|VCS335,calyx,1,train
+561,VCS|VCS3350,calyx,2,train
+708,VCS|VCS337,calyx,0,train
+867,VCS|VCS355,calyx,2,train
+469,VCS|VCS3677,calyx,1,train
+202,VCS|VCS3696,calyx,1,train
+343,VCS|VCS3898,calyx,1,train
+498,VCS|VCS3901,calyx,1,train
+113,VCS|VCS413,calyx,2,train
+187,VCS|VCS4144,calyx,2,train
+604,VCS|VCS415,calyx,0,train
+922,VCS|VCS4150,calyx,1,train
+689,VCS|VCS416,calyx,0,train
+496,VCS|VCS417,calyx,2,train
+880,VCS|VCS4288,calyx,0,train
+50,VCS|VCS4289,calyx,0,train
+668,VCS|VCS441,calyx,2,train
+18,VCS|VCS468,calyx,2,train
+73,VCS|VCS486,calyx,2,train
+568,VCS|VCS487,calyx,2,train
+420,VCS|VCS488,calyx,2,train
+743,VCS|VCS5,calyx,1,train
+431,VCS|VCS504,calyx,2,train
+690,VCS|VCS513,calyx,2,train
+716,VCS|VCS5138,calyx,1,train
+547,VCS|VCS514,calyx,2,train
+779,VCS|VCS562,calyx,2,train
+554,VCS|VCS576,calyx,1,train
+184,VCS|VCS612,calyx,2,train
+804,VCS|VCS638,calyx,2,train
+103,VCS|VCS640,calyx,1,train
+542,VCS|VCS673,calyx,1,train
+76,VCS|VCS674,calyx,1,train
+755,VCS|VCS678,calyx,1,train
+563,VCS|VCS697,calyx,2,train
+253,VCS|VCS715,calyx,2,train
+119,VCS|VCS716,calyx,2,train
+598,VCS|VCS736,calyx,2,train
+183,VCS|VCS740,calyx,2,train
+177,VCS|VCS756,calyx,2,train
+684,VCS|VCS766,calyx,2,train
+753,VCS|VCS780,calyx,2,train
+865,VCS|VCS796,calyx,1,train
+457,VCS|VCS813,calyx,2,train
+874,VCS|VCS833,calyx,1,train
+384,VCS|VCS844,calyx,2,train
+497,VCS|VCS856,calyx,2,train
+516,VCS|VCS868,calyx,2,train
+692,VCS|VCS873,calyx,2,train
+478,VCS|VCS879,calyx,1,train
+479,VCS|VCS896,calyx,2,train
+74,VCS|VCS902,calyx,2,train
+556,VCS|VCS934,calyx,2,train
+315,VCS|VCS944,calyx,2,train
+808,VCS|VCS947,calyx,1,train
+48,VCS|VCS958,calyx,1,train
+408,VCS|VCS959,calyx,2,train
+16,VCS|VCS960,calyx,2,train
+503,VCS|VCS961,calyx,2,train
+450,VCS|VCS977,calyx,2,train
+517,VCS|VCS983,calyx,2,train
+454,VCS|VCS994,calyx,0,train
+26,ACR|ACR411,sylvera,1,train
+228,ACR|ACR508,sylvera,2,train
+917,ACR|ACR716,sylvera,1,train
+2187,American Carbon Registry|1006,sylvera,1,train
+2403,American Carbon Registry|105,sylvera,1,train
+2175,American Carbon Registry|106,sylvera,1,train
+2538,American Carbon Registry|1064,sylvera,1,train
+2285,American Carbon Registry|110,sylvera,1,train
+2250,American Carbon Registry|112,sylvera,1,train
+1522,American Carbon Registry|114,sylvera,1,train
+3255,American Carbon Registry|115,sylvera,1,train
+2307,American Carbon Registry|119,sylvera,1,train
+1564,American Carbon Registry|123,sylvera,2,train
+2605,American Carbon Registry|126,sylvera,1,train
+2637,American Carbon Registry|163,sylvera,2,train
+2518,American Carbon Registry|164,sylvera,1,train
+1830,American Carbon Registry|189,sylvera,1,train
+1831,American Carbon Registry|200,sylvera,1,train
+1798,American Carbon Registry|202,sylvera,1,train
+1829,American Carbon Registry|211,sylvera,1,train
+1828,American Carbon Registry|247,sylvera,1,train
+1820,American Carbon Registry|249,sylvera,1,train
+1808,American Carbon Registry|256,sylvera,1,train
+1812,American Carbon Registry|260,sylvera,1,train
+1813,American Carbon Registry|267,sylvera,1,train
+1827,American Carbon Registry|268,sylvera,1,train
+1814,American Carbon Registry|276,sylvera,1,train
+1793,American Carbon Registry|279,sylvera,1,train
+1815,American Carbon Registry|280,sylvera,1,train
+1816,American Carbon Registry|281,sylvera,1,train
+1817,American Carbon Registry|284,sylvera,1,train
+1818,American Carbon Registry|288,sylvera,1,train
+1819,American Carbon Registry|292,sylvera,1,train
+1821,American Carbon Registry|324,sylvera,2,train
+1822,American Carbon Registry|361,sylvera,1,train
+2836,American Carbon Registry|368,sylvera,1,train
+1823,American Carbon Registry|371,sylvera,1,train
+3090,American Carbon Registry|375,sylvera,2,train
+1800,American Carbon Registry|377,sylvera,1,train
+1807,American Carbon Registry|378,sylvera,1,train
+2904,American Carbon Registry|386,sylvera,1,train
+2763,American Carbon Registry|389,sylvera,1,train
+1789,American Carbon Registry|393,sylvera,2,train
+2529,American Carbon Registry|394,sylvera,2,train
+1787,American Carbon Registry|395,sylvera,1,train
+1783,American Carbon Registry|413,sylvera,1,train
+1782,American Carbon Registry|416,sylvera,1,train
+1790,American Carbon Registry|417,sylvera,1,train
+1780,American Carbon Registry|420,sylvera,2,train
+2264,American Carbon Registry|424,sylvera,2,train
+1778,American Carbon Registry|425,sylvera,1,train
+1776,American Carbon Registry|428,sylvera,1,train
+1775,American Carbon Registry|437,sylvera,1,train
+1774,American Carbon Registry|439,sylvera,2,train
+2261,American Carbon Registry|441,sylvera,2,train
+1773,American Carbon Registry|458,sylvera,1,train
+1472,American Carbon Registry|459,sylvera,1,train
+2753,American Carbon Registry|483,sylvera,1,train
+1510,American Carbon Registry|499,sylvera,1,train
+2828,American Carbon Registry|507,sylvera,1,train
+1678,American Carbon Registry|518,sylvera,1,train
+1452,American Carbon Registry|519,sylvera,1,train
+2765,American Carbon Registry|534,sylvera,1,train
+3077,American Carbon Registry|539,sylvera,1,train
+1811,American Carbon Registry|555,sylvera,1,train
+3213,American Carbon Registry|558,sylvera,1,train
+2532,American Carbon Registry|566,sylvera,1,train
+1848,American Carbon Registry|569,sylvera,1,train
+1471,American Carbon Registry|571,sylvera,1,train
+1506,American Carbon Registry|576,sylvera,1,train
+1466,American Carbon Registry|586,sylvera,1,train
+1597,American Carbon Registry|587,sylvera,1,train
+1464,American Carbon Registry|588,sylvera,1,train
+1658,American Carbon Registry|590,sylvera,1,train
+1585,American Carbon Registry|592,sylvera,1,train
+3044,American Carbon Registry|595,sylvera,1,train
+2259,American Carbon Registry|596,sylvera,1,train
+3224,American Carbon Registry|604,sylvera,1,train
+2606,American Carbon Registry|613,sylvera,1,train
+1850,American Carbon Registry|614,sylvera,1,train
+1846,American Carbon Registry|616,sylvera,1,train
+1470,American Carbon Registry|617,sylvera,1,train
+1847,American Carbon Registry|618,sylvera,1,train
+1975,American Carbon Registry|628,sylvera,1,train
+2737,American Carbon Registry|637,sylvera,1,train
+1824,American Carbon Registry|638,sylvera,1,train
+2663,American Carbon Registry|639,sylvera,1,train
+1505,American Carbon Registry|643,sylvera,1,train
+1938,American Carbon Registry|653,sylvera,1,train
+1621,American Carbon Registry|672,sylvera,1,train
+2062,American Carbon Registry|673,sylvera,2,train
+3033,American Carbon Registry|677,sylvera,1,train
+1853,American Carbon Registry|679,sylvera,1,train
+2579,American Carbon Registry|698,sylvera,1,train
+1419,American Carbon Registry|704,sylvera,1,train
+3164,American Carbon Registry|705,sylvera,1,train
+2493,American Carbon Registry|718,sylvera,1,train
+1414,American Carbon Registry|720,sylvera,1,train
+2505,American Carbon Registry|721,sylvera,2,train
+2517,American Carbon Registry|722,sylvera,1,train
+1767,American Carbon Registry|729,sylvera,1,train
+2641,American Carbon Registry|730,sylvera,1,train
+2625,American Carbon Registry|735,sylvera,1,train
+1825,American Carbon Registry|741,sylvera,1,train
+1826,American Carbon Registry|751,sylvera,1,train
+2458,American Carbon Registry|753,sylvera,2,train
+1939,American Carbon Registry|754,sylvera,1,train
+2779,American Carbon Registry|781,sylvera,1,train
+1710,American Carbon Registry|782,sylvera,1,train
+3206,American Carbon Registry|783,sylvera,1,train
+2983,American Carbon Registry|785,sylvera,1,train
+1572,American Carbon Registry|786,sylvera,1,train
+1940,American Carbon Registry|790,sylvera,2,train
+1836,American Carbon Registry|801,sylvera,1,train
+1851,American Carbon Registry|802,sylvera,1,train
+2227,American Carbon Registry|821,sylvera,1,train
+2215,American Carbon Registry|828,sylvera,1,train
+2814,American Carbon Registry|840,sylvera,2,train
+2813,American Carbon Registry|851,sylvera,1,train
+1469,American Carbon Registry|852,sylvera,1,train
+2681,American Carbon Registry|860,sylvera,1,train
+2693,American Carbon Registry|865,sylvera,1,train
+2353,American Carbon Registry|866,sylvera,1,train
+2294,American Carbon Registry|873,sylvera,1,train
+2767,American Carbon Registry|878,sylvera,2,train
+1707,American Carbon Registry|888,sylvera,1,train
+3092,American Carbon Registry|895,sylvera,1,train
+2435,American Carbon Registry|923,sylvera,1,train
+2471,American Carbon Registry|965,sylvera,2,train
+1843,BioCarbon Standard|BCR-CO-139-14-001,sylvera,1,train
+1849,BioCarbon Standard|BCR-CO-261-14-001,sylvera,1,train
+1936,BioCarbon Standard|BCR-CO-656-14-001,sylvera,1,train
+1845,BioCarbon Standard|BCR-PY-451-14-001,sylvera,1,train
+1802,BioCarbon Standard|PCR-CO-435-142-001,sylvera,1,train
+1944,BioCarbon Standard|PCR-CO-697-142-001,sylvera,1,train
+79,CAR|CAR1019,sylvera,1,train
+907,CAR|CAR1542,sylvera,0,train
+286,CAR|CAR1545,sylvera,0,train
+879,CAR|CAR406,sylvera,1,train
+63,CAR|CAR435,sylvera,1,train
+795,CAR|CAR436,sylvera,1,train
+502,CAR|CAR444,sylvera,2,train
+57,CAR|CAR462,sylvera,1,train
+758,CAR|CAR465,sylvera,2,train
+289,CAR|CAR473,sylvera,2,train
+262,CAR|CAR475,sylvera,1,train
+836,CAR|CAR476,sylvera,1,train
+217,CAR|CAR491,sylvera,1,train
+570,CAR|CAR498,sylvera,2,train
+118,CAR|CAR512,sylvera,2,train
+275,CAR|CAR521,sylvera,2,train
+156,CAR|CAR560,sylvera,2,train
+462,CAR|CAR621,sylvera,1,train
+831,CAR|CAR674,sylvera,2,train
+784,CAR|CAR785,sylvera,1,train
+323,CAR|CAR790,sylvera,2,train
+162,CAR|CAR807,sylvera,2,train
+107,CAR|CAR887,sylvera,1,train
+821,CAR|CAR911,sylvera,1,train
+1018,CDM|3462,sylvera,1,train
+1281,CDM|4653,sylvera,1,train
+115,CDM|CDM171,sylvera,0,train
+445,CDM|CDM6553,sylvera,0,train
+1983,Clean Development Mechanism|10201,sylvera,1,train
+2064,Clean Development Mechanism|10214,sylvera,1,train
+2222,Clean Development Mechanism|10215,sylvera,1,train
+2932,Clean Development Mechanism|10216,sylvera,1,train
+3052,Clean Development Mechanism|10217,sylvera,1,train
+2382,Clean Development Mechanism|10219,sylvera,1,train
+1888,Clean Development Mechanism|10379,sylvera,1,train
+2357,Clean Development Mechanism|1075,sylvera,1,train
+2334,Clean Development Mechanism|1133,sylvera,1,train
+3145,Clean Development Mechanism|1165,sylvera,1,train
+1919,Clean Development Mechanism|1240,sylvera,1,train
+2685,Clean Development Mechanism|1247,sylvera,0,train
+1460,Clean Development Mechanism|1284,sylvera,2,train
+1916,Clean Development Mechanism|1371,sylvera,0,train
+1921,Clean Development Mechanism|1435,sylvera,1,train
+2393,Clean Development Mechanism|1505,sylvera,1,train
+2582,Clean Development Mechanism|1506,sylvera,0,train
+2808,Clean Development Mechanism|1578,sylvera,1,train
+2727,Clean Development Mechanism|164,sylvera,1,train
+1889,Clean Development Mechanism|1645,sylvera,0,train
+2486,Clean Development Mechanism|165,sylvera,0,train
+2305,Clean Development Mechanism|1661,sylvera,1,train
+3167,Clean Development Mechanism|1694,sylvera,1,train
+1920,Clean Development Mechanism|170,sylvera,1,train
+2666,Clean Development Mechanism|176,sylvera,2,train
+1651,Clean Development Mechanism|1872,sylvera,2,train
+2466,Clean Development Mechanism|1909,sylvera,1,train
+1913,Clean Development Mechanism|1911,sylvera,1,train
+1900,Clean Development Mechanism|1925,sylvera,0,train
+2369,Clean Development Mechanism|1948,sylvera,1,train
+1911,Clean Development Mechanism|2028,sylvera,0,train
+1923,Clean Development Mechanism|2183,sylvera,0,train
+1914,Clean Development Mechanism|2186,sylvera,1,train
+2620,Clean Development Mechanism|226,sylvera,1,train
+1924,Clean Development Mechanism|2271,sylvera,0,train
+2921,Clean Development Mechanism|2345,sylvera,1,train
+1926,Clean Development Mechanism|2512,sylvera,1,train
+3098,Clean Development Mechanism|2513,sylvera,1,train
+2383,Clean Development Mechanism|2523,sylvera,1,train
+1918,Clean Development Mechanism|254,sylvera,1,train
+1886,Clean Development Mechanism|260,sylvera,1,train
+2025,Clean Development Mechanism|2694,sylvera,1,train
+2362,Clean Development Mechanism|27,sylvera,1,train
+934,Clean Development Mechanism|2712,sylvera,0,train
+2452,Clean Development Mechanism|2714,sylvera,0,train
+1619,Clean Development Mechanism|2746,sylvera,2,train
+2322,Clean Development Mechanism|2810,sylvera,1,train
+1891,Clean Development Mechanism|2834,sylvera,1,train
+2831,Clean Development Mechanism|3000,sylvera,1,train
+507,Clean Development Mechanism|3127,sylvera,0,train
+2713,Clean Development Mechanism|3201,sylvera,1,train
+2267,Clean Development Mechanism|3207,sylvera,1,train
+2718,Clean Development Mechanism|3233,sylvera,1,train
+1915,Clean Development Mechanism|3378,sylvera,0,train
+1884,Clean Development Mechanism|3663,sylvera,1,train
+3217,Clean Development Mechanism|3794,sylvera,1,train
+3229,Clean Development Mechanism|3845,sylvera,1,train
+3034,Clean Development Mechanism|3887,sylvera,1,train
+2469,Clean Development Mechanism|3970,sylvera,1,train
+1928,Clean Development Mechanism|3995,sylvera,0,train
+1499,Clean Development Mechanism|4118,sylvera,2,train
+1552,Clean Development Mechanism|4147,sylvera,2,train
+1674,Clean Development Mechanism|4150,sylvera,2,train
+1676,Clean Development Mechanism|4159,sylvera,2,train
+3276,Clean Development Mechanism|4176,sylvera,1,train
+1917,Clean Development Mechanism|425,sylvera,1,train
+1895,Clean Development Mechanism|426,sylvera,1,train
+1887,Clean Development Mechanism|431,sylvera,1,train
+3198,Clean Development Mechanism|4466,sylvera,1,train
+2072,Clean Development Mechanism|4478,sylvera,1,train
+2547,Clean Development Mechanism|4503,sylvera,1,train
+3022,Clean Development Mechanism|4530,sylvera,1,train
+3105,Clean Development Mechanism|4531,sylvera,1,train
+1937,Clean Development Mechanism|4598,sylvera,1,train
+2034,Clean Development Mechanism|4610,sylvera,1,train
+148,Clean Development Mechanism|4851,sylvera,1,train
+2389,Clean Development Mechanism|4939,sylvera,1,train
+2266,Clean Development Mechanism|4940,sylvera,1,train
+2654,Clean Development Mechanism|4941,sylvera,1,train
+2824,Clean Development Mechanism|4957,sylvera,1,train
+1929,Clean Development Mechanism|52,sylvera,1,train
+3156,Clean Development Mechanism|5265,sylvera,0,train
+2704,Clean Development Mechanism|547,sylvera,1,train
+2482,Clean Development Mechanism|5585,sylvera,1,train
+2252,Clean Development Mechanism|5652,sylvera,1,train
+2085,Clean Development Mechanism|6301,sylvera,1,train
+1935,Clean Development Mechanism|6335,sylvera,1,train
+3239,Clean Development Mechanism|6348,sylvera,1,train
+3271,Clean Development Mechanism|648,sylvera,1,train
+1898,Clean Development Mechanism|6673,sylvera,1,train
+2162,Clean Development Mechanism|6701,sylvera,1,train
+2876,Clean Development Mechanism|6732,sylvera,1,train
+1933,Clean Development Mechanism|6804,sylvera,1,train
+1901,Clean Development Mechanism|6922,sylvera,1,train
+2185,Clean Development Mechanism|71,sylvera,1,train
+1885,Clean Development Mechanism|72,sylvera,1,train
+3251,Clean Development Mechanism|7258,sylvera,1,train
+2407,Clean Development Mechanism|7572,sylvera,0,train
+2149,Clean Development Mechanism|7949,sylvera,1,train
+2510,Clean Development Mechanism|8,sylvera,1,train
+2136,Clean Development Mechanism|8283,sylvera,1,train
+3032,Clean Development Mechanism|856,sylvera,1,train
+1990,Clean Development Mechanism|888,sylvera,1,train
+2673,Clean Development Mechanism|893,sylvera,1,train
+1922,Clean Development Mechanism|91,sylvera,0,train
+2319,Clean Development Mechanism|9199,sylvera,1,train
+1896,Clean Development Mechanism|928,sylvera,1,train
+2074,Clean Development Mechanism|9290,sylvera,0,train
+1660,Clean Development Mechanism|9301,sylvera,2,train
+3029,Clean Development Mechanism|9390,sylvera,1,train
+1890,Clean Development Mechanism|941,sylvera,1,train
+2812,Clean Development Mechanism|9525,sylvera,1,train
+2931,Clean Development Mechanism|9549,sylvera,1,train
+3116,Clean Development Mechanism|9563,sylvera,1,train
+84,Clean Development Mechanism|9708,sylvera,1,train
+3135,Clean Development Mechanism|9789,sylvera,1,train
+2969,Clean Development Mechanism|9933,sylvera,1,train
+2456,Clean Development Mechanism|9943,sylvera,1,train
+1805,Climate Action Reserve|1032,sylvera,1,train
+2967,Climate Action Reserve|1050,sylvera,1,train
+1797,Climate Action Reserve|1066,sylvera,2,train
+1736,Climate Action Reserve|1070,sylvera,1,train
+1804,Climate Action Reserve|1086,sylvera,2,train
+1636,Climate Action Reserve|1095,sylvera,1,train
+1727,Climate Action Reserve|1098,sylvera,2,train
+1803,Climate Action Reserve|1099,sylvera,1,train
+1796,Climate Action Reserve|1103,sylvera,1,train
+1562,Climate Action Reserve|1104,sylvera,2,train
+1687,Climate Action Reserve|1114,sylvera,2,train
+1795,Climate Action Reserve|1130,sylvera,2,train
+1772,Climate Action Reserve|1134,sylvera,2,train
+1611,Climate Action Reserve|1139,sylvera,2,train
+1726,Climate Action Reserve|1140,sylvera,1,train
+1799,Climate Action Reserve|1147,sylvera,2,train
+1794,Climate Action Reserve|1159,sylvera,2,train
+1791,Climate Action Reserve|1160,sylvera,2,train
+1788,Climate Action Reserve|1162,sylvera,1,train
+1771,Climate Action Reserve|1174,sylvera,1,train
+1514,Climate Action Reserve|1191,sylvera,0,train
+1810,Climate Action Reserve|1197,sylvera,1,train
+1457,Climate Action Reserve|1206,sylvera,1,train
+1737,Climate Action Reserve|1208,sylvera,1,train
+1488,Climate Action Reserve|1285,sylvera,1,train
+1570,Climate Action Reserve|1297,sylvera,1,train
+2068,Climate Action Reserve|1306,sylvera,1,train
+1635,Climate Action Reserve|1313,sylvera,2,train
+2709,Climate Action Reserve|1325,sylvera,1,train
+1554,Climate Action Reserve|1333,sylvera,1,train
+1537,Climate Action Reserve|1344,sylvera,1,train
+2506,Climate Action Reserve|1348,sylvera,1,train
+2211,Climate Action Reserve|1350,sylvera,1,train
+3069,Climate Action Reserve|1351,sylvera,1,train
+2371,Climate Action Reserve|1353,sylvera,1,train
+3184,Climate Action Reserve|1354,sylvera,1,train
+2441,Climate Action Reserve|1356,sylvera,1,train
+2928,Climate Action Reserve|1357,sylvera,1,train
+2017,Climate Action Reserve|1359,sylvera,1,train
+2468,Climate Action Reserve|1364,sylvera,1,train
+2733,Climate Action Reserve|1372,sylvera,1,train
+2008,Climate Action Reserve|1375,sylvera,1,train
+2128,Climate Action Reserve|1377,sylvera,1,train
+1425,Climate Action Reserve|1387,sylvera,1,train
+1568,Climate Action Reserve|1388,sylvera,1,train
+1483,Climate Action Reserve|1392,sylvera,0,train
+1493,Climate Action Reserve|1415,sylvera,1,train
+1509,Climate Action Reserve|1428,sylvera,1,train
+1708,Climate Action Reserve|1429,sylvera,1,train
+1688,Climate Action Reserve|1432,sylvera,1,train
+2273,Climate Action Reserve|1433,sylvera,1,train
+1679,Climate Action Reserve|1438,sylvera,1,train
+1560,Climate Action Reserve|1443,sylvera,1,train
+1854,Climate Action Reserve|1447,sylvera,1,train
+1502,Climate Action Reserve|1448,sylvera,1,train
+1495,Climate Action Reserve|1449,sylvera,1,train
+1942,Climate Action Reserve|1450,sylvera,1,train
+1941,Climate Action Reserve|1452,sylvera,1,train
+2052,Climate Action Reserve|1453,sylvera,1,train
+1712,Climate Action Reserve|1455,sylvera,1,train
+1433,Climate Action Reserve|1459,sylvera,1,train
+1625,Climate Action Reserve|1461,sylvera,1,train
+1555,Climate Action Reserve|1462,sylvera,1,train
+1501,Climate Action Reserve|1464,sylvera,0,train
+3025,Climate Action Reserve|1465,sylvera,1,train
+1596,Climate Action Reserve|1495,sylvera,1,train
+1670,Climate Action Reserve|1496,sylvera,1,train
+1232,Climate Action Reserve|1497,sylvera,1,train
+1484,Climate Action Reserve|1499,sylvera,1,train
+3192,Climate Action Reserve|1505,sylvera,1,train
+2850,Climate Action Reserve|1509,sylvera,1,train
+3132,Climate Action Reserve|1511,sylvera,1,train
+1598,Climate Action Reserve|1514,sylvera,1,train
+3294,Climate Action Reserve|1523,sylvera,1,train
+2277,Climate Action Reserve|1524,sylvera,1,train
+2974,Climate Action Reserve|1525,sylvera,1,train
+2758,Climate Action Reserve|1527,sylvera,1,train
+2819,Climate Action Reserve|1528,sylvera,1,train
+3246,Climate Action Reserve|1529,sylvera,1,train
+1481,Climate Action Reserve|1531,sylvera,1,train
+1518,Climate Action Reserve|1532,sylvera,1,train
+2031,Climate Action Reserve|1535,sylvera,1,train
+2801,Climate Action Reserve|1536,sylvera,1,train
+2879,Climate Action Reserve|1537,sylvera,1,train
+2184,Climate Action Reserve|1538,sylvera,1,train
+2148,Climate Action Reserve|1539,sylvera,1,train
+3279,Climate Action Reserve|1544,sylvera,1,train
+1520,Climate Action Reserve|1546,sylvera,1,train
+2093,Climate Action Reserve|1547,sylvera,1,train
+2581,Climate Action Reserve|1548,sylvera,1,train
+2645,Climate Action Reserve|1551,sylvera,1,train
+2884,Climate Action Reserve|1552,sylvera,1,train
+3143,Climate Action Reserve|1553,sylvera,1,train
+1561,Climate Action Reserve|1565,sylvera,1,train
+1734,Climate Action Reserve|1566,sylvera,1,train
+2091,Climate Action Reserve|1567,sylvera,1,train
+1128,Climate Action Reserve|1569,sylvera,1,train
+1578,Climate Action Reserve|1573,sylvera,1,train
+1601,Climate Action Reserve|1576,sylvera,1,train
+2686,Climate Action Reserve|1577,sylvera,1,train
+1467,Climate Action Reserve|1584,sylvera,1,train
+2150,Climate Action Reserve|1586,sylvera,1,train
+2161,Climate Action Reserve|1587,sylvera,1,train
+1792,Climate Action Reserve|1588,sylvera,1,train
+2803,Climate Action Reserve|1591,sylvera,1,train
+1569,Climate Action Reserve|1593,sylvera,1,train
+1671,Climate Action Reserve|1594,sylvera,1,train
+1675,Climate Action Reserve|1595,sylvera,1,train
+1677,Climate Action Reserve|1596,sylvera,1,train
+1668,Climate Action Reserve|1597,sylvera,1,train
+2583,Climate Action Reserve|1607,sylvera,1,train
+1665,Climate Action Reserve|1608,sylvera,1,train
+3295,Climate Action Reserve|1611,sylvera,1,train
+2207,Climate Action Reserve|1612,sylvera,1,train
+2849,Climate Action Reserve|1613,sylvera,1,train
+2159,Climate Action Reserve|1620,sylvera,1,train
+2198,Climate Action Reserve|1622,sylvera,1,train
+1519,Climate Action Reserve|1625,sylvera,1,train
+1673,Climate Action Reserve|1626,sylvera,1,train
+1417,Climate Action Reserve|1629,sylvera,1,train
+1418,Climate Action Reserve|1633,sylvera,1,train
+3172,Climate Action Reserve|1635,sylvera,1,train
+1526,Climate Action Reserve|1636,sylvera,1,train
+2380,Climate Action Reserve|1637,sylvera,1,train
+2973,Climate Action Reserve|1638,sylvera,1,train
+1511,Climate Action Reserve|1648,sylvera,1,train
+1653,Climate Action Reserve|1658,sylvera,1,train
+1500,Climate Action Reserve|1659,sylvera,1,train
+1713,Climate Action Reserve|1660,sylvera,1,train
+1496,Climate Action Reserve|1664,sylvera,1,train
+1434,Climate Action Reserve|1696,sylvera,0,train
+1971,Climate Action Reserve|1710,sylvera,1,train
+3287,Climate Action Reserve|1728,sylvera,1,train
+2821,Climate Action Reserve|1729,sylvera,1,train
+2734,Climate Action Reserve|1731,sylvera,1,train
+2051,Climate Action Reserve|1736,sylvera,1,train
+1463,Climate Action Reserve|1739,sylvera,1,train
+2455,Climate Action Reserve|1744,sylvera,1,train
+1416,Climate Action Reserve|1745,sylvera,1,train
+1977,Climate Action Reserve|1746,sylvera,1,train
+1415,Climate Action Reserve|1748,sylvera,1,train
+1974,Climate Action Reserve|1804,sylvera,1,train
+1959,Climate Action Reserve|1817,sylvera,1,train
+1973,Climate Action Reserve|1818,sylvera,1,train
+1455,Climate Action Reserve|1829,sylvera,1,train
+1961,Climate Action Reserve|1830,sylvera,1,train
+1962,Climate Action Reserve|1842,sylvera,1,train
+2394,Climate Action Reserve|1843,sylvera,1,train
+1454,Climate Action Reserve|1847,sylvera,1,train
+1976,Climate Action Reserve|1850,sylvera,1,train
+1966,Climate Action Reserve|1851,sylvera,1,train
+3297,Climate Action Reserve|1853,sylvera,1,train
+1978,Climate Action Reserve|1858,sylvera,1,train
+1567,Climate Action Reserve|1863,sylvera,1,train
+1429,Climate Action Reserve|1864,sylvera,1,train
+1489,Climate Action Reserve|1865,sylvera,1,train
+1968,Climate Action Reserve|1871,sylvera,1,train
+1964,Climate Action Reserve|1875,sylvera,1,train
+1957,Climate Action Reserve|1883,sylvera,1,train
+3093,Climate Action Reserve|1893,sylvera,1,train
+1967,Climate Action Reserve|1899,sylvera,1,train
+1970,Climate Action Reserve|1921,sylvera,1,train
+2346,Climate Action Reserve|1922,sylvera,1,train
+1960,Climate Action Reserve|1924,sylvera,1,train
+1969,Climate Action Reserve|1926,sylvera,1,train
+1664,Climate Action Reserve|1944,sylvera,1,train
+1663,Climate Action Reserve|1946,sylvera,1,train
+1972,Climate Action Reserve|1951,sylvera,1,train
+1963,Climate Action Reserve|1956,sylvera,1,train
+1844,Climate Action Reserve|1962,sylvera,1,train
+1965,Climate Action Reserve|1964,sylvera,1,train
+1806,Climate Action Reserve|2047,sylvera,1,train
+2355,Climate Action Reserve|398,sylvera,1,train
+3238,Climate Action Reserve|399,sylvera,1,train
+2615,Climate Action Reserve|403,sylvera,1,train
+2488,Climate Action Reserve|409,sylvera,1,train
+2915,Climate Action Reserve|424,sylvera,1,train
+2311,Climate Action Reserve|426,sylvera,1,train
+2339,Climate Action Reserve|432,sylvera,1,train
+2898,Climate Action Reserve|434,sylvera,1,train
+2395,Climate Action Reserve|437,sylvera,1,train
+3050,Climate Action Reserve|439,sylvera,1,train
+2213,Climate Action Reserve|445,sylvera,1,train
+2741,Climate Action Reserve|448,sylvera,1,train
+2249,Climate Action Reserve|451,sylvera,1,train
+2268,Climate Action Reserve|452,sylvera,1,train
+2472,Climate Action Reserve|455,sylvera,1,train
+2642,Climate Action Reserve|457,sylvera,1,train
+2722,Climate Action Reserve|468,sylvera,1,train
+2835,Climate Action Reserve|471,sylvera,1,train
+3007,Climate Action Reserve|481,sylvera,1,train
+1999,Climate Action Reserve|482,sylvera,1,train
+2796,Climate Action Reserve|483,sylvera,1,train
+3280,Climate Action Reserve|485,sylvera,1,train
+2630,Climate Action Reserve|495,sylvera,1,train
+3063,Climate Action Reserve|503,sylvera,1,train
+2890,Climate Action Reserve|507,sylvera,1,train
+2011,Climate Action Reserve|508,sylvera,1,train
+2707,Climate Action Reserve|513,sylvera,1,train
+2798,Climate Action Reserve|515,sylvera,1,train
+2906,Climate Action Reserve|535,sylvera,1,train
+2979,Climate Action Reserve|540,sylvera,1,train
+2760,Climate Action Reserve|548,sylvera,1,train
+2716,Climate Action Reserve|551,sylvera,1,train
+2279,Climate Action Reserve|566,sylvera,1,train
+2867,Climate Action Reserve|574,sylvera,1,train
+2236,Climate Action Reserve|620,sylvera,1,train
+2856,Climate Action Reserve|630,sylvera,1,train
+2190,Climate Action Reserve|635,sylvera,1,train
+2425,Climate Action Reserve|644,sylvera,1,train
+3076,Climate Action Reserve|769,sylvera,1,train
+2335,Climate Action Reserve|772,sylvera,1,train
+2275,Climate Action Reserve|773,sylvera,1,train
+3108,Climate Action Reserve|776,sylvera,1,train
+2574,Climate Action Reserve|824,sylvera,1,train
+3154,Climate Action Reserve|829,sylvera,1,train
+2055,Climate Action Reserve|843,sylvera,1,train
+2806,Climate Action Reserve|844,sylvera,1,train
+2422,Climate Action Reserve|881,sylvera,1,train
+2177,Climate Action Reserve|892,sylvera,1,train
+1958,EcoRegistry|13,sylvera,1,train
+1953,EcoRegistry|14,sylvera,1,train
+1950,EcoRegistry|17,sylvera,1,train
+1530,EcoRegistry|175,sylvera,2,train
+1949,EcoRegistry|18,sylvera,1,train
+1840,EcoRegistry|180,sylvera,1,train
+1837,EcoRegistry|181,sylvera,1,train
+1832,EcoRegistry|2,sylvera,1,train
+1932,EcoRegistry|217,sylvera,1,train
+1948,EcoRegistry|23,sylvera,1,train
+1947,EcoRegistry|24,sylvera,1,train
+1945,EcoRegistry|25,sylvera,1,train
+1943,EcoRegistry|26,sylvera,1,train
+1842,EcoRegistry|27,sylvera,1,train
+1955,EcoRegistry|29,sylvera,1,train
+1952,EcoRegistry|3,sylvera,1,train
+1954,EcoRegistry|30,sylvera,1,train
+1839,EcoRegistry|31,sylvera,1,train
+1951,EcoRegistry|32,sylvera,1,train
+1841,EcoRegistry|4,sylvera,1,train
+1925,EcoRegistry|41,sylvera,0,train
+1946,EcoRegistry|5,sylvera,1,train
+1927,EcoRegistry|50,sylvera,1,train
+1543,EcoRegistry|68,sylvera,1,train
+1856,EcoRegistry|73,sylvera,1,train
+1931,EcoRegistry|90,sylvera,1,train
+130,GCSP|GCSP1029,sylvera,0,train
+266,GCSP|GCSP1035,sylvera,0,train
+195,GCSP|GCSP1039,sylvera,2,train
+159,GS|GS11044,sylvera,1,train
+314,GS|GS11195,sylvera,2,train
+398,GS|GS11596,sylvera,2,train
+925,GS|GS11728,sylvera,0,train
+207,GS|GS1191,sylvera,1,train
+172,GS|GS12045,sylvera,0,train
+252,GS|GS12047,sylvera,0,train
+383,GS|GS12062,sylvera,0,train
+284,GS|GS12069,sylvera,0,train
+714,GS|GS1237,sylvera,1,train
+150,GS|GS2940,sylvera,2,train
+580,GS|GS3039,sylvera,0,train
+277,GS|GS4221,sylvera,1,train
+747,GS|GS4536,sylvera,2,train
+325,GS|GS4702,sylvera,2,train
+534,GS|GS5444,sylvera,1,train
+546,GS|GS5463,sylvera,2,train
+193,GS|GS5642,sylvera,1,train
+700,GS|GS715,sylvera,1,train
+674,GS|GS7312,sylvera,1,train
+55,GS|GS7438,sylvera,2,train
+413,GS|GS7544,sylvera,1,train
+128,GS|GS764,sylvera,2,train
+10,GS|GS935,sylvera,0,train
+1768,Global C-Sink Registry|GCSP1030,sylvera,0,train
+1769,Global C-Sink Registry|GCSP1222,sylvera,0,train
+3107,Gold Standard|1000,sylvera,1,train
+2875,Gold Standard|1005,sylvera,2,train
+2827,Gold Standard|1021,sylvera,1,train
+1657,Gold Standard|10220,sylvera,1,train
+3042,Gold Standard|1029,sylvera,1,train
+1731,Gold Standard|1044,sylvera,1,train
+2480,Gold Standard|1060,sylvera,1,train
+1437,Gold Standard|1061,sylvera,1,train
+3266,Gold Standard|1064,sylvera,1,train
+1088,Gold Standard|1068,sylvera,1,train
+2078,Gold Standard|10711,sylvera,2,train
+1980,Gold Standard|10712,sylvera,1,train
+3142,Gold Standard|10713,sylvera,1,train
+1765,Gold Standard|10716,sylvera,1,train
+2316,Gold Standard|10717,sylvera,2,train
+2511,Gold Standard|10736,sylvera,1,train
+2899,Gold Standard|10737,sylvera,1,train
+3268,Gold Standard|10740,sylvera,1,train
+3221,Gold Standard|10742,sylvera,2,train
+3051,Gold Standard|10776,sylvera,1,train
+2710,Gold Standard|10777,sylvera,2,train
+2342,Gold Standard|10779,sylvera,1,train
+3215,Gold Standard|10780,sylvera,1,train
+3030,Gold Standard|10781,sylvera,1,train
+1996,Gold Standard|10788,sylvera,1,train
+1576,Gold Standard|10790,sylvera,1,train
+3056,Gold Standard|10806,sylvera,1,train
+1894,Gold Standard|10807,sylvera,1,train
+2872,Gold Standard|10818,sylvera,1,train
+2298,Gold Standard|10826,sylvera,1,train
+2934,Gold Standard|10827,sylvera,1,train
+2834,Gold Standard|10828,sylvera,1,train
+2457,Gold Standard|10866,sylvera,2,train
+2287,Gold Standard|10872,sylvera,1,train
+2438,Gold Standard|10873,sylvera,1,train
+3064,Gold Standard|10874,sylvera,1,train
+2039,Gold Standard|10886,sylvera,1,train
+3281,Gold Standard|10898,sylvera,1,train
+2026,Gold Standard|10902,sylvera,1,train
+1410,Gold Standard|10903,sylvera,1,train
+1412,Gold Standard|10904,sylvera,1,train
+1413,Gold Standard|10906,sylvera,1,train
+2937,Gold Standard|10907,sylvera,1,train
+2594,Gold Standard|10908,sylvera,1,train
+2053,Gold Standard|10909,sylvera,1,train
+2195,Gold Standard|10911,sylvera,1,train
+2044,Gold Standard|10912,sylvera,1,train
+2759,Gold Standard|10913,sylvera,1,train
+3267,Gold Standard|10915,sylvera,1,train
+3298,Gold Standard|10916,sylvera,1,train
+2744,Gold Standard|10917,sylvera,1,train
+2067,Gold Standard|10918,sylvera,1,train
+2602,Gold Standard|10919,sylvera,1,train
+1162,Gold Standard|10920,sylvera,1,train
+1993,Gold Standard|10921,sylvera,1,train
+2143,Gold Standard|10923,sylvera,1,train
+2197,Gold Standard|10924,sylvera,1,train
+2079,Gold Standard|10925,sylvera,1,train
+2956,Gold Standard|10926,sylvera,1,train
+2284,Gold Standard|10927,sylvera,1,train
+3104,Gold Standard|1094,sylvera,1,train
+2404,Gold Standard|1095,sylvera,1,train
+2742,Gold Standard|10968,sylvera,1,train
+3122,Gold Standard|1097,sylvera,1,train
+3233,Gold Standard|10977,sylvera,1,train
+2430,Gold Standard|10978,sylvera,1,train
+2988,Gold Standard|10979,sylvera,1,train
+3028,Gold Standard|10981,sylvera,1,train
+3083,Gold Standard|10989,sylvera,1,train
+2611,Gold Standard|10990,sylvera,1,train
+2370,Gold Standard|10992,sylvera,1,train
+2542,Gold Standard|10994,sylvera,1,train
+2212,Gold Standard|10998,sylvera,1,train
+1985,Gold Standard|11001,sylvera,1,train
+2545,Gold Standard|11007,sylvera,1,train
+2200,Gold Standard|11014,sylvera,1,train
+2998,Gold Standard|11015,sylvera,1,train
+2239,Gold Standard|11017,sylvera,1,train
+2106,Gold Standard|11018,sylvera,1,train
+2036,Gold Standard|11026,sylvera,1,train
+3262,Gold Standard|11029,sylvera,1,train
+3071,Gold Standard|11047,sylvera,1,train
+1786,Gold Standard|11050,sylvera,1,train
+1779,Gold Standard|11051,sylvera,1,train
+3263,Gold Standard|11072,sylvera,1,train
+2368,Gold Standard|11073,sylvera,1,train
+2199,Gold Standard|11076,sylvera,1,train
+1785,Gold Standard|11083,sylvera,1,train
+1764,Gold Standard|11140,sylvera,1,train
+1709,Gold Standard|11147,sylvera,1,train
+3196,Gold Standard|11149,sylvera,1,train
+2049,Gold Standard|11155,sylvera,1,train
+2041,Gold Standard|11157,sylvera,2,train
+2567,Gold Standard|11188,sylvera,1,train
+2566,Gold Standard|11192,sylvera,1,train
+2238,Gold Standard|11199,sylvera,1,train
+1529,Gold Standard|11202,sylvera,2,train
+2754,Gold Standard|11204,sylvera,1,train
+2553,Gold Standard|11207,sylvera,1,train
+2670,Gold Standard|11210,sylvera,1,train
+1485,Gold Standard|11211,sylvera,1,train
+2586,Gold Standard|11212,sylvera,1,train
+3111,Gold Standard|11213,sylvera,1,train
+3125,Gold Standard|11232,sylvera,1,train
+2593,Gold Standard|11233,sylvera,1,train
+2766,Gold Standard|11234,sylvera,1,train
+2358,Gold Standard|11235,sylvera,1,train
+2711,Gold Standard|11236,sylvera,1,train
+1606,Gold Standard|11237,sylvera,2,train
+2752,Gold Standard|11246,sylvera,1,train
+2182,Gold Standard|11247,sylvera,2,train
+1459,Gold Standard|11251,sylvera,2,train
+2847,Gold Standard|11263,sylvera,1,train
+3204,Gold Standard|11264,sylvera,1,train
+2684,Gold Standard|11265,sylvera,1,train
+2622,Gold Standard|11266,sylvera,1,train
+3260,Gold Standard|11268,sylvera,1,train
+2992,Gold Standard|11269,sylvera,1,train
+2552,Gold Standard|11270,sylvera,1,train
+2082,Gold Standard|11272,sylvera,1,train
+2891,Gold Standard|11275,sylvera,1,train
+3041,Gold Standard|11276,sylvera,1,train
+2514,Gold Standard|11277,sylvera,1,train
+2399,Gold Standard|11278,sylvera,1,train
+3101,Gold Standard|11282,sylvera,1,train
+2573,Gold Standard|11283,sylvera,1,train
+2860,Gold Standard|11284,sylvera,1,train
+2216,Gold Standard|11286,sylvera,1,train
+2857,Gold Standard|11290,sylvera,1,train
+2088,Gold Standard|11292,sylvera,1,train
+2584,Gold Standard|11294,sylvera,1,train
+2414,Gold Standard|11296,sylvera,1,train
+2924,Gold Standard|11297,sylvera,1,train
+2691,Gold Standard|11299,sylvera,1,train
+3113,Gold Standard|11301,sylvera,1,train
+2761,Gold Standard|11302,sylvera,1,train
+2144,Gold Standard|11303,sylvera,1,train
+2703,Gold Standard|11304,sylvera,1,train
+2328,Gold Standard|11305,sylvera,1,train
+2696,Gold Standard|11306,sylvera,1,train
+2757,Gold Standard|11308,sylvera,1,train
+2204,Gold Standard|11310,sylvera,1,train
+2220,Gold Standard|11311,sylvera,1,train
+2124,Gold Standard|11312,sylvera,1,train
+3202,Gold Standard|11313,sylvera,1,train
+2864,Gold Standard|11319,sylvera,1,train
+3179,Gold Standard|11324,sylvera,2,train
+2332,Gold Standard|11325,sylvera,1,train
+3057,Gold Standard|11331,sylvera,1,train
+1716,Gold Standard|11351,sylvera,2,train
+2656,Gold Standard|11358,sylvera,2,train
+2069,Gold Standard|11359,sylvera,1,train
+1421,Gold Standard|11421,sylvera,2,train
+2450,Gold Standard|11424,sylvera,1,train
+3115,Gold Standard|11432,sylvera,1,train
+2541,Gold Standard|11433,sylvera,1,train
+2794,Gold Standard|11434,sylvera,1,train
+2639,Gold Standard|11513,sylvera,1,train
+3061,Gold Standard|11514,sylvera,1,train
+3258,Gold Standard|11515,sylvera,1,train
+2600,Gold Standard|11516,sylvera,1,train
+3248,Gold Standard|11517,sylvera,1,train
+2816,Gold Standard|11518,sylvera,1,train
+2164,Gold Standard|11519,sylvera,1,train
+2516,Gold Standard|11520,sylvera,1,train
+2464,Gold Standard|11521,sylvera,1,train
+2115,Gold Standard|11522,sylvera,1,train
+2868,Gold Standard|11523,sylvera,1,train
+3261,Gold Standard|11524,sylvera,1,train
+3161,Gold Standard|11525,sylvera,1,train
+2314,Gold Standard|11526,sylvera,1,train
+2975,Gold Standard|11529,sylvera,1,train
+3225,Gold Standard|11530,sylvera,1,train
+2476,Gold Standard|11531,sylvera,1,train
+3232,Gold Standard|11533,sylvera,1,train
+3242,Gold Standard|11534,sylvera,1,train
+2163,Gold Standard|11538,sylvera,1,train
+3270,Gold Standard|11543,sylvera,1,train
+1682,Gold Standard|11557,sylvera,2,train
+2961,Gold Standard|11564,sylvera,1,train
+2852,Gold Standard|11566,sylvera,1,train
+3231,Gold Standard|11570,sylvera,1,train
+2592,Gold Standard|11573,sylvera,2,train
+3244,Gold Standard|11603,sylvera,1,train
+2914,Gold Standard|11605,sylvera,1,train
+2675,Gold Standard|11607,sylvera,2,train
+3133,Gold Standard|11608,sylvera,1,train
+2366,Gold Standard|11609,sylvera,1,train
+2829,Gold Standard|11610,sylvera,1,train
+2058,Gold Standard|11612,sylvera,1,train
+2206,Gold Standard|11613,sylvera,1,train
+2276,Gold Standard|11614,sylvera,1,train
+3089,Gold Standard|11617,sylvera,2,train
+1880,Gold Standard|11619,sylvera,2,train
+2640,Gold Standard|1162,sylvera,1,train
+3150,Gold Standard|11624,sylvera,1,train
+3186,Gold Standard|11629,sylvera,1,train
+3160,Gold Standard|11630,sylvera,1,train
+2810,Gold Standard|11631,sylvera,1,train
+2797,Gold Standard|11632,sylvera,1,train
+3072,Gold Standard|11634,sylvera,1,train
+3043,Gold Standard|11646,sylvera,2,train
+2344,Gold Standard|11647,sylvera,1,train
+2135,Gold Standard|11648,sylvera,1,train
+3017,Gold Standard|11667,sylvera,1,train
+2616,Gold Standard|11671,sylvera,1,train
+2196,Gold Standard|11672,sylvera,2,train
+2496,Gold Standard|1169,sylvera,2,train
+3021,Gold Standard|11698,sylvera,1,train
+2417,Gold Standard|11701,sylvera,1,train
+1579,Gold Standard|11708,sylvera,1,train
+2147,Gold Standard|11724,sylvera,2,train
+2601,Gold Standard|11732,sylvera,1,train
+3256,Gold Standard|11740,sylvera,1,train
+2946,Gold Standard|11741,sylvera,1,train
+2720,Gold Standard|11745,sylvera,1,train
+2372,Gold Standard|11747,sylvera,1,train
+2570,Gold Standard|11750,sylvera,1,train
+3296,Gold Standard|11751,sylvera,1,train
+2139,Gold Standard|11753,sylvera,1,train
+2364,Gold Standard|11754,sylvera,1,train
+1882,Gold Standard|11756,sylvera,1,train
+2706,Gold Standard|11757,sylvera,1,train
+2070,Gold Standard|11758,sylvera,1,train
+2769,Gold Standard|11759,sylvera,1,train
+2888,Gold Standard|11761,sylvera,1,train
+3047,Gold Standard|11762,sylvera,1,train
+2887,Gold Standard|11763,sylvera,1,train
+3073,Gold Standard|11765,sylvera,1,train
+2596,Gold Standard|11769,sylvera,1,train
+2873,Gold Standard|11771,sylvera,1,train
+3103,Gold Standard|11773,sylvera,1,train
+3170,Gold Standard|11774,sylvera,1,train
+2291,Gold Standard|11775,sylvera,1,train
+2659,Gold Standard|11777,sylvera,1,train
+2933,Gold Standard|11778,sylvera,1,train
+1892,Gold Standard|11779,sylvera,1,train
+1721,Gold Standard|1178,sylvera,2,train
+2424,Gold Standard|11782,sylvera,1,train
+3095,Gold Standard|11783,sylvera,1,train
+3015,Gold Standard|11784,sylvera,1,train
+2562,Gold Standard|11785,sylvera,1,train
+2677,Gold Standard|11786,sylvera,1,train
+3241,Gold Standard|11790,sylvera,1,train
+2764,Gold Standard|11802,sylvera,2,train
+3203,Gold Standard|11807,sylvera,1,train
+2628,Gold Standard|11810,sylvera,2,train
+2680,Gold Standard|11811,sylvera,2,train
+3058,Gold Standard|11812,sylvera,2,train
+2123,Gold Standard|11813,sylvera,2,train
+2719,Gold Standard|11837,sylvera,1,train
+3134,Gold Standard|11839,sylvera,1,train
+2410,Gold Standard|11845,sylvera,1,train
+2610,Gold Standard|11848,sylvera,1,train
+2228,Gold Standard|11850,sylvera,1,train
+2577,Gold Standard|11851,sylvera,1,train
+2023,Gold Standard|11853,sylvera,1,train
+2029,Gold Standard|11861,sylvera,1,train
+3222,Gold Standard|11876,sylvera,2,train
+2379,Gold Standard|11877,sylvera,2,train
+2916,Gold Standard|11878,sylvera,1,train
+3265,Gold Standard|1188,sylvera,1,train
+2429,Gold Standard|11880,sylvera,1,train
+1476,Gold Standard|11899,sylvera,2,train
+1046,Gold Standard|11901,sylvera,1,train
+2544,Gold Standard|11902,sylvera,1,train
+2705,Gold Standard|11904,sylvera,1,train
+2941,Gold Standard|11905,sylvera,1,train
+2166,Gold Standard|11906,sylvera,1,train
+3013,Gold Standard|11907,sylvera,1,train
+2420,Gold Standard|11908,sylvera,1,train
+3180,Gold Standard|11911,sylvera,1,train
+2550,Gold Standard|11913,sylvera,1,train
+2327,Gold Standard|11914,sylvera,1,train
+2756,Gold Standard|11916,sylvera,1,train
+2497,Gold Standard|11919,sylvera,1,train
+2811,Gold Standard|11920,sylvera,1,train
+2661,Gold Standard|11921,sylvera,1,train
+2957,Gold Standard|11923,sylvera,1,train
+2110,Gold Standard|11924,sylvera,1,train
+1979,Gold Standard|11925,sylvera,1,train
+2777,Gold Standard|11928,sylvera,1,train
+3136,Gold Standard|11929,sylvera,1,train
+1438,Gold Standard|11931,sylvera,1,train
+2160,Gold Standard|11934,sylvera,1,train
+2097,Gold Standard|11945,sylvera,1,train
+3191,Gold Standard|11947,sylvera,2,train
+2183,Gold Standard|11950,sylvera,1,train
+2636,Gold Standard|11951,sylvera,1,train
+2092,Gold Standard|11953,sylvera,1,train
+2940,Gold Standard|12017,sylvera,2,train
+2919,Gold Standard|12019,sylvera,2,train
+1781,Gold Standard|12023,sylvera,1,train
+3084,Gold Standard|12033,sylvera,1,train
+2246,Gold Standard|12041,sylvera,1,train
+3068,Gold Standard|12067,sylvera,2,train
+2524,Gold Standard|12114,sylvera,1,train
+2313,Gold Standard|12123,sylvera,1,train
+3209,Gold Standard|12124,sylvera,1,train
+3139,Gold Standard|12125,sylvera,1,train
+2682,Gold Standard|12126,sylvera,1,train
+2648,Gold Standard|12127,sylvera,1,train
+2349,Gold Standard|12128,sylvera,1,train
+2257,Gold Standard|12129,sylvera,1,train
+3019,Gold Standard|12130,sylvera,1,train
+2077,Gold Standard|12131,sylvera,1,train
+2043,Gold Standard|12141,sylvera,1,train
+3009,Gold Standard|12155,sylvera,1,train
+3008,Gold Standard|12156,sylvera,1,train
+2231,Gold Standard|12157,sylvera,1,train
+2202,Gold Standard|12160,sylvera,1,train
+2990,Gold Standard|12161,sylvera,1,train
+1615,Gold Standard|12186,sylvera,0,train
+3284,Gold Standard|1219,sylvera,2,train
+2241,Gold Standard|12194,sylvera,1,train
+3249,Gold Standard|1220,sylvera,1,train
+2859,Gold Standard|12201,sylvera,2,train
+3185,Gold Standard|1221,sylvera,1,train
+1504,Gold Standard|12226,sylvera,1,train
+2247,Gold Standard|12233,sylvera,1,train
+2046,Gold Standard|12247,sylvera,1,train
+2551,Gold Standard|1225,sylvera,1,train
+1909,Gold Standard|12251,sylvera,1,train
+1908,Gold Standard|12252,sylvera,1,train
+1907,Gold Standard|12253,sylvera,1,train
+1906,Gold Standard|12255,sylvera,1,train
+1905,Gold Standard|12257,sylvera,1,train
+1904,Gold Standard|12258,sylvera,1,train
+1903,Gold Standard|12261,sylvera,1,train
+1902,Gold Standard|12262,sylvera,1,train
+2731,Gold Standard|12286,sylvera,1,train
+2317,Gold Standard|12287,sylvera,2,train
+2885,Gold Standard|12299,sylvera,1,train
+2253,Gold Standard|12307,sylvera,1,train
+2225,Gold Standard|1231,sylvera,1,train
+2748,Gold Standard|12315,sylvera,1,train
+2090,Gold Standard|12317,sylvera,2,train
+2809,Gold Standard|12323,sylvera,1,train
+2107,Gold Standard|12347,sylvera,1,train
+2363,Gold Standard|1236,sylvera,2,train
+2833,Gold Standard|12364,sylvera,1,train
+2804,Gold Standard|12365,sylvera,1,train
+2823,Gold Standard|12367,sylvera,1,train
+2536,Gold Standard|12368,sylvera,1,train
+3218,Gold Standard|12369,sylvera,1,train
+1893,Gold Standard|12371,sylvera,1,train
+1879,Gold Standard|12390,sylvera,1,train
+1878,Gold Standard|12391,sylvera,1,train
+1877,Gold Standard|12392,sylvera,1,train
+1876,Gold Standard|12393,sylvera,1,train
+1875,Gold Standard|12395,sylvera,1,train
+1874,Gold Standard|12396,sylvera,1,train
+1873,Gold Standard|12397,sylvera,1,train
+1872,Gold Standard|12399,sylvera,1,train
+1871,Gold Standard|12400,sylvera,1,train
+1870,Gold Standard|12402,sylvera,1,train
+1869,Gold Standard|12403,sylvera,1,train
+1868,Gold Standard|12404,sylvera,1,train
+1867,Gold Standard|12405,sylvera,1,train
+1866,Gold Standard|12406,sylvera,1,train
+1865,Gold Standard|12407,sylvera,1,train
+1864,Gold Standard|12408,sylvera,1,train
+1863,Gold Standard|12409,sylvera,1,train
+1862,Gold Standard|12411,sylvera,1,train
+1861,Gold Standard|12412,sylvera,1,train
+1860,Gold Standard|12413,sylvera,1,train
+1859,Gold Standard|12415,sylvera,1,train
+1858,Gold Standard|12416,sylvera,1,train
+1857,Gold Standard|12418,sylvera,1,train
+2607,Gold Standard|12448,sylvera,1,train
+3079,Gold Standard|12464,sylvera,2,train
+2087,Gold Standard|1249,sylvera,1,train
+1987,Gold Standard|12495,sylvera,1,train
+3253,Gold Standard|1253,sylvera,1,train
+3272,Gold Standard|12533,sylvera,1,train
+2723,Gold Standard|12570,sylvera,1,train
+2669,Gold Standard|12605,sylvera,1,train
+1777,Gold Standard|12615,sylvera,1,train
+2167,Gold Standard|12627,sylvera,1,train
+2800,Gold Standard|12638,sylvera,1,train
+2513,Gold Standard|1267,sylvera,1,train
+2297,Gold Standard|12701,sylvera,1,train
+2145,Gold Standard|12709,sylvera,1,train
+3005,Gold Standard|12717,sylvera,1,train
+3109,Gold Standard|12719,sylvera,1,train
+2063,Gold Standard|12730,sylvera,1,train
+3235,Gold Standard|12733,sylvera,1,train
+2869,Gold Standard|12735,sylvera,1,train
+1883,Gold Standard|12740,sylvera,1,train
+2470,Gold Standard|12749,sylvera,1,train
+2089,Gold Standard|12750,sylvera,1,train
+3001,Gold Standard|12756,sylvera,1,train
+2432,Gold Standard|12790,sylvera,1,train
+1784,Gold Standard|12830,sylvera,1,train
+2531,Gold Standard|1321,sylvera,1,train
+1755,Gold Standard|1322,sylvera,2,train
+2633,Gold Standard|1324,sylvera,1,train
+2378,Gold Standard|1325,sylvera,1,train
+3024,Gold Standard|1329,sylvera,1,train
+2942,Gold Standard|1340,sylvera,1,train
+2398,Gold Standard|1353,sylvera,1,train
+2650,Gold Standard|1366,sylvera,2,train
+2717,Gold Standard|1377,sylvera,2,train
+1988,Gold Standard|1385,sylvera,1,train
+2712,Gold Standard|1388,sylvera,1,train
+1691,Gold Standard|1890,sylvera,2,train
+1728,Gold Standard|2094,sylvera,1,train
+1164,Gold Standard|2295,sylvera,1,train
+2743,Gold Standard|2394,sylvera,1,train
+2119,Gold Standard|2395,sylvera,1,train
+2373,Gold Standard|2397,sylvera,1,train
+2271,Gold Standard|2398,sylvera,1,train
+1550,Gold Standard|2405,sylvera,2,train
+3070,Gold Standard|2429,sylvera,2,train
+2376,Gold Standard|2432,sylvera,2,train
+2604,Gold Standard|2437,sylvera,1,train
+2588,Gold Standard|2440,sylvera,1,train
+2690,Gold Standard|2441,sylvera,2,train
+2243,Gold Standard|2445,sylvera,1,train
+3131,Gold Standard|2449,sylvera,1,train
+2912,Gold Standard|2456,sylvera,1,train
+1614,Gold Standard|2483,sylvera,2,train
+2790,Gold Standard|2486,sylvera,1,train
+3038,Gold Standard|2489,sylvera,1,train
+2729,Gold Standard|2504,sylvera,1,train
+2262,Gold Standard|2505,sylvera,1,train
+2240,Gold Standard|2506,sylvera,1,train
+2923,Gold Standard|2513,sylvera,1,train
+2360,Gold Standard|2514,sylvera,1,train
+3162,Gold Standard|2518,sylvera,1,train
+2217,Gold Standard|2533,sylvera,1,train
+2960,Gold Standard|2540,sylvera,1,train
+1480,Gold Standard|2544,sylvera,2,train
+1720,Gold Standard|2546,sylvera,2,train
+2423,Gold Standard|2564,sylvera,1,train
+1760,Gold Standard|2682,sylvera,2,train
+1881,Gold Standard|2685,sylvera,1,train
+1723,Gold Standard|2691,sylvera,2,train
+2024,Gold Standard|2709,sylvera,1,train
+3207,Gold Standard|2722,sylvera,1,train
+2002,Gold Standard|2744,sylvera,1,train
+1998,Gold Standard|2892,sylvera,1,train
+2126,Gold Standard|2896,sylvera,1,train
+1211,Gold Standard|2898,sylvera,1,train
+2289,Gold Standard|2951,sylvera,1,train
+1646,Gold Standard|3007,sylvera,1,train
+2918,Gold Standard|3030,sylvera,1,train
+2861,Gold Standard|3071,sylvera,1,train
+2244,Gold Standard|3078,sylvera,1,train
+2042,Gold Standard|3079,sylvera,1,train
+2750,Gold Standard|3080,sylvera,1,train
+1698,Gold Standard|3253,sylvera,2,train
+2982,Gold Standard|3260,sylvera,1,train
+2446,Gold Standard|3264,sylvera,1,train
+2021,Gold Standard|3325,sylvera,1,train
+3269,Gold Standard|3343,sylvera,1,train
+2413,Gold Standard|3421,sylvera,1,train
+2966,Gold Standard|3422,sylvera,1,train
+2233,Gold Standard|3446,sylvera,1,train
+2786,Gold Standard|3447,sylvera,1,train
+3037,Gold Standard|3448,sylvera,1,train
+2099,Gold Standard|3449,sylvera,1,train
+3000,Gold Standard|3451,sylvera,1,train
+2375,Gold Standard|3509,sylvera,1,train
+2818,Gold Standard|3510,sylvera,2,train
+2822,Gold Standard|3513,sylvera,1,train
+2651,Gold Standard|3517,sylvera,1,train
+2778,Gold Standard|3518,sylvera,1,train
+1743,Gold Standard|352,sylvera,2,train
+2930,Gold Standard|3520,sylvera,1,train
+2391,Gold Standard|3521,sylvera,1,train
+2851,Gold Standard|3522,sylvera,1,train
+2033,Gold Standard|3523,sylvera,1,train
+2146,Gold Standard|3524,sylvera,1,train
+2295,Gold Standard|3526,sylvera,1,train
+2152,Gold Standard|3544,sylvera,1,train
+1747,Gold Standard|3567,sylvera,2,train
+3188,Gold Standard|3618,sylvera,1,train
+2406,Gold Standard|3619,sylvera,1,train
+2071,Gold Standard|3620,sylvera,1,train
+2989,Gold Standard|3668,sylvera,1,train
+2477,Gold Standard|3708,sylvera,1,train
+1930,Gold Standard|3852,sylvera,1,train
+2235,Gold Standard|3901,sylvera,1,train
+3097,Gold Standard|3945,sylvera,1,train
+2725,Gold Standard|3948,sylvera,1,train
+3274,Gold Standard|3949,sylvera,1,train
+3220,Gold Standard|3961,sylvera,1,train
+1746,Gold Standard|3969,sylvera,2,train
+2122,Gold Standard|3993,sylvera,1,train
+2788,Gold Standard|4036,sylvera,1,train
+2331,Gold Standard|411,sylvera,1,train
+1592,Gold Standard|412,sylvera,2,train
+2479,Gold Standard|4187,sylvera,2,train
+1497,Gold Standard|4220,sylvera,1,train
+2676,Gold Standard|4233,sylvera,1,train
+2312,Gold Standard|4259,sylvera,2,train
+2080,Gold Standard|4261,sylvera,1,train
+3163,Gold Standard|4270,sylvera,1,train
+2066,Gold Standard|4271,sylvera,1,train
+3214,Gold Standard|4272,sylvera,2,train
+2697,Gold Standard|4291,sylvera,1,train
+2986,Gold Standard|4373,sylvera,1,train
+3003,Gold Standard|4375,sylvera,1,train
+2635,Gold Standard|4376,sylvera,1,train
+2230,Gold Standard|4378,sylvera,1,train
+2286,Gold Standard|4381,sylvera,1,train
+2176,Gold Standard|4382,sylvera,1,train
+2805,Gold Standard|4384,sylvera,1,train
+2061,Gold Standard|4386,sylvera,1,train
+2702,Gold Standard|4387,sylvera,1,train
+2839,Gold Standard|4388,sylvera,1,train
+2300,Gold Standard|4389,sylvera,1,train
+3035,Gold Standard|4390,sylvera,1,train
+2296,Gold Standard|4393,sylvera,1,train
+1989,Gold Standard|4395,sylvera,1,train
+3081,Gold Standard|4396,sylvera,1,train
+2799,Gold Standard|4397,sylvera,1,train
+2585,Gold Standard|4398,sylvera,1,train
+2083,Gold Standard|4400,sylvera,1,train
+1639,Gold Standard|4425,sylvera,2,train
+1623,Gold Standard|4426,sylvera,2,train
+1620,Gold Standard|4442,sylvera,2,train
+1733,Gold Standard|447,sylvera,1,train
+2397,Gold Standard|4534,sylvera,1,train
+2405,Gold Standard|4537,sylvera,1,train
+2595,Gold Standard|4563,sylvera,2,train
+2280,Gold Standard|4701,sylvera,1,train
+2667,Gold Standard|4708,sylvera,1,train
+2841,Gold Standard|4823,sylvera,1,train
+2948,Gold Standard|5003,sylvera,1,train
+1458,Gold Standard|5009,sylvera,2,train
+1241,Gold Standard|5012,sylvera,1,train
+2603,Gold Standard|5031,sylvera,1,train
+2153,Gold Standard|5032,sylvera,1,train
+2384,Gold Standard|5046,sylvera,1,train
+1759,Gold Standard|5229,sylvera,2,train
+2557,Gold Standard|5312,sylvera,1,train
+2889,Gold Standard|5325,sylvera,1,train
+2863,Gold Standard|5326,sylvera,1,train
+2282,Gold Standard|5391,sylvera,1,train
+2715,Gold Standard|5417,sylvera,1,train
+3282,Gold Standard|5434,sylvera,1,train
+3126,Gold Standard|5447,sylvera,1,train
+1535,Gold Standard|5519,sylvera,2,train
+1565,Gold Standard|5617,sylvera,2,train
+1644,Gold Standard|5624,sylvera,2,train
+2671,Gold Standard|5634,sylvera,1,train
+2683,Gold Standard|5635,sylvera,1,train
+2396,Gold Standard|5638,sylvera,1,train
+2269,Gold Standard|5660,sylvera,1,train
+2188,Gold Standard|5661,sylvera,1,train
+1571,Gold Standard|5699,sylvera,2,train
+2127,Gold Standard|5781,sylvera,1,train
+2461,Gold Standard|5782,sylvera,1,train
+2179,Gold Standard|5891,sylvera,1,train
+2421,Gold Standard|5892,sylvera,1,train
+2392,Gold Standard|5993,sylvera,1,train
+1681,Gold Standard|608,sylvera,2,train
+3174,Gold Standard|6101,sylvera,1,train
+3054,Gold Standard|6108,sylvera,1,train
+2229,Gold Standard|6111,sylvera,1,train
+2944,Gold Standard|6129,sylvera,2,train
+2897,Gold Standard|6155,sylvera,1,train
+1656,Gold Standard|6212,sylvera,1,train
+2627,Gold Standard|6252,sylvera,2,train
+2846,Gold Standard|6272,sylvera,2,train
+2882,Gold Standard|6310,sylvera,1,train
+2367,Gold Standard|6338,sylvera,1,train
+3078,Gold Standard|6344,sylvera,1,train
+2142,Gold Standard|6444,sylvera,1,train
+3169,Gold Standard|6445,sylvera,1,train
+3245,Gold Standard|6503,sylvera,1,train
+3223,Gold Standard|6504,sylvera,1,train
+1602,Gold Standard|6597,sylvera,1,train
+2613,Gold Standard|6600,sylvera,1,train
+1060,Gold Standard|6604,sylvera,1,train
+1680,Gold Standard|6748,sylvera,2,train
+2102,Gold Standard|6749,sylvera,1,train
+2825,Gold Standard|6750,sylvera,1,train
+1270,Gold Standard|6753,sylvera,1,train
+1613,Gold Standard|6756,sylvera,2,train
+3230,Gold Standard|6831,sylvera,1,train
+2782,Gold Standard|6861,sylvera,1,train
+2572,Gold Standard|6998,sylvera,1,train
+1424,Gold Standard|707,sylvera,1,train
+1335,Gold Standard|7071,sylvera,2,train
+2315,Gold Standard|7112,sylvera,1,train
+2356,Gold Standard|7142,sylvera,1,train
+1661,Gold Standard|7152,sylvera,2,train
+2109,Gold Standard|7153,sylvera,1,train
+2131,Gold Standard|7288,sylvera,1,train
+2546,Gold Standard|7289,sylvera,1,train
+2027,Gold Standard|7290,sylvera,1,train
+2947,Gold Standard|7291,sylvera,1,train
+3187,Gold Standard|7292,sylvera,1,train
+2509,Gold Standard|7293,sylvera,1,train
+2692,Gold Standard|7317,sylvera,1,train
+3144,Gold Standard|7318,sylvera,1,train
+2499,Gold Standard|7343,sylvera,1,train
+2913,Gold Standard|7346,sylvera,1,train
+2892,Gold Standard|7362,sylvera,1,train
+3286,Gold Standard|7365,sylvera,1,train
+3080,Gold Standard|7366,sylvera,1,train
+2308,Gold Standard|7436,sylvera,1,train
+3085,Gold Standard|7437,sylvera,1,train
+2539,Gold Standard|7444,sylvera,1,train
+1449,Gold Standard|745,sylvera,1,train
+2245,Gold Standard|7450,sylvera,1,train
+2130,Gold Standard|7451,sylvera,1,train
+2560,Gold Standard|7452,sylvera,1,train
+3049,Gold Standard|7454,sylvera,1,train
+2437,Gold Standard|7465,sylvera,2,train
+1042,Gold Standard|7468,sylvera,1,train
+2985,Gold Standard|748,sylvera,1,train
+1439,Gold Standard|7495,sylvera,1,train
+2575,Gold Standard|7512,sylvera,2,train
+2695,Gold Standard|7524,sylvera,1,train
+1474,Gold Standard|7525,sylvera,2,train
+1697,Gold Standard|753,sylvera,2,train
+1524,Gold Standard|7532,sylvera,2,train
+3182,Gold Standard|7539,sylvera,2,train
+3289,Gold Standard|7540,sylvera,1,train
+2485,Gold Standard|7541,sylvera,1,train
+3205,Gold Standard|7542,sylvera,1,train
+1628,Gold Standard|7550,sylvera,2,train
+2210,Gold Standard|7556,sylvera,1,train
+2232,Gold Standard|7564,sylvera,2,train
+2591,Gold Standard|7565,sylvera,2,train
+2290,Gold Standard|7570,sylvera,1,train
+1532,Gold Standard|7572,sylvera,2,train
+2418,Gold Standard|7592,sylvera,1,train
+2621,Gold Standard|7593,sylvera,1,train
+2953,Gold Standard|7594,sylvera,1,train
+2352,Gold Standard|7596,sylvera,1,train
+2935,Gold Standard|7607,sylvera,0,train
+3210,Gold Standard|7671,sylvera,1,train
+2929,Gold Standard|7672,sylvera,1,train
+1730,Gold Standard|769,sylvera,1,train
+1540,Gold Standard|7726,sylvera,2,train
+1523,Gold Standard|7727,sylvera,2,train
+1749,Gold Standard|7744,sylvera,2,train
+1581,Gold Standard|7745,sylvera,2,train
+1303,Gold Standard|7760,sylvera,2,train
+2168,Gold Standard|7783,sylvera,2,train
+2655,Gold Standard|824,sylvera,1,train
+2925,Gold Standard|825,sylvera,1,train
+2880,Gold Standard|832,sylvera,2,train
+3159,Gold Standard|834,sylvera,2,train
+2768,Gold Standard|843,sylvera,1,train
+1732,Gold Standard|879,sylvera,1,train
+2234,Gold Standard|916,sylvera,1,train
+2192,Gold Standard|918,sylvera,1,train
+1701,Gold Standard|947,sylvera,2,train
+1700,Gold Standard|950,sylvera,2,train
+1756,Gold Standard|971,sylvera,2,train
+2901,Gold Standard|976,sylvera,1,train
+3247,Gold Standard|977,sylvera,1,train
+2105,Gold Standard|978,sylvera,1,train
+2964,Gold Standard|997,sylvera,1,train
+3138,International Carbon Registry|137,sylvera,1,train
+2221,International Carbon Registry|191,sylvera,1,train
+1984,International Carbon Registry|192,sylvera,1,train
+1541,International Carbon Registry|225,sylvera,2,train
+2487,International Carbon Registry|226,sylvera,1,train
+2747,International Carbon Registry|30,sylvera,1,train
+1838,International Carbon Registry|349,sylvera,1,train
+2959,International Carbon Registry|45,sylvera,1,train
+2028,International Carbon Registry|55,sylvera,1,train
+2365,International Carbon Registry|57,sylvera,1,train
+2040,Isometric|8WQK,sylvera,1,train
+2972,Isometric|PZDR,sylvera,0,train
+726,PE|PE292788,sylvera,0,train
+1420,Plan Vivo|1.04E+14,sylvera,1,train
+1478,Plan Vivo|1E+14,sylvera,0,train
+2504,Puro|14227765,sylvera,0,train
+1462,Puro|226049,sylvera,0,train
+1714,Puro|432524,sylvera,0,train
+2120,Puro|511686,sylvera,0,train
+1451,Puro|607941,sylvera,1,train
+2208,Puro|705515,sylvera,0,train
+2076,Puro|767851,sylvera,0,train
+2927,Puro|830693d53f,sylvera,0,train
+2205,Puro|931538,sylvera,0,train
+3130,Puro|a01338479c,sylvera,0,train
+2687,Puro|ec3a8adb8c,sylvera,0,train
+2643,Puro|fb167116c8,sylvera,1,train
+1546,Rainbow|RIV-2025-PROJ-105,sylvera,1,train
+2256,Rainbow|RIV-2025-PROJ-106,sylvera,0,train
+3031,Rainbow|RIV-2025-PROJ-111,sylvera,0,train
+738,VCS|10,sylvera,1,train
+1023,VCS|1055,sylvera,1,train
+1284,VCS|1068,sylvera,1,train
+303,VCS|1112,sylvera,1,train
+609,VCS|1113,sylvera,1,train
+651,VCS|1115,sylvera,2,train
+900,VCS|1141,sylvera,2,train
+1069,VCS|1218,sylvera,1,train
+1292,VCS|1241,sylvera,1,train
+1005,VCS|1318,sylvera,0,train
+1071,VCS|1360,sylvera,0,train
+793,VCS|1400,sylvera,1,train
+1338,VCS|1444,sylvera,2,train
+1203,VCS|1464,sylvera,1,train
+1222,VCS|1481,sylvera,1,train
+914,VCS|1529,sylvera,1,train
+1249,VCS|1542,sylvera,1,train
+1244,VCS|1566,sylvera,0,train
+552,VCS|1569,sylvera,2,train
+405,VCS|1571,sylvera,1,train
+98,VCS|1577,sylvera,1,train
+1062,VCS|1622,sylvera,1,train
+1001,VCS|1650,sylvera,1,train
+140,VCS|1654,sylvera,1,train
+391,VCS|1686,sylvera,2,train
+1234,VCS|1715,sylvera,1,train
+1256,VCS|1732,sylvera,1,train
+566,VCS|1748,sylvera,2,train
+226,VCS|1826,sylvera,1,train
+1166,VCS|1863,sylvera,1,train
+1387,VCS|1867,sylvera,2,train
+1218,VCS|1904,sylvera,1,train
+1157,VCS|1914,sylvera,1,train
+1344,VCS|1931,sylvera,2,train
+1090,VCS|1935,sylvera,1,train
+36,VCS|2070,sylvera,2,train
+39,VCS|2079,sylvera,2,train
+33,VCS|2082,sylvera,2,train
+417,VCS|2087,sylvera,1,train
+639,VCS|2099,sylvera,0,train
+1044,VCS|2250,sylvera,1,train
+477,VCS|2252,sylvera,1,train
+269,VCS|2293,sylvera,2,train
+994,VCS|2299,sylvera,1,train
+586,VCS|2310,sylvera,2,train
+1049,VCS|2335,sylvera,1,train
+974,VCS|2338,sylvera,0,train
+951,VCS|2352,sylvera,0,train
+953,VCS|2353,sylvera,0,train
+1112,VCS|2355,sylvera,1,train
+991,VCS|2358,sylvera,1,train
+573,VCS|2455,sylvera,0,train
+181,VCS|2464,sylvera,0,train
+997,VCS|2465,sylvera,1,train
+982,VCS|2468,sylvera,1,train
+720,VCS|2508,sylvera,1,train
+1305,VCS|2512,sylvera,2,train
+960,VCS|2551,sylvera,0,train
+1077,VCS|2558,sylvera,0,train
+1083,VCS|2566,sylvera,1,train
+1168,VCS|2581,sylvera,1,train
+593,VCS|2600,sylvera,0,train
+798,VCS|2609,sylvera,0,train
+989,VCS|2750,sylvera,0,train
+1170,VCS|2923,sylvera,1,train
+1352,VCS|2942,sylvera,2,train
+986,VCS|3016,sylvera,1,train
+1137,VCS|3739,sylvera,1,train
+352,VCS|4784,sylvera,1,train
+1093,VCS|487,sylvera,1,train
+1382,VCS|513,sylvera,2,train
+1008,VCS|562,sylvera,1,train
+537,VCS|594,sylvera,1,train
+170,VCS|595,sylvera,0,train
+371,VCS|596,sylvera,0,train
+776,VCS|597,sylvera,0,train
+1010,VCS|612,sylvera,1,train
+1103,VCS|673,sylvera,0,train
+936,VCS|674,sylvera,0,train
+1262,VCS|717,sylvera,1,train
+357,VCS|728,sylvera,2,train
+814,VCS|799,sylvera,1,train
+474,VCS|824,sylvera,0,train
+769,VCS|825,sylvera,1,train
+852,VCS|826,sylvera,0,train
+695,VCS|827,sylvera,1,train
+1362,VCS|868,sylvera,2,train
+1384,VCS|896,sylvera,2,train
+1346,VCS|904,sylvera,2,train
+299,VCS|92,sylvera,2,train
+1298,VCS|93,sylvera,1,train
+1173,VCS|960,sylvera,1,train
+1176,VCS|962,sylvera,1,train
+511,VCS|963,sylvera,1,train
+365,VCS|981,sylvera,2,train
+335,VCS|987,sylvera,2,train
+381,VCS|995,sylvera,0,train
+583,VCS|VCS1071,sylvera,2,train
+121,VCS|VCS1201,sylvera,0,train
+71,VCS|VCS1202,sylvera,0,train
+671,VCS|VCS1258,sylvera,2,train
+703,VCS|VCS1328,sylvera,2,train
+766,VCS|VCS1332,sylvera,2,train
+190,VCS|VCS1361,sylvera,2,train
+633,VCS|VCS138,sylvera,2,train
+790,VCS|VCS1392,sylvera,2,train
+90,VCS|VCS1396,sylvera,2,train
+105,VCS|VCS1408,sylvera,2,train
+870,VCS|VCS1424,sylvera,2,train
+436,VCS|VCS1664,sylvera,2,train
+495,VCS|VCS1682,sylvera,1,train
+2,VCS|VCS1689,sylvera,2,train
+678,VCS|VCS1720,sylvera,2,train
+53,VCS|VCS1721,sylvera,2,train
+349,VCS|VCS1740,sylvera,2,train
+137,VCS|VCS1847,sylvera,2,train
+166,VCS|VCS1865,sylvera,2,train
+345,VCS|VCS1895,sylvera,2,train
+590,VCS|VCS1899,sylvera,2,train
+532,VCS|VCS1930,sylvera,2,train
+375,VCS|VCS1953,sylvera,2,train
+281,VCS|VCS1960,sylvera,2,train
+588,VCS|VCS2083,sylvera,2,train
+360,VCS|VCS2095,sylvera,2,train
+311,VCS|VCS2366,sylvera,2,train
+735,VCS|VCS2370,sylvera,2,train
+201,VCS|VCS2375,sylvera,2,train
+530,VCS|VCS2379,sylvera,2,train
+722,VCS|VCS2401,sylvera,2,train
+257,VCS|VCS2405,sylvera,2,train
+663,VCS|VCS2414,sylvera,1,train
+88,VCS|VCS2418,sylvera,2,train
+331,VCS|VCS2451,sylvera,2,train
+622,VCS|VCS2469,sylvera,2,train
+891,VCS|VCS2481,sylvera,0,train
+247,VCS|VCS2501,sylvera,0,train
+259,VCS|VCS2503,sylvera,0,train
+615,VCS|VCS2511,sylvera,0,train
+82,VCS|VCS2532,sylvera,2,train
+905,VCS|VCS2897,sylvera,2,train
+613,VCS|VCS3160,sylvera,2,train
+203,VCS|VCS3696,sylvera,1,train
+499,VCS|VCS3901,sylvera,1,train
+188,VCS|VCS4144,sylvera,2,train
+669,VCS|VCS441,sylvera,2,train
+805,VCS|VCS638,sylvera,2,train
+866,VCS|VCS796,sylvera,1,train
+75,VCS|VCS902,sylvera,2,train
+49,VCS|VCS958,sylvera,1,train
+451,VCS|VCS977,sylvera,2,train
+518,VCS|VCS983,sylvera,2,train
+455,VCS|VCS994,sylvera,0,train
+1456,Verra|1015,sylvera,1,train
+1604,Verra|1045,sylvera,2,train
+3146,Verra|1047,sylvera,1,train
+1617,Verra|1067,sylvera,0,train
+2883,Verra|1080,sylvera,1,train
+1632,Verra|1082,sylvera,1,train
+1695,Verra|1109,sylvera,2,train
+1706,Verra|1133,sylvera,1,train
+1703,Verra|1143,sylvera,2,train
+1754,Verra|1152,sylvera,2,train
+1761,Verra|1153,sylvera,1,train
+1508,Verra|1168,sylvera,0,train
+1649,Verra|1198,sylvera,2,train
+1655,Verra|1207,sylvera,2,train
+2540,Verra|1215,sylvera,2,train
+2171,Verra|1216,sylvera,2,train
+1702,Verra|1231,sylvera,2,train
+3189,Verra|1253,sylvera,1,train
+1600,Verra|1257,sylvera,2,train
+1517,Verra|1289,sylvera,2,train
+2995,Verra|1311,sylvera,2,train
+1408,Verra|1317,sylvera,0,train
+3254,Verra|1325,sylvera,1,train
+3002,Verra|1326,sylvera,2,train
+2555,Verra|1327,sylvera,1,train
+2994,Verra|1343,sylvera,0,train
+1591,Verra|1345,sylvera,2,train
+2248,Verra|1351,sylvera,1,train
+1622,Verra|1353,sylvera,2,train
+1618,Verra|1359,sylvera,2,train
+1533,Verra|1362,sylvera,2,train
+1633,Verra|1367,sylvera,1,train
+2133,Verra|1377,sylvera,1,train
+3075,Verra|1378,sylvera,1,train
+3236,Verra|1381,sylvera,2,train
+1453,Verra|1390,sylvera,1,train
+2732,Verra|1397,sylvera,1,train
+2726,Verra|1399,sylvera,2,train
+2402,Verra|1403,sylvera,2,train
+1739,Verra|1404,sylvera,2,train
+1536,Verra|1414,sylvera,1,train
+1740,Verra|1425,sylvera,2,train
+1605,Verra|1427,sylvera,2,train
+2881,Verra|1434,sylvera,2,train
+1659,Verra|1437,sylvera,2,train
+1757,Verra|1438,sylvera,2,train
+1515,Verra|1445,sylvera,2,train
+1744,Verra|1447,sylvera,2,train
+1650,Verra|1477,sylvera,0,train
+1645,Verra|1493,sylvera,1,train
+2132,Verra|1498,sylvera,1,train
+1627,Verra|1503,sylvera,2,train
+1641,Verra|1519,sylvera,2,train
+1742,Verra|1520,sylvera,2,train
+1745,Verra|1523,sylvera,2,train
+2902,Verra|1527,sylvera,1,train
+1630,Verra|1530,sylvera,1,train
+1690,Verra|1546,sylvera,2,train
+1431,Verra|1558,sylvera,1,train
+1669,Verra|1559,sylvera,2,train
+1835,Verra|1564,sylvera,1,train
+1507,Verra|1596,sylvera,1,train
+2015,Verra|1657,sylvera,2,train
+2035,Verra|1662,sylvera,1,train
+1545,Verra|1663,sylvera,2,train
+1586,Verra|1671,sylvera,2,train
+2075,Verra|1672,sylvera,2,train
+2688,Verra|1674,sylvera,1,train
+3045,Verra|1680,sylvera,2,train
+1475,Verra|1684,sylvera,2,train
+3102,Verra|1702,sylvera,1,train
+1575,Verra|1709,sylvera,2,train
+1441,Verra|1718,sylvera,1,train
+2237,Verra|1719,sylvera,1,train
+1583,Verra|1735,sylvera,2,train
+1696,Verra|1741,sylvera,2,train
+1753,Verra|1742,sylvera,2,train
+3023,Verra|1743,sylvera,1,train
+1593,Verra|1746,sylvera,2,train
+1758,Verra|1758,sylvera,2,train
+1528,Verra|1762,sylvera,2,train
+1672,Verra|1771,sylvera,2,train
+1527,Verra|1784,sylvera,2,train
+1624,Verra|1789,sylvera,2,train
+1637,Verra|1792,sylvera,2,train
+1584,Verra|1797,sylvera,2,train
+1626,Verra|1799,sylvera,0,train
+1589,Verra|1800,sylvera,2,train
+2224,Verra|1806,sylvera,1,train
+1704,Verra|1811,sylvera,2,train
+1557,Verra|1812,sylvera,2,train
+1684,Verra|1842,sylvera,2,train
+1693,Verra|1844,sylvera,2,train
+2047,Verra|1848,sylvera,1,train
+1666,Verra|1862,sylvera,2,train
+1444,Verra|1866,sylvera,1,train
+1426,Verra|1882,sylvera,2,train
+2910,Verra|1888,sylvera,1,train
+1490,Verra|1890,sylvera,2,train
+1443,Verra|1896,sylvera,2,train
+2784,Verra|1902,sylvera,1,train
+1752,Verra|1903,sylvera,2,train
+1607,Verra|1916,sylvera,1,train
+1640,Verra|1918,sylvera,1,train
+1750,Verra|1949,sylvera,2,train
+1751,Verra|1950,sylvera,2,train
+1689,Verra|1958,sylvera,2,train
+1551,Verra|1969,sylvera,1,train
+1566,Verra|1987,sylvera,2,train
+1686,Verra|1997,sylvera,2,train
+1683,Verra|2002,sylvera,2,train
+1435,Verra|2019,sylvera,2,train
+1694,Verra|2040,sylvera,2,train
+1538,Verra|2069,sylvera,2,train
+1809,Verra|2084,sylvera,1,train
+1762,Verra|2085,sylvera,1,train
+1494,Verra|2088,sylvera,1,train
+1652,Verra|2092,sylvera,2,train
+1446,Verra|2249,sylvera,1,train
+1638,Verra|2251,sylvera,2,train
+2740,Verra|2260,sylvera,1,train
+2558,Verra|2262,sylvera,2,train
+1741,Verra|2278,sylvera,2,train
+1503,Verra|2290,sylvera,0,train
+1692,Verra|2297,sylvera,1,train
+2787,Verra|2304,sylvera,1,train
+3004,Verra|2312,sylvera,1,train
+3176,Verra|2314,sylvera,1,train
+2554,Verra|2315,sylvera,1,train
+2081,Verra|2317,sylvera,1,train
+2258,Verra|2320,sylvera,2,train
+2647,Verra|2324,sylvera,2,train
+3250,Verra|2326,sylvera,1,train
+2807,Verra|2327,sylvera,1,train
+2589,Verra|2330,sylvera,2,train
+1492,Verra|2339,sylvera,0,train
+1594,Verra|2340,sylvera,2,train
+1577,Verra|2342,sylvera,2,train
+1445,Verra|2343,sylvera,1,train
+2561,Verra|2349,sylvera,1,train
+2832,Verra|2356,sylvera,1,train
+1595,Verra|2357,sylvera,1,train
+2762,Verra|2363,sylvera,2,train
+3157,Verra|2371,sylvera,1,train
+1609,Verra|2372,sylvera,2,train
+1513,Verra|2373,sylvera,1,train
+3155,Verra|2374,sylvera,1,train
+1498,Verra|2376,sylvera,2,train
+1910,Verra|2381,sylvera,1,train
+2749,Verra|2386,sylvera,1,train
+2614,Verra|2387,sylvera,2,train
+2374,Verra|2390,sylvera,1,train
+1447,Verra|2391,sylvera,1,train
+2977,Verra|2392,sylvera,2,train
+2826,Verra|2409,sylvera,2,train
+1662,Verra|2412,sylvera,1,train
+1440,Verra|2413,sylvera,1,train
+2242,Verra|2415,sylvera,1,train
+3216,Verra|2416,sylvera,1,train
+2465,Verra|2417,sylvera,1,train
+2037,Verra|2420,sylvera,1,train
+2178,Verra|2422,sylvera,1,train
+2096,Verra|2423,sylvera,1,train
+2993,Verra|2425,sylvera,1,train
+3121,Verra|2426,sylvera,1,train
+2329,Verra|2430,sylvera,1,train
+2180,Verra|2437,sylvera,1,train
+3181,Verra|2438,sylvera,1,train
+2619,Verra|2440,sylvera,1,train
+2137,Verra|2442,sylvera,1,train
+2502,Verra|2446,sylvera,1,train
+2306,Verra|2447,sylvera,1,train
+2845,Verra|2448,sylvera,1,train
+3016,Verra|2459,sylvera,1,train
+2134,Verra|2467,sylvera,1,train
+2837,Verra|2471,sylvera,0,train
+2679,Verra|2473,sylvera,2,train
+3086,Verra|2482,sylvera,2,train
+3168,Verra|2490,sylvera,2,train
+2016,Verra|2491,sylvera,2,train
+2521,Verra|2493,sylvera,2,train
+1588,Verra|2497,sylvera,1,train
+2528,Verra|2501,sylvera,1,train
+1729,Verra|2502,sylvera,1,train
+2714,Verra|2511,sylvera,1,train
+2701,Verra|2516,sylvera,1,train
+2169,Verra|2518,sylvera,2,train
+1608,Verra|2521,sylvera,2,train
+3264,Verra|2523,sylvera,2,train
+2653,Verra|2529,sylvera,1,train
+3039,Verra|2533,sylvera,2,train
+3100,Verra|2534,sylvera,1,train
+2434,Verra|2547,sylvera,1,train
+2943,Verra|2553,sylvera,2,train
+1547,Verra|2556,sylvera,2,train
+2492,Verra|2568,sylvera,2,train
+2911,Verra|2577,sylvera,1,train
+3240,Verra|2586,sylvera,1,train
+1722,Verra|2588,sylvera,2,train
+2498,Verra|2592,sylvera,1,train
+2949,Verra|2593,sylvera,1,train
+3141,Verra|2594,sylvera,2,train
+2223,Verra|2595,sylvera,2,train
+2855,Verra|2598,sylvera,1,train
+1436,Verra|2600,sylvera,1,train
+2474,Verra|2601,sylvera,1,train
+2815,Verra|2606,sylvera,1,train
+2896,Verra|2610,sylvera,1,train
+2265,Verra|2619,sylvera,1,train
+2708,Verra|2620,sylvera,2,train
+2965,Verra|2621,sylvera,1,train
+2412,Verra|2637,sylvera,1,train
+1409,Verra|2645,sylvera,1,train
+1432,Verra|2647,sylvera,1,train
+2903,Verra|2652,sylvera,1,train
+2104,Verra|2671,sylvera,2,train
+2018,Verra|2672,sylvera,2,train
+2121,Verra|2673,sylvera,1,train
+2991,Verra|2675,sylvera,2,train
+1725,Verra|2676,sylvera,1,train
+2325,Verra|2685,sylvera,1,train
+2674,Verra|2687,sylvera,1,train
+3036,Verra|2688,sylvera,1,train
+2140,Verra|2690,sylvera,1,train
+2302,Verra|2704,sylvera,2,train
+2533,Verra|2707,sylvera,1,train
+2114,Verra|2709,sylvera,1,train
+2201,Verra|2711,sylvera,1,train
+2781,Verra|2713,sylvera,1,train
+2320,Verra|2723,sylvera,1,train
+2631,Verra|2727,sylvera,1,train
+3291,Verra|2728,sylvera,1,train
+1833,Verra|2730,sylvera,1,train
+2108,Verra|2732,sylvera,1,train
+2634,Verra|2734,sylvera,1,train
+2830,Verra|2744,sylvera,1,train
+1442,Verra|2745,sylvera,1,train
+2638,Verra|2760,sylvera,2,train
+3171,Verra|2772,sylvera,1,train
+2844,Verra|2773,sylvera,1,train
+3177,Verra|2775,sylvera,1,train
+2463,Verra|2778,sylvera,1,train
+2084,Verra|2780,sylvera,1,train
+2599,Verra|2781,sylvera,2,train
+2467,Verra|2782,sylvera,1,train
+2427,Verra|2784,sylvera,1,train
+2564,Verra|2786,sylvera,1,train
+2978,Verra|2787,sylvera,2,train
+2745,Verra|2788,sylvera,1,train
+2288,Verra|2789,sylvera,1,train
+1612,Verra|2792,sylvera,1,train
+3194,Verra|2795,sylvera,2,train
+2997,Verra|2797,sylvera,2,train
+2186,Verra|2798,sylvera,1,train
+3059,Verra|2799,sylvera,2,train
+3091,Verra|2800,sylvera,2,train
+2172,Verra|2801,sylvera,2,train
+2895,Verra|2802,sylvera,1,train
+2501,Verra|2803,sylvera,2,train
+2548,Verra|2806,sylvera,1,train
+2730,Verra|2807,sylvera,2,train
+3212,Verra|2810,sylvera,1,train
+1995,Verra|2811,sylvera,1,train
+2203,Verra|2812,sylvera,1,train
+3118,Verra|2814,sylvera,1,train
+2129,Verra|2815,sylvera,1,train
+2507,Verra|2816,sylvera,1,train
+2515,Verra|2817,sylvera,2,train
+2447,Verra|2818,sylvera,2,train
+2981,Verra|2820,sylvera,2,train
+2013,Verra|2821,sylvera,2,train
+2459,Verra|2823,sylvera,1,train
+2525,Verra|2824,sylvera,2,train
+2587,Verra|2825,sylvera,1,train
+2006,Verra|2827,sylvera,1,train
+2771,Verra|2828,sylvera,1,train
+2519,Verra|2859,sylvera,1,train
+2030,Verra|2861,sylvera,1,train
+2491,Verra|2863,sylvera,1,train
+2094,Verra|2868,sylvera,1,train
+2858,Verra|2872,sylvera,2,train
+2251,Verra|2874,sylvera,1,train
+1539,Verra|2878,sylvera,1,train
+2481,Verra|2884,sylvera,1,train
+2792,Verra|2888,sylvera,1,train
+3285,Verra|2890,sylvera,1,train
+2260,Verra|2893,sylvera,1,train
+3112,Verra|2908,sylvera,2,train
+1553,Verra|292,sylvera,2,train
+2050,Verra|2921,sylvera,1,train
+2608,Verra|2922,sylvera,2,train
+1766,Verra|2924,sylvera,2,train
+1512,Verra|2929,sylvera,1,train
+2843,Verra|2932,sylvera,1,train
+1574,Verra|2944,sylvera,1,train
+2348,Verra|2945,sylvera,1,train
+2098,Verra|2946,sylvera,1,train
+3178,Verra|2947,sylvera,1,train
+2101,Verra|2948,sylvera,1,train
+2508,Verra|2949,sylvera,2,train
+3082,Verra|2950,sylvera,2,train
+2415,Verra|2954,sylvera,2,train
+2321,Verra|2955,sylvera,2,train
+3259,Verra|2959,sylvera,1,train
+1997,Verra|2960,sylvera,1,train
+1548,Verra|2971,sylvera,1,train
+3199,Verra|2983,sylvera,2,train
+2624,Verra|2984,sylvera,1,train
+3087,Verra|2986,sylvera,1,train
+2054,Verra|2992,sylvera,1,train
+2411,Verra|2999,sylvera,1,train
+2874,Verra|3002,sylvera,1,train
+1423,Verra|3010,sylvera,1,train
+2141,Verra|3011,sylvera,1,train
+2065,Verra|3019,sylvera,1,train
+2526,Verra|3031,sylvera,1,train
+2226,Verra|3032,sylvera,2,train
+2751,Verra|3035,sylvera,2,train
+2299,Verra|3037,sylvera,2,train
+2483,Verra|3038,sylvera,2,train
+2341,Verra|3040,sylvera,1,train
+3237,Verra|3045,sylvera,1,train
+2746,Verra|3046,sylvera,1,train
+2958,Verra|3049,sylvera,1,train
+2445,Verra|3052,sylvera,1,train
+2775,Verra|3055,sylvera,1,train
+2662,Verra|3058,sylvera,1,train
+2338,Verra|3060,sylvera,1,train
+2905,Verra|3061,sylvera,1,train
+2908,Verra|3064,sylvera,1,train
+1992,Verra|3070,sylvera,1,train
+3018,Verra|3072,sylvera,1,train
+2112,Verra|3073,sylvera,1,train
+1899,Verra|3077,sylvera,1,train
+2578,Verra|3092,sylvera,2,train
+2214,Verra|3098,sylvera,1,train
+2629,Verra|3114,sylvera,1,train
+1448,Verra|3115,sylvera,1,train
+2012,Verra|3116,sylvera,2,train
+2926,Verra|3141,sylvera,1,train
+3066,Verra|3144,sylvera,1,train
+2559,Verra|3145,sylvera,1,train
+1986,Verra|3152,sylvera,1,train
+2283,Verra|3155,sylvera,1,train
+2877,Verra|3157,sylvera,2,train
+2721,Verra|3158,sylvera,2,train
+2219,Verra|3159,sylvera,2,train
+2785,Verra|3162,sylvera,1,train
+1603,Verra|3166,sylvera,1,train
+2632,Verra|3168,sylvera,2,train
+2802,Verra|3173,sylvera,1,train
+2576,Verra|3177,sylvera,1,train
+2971,Verra|3179,sylvera,1,train
+3293,Verra|3196,sylvera,1,train
+2057,Verra|3197,sylvera,1,train
+3110,Verra|3199,sylvera,1,train
+2281,Verra|3200,sylvera,1,train
+2789,Verra|3203,sylvera,1,train
+2770,Verra|3206,sylvera,1,train
+2534,Verra|3208,sylvera,1,train
+2377,Verra|3209,sylvera,1,train
+2351,Verra|3210,sylvera,2,train
+2878,Verra|3215,sylvera,2,train
+2323,Verra|3216,sylvera,2,train
+2495,Verra|3222,sylvera,1,train
+2556,Verra|3225,sylvera,1,train
+2001,Verra|3239,sylvera,2,train
+2443,Verra|3240,sylvera,2,train
+2254,Verra|3248,sylvera,1,train
+2174,Verra|3251,sylvera,1,train
+2772,Verra|3252,sylvera,1,train
+3173,Verra|3253,sylvera,1,train
+3119,Verra|3255,sylvera,2,train
+2907,Verra|3256,sylvera,2,train
+2032,Verra|3257,sylvera,2,train
+2189,Verra|3258,sylvera,2,train
+3190,Verra|3259,sylvera,2,train
+2095,Verra|3264,sylvera,2,train
+2274,Verra|3267,sylvera,2,train
+1654,Verra|3279,sylvera,1,train
+2303,Verra|3284,sylvera,1,train
+3140,Verra|3296,sylvera,2,train
+1487,Verra|3299,sylvera,0,train
+2936,Verra|3304,sylvera,1,train
+2439,Verra|3305,sylvera,2,train
+2854,Verra|3308,sylvera,1,train
+2999,Verra|3318,sylvera,1,train
+2894,Verra|3328,sylvera,2,train
+3117,Verra|3329,sylvera,2,train
+2987,Verra|3330,sylvera,1,train
+3062,Verra|3333,sylvera,1,train
+2448,Verra|3334,sylvera,2,train
+2014,Verra|3335,sylvera,1,train
+2530,Verra|3336,sylvera,2,train
+3166,Verra|3337,sylvera,2,train
+2431,Verra|3338,sylvera,2,train
+2938,Verra|3339,sylvera,2,train
+2436,Verra|3341,sylvera,1,train
+1427,Verra|3346,sylvera,1,train
+3088,Verra|3347,sylvera,1,train
+2381,Verra|3348,sylvera,1,train
+1711,Verra|3350,sylvera,1,train
+1629,Verra|3351,sylvera,1,train
+3158,Verra|3356,sylvera,1,train
+2954,Verra|3357,sylvera,1,train
+2945,Verra|3363,sylvera,1,train
+2059,Verra|3365,sylvera,2,train
+1473,Verra|3368,sylvera,1,train
+1912,Verra|3371,sylvera,1,train
+3060,Verra|3379,sylvera,1,train
+2473,Verra|3380,sylvera,2,train
+2609,Verra|3395,sylvera,2,train
+3277,Verra|3396,sylvera,1,train
+2886,Verra|3404,sylvera,1,train
+3153,Verra|3407,sylvera,1,train
+1616,Verra|3429,sylvera,1,train
+2386,Verra|3433,sylvera,2,train
+3183,Verra|3447,sylvera,1,train
+2440,Verra|3448,sylvera,1,train
+2000,Verra|3451,sylvera,1,train
+2009,Verra|3455,sylvera,2,train
+3201,Verra|3476,sylvera,2,train
+2118,Verra|3477,sylvera,1,train
+3006,Verra|3479,sylvera,2,train
+2004,Verra|3491,sylvera,1,train
+2181,Verra|3506,sylvera,1,train
+2565,Verra|3507,sylvera,1,train
+2996,Verra|3510,sylvera,2,train
+2020,Verra|3511,sylvera,2,train
+3127,Verra|3512,sylvera,2,train
+2917,Verra|3514,sylvera,2,train
+2739,Verra|3518,sylvera,2,train
+2022,Verra|3519,sylvera,2,train
+3197,Verra|3522,sylvera,2,train
+2590,Verra|3524,sylvera,2,train
+3273,Verra|3525,sylvera,2,train
+3195,Verra|3528,sylvera,2,train
+3165,Verra|3529,sylvera,2,train
+3053,Verra|3531,sylvera,2,train
+3010,Verra|3532,sylvera,2,train
+3027,Verra|3549,sylvera,1,train
+2350,Verra|3555,sylvera,1,train
+2478,Verra|3560,sylvera,1,train
+3219,Verra|3564,sylvera,2,train
+2909,Verra|3572,sylvera,1,train
+3128,Verra|3574,sylvera,1,train
+2922,Verra|3577,sylvera,1,train
+2618,Verra|3578,sylvera,1,train
+3137,Verra|3579,sylvera,1,train
+2475,Verra|3580,sylvera,1,train
+2840,Verra|3582,sylvera,1,train
+2218,Verra|3585,sylvera,1,train
+2007,Verra|3586,sylvera,1,train
+3123,Verra|3594,sylvera,1,train
+2401,Verra|3599,sylvera,1,train
+2900,Verra|3600,sylvera,1,train
+2597,Verra|3602,sylvera,0,train
+2444,Verra|3604,sylvera,1,train
+2387,Verra|3625,sylvera,1,train
+2433,Verra|3626,sylvera,1,train
+1531,Verra|3630,sylvera,0,train
+2385,Verra|3632,sylvera,1,train
+1717,Verra|3634,sylvera,1,train
+3252,Verra|3637,sylvera,1,train
+3283,Verra|3649,sylvera,1,train
+1563,Verra|3650,sylvera,1,train
+3014,Verra|3654,sylvera,1,train
+1834,Verra|3660,sylvera,1,train
+2442,Verra|3661,sylvera,2,train
+2309,Verra|3666,sylvera,2,train
+2571,Verra|3670,sylvera,1,train
+2664,Verra|3671,sylvera,2,train
+1982,Verra|3677,sylvera,1,train
+2853,Verra|3680,sylvera,2,train
+2980,Verra|3691,sylvera,1,train
+2699,Verra|3693,sylvera,2,train
+1748,Verra|370,sylvera,2,train
+3046,Verra|3707,sylvera,1,train
+2920,Verra|3726,sylvera,1,train
+2657,Verra|3727,sylvera,1,train
+2970,Verra|3738,sylvera,1,train
+2073,Verra|3759,sylvera,2,train
+3040,Verra|3770,sylvera,2,train
+3094,Verra|3771,sylvera,2,train
+1718,Verra|3774,sylvera,1,train
+2755,Verra|3786,sylvera,1,train
+3106,Verra|3787,sylvera,1,train
+1486,Verra|380,sylvera,2,train
+1699,Verra|381,sylvera,2,train
+2842,Verra|3811,sylvera,2,train
+2400,Verra|3812,sylvera,1,train
+2045,Verra|3815,sylvera,0,train
+2255,Verra|3816,sylvera,1,train
+1477,Verra|3820,sylvera,1,train
+3292,Verra|3822,sylvera,2,train
+2512,Verra|3827,sylvera,1,train
+2735,Verra|3831,sylvera,1,train
+2939,Verra|3848,sylvera,1,train
+2500,Verra|3868,sylvera,1,train
+2333,Verra|3877,sylvera,1,train
+2005,Verra|3878,sylvera,2,train
+2155,Verra|3881,sylvera,1,train
+2318,Verra|3884,sylvera,1,train
+1411,Verra|3892,sylvera,1,train
+3074,Verra|3899,sylvera,1,train
+2968,Verra|3913,sylvera,2,train
+2388,Verra|3923,sylvera,2,train
+2409,Verra|3935,sylvera,1,train
+2003,Verra|3937,sylvera,1,train
+2113,Verra|3940,sylvera,1,train
+2658,Verra|3960,sylvera,2,train
+2292,Verra|3966,sylvera,1,train
+3020,Verra|3970,sylvera,1,train
+1705,Verra|3973,sylvera,1,train
+2263,Verra|3975,sylvera,1,train
+2460,Verra|3990,sylvera,2,train
+2773,Verra|3996,sylvera,2,train
+2270,Verra|3997,sylvera,1,train
+2520,Verra|4008,sylvera,1,train
+3120,Verra|4016,sylvera,1,train
+3275,Verra|402,sylvera,1,train
+1715,Verra|4025,sylvera,1,train
+3234,Verra|4034,sylvera,1,train
+1642,Verra|404,sylvera,2,train
+1724,Verra|4046,sylvera,1,train
+2345,Verra|4047,sylvera,2,train
+2165,Verra|4057,sylvera,1,train
+2817,Verra|4068,sylvera,2,train
+2426,Verra|4069,sylvera,2,train
+2893,Verra|4077,sylvera,1,train
+2962,Verra|4079,sylvera,1,train
+2694,Verra|4082,sylvera,1,train
+2151,Verra|4084,sylvera,2,train
+2336,Verra|4089,sylvera,2,train
+3243,Verra|4090,sylvera,1,train
+2652,Verra|4120,sylvera,2,train
+1521,Verra|4126,sylvera,0,train
+2301,Verra|4127,sylvera,2,train
+2623,Verra|4137,sylvera,1,train
+2191,Verra|4143,sylvera,1,train
+2347,Verra|4148,sylvera,2,train
+2537,Verra|4155,sylvera,1,train
+3288,Verra|4157,sylvera,2,train
+2976,Verra|4165,sylvera,1,train
+2678,Verra|4166,sylvera,1,train
+2668,Verra|4178,sylvera,1,train
+2955,Verra|4206,sylvera,1,train
+2117,Verra|4223,sylvera,1,train
+3124,Verra|4225,sylvera,1,train
+2048,Verra|4226,sylvera,1,train
+2963,Verra|4229,sylvera,1,train
+3152,Verra|4243,sylvera,1,train
+2449,Verra|4249,sylvera,1,train
+1934,Verra|4250,sylvera,2,train
+1465,Verra|4268,sylvera,1,train
+2523,Verra|4286,sylvera,1,train
+3290,Verra|4301,sylvera,1,train
+1544,Verra|4304,sylvera,1,train
+2100,Verra|4312,sylvera,2,train
+2416,Verra|4320,sylvera,2,train
+2984,Verra|4331,sylvera,1,train
+2116,Verra|4384,sylvera,1,train
+2419,Verra|4387,sylvera,1,train
+3055,Verra|4391,sylvera,1,train
+2698,Verra|4411,sylvera,1,train
+3278,Verra|4416,sylvera,1,train
+2494,Verra|4419,sylvera,2,train
+3067,Verra|4424,sylvera,2,train
+2111,Verra|4436,sylvera,2,train
+3148,Verra|4450,sylvera,1,train
+1482,Verra|4456,sylvera,1,train
+2019,Verra|4457,sylvera,1,train
+2272,Verra|4461,sylvera,1,train
+2503,Verra|4469,sylvera,1,train
+2484,Verra|4473,sylvera,1,train
+1631,Verra|4475,sylvera,1,train
+3227,Verra|4476,sylvera,1,train
+2194,Verra|4481,sylvera,1,train
+2324,Verra|4488,sylvera,0,train
+2535,Verra|4497,sylvera,1,train
+1582,Verra|4509,sylvera,1,train
+1763,Verra|4511,sylvera,1,train
+2138,Verra|4513,sylvera,1,train
+2580,Verra|4540,sylvera,1,train
+2598,Verra|4542,sylvera,2,train
+2010,Verra|4543,sylvera,1,train
+2950,Verra|4552,sylvera,1,train
+2871,Verra|4557,sylvera,2,train
+2728,Verra|4577,sylvera,2,train
+3228,Verra|4591,sylvera,1,train
+1580,Verra|4592,sylvera,1,train
+1801,Verra|4617,sylvera,1,train
+1685,Verra|4627,sylvera,1,train
+2780,Verra|4657,sylvera,1,train
+2866,Verra|4658,sylvera,1,train
+2776,Verra|4660,sylvera,2,train
+2783,Verra|4662,sylvera,1,train
+2343,Verra|4663,sylvera,1,train
+3096,Verra|4676,sylvera,1,train
+1770,Verra|4679,sylvera,1,train
+1558,Verra|468,sylvera,2,train
+2563,Verra|4681,sylvera,1,train
+2293,Verra|4686,sylvera,1,train
+2489,Verra|4687,sylvera,1,train
+2644,Verra|4689,sylvera,1,train
+2125,Verra|4690,sylvera,1,train
+2326,Verra|4699,sylvera,1,train
+2549,Verra|4708,sylvera,2,train
+2193,Verra|4709,sylvera,2,train
+2848,Verra|4712,sylvera,1,train
+2408,Verra|4720,sylvera,1,train
+2154,Verra|4729,sylvera,1,train
+3151,Verra|4732,sylvera,0,train
+3208,Verra|4750,sylvera,1,train
+2522,Verra|4763,sylvera,0,train
+1956,Verra|4788,sylvera,1,train
+1461,Verra|4796,sylvera,0,train
+2543,Verra|4800,sylvera,1,train
+1430,Verra|4811,sylvera,0,train
+1994,Verra|4840,sylvera,1,train
+2646,Verra|4845,sylvera,1,train
+3012,Verra|4850,sylvera,1,train
+2793,Verra|4852,sylvera,1,train
+2838,Verra|4865,sylvera,1,train
+2700,Verra|4866,sylvera,2,train
+2359,Verra|4870,sylvera,1,train
+2660,Verra|4872,sylvera,1,train
+2390,Verra|4876,sylvera,2,train
+1647,Verra|488,sylvera,2,train
+1719,Verra|4881,sylvera,0,train
+2156,Verra|4882,sylvera,1,train
+3257,Verra|4886,sylvera,1,train
+1981,Verra|4888,sylvera,1,train
+1610,Verra|489,sylvera,2,train
+2736,Verra|4893,sylvera,1,train
+2870,Verra|4894,sylvera,1,train
+2310,Verra|4898,sylvera,1,train
+2158,Verra|4899,sylvera,1,train
+2462,Verra|4900,sylvera,1,train
+2569,Verra|4912,sylvera,1,train
+2428,Verra|4971,sylvera,1,train
+2617,Verra|4973,sylvera,1,train
+2649,Verra|4975,sylvera,1,train
+2820,Verra|4985,sylvera,1,train
+2337,Verra|4997,sylvera,1,train
+2689,Verra|5003,sylvera,1,train
+2060,Verra|5031,sylvera,1,train
+3065,Verra|5037,sylvera,2,train
+2774,Verra|5047,sylvera,2,train
+3026,Verra|5059,sylvera,1,train
+3147,Verra|5082,sylvera,1,train
+2454,Verra|5096,sylvera,2,train
+2665,Verra|5106,sylvera,1,train
+1422,Verra|5118,sylvera,1,train
+2724,Verra|5123,sylvera,2,train
+3129,Verra|5134,sylvera,2,train
+1735,Verra|514,sylvera,1,train
+2791,Verra|5142,sylvera,1,train
+2173,Verra|5147,sylvera,2,train
+2453,Verra|5162,sylvera,1,train
+2795,Verra|5164,sylvera,1,train
+1634,Verra|5169,sylvera,1,train
+1534,Verra|5172,sylvera,0,train
+2304,Verra|5176,sylvera,1,train
+2951,Verra|5184,sylvera,1,train
+3193,Verra|5187,sylvera,1,train
+3200,Verra|5191,sylvera,0,train
+2490,Verra|5196,sylvera,1,train
+2865,Verra|5202,sylvera,0,train
+1897,Verra|5203,sylvera,1,train
+2626,Verra|5205,sylvera,1,train
+2278,Verra|5221,sylvera,2,train
+2862,Verra|5244,sylvera,1,train
+1991,Verra|5283,sylvera,1,train
+2527,Verra|5288,sylvera,1,train
+1590,Verra|535,sylvera,2,train
+3149,Verra|5383,sylvera,1,train
+1516,Verra|566,sylvera,2,train
+3011,Verra|576,sylvera,1,train
+1852,Verra|585,sylvera,1,train
+2086,Verra|616,sylvera,1,train
+1855,Verra|641,sylvera,1,train
+3175,Verra|647,sylvera,1,train
+1525,Verra|653,sylvera,2,train
+1738,Verra|658,sylvera,1,train
+2612,Verra|672,sylvera,2,train
+3114,Verra|687,sylvera,1,train
+2340,Verra|689,sylvera,1,train
+1468,Verra|697,sylvera,2,train
+2451,Verra|721,sylvera,1,train
+1549,Verra|727,sylvera,2,train
+2738,Verra|774,sylvera,1,train
+2056,Verra|818,sylvera,1,train
+2209,Verra|829,sylvera,1,train
+2354,Verra|832,sylvera,1,train
+2103,Verra|834,sylvera,1,train
+2952,Verra|838,sylvera,1,train
+2170,Verra|839,sylvera,1,train
+1428,Verra|844,sylvera,1,train
+1559,Verra|849,sylvera,2,train
+1491,Verra|850,sylvera,2,train
+3099,Verra|856,sylvera,1,train
+1450,Verra|872,sylvera,1,train
+2672,Verra|879,sylvera,1,train
+1542,Verra|883,sylvera,2,train
+1587,Verra|884,sylvera,2,train
+2330,Verra|886,sylvera,0,train
+2568,Verra|898,sylvera,1,train
+1648,Verra|917,sylvera,2,train
+1667,Verra|920,sylvera,2,train
+1573,Verra|921,sylvera,2,train
+3226,Verra|922,sylvera,1,train
+1643,Verra|941,sylvera,1,train
+3211,Verra|946,sylvera,1,train
+3048,Verra|953,sylvera,2,train
+1599,Verra|961,sylvera,2,train
+2361,Verra|9704b42add,sylvera,1,train
+1556,Verra|986,sylvera,2,train
+1479,Verra|993,sylvera,1,train
+2038,Verra|999,sylvera,2,train
+2157,|,sylvera,0,train

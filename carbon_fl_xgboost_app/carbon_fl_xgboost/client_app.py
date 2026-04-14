@@ -29,6 +29,7 @@ def train(msg: Message, context: Context) -> Message:
     partition_alpha = float(context.run_config.get("partition-alpha", 0.5))
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
+    active_agencies = str(context.run_config.get("active-agencies", "all"))
 
     dtrain, _dvalid, num_train, _ = load_data(
         partition_id,
@@ -38,12 +39,13 @@ def train(msg: Message, context: Context) -> Message:
         partition_label_column=partition_label_column,
         partition_alpha=partition_alpha,
         partition_min_size=partition_min_size,
+        active_agencies=active_agencies,
     )
 
     num_local_round = int(context.run_config["local-epochs"])
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    ensure_num_class(params)
+    ensure_num_class(params, partition_type=partition_type)
 
     global_round = int(msg.content["config"]["server-round"])
 
@@ -76,6 +78,7 @@ def evaluate(msg: Message, context: Context) -> Message:
     partition_alpha = float(context.run_config.get("partition-alpha", 0.5))
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
+    active_agencies = str(context.run_config.get("active-agencies", "all"))
 
     _dtrain, dvalid, _num_train, num_val = load_data(
         partition_id,
@@ -85,11 +88,12 @@ def evaluate(msg: Message, context: Context) -> Message:
         partition_label_column=partition_label_column,
         partition_alpha=partition_alpha,
         partition_min_size=partition_min_size,
+        active_agencies=active_agencies,
     )
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    num_class = ensure_num_class(params)
+    num_class = ensure_num_class(params, partition_type=partition_type)
 
     bst = xgb.Booster(params=params)
     global_model = bytearray(msg.content["arrays"]["0"].numpy().tobytes())

@@ -33,33 +33,39 @@ serverapp = "carbon_fl_xgboost.server_app:app"
 clientapp = "carbon_fl_xgboost.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 40
+num-server-rounds = 50
 fraction-train = 1.0
 fraction-evaluate = 1.0
-partition-type = "dirichlet"
+partition-type = "agency"
 partition-label-column = "label"
 partition-alpha = 1.0
 partition-min-size = 10
 partition-seed = 42
-local-epochs = 1
+active-agencies = "bezero,sylvera"
+agency-test-scope = "selected"
+agency-auto-min-nodes = true
+local-epochs = 4
 early-stop-enabled = true
 early-stop-metric = "test_f1_macro"
-early-stop-patience = 10
+early-stop-patience = 8
 early-stop-min-delta = 0.001
 early-stop-min-rounds = 10
+min-train-nodes = 3
+min-evaluate-nodes = 3
+min-available-nodes = 3
 
 params.objective = "multi:softprob"
 params.num_class = 3
 params.eval_metric = "mlogloss"
 params.n_estimators = 1085
-params.eta = 0.005
+params.eta = 0.02
 params.max_depth = 3
 params.subsample = 0.8
-params.colsample_bytree = 0.9
-params.min_child_weight = 3
-params.reg_alpha = 0.1
-params.reg_lambda = 5.0
-params.gamma = 4.0
+params.colsample_bytree = 0.8
+params.min_child_weight = 1
+params.reg_alpha = 0.0
+params.reg_lambda = 1.0
+params.gamma = 0.0
 
 
 # reduce non-determinism from parallel threads
@@ -72,7 +78,7 @@ params.seed = 42
 default = "local-simulation"
 
 [tool.flwr.federations.local-simulation]
-options.num-supernodes = 4
+options.num-supernodes = 6
 
 
 

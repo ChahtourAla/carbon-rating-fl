@@ -3,12 +3,9 @@ Step 5: reduce overfitting gap with stronger validation and imbalance handling.
 
 This script runs:
 - Stratified cross-validation (train-test style gap reduction)
-- Class-imbalance strategies:
-    1) no balancing
-    2) class-weighted loss / sample weighting
-    3) RandomOverSampler
+- Tree-model imbalance strategies centered on training-fold sample weights
 - Updated regularization parameters for tree models
-- One script output file: step5_imbalance_results.csv
+- One script output file: step5_imbalance_results_supervisor_v1.csv
 """
 
 from __future__ import annotations
@@ -41,10 +38,11 @@ warnings.filterwarnings("ignore")
 
 RANDOM_STATE = 42
 CV_SPLITS = 5
-TARGET = "final_tier"
-TREE_DATA = "step3_features_tree.csv"
-LINEAR_DATA = "step3_features_linear_nn.csv"
-OUTPUT_CSV = "step5_imbalance_results.csv"
+TRAIN_TARGET = "y_encoded"
+DISPLAY_TARGET = "final_tier"
+TREE_DATA = "step3_features_tree_supervisor_v1.csv"
+LINEAR_DATA = "step3_features_linear_nn_supervisor_v1.csv"
+OUTPUT_CSV = "step5_imbalance_results_supervisor_v1.csv"
 
 
 @dataclass
@@ -81,7 +79,7 @@ def build_tree_model(model_name: str, random_state: int = RANDOM_STATE):
             min_samples_leaf=4,
             max_features="sqrt",
             random_state=random_state,
-            n_jobs=-1,
+            n_jobs=1,
         )
     if model_name == "XGBoost":
         return XGBClassifier(
@@ -97,7 +95,7 @@ def build_tree_model(model_name: str, random_state: int = RANDOM_STATE):
             min_child_weight=3.0,
             max_delta_step=0,
             random_state=random_state,
-            n_jobs=-1,
+            n_jobs=1,
             verbosity=0,
             eval_metric="mlogloss",
         )
@@ -115,7 +113,7 @@ def build_tree_model(model_name: str, random_state: int = RANDOM_STATE):
             reg_alpha=0.05,
             reg_lambda=1.0,
             random_state=random_state,
-            n_jobs=-1,
+            n_jobs=1,
         )
     raise ValueError(f"Unknown model: {model_name}")
 
@@ -126,6 +124,54 @@ def build_weight_map(y: pd.Series) -> Dict[int, float]:
     return {int(c): float(w) for c, w in zip(classes, weights)}
 
 
+def build_sample_weight_vector(y: pd.Series) -> np.ndarray:
+    y_series = pd.Series(pd.to_numeric(y, errors="coerce").astype(int))
+    weight_map = build_weight_map(y_series)
+    return y_series.map(weight_map).to_numpy(dtype=float)
+
+
+def ensure_y_encoded_column(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    if TRAIN_TARGET not in df.columns:
+        if DISPLAY_TARGET not in df.columns:
+            raise ValueError(f"Dataset must contain `{TRAIN_TARGET}` or `{DISPLAY_TARGET}`")
+        df[TRAIN_TARGET] = pd.to_numeric(df[DISPLAY_TARGET], errors="coerce").astype(int) - 1
+
+    df[TRAIN_TARGET] = pd.to_numeric(df[TRAIN_TARGET], errors="coerce").astype(int)
+    valid_labels = set(df[TRAIN_TARGET].dropna().unique().tolist())
+    if not valid_labels.issubset({0, 1, 2}):
+        raise ValueError(f"`{TRAIN_TARGET}` must contain only 0, 1, 2. Found: {sorted(valid_labels)}")
+    return df
+
+
+def describe_class_distribution(y: pd.Series) -> pd.DataFrame:
+    y_series = pd.Series(pd.to_numeric(y, errors="coerce").astype(int), name=TRAIN_TARGET)
+    counts = y_series.value_counts().sort_index().reindex([0, 1, 2], fill_value=0)
+    proportions = (
+        y_series.value_counts(normalize=True)
+        .sort_index()
+        .reindex([0, 1, 2], fill_value=0.0)
+        .round(4)
+    )
+    return pd.DataFrame({"count": counts.astype(int), "proportion": proportions})
+
+
+def print_class_distribution(label: str, y: pd.Series) -> None:
+    print(f"{label} class distribution ({TRAIN_TARGET}):")
+    print(describe_class_distribution(y))
+
+
+def print_stratified_cv_check(label: str, y: pd.Series, cv_splits: int = CV_SPLITS) -> None:
+    y_series = pd.Series(pd.to_numeric(y, errors="coerce").astype(int)).reset_index(drop=True)
+    print_class_distribution(f"{label} full dataset", y_series)
+
+    skf = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=RANDOM_STATE)
+    dummy_X = np.zeros(len(y_series))
+    for fold_idx, (train_idx, val_idx) in enumerate(skf.split(dummy_X, y_series), start=1):
+        print_class_distribution(f"{label} fold {fold_idx} train", y_series.iloc[train_idx])
+        print_class_distribution(f"{label} fold {fold_idx} validation", y_series.iloc[val_idx])
+
+
 def evaluate_with_cv_tree(
     X: pd.DataFrame,
     y: pd.Series,
@@ -134,11 +180,11 @@ def evaluate_with_cv_tree(
     cv_splits: int = CV_SPLITS,
 ) -> CVResult:
     """
-    strategy in: no_balance, class_weight, random_oversample
+    strategy in: no_balance, sample_weight, random_oversample (experimental)
     """
     X = X.reset_index(drop=True)
     y = y.reset_index(drop=True)
-    y0 = (y - 1).astype(int)  # convert to 0/1/2 for stable multi-class training
+    y0 = pd.to_numeric(y, errors="coerce").astype(int)
     cat_cols = X.select_dtypes(include=["object"]).columns.tolist()
     num_cols = [c for c in X.columns if c not in cat_cols]
 
@@ -167,10 +213,8 @@ def evaluate_with_cv_tree(
         pipe = Pipeline(steps)
 
         fit_kwargs = {}
-        if strategy == "class_weight":
-            weight_map = build_weight_map(y_train)
-            sample_weight = y_train.map(weight_map).to_numpy()
-            fit_kwargs["model__sample_weight"] = sample_weight
+        if strategy in {"sample_weight", "class_weight"}:
+            fit_kwargs["model__sample_weight"] = build_sample_weight_vector(y_train)
 
         pipe.fit(X_train, y_train, **fit_kwargs)
 
@@ -191,7 +235,7 @@ def evaluate_with_cv_tree(
     bal_val = float(val_df["balanced_accuracy"].mean())
 
     return CVResult(
-        dataset="step3_features_tree.csv",
+        dataset=TREE_DATA,
         model=model_name,
         strategy=strategy,
         split_type=f"{cv_splits}-fold stratified CV",
@@ -278,7 +322,7 @@ def evaluate_ranknet_cv(
     lr: float = 1e-3,
 ) -> CVResult:
     X = X.reset_index(drop=True)
-    y = (y - 1).astype(int).reset_index(drop=True)
+    y = pd.to_numeric(y, errors="coerce").astype(int).reset_index(drop=True)
     skf = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=RANDOM_STATE)
 
     train_scores = []
@@ -370,7 +414,7 @@ def evaluate_ranknet_cv(
     bal_val = float(val_df["balanced_accuracy"].mean())
 
     return CVResult(
-        dataset="step3_features_linear_nn.csv",
+        dataset=LINEAR_DATA,
         model="RankNet",
         strategy=strategy,
         split_type=f"{cv_splits}-fold stratified CV",
@@ -387,20 +431,27 @@ def evaluate_ranknet_cv(
 
 
 def run_step5() -> pd.DataFrame:
-    tree_df = pd.read_csv(TREE_DATA)
-    nn_df = pd.read_csv(LINEAR_DATA)
+    tree_df = ensure_y_encoded_column(pd.read_csv(TREE_DATA))
+    nn_df = ensure_y_encoded_column(pd.read_csv(LINEAR_DATA))
 
-    y_tree = tree_df[TARGET]
-    X_tree = tree_df.drop(columns=[TARGET])
+    tree_drop_cols = [TRAIN_TARGET] + ([DISPLAY_TARGET] if DISPLAY_TARGET in tree_df.columns else [])
+    nn_drop_cols = [TRAIN_TARGET] + ([DISPLAY_TARGET] if DISPLAY_TARGET in nn_df.columns else [])
 
-    y_nn = nn_df[TARGET]
-    X_nn = nn_df.drop(columns=[TARGET])
+    y_tree = tree_df[TRAIN_TARGET]
+    X_tree = tree_df.drop(columns=tree_drop_cols)
+
+    y_nn = nn_df[TRAIN_TARGET]
+    X_nn = nn_df.drop(columns=nn_drop_cols)
+
+    print_stratified_cv_check("Tree dataset", y_tree, cv_splits=CV_SPLITS)
+    print_stratified_cv_check("RankNet dataset", y_nn, cv_splits=CV_SPLITS)
 
     rows: List[CVResult] = []
-    strategies = ["no_balance", "class_weight", "random_oversample"]
+    tree_strategies = ["no_balance", "sample_weight"]
+    nn_strategies = ["no_balance", "class_weight"]
 
     for model_name in ["RandomForest", "XGBoost", "LightGBM"]:
-        for strategy in strategies:
+        for strategy in tree_strategies:
             row = evaluate_with_cv_tree(X_tree, y_tree, model_name=model_name, strategy=strategy)
             rows.append(row)
             print(
@@ -408,7 +459,7 @@ def run_step5() -> pd.DataFrame:
                 f"val F1={row.f1_macro_val:.4f} | val BA={row.bal_acc_val:.4f} | gap={row.f1_macro_gap:.4f}"
             )
 
-    for strategy in ["no_balance", "class_weight", "random_oversample"]:
+    for strategy in nn_strategies:
         row = evaluate_ranknet_cv(X_nn, y_nn, strategy=strategy)
         rows.append(row)
         print(

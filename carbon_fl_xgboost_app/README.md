@@ -1,112 +1,231 @@
 # carbon-fl-xgboost (Flower) - Carbon Credit Tier Ratings
 
-This project turns a centralized XGBoost carbon-rating classifier into a federated learning (FL) system using Flower and the built-in FedXgbBagging strategy.
+This project trains a federated XGBoost classifier with Flower using the `FedXgbBagging` strategy.
 
-## Quickstart
+It now supports three partition modes:
 
-### 1) Install
-```bash
+- `iid`: balanced random client splits
+- `dirichlet`: synthetic non-IID client splits
+- `agency`: clients mapped to real source agencies (`calyx`, `bezero`, `sylvera`)
+
+## 1. Setup
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\activate
 pip install -e .
 ```
 
-What each command does:
-- `python -m venv .venv`: create a local virtual environment in the `.venv` folder.
-- `.venv\Scripts\activate`: activate the virtual environment (Windows PowerShell). On macOS/Linux use `source .venv/bin/activate`.
-- `pip install -e .`: install the project and its dependencies in editable mode.
+## 2. Prepare data artifacts
 
-### 2) Create client partitions + preprocessing artifacts
-```bash
-python scripts/make_partitions.py --csv data/projects_modeling_dataset.csv --test-size 0.2 --seed 42
+### Standard artifacts for `iid` and `dirichlet`
+
+This creates the standard FL train/test files and preprocessing artifacts:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\make_partitions.py --csv .\data\step3_features_tree.csv --test-size 0.2 --seed 42
 ```
-
-What each command does:
-- `python scripts/make_partitions.py`: run the partitioning/preprocessing script.
-- `--csv data/projects_modeling_dataset.csv`: path to the raw dataset CSV.
-- `--test-size 0.2`: hold out 20% of the data for the global test set.
-- `--seed 42`: random seed for reproducible splits.
 
 Creates:
-- `data/global_train.csv` (train split for federated clients)
-- `data/global_test.csv` (held-out test split for server evaluation)
-- `data/preprocess.joblib` (fitted preprocessing pipeline)
-- `data/label_mapping.json` (label-to-index mapping)
 
-### 3) Run federated training (simulation)
-```bash
-flwr run .
+- `data/global_train.csv`
+- `data/global_test.csv`
+- `data/preprocess.joblib`
+- `data/label_mapping.json`
+
+### Agency artifacts for `agency`
+
+This creates a separate artifact set for agency-mode FL. It splits by `project_key_primary` first, then duplicates multi-agency projects into each listed agency.
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\make_agency_partitions.py --csv .\data\step3_features_tree.csv --test-size 0.2 --seed 42
 ```
 
-What each command does:
-- `flwr run .`: start a local Flower simulation using `pyproject.toml` for config.
+Creates:
 
-### 4) Output
-- `final_model.json` (aggregated global XGBoost model)
+- `data/agency_global_train.csv`
+- `data/agency_global_test.csv`
+- `data/agency_preprocess.joblib`
+- `data/agency_label_mapping.json`
+- `data/agency_client_manifest.csv`
 
-## Project flow (simple explanation, in run order)
+## 3. Run federated training
 
-### Step 1: Setup the environment
-Files involved:
-- `pyproject.toml`: lists dependencies and Flower configuration (server rounds, client count, XGBoost params).
+On Windows, use the wrapper script:
 
-What happens:
-- You create a virtual environment and install the project so Python can find the package and its dependencies.
-
-### Step 2: Prepare data and preprocessing
-File involved:
-- `scripts/make_partitions.py`: reads the raw CSV, removes rows without a target label, creates a label mapping, splits into train/test, fits preprocessing on the train split, and saves artifacts.
-
-What it produces:
-- `data/global_train.csv`: training split used to create client partitions.
-- `data/global_test.csv`: test split used by the server for evaluation.
-- `data/preprocess.joblib`: fitted preprocessing pipeline (impute, scale, one-hot encode).
-- `data/label_mapping.json`: mapping from label names to numeric class IDs.
-
-### Step 3: Run federated training (simulation)
-Files involved:
-- `carbon_fl_xgboost/server_app.py`: starts the server, coordinates rounds, evaluates the global model on `data/global_test.csv`, and saves `final_model.json` plus `artifacts/metrics_history.csv`.
-- `carbon_fl_xgboost/client_app.py`: runs on each client partition, trains a local update, and returns the model update to the server.
-- `carbon_fl_xgboost/task.py`: shared utilities for loading data partitions, applying preprocessing, and computing evaluation metrics.
-
-What happens:
-- Flower spins up a local simulation with multiple clients (see `pyproject.toml`), trains for several rounds, and aggregates updates into a global XGBoost model.
-- Client partitions are created in memory by `carbon_fl_xgboost/task.py` using `IidPartitioner` on `data/global_train.csv` (no per-client CSV files are written).
-
-### Step 4: (Optional) Plot metrics
-File involved:
-- `scripts/plot_metrics.py`: reads `artifacts/metrics_history.csv` and generates line plots in `artifacts/plots/`.
-
-## Plot metrics (optional)
-```bash
-python scripts/plot_metrics.py
+```powershell
+& .\scripts\run_fl.ps1
 ```
 
-What each command does:
-- `python scripts/plot_metrics.py`: read `artifacts/metrics_history.csv` and save plots to `artifacts/plots/`.
+### Run `iid`
 
-## Compare multiple runs (optional)
-After each run, save the metrics CSV with a unique name (so it won't be overwritten).
-
-Windows PowerShell:
-```bash
-copy artifacts\metrics_history.csv artifacts\metrics_rounds_28_epoch_8_nodes_5.csv
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="iid"'
 ```
 
-macOS/Linux:
-```bash
-cp artifacts/metrics_history.csv artifacts/metrics_rounds_28_epoch_8_nodes_5.csv
+### Run `dirichlet` non-IID
+
+Example with `alpha=1.0`:
+
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="dirichlet"' --run-config 'partition-alpha=1.0'
 ```
 
-Then generate comparison plots:
-```bash
-python scripts/plot_metrics.py --glob "artifacts/metrics_*.csv" --compare
+Example with stronger non-IID:
+
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="dirichlet"' --run-config 'partition-alpha=0.5'
 ```
 
-What each command does:
-- The `copy`/`cp` command preserves the results from each run.
-- `python scripts/plot_metrics.py --glob "artifacts/metrics_*.csv" --compare`: read all matching CSVs and save comparison plots to `artifacts/plots/` (files named `compare_*`).
+### Run `agency`
 
-## Configuration notes
-- Federated simulation settings live in `pyproject.toml` under `[tool.flwr.federations.local-simulation]`.
-- Training hyperparameters live in `pyproject.toml` under `[tool.flwr.app.config]`.
+Valid agency names in the current data:
+
+- `calyx`
+- `bezero`
+- `sylvera`
+
+Run with all agencies:
+
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="agency"' --run-config 'active-agencies="all"'
+```
+
+Run with one specific agency:
+
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="agency"' --run-config 'active-agencies="calyx"'
+```
+
+Run with two agencies:
+
+```powershell
+& .\scripts\run_fl.ps1 --run-config 'partition-type="agency"' --run-config 'active-agencies="calyx,sylvera"'
+```
+
+### Control total number of Flower nodes
+
+Example with `5` total nodes:
+
+```powershell
+& .\scripts\run_fl.ps1 --federation-config 'options.num-supernodes=5' --run-config 'partition-type="agency"' --run-config 'active-agencies="all"'
+```
+
+## 4. Run FL hyperparameter search (Auto HPO)
+
+Main script:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30
+```
+
+By default:
+
+- `iid` ranks by `final_accuracy`
+- `dirichlet` ranks by `final_f1_macro`
+- `agency` ranks by `final_f1_macro`
+
+### HPO for `iid`
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type iid
+```
+
+### HPO for `dirichlet`
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type dirichlet --partition-alpha 1.0
+```
+
+### HPO for `agency`
+
+All agencies:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies all
+```
+
+One agency:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies calyx
+```
+
+Two agencies:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies calyx,sylvera
+```
+
+Recommended when comparing different cases: save each search in its own output folder.
+
+Example:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies calyx,sylvera --out-dir .\artifacts\auto_hpo\calyx_sylvera_AGENCY
+```
+
+## 5. Plot results
+
+### Plot one run
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\plot_metrics.py --csv .\artifacts\metrics_history.csv
+```
+
+### Plot top-k HPO trials by client group
+
+Example:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\plot_metrics.py --glob 'artifacts/auto_hpo/*/trial_*/metrics_history.csv' --per-run --compare --top-k 3 --top-metric final_f1_macro --out-dir artifacts/auto_hpo/plots_top3
+```
+
+### Plot top-k agency HPO trials only
+
+Example:
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\plot_metrics.py --glob 'artifacts/auto_hpo/*AGENCY/trial_*/metrics_history.csv' --per-run --compare --top-k 3 --top-metric final_f1_macro --out-dir artifacts/auto_hpo/plots_top3_AGENCY
+```
+
+## 6. Main files
+
+Core FL app:
+
+- `carbon_fl_xgboost/client_app.py`
+- `carbon_fl_xgboost/server_app.py`
+- `carbon_fl_xgboost/task.py`
+
+Data preparation:
+
+- `scripts/make_partitions.py`
+- `scripts/make_agency_partitions.py`
+
+Automation and analysis:
+
+- `scripts/auto_hpo_fl.py`
+- `scripts/plot_metrics.py`
+- `scripts/summarize_fl_runs.py`
+- `scripts/run_fl.ps1`
+
+## 7. Important notes
+
+- `iid` and `dirichlet` use the standard artifacts under `data/global_*`.
+- `agency` uses a separate artifact family under `data/agency_*`.
+- `agency` mode keeps multi-agency projects by duplicating them into each listed agency after a project-level split.
+- `FedXgbBagging` is the FL strategy used by the server. This project does not use `FedAvg`.
+- Current runtime defaults live in `pyproject.toml`.
+
+## 8. Main output files
+
+Single run outputs:
+
+- `final_model.json`
+- `artifacts/metrics_history.csv`
+
+HPO outputs:
+
+- `artifacts/auto_hpo/.../trial_xxxx/metrics_history.csv`
+- `artifacts/auto_hpo/.../hpo_log.json`
+- `artifacts/auto_hpo/.../best_run.json`

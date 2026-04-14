@@ -19,7 +19,14 @@ except Exception:  # pragma: no cover
 from flwr.serverapp.strategy import FedXgbBagging
 from flwr.serverapp.strategy.result import Result
 
-from .task import unflatten_dict, replace_keys, load_global_test, evaluate_booster, ensure_num_class
+from .task import (
+    unflatten_dict,
+    replace_keys,
+    load_global_test,
+    evaluate_booster,
+    ensure_num_class,
+    resolve_active_agencies,
+)
 
 app = ServerApp()
 
@@ -48,6 +55,11 @@ def _to_int(value: object, default: int) -> int:
         return int(value)
     except (TypeError, ValueError):
         return default
+
+
+def _normalize_partition_type(value: object) -> str:
+    """Normalize supported partition mode names."""
+    return str(value).strip().lower().replace("_", "-")
 
 
 def _clone_arrays(arrays: ArrayRecord) -> ArrayRecord:
@@ -164,10 +176,20 @@ def run_fed_with_early_stopping(
     return result, best_arrays, best_round, stopped_early
 
 
-def make_central_eval(params: dict, history: list[dict[str, float | int]]):
+def make_central_eval(
+    params: dict,
+    history: list[dict[str, float | int]],
+    partition_type: str,
+    active_agencies: str,
+    agency_test_scope: str,
+):
     """Build a server-side evaluation function that appends metrics history."""
-    dtest = load_global_test()
-    num_class = ensure_num_class(params)
+    dtest = load_global_test(
+        partition_type=partition_type,
+        active_agencies=active_agencies,
+        agency_test_scope=agency_test_scope,
+    )
+    num_class = ensure_num_class(params, partition_type=partition_type)
 
     def _evaluate(server_round: int, arrays: ArrayRecord) -> MetricRecord | None:
         raw = arrays["0"].numpy().tobytes()
@@ -205,10 +227,13 @@ def main(grid: Grid, context: Context) -> None:
     num_rounds = int(context.run_config["num-server-rounds"])
     fraction_train = float(context.run_config["fraction-train"])
     fraction_evaluate = float(context.run_config["fraction-evaluate"])
+    partition_type = str(context.run_config.get("partition-type", "iid"))
+    active_agencies = str(context.run_config.get("active-agencies", "all"))
+    agency_test_scope = str(context.run_config.get("agency-test-scope", "selected"))
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    ensure_num_class(params)
+    ensure_num_class(params, partition_type=partition_type)
 
     arrays = ArrayRecord([np.frombuffer(b"", dtype=np.uint8)])
     history: list[dict[str, float | int]] = []
@@ -218,16 +243,39 @@ def main(grid: Grid, context: Context) -> None:
     early_stop_patience = _to_int(context.run_config.get("early-stop-patience"), 10)
     early_stop_min_delta = _to_float(context.run_config.get("early-stop-min-delta"), 1e-3)
     early_stop_min_rounds = _to_int(context.run_config.get("early-stop-min-rounds"), 10)
+    min_train_nodes = _to_int(context.run_config.get("min-train-nodes"), 3)
+    min_evaluate_nodes = _to_int(context.run_config.get("min-evaluate-nodes"), 3)
+    min_available_nodes = _to_int(context.run_config.get("min-available-nodes"), 3)
+    agency_auto_min_nodes = _as_bool(context.run_config.get("agency-auto-min-nodes"), True)
+
+    if _normalize_partition_type(partition_type) == "agency" and agency_auto_min_nodes:
+        active_agency_count = len(resolve_active_agencies(active_agencies))
+        min_train_nodes = active_agency_count
+        min_evaluate_nodes = active_agency_count
+        min_available_nodes = active_agency_count
+        print(
+            "Agency auto minimum nodes enabled | "
+            f"active_agencies={active_agencies} | "
+            f"min_train_nodes={min_train_nodes} | "
+            f"min_evaluate_nodes={min_evaluate_nodes} | "
+            f"min_available_nodes={min_available_nodes}"
+        )
 
     strategy = FedXgbBagging(
         fraction_train=fraction_train,
         fraction_evaluate=fraction_evaluate,
-        min_train_nodes=3,
-        min_evaluate_nodes=3,
-        min_available_nodes=3,
+        min_train_nodes=min_train_nodes,
+        min_evaluate_nodes=min_evaluate_nodes,
+        min_available_nodes=min_available_nodes,
     )
 
-    evaluate_fn = make_central_eval(params, history)
+    evaluate_fn = make_central_eval(
+        params,
+        history,
+        partition_type=partition_type,
+        active_agencies=active_agencies,
+        agency_test_scope=agency_test_scope,
+    )
 
     if early_stop_enabled:
         result, final_arrays, best_round, stopped_early = run_fed_with_early_stopping(

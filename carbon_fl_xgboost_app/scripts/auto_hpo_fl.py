@@ -10,6 +10,8 @@ What this script does:
 Usage:
     python scripts/auto_hpo_fl.py --trials 30 --seed 42
     python scripts/auto_hpo_fl.py --trials 30 --partition-type dirichlet --partition-alpha 0.5
+    python scripts/auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies all
+    python scripts/auto_hpo_fl.py --trials 30 --partition-type agency --active-agencies sylvera --agency-test-scope all
 """
 
 from __future__ import annotations
@@ -62,6 +64,13 @@ NON_IID_LONG_RUN_OVERRIDES: dict[str, dict[str, Any]] = {
     "partition-alpha": {"type": "choice", "values": [1.0, 2.0, 5.0]},
 }
 
+AGENCY_SEARCH_OVERRIDES: dict[str, dict[str, Any]] = {
+    "num-server-rounds": {"type": "choice", "values": [20, 30, 40, 50]},
+    "fraction-train": {"type": "choice", "values": [1.0]},
+    "early-stop-min-rounds": {"type": "choice", "values": [10, 15]},
+    "early-stop-patience": {"type": "choice", "values": [8, 10]},
+}
+
 
 def sample_config(space: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Draw one config from the search space."""
@@ -91,6 +100,8 @@ def build_search_space(partition_type: str) -> dict[str, dict[str, Any]]:
     search_space = IID_SEARCH_SPACE.copy()
     if normalized in {"dirichlet", "non-iid", "noniid"}:
         search_space.update(NON_IID_LONG_RUN_OVERRIDES)
+    elif normalized == "agency":
+        search_space.update(AGENCY_SEARCH_OVERRIDES)
     return search_space
 
 
@@ -100,9 +111,20 @@ def infer_metric(cli_metric: str | None, partition_type: str) -> str:
         return cli_metric
 
     normalized = str(partition_type).strip().lower().replace("_", "-")
-    if normalized in {"dirichlet", "non-iid", "noniid"}:
+    if normalized in {"dirichlet", "non-iid", "noniid", "agency"}:
         return "final_f1_macro"
     return "final_accuracy"
+
+
+def infer_agency_test_scope(cli_scope: str | None, pyproject_content: str) -> str:
+    """Resolve agency evaluation scope from CLI override or pyproject default."""
+    if cli_scope is not None:
+        return cli_scope
+
+    match = re.search(r'^agency-test-scope\s*=\s*"([^"]+)"\s*$', pyproject_content, flags=re.M)
+    if match:
+        return match.group(1).strip().lower()
+    return "selected"
 
 
 def format_toml_value(value: object) -> str:
@@ -357,7 +379,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--partition-type",
-        choices=["iid", "dirichlet"],
+        choices=["iid", "dirichlet", "agency"],
         default=None,
         help="Optional fixed partition mode for all HPO trials.",
     )
@@ -383,6 +405,24 @@ def main() -> None:
         type=int,
         default=None,
         help="Optional partition seed used to make client splits reproducible.",
+    )
+    parser.add_argument(
+        "--active-agencies",
+        default=None,
+        help=(
+            "Optional agency subset for partition-type=agency. "
+            "Use 'all' or a comma-separated list like 'calyx,sylvera'."
+        ),
+    )
+    parser.add_argument(
+        "--agency-test-scope",
+        choices=["selected", "all"],
+        default=None,
+        help=(
+            "Optional evaluation scope for partition-type=agency. "
+            "'selected' tests only on the selected agencies; "
+            "'all' tests on the full all-agency test set."
+        ),
     )
 
     args = parser.parse_args()
@@ -411,6 +451,10 @@ def main() -> None:
     effective_partition_type = infer_partition_type(args.partition_type, original_pyproject)
     search_space = build_search_space(effective_partition_type)
     effective_metric = infer_metric(args.metric, effective_partition_type)
+    effective_agency_test_scope = infer_agency_test_scope(
+        args.agency_test_scope,
+        original_pyproject,
+    )
 
     print(
         f"Starting search: trials={args.trials}, project={project_root}, "
@@ -423,6 +467,13 @@ def main() -> None:
             "alpha=[1.0,2.0,5.0], early-stop-metric=test_f1_macro, "
             "early-stop-min-rounds=[10,15], early-stop-patience=[8,10]"
         )
+    elif effective_partition_type == "agency":
+        print(
+            "Using agency search policy: "
+            "rounds=[20,30,40,50], frac_train=[1.0], "
+            "early-stop-metric=test_f1_macro, "
+            "early-stop-min-rounds=[10,15], early-stop-patience=[8,10]"
+        )
 
     fixed_partition_config = {
         key: value
@@ -432,11 +483,18 @@ def main() -> None:
             "partition-alpha": args.partition_alpha,
             "partition-min-size": args.partition_min_size,
             "partition-seed": args.partition_seed,
+            "active-agencies": (
+                args.active_agencies
+                if args.active_agencies is not None
+                else ("all" if effective_partition_type == "agency" else None)
+            ),
         }.items()
         if value is not None
     }
-    if effective_partition_type == "dirichlet":
+    if effective_partition_type in {"dirichlet", "agency"}:
         fixed_partition_config["early-stop-metric"] = "test_f1_macro"
+    if effective_partition_type == "agency":
+        fixed_partition_config["agency-test-scope"] = effective_agency_test_scope
 
     try:
         for trial in range(1, args.trials + 1):
@@ -449,6 +507,9 @@ def main() -> None:
                 partition_desc = f", partition={config['partition-type']}"
                 if config["partition-type"] == "dirichlet" and "partition-alpha" in config:
                     partition_desc += f", alpha={config['partition-alpha']}"
+                if config["partition-type"] == "agency" and "active-agencies" in config:
+                    partition_desc += f", agencies={config['active-agencies']}"
+                    partition_desc += f", test_scope={config['agency-test-scope']}"
 
             print(
                 f"\\nTrial {trial}/{args.trials}: "
