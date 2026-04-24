@@ -1,10 +1,13 @@
 """Plot server-side metrics history from one or many CSV files."""
 
 import json
+import shutil
 
 import argparse
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -97,7 +100,7 @@ def _load_top_trials_for_group(
         return candidates
 
     trial_lookup = {label: path for label, path in candidates}
-    selected: list[tuple[float, str]] = []
+    best_by_trial: dict[str, float] = {}
     try:
         trials = json.loads(hpo_log_path.read_text(encoding="utf-8"))
     except Exception:
@@ -110,19 +113,19 @@ def _load_top_trials_for_group(
         metric_value = trial.get(top_metric)
         if not isinstance(metric_value, (int, float)):
             continue
-        selected.append((float(metric_value), trial_id))
+        current_best = best_by_trial.get(trial_id)
+        metric_value = float(metric_value)
+        if current_best is None or metric_value > current_best:
+            best_by_trial[trial_id] = metric_value
 
-    if not selected:
-        return candidates[:top_k] if top_k > 0 else candidates
+    if not best_by_trial:
+        return []
 
-    selected.sort(key=lambda x: x[0], reverse=True)
-    top_labels = [label for _, label in selected[:top_k]]
-    # Add any missing candidate trials only if log has fewer than top_k usable rows.
-    for label in _sorted_labels(candidates):
-        if label not in top_labels:
-            top_labels.append(label)
-        if len(top_labels) >= top_k:
-            break
+    selected = sorted(
+        best_by_trial.items(),
+        key=lambda item: (-item[1], item[0]),
+    )
+    top_labels = [label for label, _metric in selected[:top_k]]
 
     return [(label, trial_lookup[label]) for label in top_labels if label in trial_lookup]
 
@@ -147,6 +150,32 @@ def _plot_comparison(group: str, items: list[tuple[str, Path]], out_dir: Path) -
         ax.legend(title=group)
         fig.savefig(out_dir / f"compare_{group}_{filename}", dpi=200, bbox_inches="tight")
         plt.close(fig)
+
+
+def _cleanup_stale_run_dirs(
+    out_dir: Path,
+    grouped: dict[str, list[tuple[str, Path]]],
+) -> None:
+    """Remove stale per-run directories for the groups being regenerated."""
+    if not out_dir.exists():
+        return
+
+    expected = {
+        f"{group}_{label}"
+        for group, items in grouped.items()
+        for label, _path in items
+    }
+    active_groups = set(grouped)
+
+    for child in out_dir.iterdir():
+        if not child.is_dir():
+            continue
+        name = child.name
+        if not any(name.startswith(f"{group}_") for group in active_groups):
+            continue
+        if name in expected:
+            continue
+        shutil.rmtree(child, ignore_errors=True)
 
 
 def main():
@@ -241,6 +270,7 @@ def main():
                 grouped.setdefault(group, []).append((label, csv_path))
 
         if args.per_run:
+            _cleanup_stale_run_dirs(plots_dir, grouped)
             for csv_path in paths:
                 group, label = _parse_group_and_label(csv_path)
                 run_dir = plots_dir / f"{group}_{label}"

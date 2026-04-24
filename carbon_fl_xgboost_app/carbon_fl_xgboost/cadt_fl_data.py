@@ -1,0 +1,777 @@
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.utils.class_weight import compute_class_weight
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SOURCE_ROOT = REPO_ROOT.parent / "Full_process"
+DEFAULT_HUMAN_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final.csv"
+DEFAULT_AUGMENTED_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final_with_cadt_v1.csv"
+
+RANDOM_STATE = 42
+TEST_SIZE = 0.2
+VAL_SIZE_WITHIN_TRAIN = 0.2
+TARGET_COL = "y_encoded"
+DISPLAY_TARGET = "final_tier"
+LABEL_COL = "label"
+
+BEST_MIN_DOMAIN_SCORE = 0.25
+BEST_CADT_WEIGHT = 0.3614381770563153
+BEST_DOMAIN_WEIGHT_FLOOR = 0.53128522691469
+BEST_MAX_CADT_ROWS = 0
+BEST_CADT_CLASS_BALANCE = False
+BEST_CADT_PARTICIPATION_RATE = 1.0
+
+MISSING_TOKEN = "missing"
+UNKNOWN_ORDINAL = -1
+CADT_RELIABILITY_COL = "cadt_reliability_score"
+
+REGISTRY_ALIASES = {
+    "vcs": "verified carbon standard",
+    "verra": "verified carbon standard",
+    "verified carbon standard": "verified carbon standard",
+    "gs": "gold standard",
+    "gold standard": "gold standard",
+    "acr": "american carbon registry",
+    "american carbon registry": "american carbon registry",
+    "car": "climate action reserve",
+    "climate action reserve": "climate action reserve",
+    "cdm": "clean development mechanism",
+    "clean development mechanism": "clean development mechanism",
+    "puro": "puro.earth",
+    "puro earth": "puro.earth",
+    "puro.earth": "puro.earth",
+}
+
+PROJECT_ALIASES = {
+    "arr": "afforestation reforestation and revegetation",
+    "ifm": "improved forest management",
+    "lfm": "landfill methane",
+    "clw": "clean water",
+    "wma mixed": "mixed project types",
+    "redd+": "redd avoided deforestation",
+}
+
+STATUS_ALIASES = {
+    "pre issuance": "pre issuance",
+    "preissuance": "pre issuance",
+    "issuance pending": "issuance pending",
+    "on hold": "on hold",
+}
+
+SOURCE_NAME_MAP = {
+    "calyx": "calyx",
+    "bezero": "bezero",
+    "sylvera": "sylvera",
+    "cadt predicted": "cadt",
+    "cadt_predicted": "cadt",
+    "cadt": "cadt",
+}
+HUMAN_SOURCES = {"calyx", "bezero", "sylvera"}
+
+
+@dataclass
+class SplitBundle:
+    human_base: pd.DataFrame
+    augmented_base: pd.DataFrame
+    human_train_base: pd.DataFrame
+    human_train_augmented: pd.DataFrame
+    human_val_base: pd.DataFrame
+    human_test_base: pd.DataFrame
+    cadt_only: pd.DataFrame
+
+
+def normalize_ascii(value: object) -> str:
+    if pd.isna(value):
+        return ""
+    text = str(value).strip()
+    if not text or text.lower() == "nan":
+        return ""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+
+
+def normalize_text(value: object) -> str:
+    text = normalize_ascii(value).lower()
+    if not text:
+        return ""
+    text = text.replace("&", " & ")
+    text = re.sub(r"[\[\]\{\}\(\)\"']", " ", text)
+    text = re.sub(r"[_/\\|,+-]+", " ", text)
+    text = re.sub(r"[.:]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def json_or_scalar_tokens(value: object) -> list[str]:
+    raw = normalize_ascii(value)
+    if not raw:
+        return []
+    segments = [seg.strip() for seg in raw.split(";") if seg.strip()]
+    if not segments:
+        segments = [raw]
+
+    tokens: list[str] = []
+    for segment in segments:
+        parsed = None
+        if segment.startswith("[") and segment.endswith("]"):
+            try:
+                parsed = json.loads(segment.replace("'", '"'))
+            except Exception:
+                parsed = None
+        if isinstance(parsed, list):
+            for item in parsed:
+                if isinstance(item, (str, int, float)):
+                    tokens.append(str(item))
+        else:
+            tokens.append(segment)
+    return tokens
+
+
+def dedupe_preserve_order(values: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for value in values:
+        if value and value not in seen:
+            seen.add(value)
+            ordered.append(value)
+    return ordered
+
+
+def normalize_registry(value: object) -> str:
+    cleaned = normalize_text(value)
+    if not cleaned:
+        return MISSING_TOKEN
+    return REGISTRY_ALIASES.get(cleaned, cleaned)
+
+
+def normalize_country(value: object) -> str:
+    text = normalize_ascii(value).strip().upper()
+    if not text or text == "NAN":
+        return MISSING_TOKEN
+    text = re.sub(r"[^A-Z]", "", text)
+    return text or MISSING_TOKEN
+
+
+def normalize_project_label(value: object) -> str:
+    cleaned = normalize_text(value)
+    if not cleaned:
+        return MISSING_TOKEN
+    return PROJECT_ALIASES.get(cleaned, cleaned)
+
+
+def normalize_status(value: object) -> str:
+    cleaned = normalize_text(value)
+    if not cleaned:
+        return MISSING_TOKEN
+    return STATUS_ALIASES.get(cleaned, cleaned)
+
+
+def normalize_methodology(value: object) -> str:
+    tokens = [normalize_text(token) for token in json_or_scalar_tokens(value)]
+    tokens = [token for token in tokens if token and token != "[]"]
+    tokens = dedupe_preserve_order(tokens)
+    return ";".join(tokens) if tokens else MISSING_TOKEN
+
+
+def split_normalized_sources(value: object) -> list[str]:
+    tokens = [normalize_text(token) for token in json_or_scalar_tokens(value)]
+    normalized: list[str] = []
+    for token in tokens:
+        mapped = SOURCE_NAME_MAP.get(token)
+        if mapped:
+            normalized.append(mapped)
+    return dedupe_preserve_order(normalized)
+
+
+def normalize_agencies(value: object) -> str:
+    tokens = split_normalized_sources(value)
+    return ";".join(tokens) if tokens else MISSING_TOKEN
+
+
+def human_sources_from_value(value: object) -> list[str]:
+    return [source for source in split_normalized_sources(value) if source in HUMAN_SOURCES]
+
+
+def normalize_project_name(raw_name: object, fallback_name: object) -> str:
+    cleaned = normalize_text(raw_name)
+    if cleaned:
+        return cleaned
+    cleaned = normalize_text(fallback_name)
+    return cleaned or MISSING_TOKEN
+
+
+def build_methodology_mapping(methodology: pd.Series) -> dict[str, int]:
+    unique_values = sorted(value for value in methodology.dropna().unique() if value != MISSING_TOKEN)
+    mapping = {MISSING_TOKEN: 0}
+    mapping.update({value: idx for idx, value in enumerate(unique_values, start=1)})
+    return mapping
+
+
+def encode_methodology(methodology: pd.Series, mapping: dict[str, int]) -> pd.Series:
+    series = methodology.fillna(MISSING_TOKEN).astype(str)
+    return series.map(mapping).fillna(UNKNOWN_ORDINAL).astype(int)
+
+
+def normalize_project_frame(
+    df: pd.DataFrame,
+    methodology_mapping: dict[str, int] | None = None,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    frame = df.reset_index(drop=True).copy()
+    model_ready = pd.DataFrame()
+    model_ready["project_name_norm"] = [
+        normalize_project_name(raw, fallback)
+        for raw, fallback in zip(frame["project_name"], frame["project_name_norm"], strict=False)
+    ]
+    model_ready["registry_name"] = frame["registry_name"].map(normalize_registry)
+    model_ready["country"] = frame["country"].map(normalize_country)
+    model_ready["project_type"] = frame["project_type"].map(normalize_project_label)
+    model_ready["project_subtype"] = frame["project_subtype"].map(normalize_project_label)
+    model_ready["status"] = frame["status"].map(normalize_status)
+    parsed_dates = pd.to_datetime(frame["start_date_like"], errors="coerce", utc=True)
+    model_ready["start_date_like"] = parsed_dates.dt.tz_convert(None).dt.strftime("%Y-%m-%d").fillna("")
+    model_ready["methodology"] = frame["methodology"].map(normalize_methodology)
+    model_ready["final_source_agencies"] = frame["final_source_agencies"].map(normalize_agencies)
+    model_ready["num_agencies"] = pd.to_numeric(frame["num_agencies"], errors="coerce")
+    model_ready["num_ratings"] = pd.to_numeric(frame["num_ratings"], errors="coerce")
+    model_ready[DISPLAY_TARGET] = pd.to_numeric(frame[DISPLAY_TARGET], errors="coerce").astype(int)
+    model_ready[TARGET_COL] = model_ready[DISPLAY_TARGET] - 1
+
+    if methodology_mapping is None:
+        methodology_mapping = build_methodology_mapping(model_ready["methodology"])
+    model_ready["methodology_ordinal"] = encode_methodology(model_ready["methodology"], methodology_mapping)
+    return model_ready, methodology_mapping
+
+
+def build_tree_features(model_ready: pd.DataFrame) -> pd.DataFrame:
+    tree = pd.DataFrame()
+    for column in [
+        "registry_name",
+        "country",
+        "project_type",
+        "project_subtype",
+        "status",
+        "final_source_agencies",
+    ]:
+        tree[column] = model_ready[column].fillna(MISSING_TOKEN)
+
+    parsed_dates = pd.to_datetime(model_ready["start_date_like"], errors="coerce")
+    start_date_missing = parsed_dates.isna().astype(int)
+    start_year = parsed_dates.dt.year.fillna(0).astype(int)
+    start_month = parsed_dates.dt.month.fillna(0).astype(int)
+    start_quarter = np.where(start_month > 0, ((start_month - 1) // 3) + 1, 0).astype(int)
+    start_dayofyear = parsed_dates.dt.dayofyear.fillna(0).astype(int)
+
+    num_agencies = pd.to_numeric(model_ready["num_agencies"], errors="coerce")
+    num_ratings = pd.to_numeric(model_ready["num_ratings"], errors="coerce")
+    num_agencies_missing = num_agencies.isna().astype(int)
+    num_ratings_missing = num_ratings.isna().astype(int)
+    num_agencies_filled = num_agencies.fillna(0.0)
+    num_ratings_filled = num_ratings.fillna(0.0)
+
+    tree["methodology_ordinal"] = model_ready["methodology_ordinal"].astype(int)
+    tree["methodology_missing"] = (model_ready["methodology"] == MISSING_TOKEN).astype(int)
+    tree["start_year"] = start_year
+    tree["start_month"] = start_month
+    tree["start_quarter"] = start_quarter
+    tree["start_dayofyear"] = start_dayofyear
+    tree["start_date_missing"] = start_date_missing
+    tree["num_agencies"] = num_agencies_filled
+    tree["num_ratings"] = num_ratings_filled
+    tree["num_agencies_missing"] = num_agencies_missing
+    tree["num_ratings_missing"] = num_ratings_missing
+    tree["ratings_per_agency"] = np.where(num_agencies_filled > 0, num_ratings_filled / num_agencies_filled, 0.0)
+    tree["project_type_equals_subtype"] = (
+        (model_ready["project_type"] != MISSING_TOKEN)
+        & (model_ready["project_type"] == model_ready["project_subtype"])
+    ).astype(int)
+    tree[DISPLAY_TARGET] = model_ready[DISPLAY_TARGET].astype(int)
+    tree[TARGET_COL] = model_ready[TARGET_COL].astype(int)
+    tree["final_rating"] = tree[DISPLAY_TARGET].astype(int)
+    tree[LABEL_COL] = tree[TARGET_COL].astype(int)
+    return tree
+
+
+def build_tree_dataset(
+    project_df: pd.DataFrame,
+    methodology_mapping: dict[str, int] | None = None,
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    normalized, methodology_mapping = normalize_project_frame(project_df, methodology_mapping=methodology_mapping)
+    tree = build_tree_features(normalized)
+    n_rows = len(project_df)
+    label_source = (
+        project_df["label_source_type"]
+        if "label_source_type" in project_df.columns
+        else pd.Series(["human_rated"] * n_rows, index=project_df.index)
+    )
+    has_human = (
+        pd.to_numeric(project_df["has_human_rating"], errors="coerce").fillna(1)
+        if "has_human_rating" in project_df.columns
+        else pd.Series([1] * n_rows, index=project_df.index)
+    )
+    has_cadt = (
+        pd.to_numeric(project_df["has_cadt_predicted"], errors="coerce").fillna(0)
+        if "has_cadt_predicted" in project_df.columns
+        else pd.Series([0] * n_rows, index=project_df.index)
+    )
+    tree["project_group_id"] = project_df["project_group_id"].astype(str).to_numpy()
+    tree["project_key_primary"] = project_df["project_key_primary"].astype(str).to_numpy()
+    tree["label_source_type"] = label_source.fillna("unknown").astype(str).to_numpy()
+    tree["has_human_rating"] = has_human.astype(int).to_numpy()
+    tree["has_cadt_predicted"] = has_cadt.astype(int).to_numpy()
+    tree["human_agencies"] = project_df["final_source_agencies"].apply(
+        lambda value: ";".join(human_sources_from_value(value)) or MISSING_TOKEN
+    ).to_numpy()
+    tree["source_group"] = np.where(tree["has_human_rating"] == 1, "human", "cadt")
+    tree["sample_weight"] = 1.0
+    if "domain_score" in project_df.columns:
+        tree["domain_score"] = (
+            pd.to_numeric(project_df["domain_score"], errors="coerce").fillna(1.0).clip(0.0, 1.0).to_numpy()
+        )
+    else:
+        tree["domain_score"] = 1.0
+    tree[CADT_RELIABILITY_COL] = 1.0
+    return tree, methodology_mapping
+
+
+def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
+    X = X.copy()
+    for col in X.select_dtypes(include=["bool"]).columns:
+        X[col] = X[col].astype("int64")
+
+    num_cols = X.select_dtypes(include=["int64", "float64", "int32", "float32"]).columns.tolist()
+    cat_cols = X.select_dtypes(exclude=["int64", "float64", "int32", "float32"]).columns.tolist()
+
+    numeric_transformer = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+        ]
+    )
+    categorical_transformer = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            (
+                "onehot",
+                OneHotEncoder(
+                    handle_unknown="infrequent_if_exist",
+                    min_frequency=0.01,
+                    sparse_output=True,
+                ),
+            ),
+        ]
+    )
+    return ColumnTransformer(
+        transformers=[
+            ("num", numeric_transformer, num_cols),
+            ("cat", categorical_transformer, cat_cols),
+        ],
+        remainder="drop",
+        sparse_threshold=0.3,
+    )
+
+
+def save_preprocessor(preprocessor: ColumnTransformer, output_path: Path) -> None:
+    joblib.dump(preprocessor, output_path)
+
+
+def save_label_mapping(output_path: Path) -> dict[str, int]:
+    mapping = {str(idx): idx for idx in range(3)}
+    output_path.write_text(json.dumps(mapping, indent=2), encoding="utf-8")
+    return mapping
+
+
+def load_project_sources(
+    human_project_csv: Path,
+    augmented_project_csv: Path,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    human_base = pd.read_csv(human_project_csv, low_memory=False)
+    augmented_base = pd.read_csv(augmented_project_csv, low_memory=False)
+    return human_base, augmented_base
+
+
+def create_split_bundle(
+    human_project_csv: Path = DEFAULT_HUMAN_PROJECT_CSV,
+    augmented_project_csv: Path = DEFAULT_AUGMENTED_PROJECT_CSV,
+    test_size: float = TEST_SIZE,
+    val_size_within_train: float = VAL_SIZE_WITHIN_TRAIN,
+    seed: int = RANDOM_STATE,
+) -> SplitBundle:
+    human_base, augmented_base = load_project_sources(human_project_csv, augmented_project_csv)
+
+    train_pool_ids, test_ids = train_test_split(
+        human_base["project_group_id"],
+        test_size=test_size,
+        random_state=seed,
+        stratify=human_base[DISPLAY_TARGET],
+    )
+    train_pool = human_base[human_base["project_group_id"].isin(set(train_pool_ids.tolist()))].copy()
+    train_ids, val_ids = train_test_split(
+        train_pool["project_group_id"],
+        test_size=val_size_within_train,
+        random_state=seed,
+        stratify=train_pool[DISPLAY_TARGET],
+    )
+
+    train_ids = set(train_ids.tolist())
+    val_ids = set(val_ids.tolist())
+    test_ids = set(test_ids.tolist())
+
+    human_train_base = human_base[human_base["project_group_id"].isin(train_ids)].copy()
+    human_val_base = human_base[human_base["project_group_id"].isin(val_ids)].copy()
+    human_test_base = human_base[human_base["project_group_id"].isin(test_ids)].copy()
+    human_train_augmented = augmented_base[augmented_base["project_group_id"].isin(train_ids)].copy()
+    cadt_only = augmented_base[
+        (augmented_base["has_human_rating"] == 0) & (augmented_base["has_cadt_predicted"] == 1)
+    ].copy()
+
+    return SplitBundle(
+        human_base=human_base,
+        augmented_base=augmented_base,
+        human_train_base=human_train_base,
+        human_train_augmented=human_train_augmented,
+        human_val_base=human_val_base,
+        human_test_base=human_test_base,
+        cadt_only=cadt_only,
+    )
+
+
+def build_domain_overlap_scores(human_train_project: pd.DataFrame, cadt_only_project: pd.DataFrame) -> np.ndarray:
+    if cadt_only_project.empty:
+        return np.array([], dtype=float)
+    human_norm, _ = normalize_project_frame(human_train_project, methodology_mapping=None)
+    cadt_norm, _ = normalize_project_frame(cadt_only_project, methodology_mapping=None)
+
+    overlap_cols = ["registry_name", "country", "project_type", "project_subtype", "status"]
+    human_sets = {col: set(human_norm[col].astype(str).tolist()) for col in overlap_cols}
+    score_parts = []
+    for col in overlap_cols:
+        score_parts.append(cadt_norm[col].astype(str).isin(human_sets[col]).astype(float).to_numpy())
+    return np.mean(np.vstack(score_parts), axis=0)
+
+
+def _present_score(series: pd.Series) -> pd.Series:
+    values = series.fillna("").astype(str).str.strip().str.lower()
+    return (~values.isin({"", MISSING_TOKEN, "nan", "none"})).astype(float)
+
+
+def compute_cadt_reliability_scores(cadt_tree: pd.DataFrame) -> pd.Series:
+    """Score each CADT row by how trustworthy/useful it looks for training."""
+    if cadt_tree.empty:
+        return pd.Series(dtype=float)
+
+    def numeric_feature(column: str, default: float) -> pd.Series:
+        raw = cadt_tree[column] if column in cadt_tree.columns else pd.Series(default, index=cadt_tree.index)
+        return pd.to_numeric(raw, errors="coerce").fillna(default)
+
+    domain_score = numeric_feature("domain_score", 0.0).clip(0.0, 1.0)
+
+    completeness_columns = [
+        "registry_name",
+        "country",
+        "project_type",
+        "project_subtype",
+        "status",
+        "methodology_ordinal",
+        "start_year",
+    ]
+    completeness_parts: list[pd.Series] = []
+    for column in completeness_columns:
+        if column not in cadt_tree.columns:
+            completeness_parts.append(pd.Series(0.0, index=cadt_tree.index))
+        elif column in {"methodology_ordinal", "start_year"}:
+            completeness_parts.append((pd.to_numeric(cadt_tree[column], errors="coerce").fillna(0) > 0).astype(float))
+        else:
+            completeness_parts.append(_present_score(cadt_tree[column]))
+    completeness_score = pd.concat(completeness_parts, axis=1).mean(axis=1).clip(0.0, 1.0)
+
+    known_registries = set(REGISTRY_ALIASES.values())
+    registry_score = cadt_tree.get("registry_name", pd.Series(MISSING_TOKEN, index=cadt_tree.index)).astype(str).isin(
+        known_registries
+    ).astype(float)
+
+    methodology_score = ((numeric_feature("methodology_ordinal", 0) > 0) & (numeric_feature("methodology_missing", 1) == 0)).astype(
+        float
+    )
+    date_score = ((numeric_feature("start_year", 0) > 0) & (numeric_feature("start_date_missing", 1) == 0)).astype(float)
+
+    reliability = (
+        0.40 * domain_score
+        + 0.25 * completeness_score
+        + 0.15 * registry_score
+        + 0.10 * methodology_score
+        + 0.10 * date_score
+    )
+    return reliability.clip(0.05, 1.0).astype(float)
+
+
+def summarize_numeric(values: pd.Series) -> dict[str, float | None]:
+    cleaned = pd.to_numeric(values, errors="coerce").dropna()
+    if cleaned.empty:
+        return {"min": None, "mean": None, "max": None}
+    return {
+        "min": float(cleaned.min()),
+        "mean": float(cleaned.mean()),
+        "max": float(cleaned.max()),
+    }
+
+
+def build_class_weight_map(y: pd.Series) -> dict[int, float]:
+    classes = np.sort(y.unique())
+    weights = compute_class_weight(class_weight="balanced", classes=classes, y=y)
+    return {int(cls): float(weight) for cls, weight in zip(classes, weights)}
+
+
+def get_class_proportions(y: pd.Series) -> dict[int, float]:
+    props = y.value_counts(normalize=True).sort_index().to_dict()
+    return {int(cls): float(props.get(cls, 0.0)) for cls in range(3)}
+
+
+def apply_cadt_participation_rate(cadt_only: pd.DataFrame, rate: float, seed: int) -> pd.DataFrame:
+    rate = float(np.clip(rate, 0.0, 1.0))
+    if rate >= 1.0 or cadt_only.empty:
+        return cadt_only.reset_index(drop=True)
+    if rate <= 0.0:
+        return cadt_only.iloc[0:0].copy().reset_index(drop=True)
+    keep_n = max(1, int(np.ceil(len(cadt_only) * rate)))
+    sampled = cadt_only.sample(n=keep_n, random_state=int(seed)).copy()
+    if "domain_score" in sampled.columns:
+        sampled = sampled.sort_values(["domain_score", DISPLAY_TARGET], ascending=[False, True])
+    return sampled.reset_index(drop=True)
+
+
+def prepare_standard_frames(
+    split_bundle: SplitBundle,
+    min_domain_score: float = BEST_MIN_DOMAIN_SCORE,
+    cadt_weight: float = BEST_CADT_WEIGHT,
+    domain_weight_floor: float = BEST_DOMAIN_WEIGHT_FLOOR,
+    max_cadt_rows: int | None = BEST_MAX_CADT_ROWS,
+    cadt_class_balance: bool = BEST_CADT_CLASS_BALANCE,
+    cadt_participation_rate: float = BEST_CADT_PARTICIPATION_RATE,
+    cadt_sample_seed: int = RANDOM_STATE,
+) -> dict[str, pd.DataFrame | dict[str, Any]]:
+    human_train_project = split_bundle.human_train_augmented.copy()
+    cadt_only = split_bundle.cadt_only.copy().reset_index(drop=True)
+    cadt_domain_scores_full = build_domain_overlap_scores(human_train_project, cadt_only)
+    keep_mask = cadt_domain_scores_full >= float(min_domain_score)
+    cadt_only = cadt_only.loc[keep_mask].copy().reset_index(drop=True)
+    cadt_domain_scores = cadt_domain_scores_full[keep_mask]
+    cadt_rows_after_domain_filter = 0
+    cadt_rows_after_max_rows = 0
+    cadt_rows_after_participation = 0
+    if len(cadt_only) > 0:
+        cadt_only["domain_score"] = cadt_domain_scores
+        cadt_rows_after_domain_filter = int(len(cadt_only))
+        max_rows = int(max_cadt_rows or 0)
+        if max_rows > 0 and len(cadt_only) > max_rows:
+            cadt_only = sample_cadt_training_rows(
+                cadt_only,
+                max_rows=max_rows,
+                class_balance=bool(cadt_class_balance),
+                seed=int(cadt_sample_seed),
+            )
+        cadt_rows_after_max_rows = int(len(cadt_only))
+        cadt_only = apply_cadt_participation_rate(
+            cadt_only,
+            rate=float(cadt_participation_rate),
+            seed=int(cadt_sample_seed),
+        )
+        cadt_rows_after_participation = int(len(cadt_only))
+
+    combined_train = pd.concat([human_train_project, cadt_only], ignore_index=True)
+
+    train_tree, methodology_mapping = build_tree_dataset(combined_train, methodology_mapping=None)
+    human_train_tree, _ = build_tree_dataset(human_train_project, methodology_mapping=methodology_mapping)
+    val_tree, _ = build_tree_dataset(split_bundle.human_val_base, methodology_mapping=methodology_mapping)
+    test_tree, _ = build_tree_dataset(split_bundle.human_test_base, methodology_mapping=methodology_mapping)
+
+    human_y = human_train_tree[TARGET_COL].astype(int)
+    class_weight_map = build_class_weight_map(human_y)
+    human_props = get_class_proportions(human_y)
+
+    train_tree["sample_weight"] = train_tree[TARGET_COL].astype(int).map(class_weight_map).astype(float)
+    train_tree[CADT_RELIABILITY_COL] = 1.0
+
+    cadt_mask = (train_tree["has_human_rating"] == 0) & (train_tree["has_cadt_predicted"] == 1)
+    if cadt_mask.any():
+        cadt_y = train_tree.loc[cadt_mask, TARGET_COL].astype(int)
+        reliability_scores = compute_cadt_reliability_scores(train_tree.loc[cadt_mask])
+        train_tree.loc[cadt_mask, CADT_RELIABILITY_COL] = reliability_scores
+        cadt_props = get_class_proportions(cadt_y)
+        class_adjust: dict[int, float] = {}
+        for cls in range(3):
+            if cadt_props[cls] <= 0:
+                class_adjust[cls] = 1.0
+            else:
+                ratio = human_props[cls] / cadt_props[cls]
+                class_adjust[cls] = float(np.clip(ratio, 0.6, 1.5))
+        domain_scores = train_tree.loc[cadt_mask, "domain_score"].astype(float).to_numpy()
+        if len(domain_scores) == 0:
+            domain_scores = np.ones(int(cadt_mask.sum()), dtype=float)
+        domain_weights = float(domain_weight_floor) + (1.0 - float(domain_weight_floor)) * domain_scores
+        cadt_weights = (
+            cadt_y.map(class_weight_map).astype(float).to_numpy()
+            * cadt_y.map(class_adjust).astype(float).to_numpy()
+            * domain_weights
+            * reliability_scores.to_numpy()
+            * float(cadt_weight)
+        )
+        train_tree.loc[cadt_mask, "sample_weight"] = cadt_weights
+
+    val_tree["sample_weight"] = 1.0
+    test_tree["sample_weight"] = 1.0
+
+    summary = {
+        "policy": {
+            "cadt_in_training_only": True,
+            "human_only_validation": True,
+            "human_only_test": True,
+        },
+        "counts": {
+            "human_train_rows": int(len(human_train_tree)),
+            "cadt_train_rows": int(cadt_mask.sum()),
+            "cadt_available_after_domain_filter": int(cadt_rows_after_domain_filter),
+            "cadt_rows_after_domain_filter": int(cadt_rows_after_domain_filter),
+            "cadt_rows_after_max_rows": int(cadt_rows_after_max_rows),
+            "cadt_rows_after_participation": int(cadt_rows_after_participation),
+            "total_train_rows": int(len(train_tree)),
+            "human_val_rows": int(len(val_tree)),
+            "human_test_rows": int(len(test_tree)),
+        },
+        "weighting": {
+            "min_domain_score": float(min_domain_score),
+            "cadt_weight": float(cadt_weight),
+            "domain_weight_floor": float(domain_weight_floor),
+            "max_cadt_rows": int(max_cadt_rows or 0),
+            "cadt_class_balance": bool(cadt_class_balance),
+            "cadt_participation_rate": float(np.clip(cadt_participation_rate, 0.0, 1.0)),
+            "cadt_sample_seed": int(cadt_sample_seed),
+        },
+        CADT_RELIABILITY_COL: summarize_numeric(train_tree.loc[cadt_mask, CADT_RELIABILITY_COL]),
+    }
+    return {
+        "train": train_tree,
+        "val": val_tree,
+        "test": test_tree,
+        "methodology_mapping": methodology_mapping,
+        "summary": summary,
+    }
+
+
+def sample_cadt_training_rows(
+    cadt_only: pd.DataFrame,
+    max_rows: int,
+    class_balance: bool,
+    seed: int = RANDOM_STATE,
+) -> pd.DataFrame:
+    """Select a high-quality CADT subset for CADT-lite training.
+
+    Rows are ranked by domain overlap first. If ``class_balance`` is enabled,
+    the selector tries to keep a balanced tier mix before filling any leftover
+    capacity with the best remaining rows.
+    """
+    if max_rows <= 0 or len(cadt_only) <= max_rows:
+        return cadt_only.reset_index(drop=True)
+
+    ranked = cadt_only.sort_values(["domain_score", DISPLAY_TARGET], ascending=[False, True]).copy()
+    if not class_balance:
+        return ranked.head(max_rows).reset_index(drop=True)
+
+    rng = np.random.default_rng(seed)
+    selected_indices: list[int] = []
+    per_class_quota = max(1, max_rows // 3)
+
+    for tier in sorted(ranked[DISPLAY_TARGET].dropna().astype(int).unique().tolist()):
+        tier_rows = ranked[ranked[DISPLAY_TARGET].astype(int) == int(tier)]
+        selected_indices.extend(tier_rows.head(per_class_quota).index.tolist())
+
+    selected_indices = list(dict.fromkeys(selected_indices))
+    if len(selected_indices) < max_rows:
+        remaining = ranked[~ranked.index.isin(selected_indices)]
+        selected_indices.extend(remaining.head(max_rows - len(selected_indices)).index.tolist())
+
+    selected = ranked.loc[selected_indices[:max_rows]].copy()
+    selected = selected.sample(frac=1.0, random_state=int(rng.integers(0, 2**31 - 1))).reset_index(drop=True)
+    return selected
+
+
+def build_agency_training_frame(train_frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    records: list[dict[str, Any]] = []
+    for row in train_frame.to_dict(orient="records"):
+        if int(row.get("has_human_rating", 0)) == 1:
+            agencies = human_sources_from_value(row.get("human_agencies", ""))
+        else:
+            agencies = ["cadt"] if int(row.get("has_cadt_predicted", 0)) == 1 else []
+        if not agencies:
+            continue
+        per_agency_weight = float(row.get("sample_weight", 1.0)) / max(len(agencies), 1)
+        for agency_name in agencies:
+            agency_row = dict(row)
+            agency_row["agency_name"] = agency_name
+            agency_row["sample_weight"] = per_agency_weight
+            records.append(agency_row)
+
+    agency_train = pd.DataFrame.from_records(records)
+    if agency_train.empty:
+        raise ValueError("Agency-mode training frame is empty after expanding agencies.")
+    agency_train = agency_train.reset_index(drop=True)
+    agency_train.insert(0, "agency_record_id", range(len(agency_train)))
+    manifest = agency_train[
+        ["agency_record_id", "project_group_id", "project_key_primary", "agency_name", LABEL_COL, TARGET_COL, "label_source_type"]
+    ].copy()
+    manifest["split"] = "train"
+    return agency_train, manifest
+
+
+def feature_drop_columns(extra: list[str] | None = None) -> list[str]:
+    cols = [
+        DISPLAY_TARGET,
+        TARGET_COL,
+        LABEL_COL,
+        "final_rating",
+        "project_group_id",
+        "project_key_primary",
+        "label_source_type",
+        "has_human_rating",
+        "has_cadt_predicted",
+        "source_group",
+        "sample_weight",
+        "domain_score",
+        CADT_RELIABILITY_COL,
+        "human_agencies",
+        "agency_name",
+        "agency_record_id",
+    ]
+    if extra:
+        cols.extend(extra)
+    return cols
+
+
+def fit_and_save_artifacts(train_df: pd.DataFrame, data_dir: Path, preproc_name: str, mapping_name: str) -> None:
+    X_train = train_df.drop(columns=feature_drop_columns(), errors="ignore")
+    preproc = build_preprocessor(X_train)
+    preproc.fit(X_train)
+    save_preprocessor(preproc, data_dir / preproc_name)
+    save_label_mapping(data_dir / mapping_name)
+
+
+def write_frame(df: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+
+
+def build_cadt_source_report(summary: dict[str, Any], output_path: Path) -> None:
+    output_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")

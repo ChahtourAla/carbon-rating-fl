@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "bezero",
+  "agency_test_scope": "all",
+  "best_round": 27,
+  "rounds_completed": 33,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.18655092966821185,
+  "best_val_accuracy": 0.17166666666666666,
+  "final_test": {
+    "test_accuracy": 0.216,
+    "test_f1_macro": 0.22543711020340873,
+    "test_f1_weighted": 0.23781558083264612
+  }
+}

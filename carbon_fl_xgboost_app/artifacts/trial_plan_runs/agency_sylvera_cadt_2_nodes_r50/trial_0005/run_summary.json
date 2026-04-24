@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "sylvera,cadt",
+  "agency_test_scope": "all",
+  "best_round": 9,
+  "rounds_completed": 21,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.5385730110210606,
+  "best_val_accuracy": 0.71,
+  "final_test": {
+    "test_accuracy": 0.6306666666666667,
+    "test_f1_macro": 0.5039412213669352,
+    "test_f1_weighted": 0.6497806023492563
+  }
+}

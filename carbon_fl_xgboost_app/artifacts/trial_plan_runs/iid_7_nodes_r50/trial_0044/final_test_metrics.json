@@ -1,0 +1,5 @@
+{
+  "test_accuracy": 0.632,
+  "test_f1_macro": 0.5554353531949632,
+  "test_f1_weighted": 0.6683194212060948
+}

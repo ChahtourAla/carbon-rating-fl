@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "bezero,cadt",
+  "agency_test_scope": "all",
+  "best_round": 31,
+  "rounds_completed": 43,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.17414232241359903,
+  "best_val_accuracy": 0.17,
+  "final_test": {
+    "test_accuracy": 0.196,
+    "test_f1_macro": 0.20249732601197037,
+    "test_f1_weighted": 0.17547002070918388
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "bezero,sylvera",
+  "agency_test_scope": "all",
+  "best_round": 44,
+  "rounds_completed": 50,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.5671175484259597,
+  "best_val_accuracy": 0.6766666666666666,
+  "final_test": {
+    "test_accuracy": 0.6693333333333333,
+    "test_f1_macro": 0.5612574208954603,
+    "test_f1_weighted": 0.6934167930747513
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "calyx,bezero,sylvera,cadt",
+  "agency_test_scope": "all",
+  "best_round": 49,
+  "rounds_completed": 50,
+  "stopped_early": false,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.5637620167079468,
+  "best_val_accuracy": 0.6216666666666667,
+  "final_test": {
+    "test_accuracy": 0.6186666666666667,
+    "test_f1_macro": 0.564852542948603,
+    "test_f1_weighted": 0.6458254427886563
+  }
+}

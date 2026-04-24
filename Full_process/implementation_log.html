@@ -1,2237 +1,622 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Credit Rate Research Pipeline Log</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implementation Log - Full Carbon Project Pipeline with CADT</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #111a33;
-      --surface-soft: #192447;
-      --text: #e5ecff;
-      --muted: #a5b0d5;
-      --line: #28345f;
-      --accent: #5eead4;
-      --accent-strong: #22d3ee;
-      --ok: #34d399;
-      --warn: #fcd34d;
-      --bad: #fda4af;
+      --bg: #0b1117;
+      --paper: #111925;
+      --ink: #ecf3fb;
+      --muted: #9fb0c3;
+      --line: #233041;
+      --accent: #ff8e72;
+      --accent-soft: #3a1f1a;
+      --good: #86efac;
+      --good-soft: #13281f;
+      --warn: #f7c873;
+      --warn-soft: #382c14;
+      --code: #16202c;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 26px;
-      font-family: "Segoe UI", "Inter", "Calibri", sans-serif;
-      line-height: 1.55;
-      color: var(--text);
-      background: radial-gradient(circle at 20% 20%, #12204d 0%, var(--bg) 45%);
-      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #081018 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.6;
     }
 
     .page {
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 32px 20px 64px;
     }
 
-    h1,
-    h2,
-    h3 {
-      margin-top: 0;
-      color: #f8fbff;
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+      color: #f7fbff;
     }
 
     h1 {
-      font-size: 2rem;
-      letter-spacing: 0.2px;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
     }
 
-    .subtitle {
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-top: 20px;
+    }
+
+    p { margin: 0 0 12px; }
+
+    .lede {
+      font-size: 1.05rem;
       color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .badge-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .badge {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: #d0dcff;
-      font-size: 0.9rem;
-    }
-
-    .chip-done {
-      color: #e6fff2;
-      border-color: rgba(52, 211, 153, 0.5);
-      background: rgba(16, 185, 129, 0.15);
-    }
-
-    .chip-pending {
-      color: #ffedd5;
-      border-color: rgba(251, 191, 36, 0.5);
-      background: rgba(250, 204, 21, 0.13);
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin: 14px 0;
-      background: linear-gradient(145deg, rgba(17, 26, 51, 0.93), rgba(17, 26, 51, 0.65));
-      box-shadow: 0 10px 35px rgba(3, 8, 25, 0.35);
+      max-width: 820px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
+      margin-top: 20px;
     }
 
-    .metric {
-      background: var(--surface-soft);
+    .card {
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 16px;
     }
 
-    .metric h3 {
+    .card strong {
+      display: block;
+      font-size: 1.2rem;
       margin-bottom: 4px;
-      font-size: 0.95rem;
-      color: #dbe4ff;
-      font-weight: 600;
+      color: var(--accent);
     }
 
-    .metric p {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--accent-strong);
-      font-weight: 700;
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin: 6px 8px 0 0;
+    }
+
+    .badge.good {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    ul, ol {
+      margin: 10px 0 14px 20px;
+      padding: 0;
+    }
+
+    li { margin: 6px 0; }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+    }
+
+    code {
+      background: var(--code);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background: var(--code);
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 0.94rem;
+      margin: 14px 0 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    th,
-    td {
-      border: 1px solid var(--line);
-      padding: 10px;
+    th, td {
+      padding: 12px 14px;
       text-align: left;
-      color: #edf2ff;
+      border-bottom: 1px solid #e8e1d5;
+      vertical-align: top;
     }
 
     th {
-      background: rgba(28, 39, 77, 0.9);
-      font-weight: 600;
+      background: #172231;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b9cadb;
     }
 
-    tr:nth-child(even) td {
-      background: rgba(13, 22, 46, 0.35);
+    tr:last-child td { border-bottom: 0; }
+
+    .small {
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
-    code {
-      color: #a7f3d0;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      padding: 1px 6px;
-      border-radius: 4px;
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
       font-size: 0.92rem;
     }
 
-    ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    li {
-      margin: 4px 0;
-    }
-
-    .small {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .status {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    .status.done {
-      background: rgba(16, 185, 129, 0.2);
-      color: #9af6c6;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .status.upcoming {
-      background: rgba(251, 191, 36, 0.2);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.5);
-    }
-
-    .timeline {
-      margin-top: 10px;
-    }
-
-    .timeline-item {
-      border-left: 2px solid var(--line);
-      margin: 0 0 12px 10px;
-      padding: 0 0 10px 16px;
-    }
-
-    @media (max-width: 900px) {
-      body {
-        padding: 14px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    .note {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      background: #101722;
+      border-radius: 12px;
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <header>
-      <h1>Credit Rating Research Pipeline Log</h1>
-      <p class="subtitle">
-        Research objective: build a federated learning system for credit-tier prediction using agency ratings.
+    <section class="hero">
+      <h1>Implementation Log</h1>
+      <p class="lede">
+        This document describes the full carbon project pipeline in this repository, starting from the raw
+        agency datasets and the raw CADT dataset, then moving through schema alignment, merging,
+        preprocessing, feature engineering, and final modeling.
       </p>
-      <p class="subtitle">
-        This document covers the full project workflow and will be updated step-by-step.
-      </p>
-      <p class="small">Date updated: April 13, 2026</p>
-      <div class="badge-wrap">
-        <span class="badge chip-done">Project Scope: full pipeline documentation</span>
-         <span class="badge chip-done">Current stage: Step 9 completed</span>
-         <span class="badge chip-pending">Next stage: Step 10 deployment decision</span>
-      </div>
-    </header>
-
-    <section class="card">
-      <h2>Overall project plan</h2>
-      <p>
-        We use the scraped data from multiple credit rating agencies and make it usable for one training system.
-        The final goal is a model that predicts the correct rate tier for a project:
-        <strong>Tier 1</strong> (best), <strong>Tier 2</strong>, <strong>Tier 3</strong>.
-      </p>
-      <div class="timeline">
-        <div class="timeline-item">
-          <strong>Step 1:</strong> Unify labels, align schema, remove unrated.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 2:</strong> Merge and deduplicate projects, resolve conflicting agency tiers.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 3:</strong> Prepare finalized modeling inputs (feature filtering, ordinal methodology encoding, and <code>y_encoded</code> targets).
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 4:</strong> Build and compare baseline models (RF, XGBoost, LightGBM, RankNet).
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 5:</strong> Add stratified CV and sample-weight imbalance handling, then compare with baseline.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 6:</strong> Run Optuna tuning on the finalized versioned datasets and choose the best centralized model.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 7:</strong> Move to federated learning and finalize deployment-ready strategy.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 8:</strong> Run targeted FL auto-tuning to control early overfitting and improve final metrics.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 9:</strong> Add non-IID partitioning and evaluate realistic federated behavior across client counts.
-          <span class="status done">Done</span>
-        </div>
-        <div class="timeline-item">
-          <strong>Step 10:</strong> Finalize deployment decision, summarize IID vs non-IID findings, and freeze project deliverables.
-          <span class="status upcoming">Upcoming</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Step 1 Unify agency labels (core preprocessing)</h2>
-      <p>
-        This step standardizes the different agency formats into one clean tier target and creates files ready for modeling.
-      </p>
-
-      <h3>What was implemented</h3>
-      <ul>
-        <li>Calyx: ratings already in <code>Tier 1</code>, <code>Tier 2</code>, <code>Tier 3</code>; mapped directly.</li>
-        <li>
-          BeZero: mapped letter ratings to three buckets:
-          <br />
-          AAA/AA/A ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Tier 1, BBB/BB/B ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Tier 2, C/D ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Tier 3.
-        </li>
-        <li>
-          Sylvera: converted using the order <code>D &lt; C &lt; B &lt; BB &lt; BBB &lt; A &lt; AA &lt; AAA</code>.
-        </li>
-      </ul>
-
-      <h3>Sylvera range-to-tier rule</h3>
-      <ul>
-        <li>If both <code>latest_rating_range_min</code> and <code>latest_rating_range_max</code> exist, the median of the range is used first.</li>
-        <li>The median is mapped to tier using the same Sylvera order.</li>
-        <li>When range is missing, fallback uses <code>latest_rating_score</code>.</li>
-      </ul>
-
-      <h3>Unrated removal</h3>
-      <ul>
-        <li>Rows without a final mapped tier were removed before output.</li>
-        <li>Calyx: removed 20 rows.</li>
-        <li>BeZero: removed 0 rows.</li>
-        <li>Sylvera: removed 244 rows.</li>
-      </ul>
-
-      <h3>Schema architecture decision</h3>
-      <ul>
-        <li>Common architecture selected so all agencies can merge into one pipeline.</li>
-        <li>Mandatory: <code>project_key</code>, <code>agency</code>, <code>project_name</code>, <code>registry_name</code>,
-          <code>registry_project_id</code>, <code>country</code>, <code>project_type</code>,
-          <code>project_subtype</code>, <code>status</code>, <code>start_date_like</code>,
-          <code>final_tier</code>.</li>
-        <li>Optional raw carry-through before finalized Step 3 filtering: <code>source_tier_raw</code>,
-          <code>methodology</code>, <code>proponent</code>, <code>credits_amount_hint</code>.</li>
-        <li>Derived/extra fields: <code>source_range_min</code>, <code>source_range_max</code>,
-          <code>region</code>, <code>risk_score_like</code>.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Step 1 output summary</h2>
       <div class="grid">
-        <div class="metric">
-          <h3>Total clean rows</h3>
-          <p>4,804</p>
+        <div class="card">
+          <strong>3 Agency Sources</strong>
+          <span class="small">Calyx, BeZero, Sylvera</span>
         </div>
-        <div class="metric">
-          <h3>Tier 1 rows</h3>
-          <p>313</p>
+        <div class="card">
+          <strong>1 CADT Source</strong>
+          <span class="small">Pseudo-labeled CADT project dataset</span>
         </div>
-        <div class="metric">
-          <h3>Tier 2 rows</h3>
-          <p>3,155</p>
+        <div class="card">
+          <strong>17,589 Projects</strong>
+          <span class="small">Final CADT-augmented project-level dataset</span>
         </div>
-        <div class="metric">
-          <h3>Tier 3 rows</h3>
-          <p>1,336</p>
-        </div>
-      </div>
-
-      <p><span class="small">Generated files in this step</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-            <th>Rows</th>
-            <th>Columns</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-          <tr>
-          <tr>
-          <tr>
-            <td>calyx_step1_schema_recommended.csv</td>
-            <td>Schema-only Calyx output (15 columns)</td>
-            <td>1007</td>
-            <td>15</td>
-          </tr>
-          <tr>
-            <td>bezero_step1_schema_recommended.csv</td>
-            <td>Schema-only BeZero output (15 columns)</td>
-            <td>629</td>
-            <td>15</td>
-          </tr>
-          <tr>
-            <td>sylvera_step1_schema_recommended.csv</td>
-            <td>Schema-only Sylvera output (15 columns)</td>
-            <td>3168</td>
-            <td>15</td>
-          </tr>
-          <tr>
-            <td>schema_feature_architecture.csv</td>
-            <td>Feature architecture mapping</td>
-            <td>n/a</td>
-            <td>n/a</td>
-          </tr>
-          <tr>
-            <td>schema_architecture_recommendation.md</td>
-            <td>Detailed architecture recommendation notes</td>
-            <td>n/a</td>
-            <td>n/a</td>
-          </tr>
-          <tr>
-            <td>step1_tier_distribution_by_source.csv</td>
-            <td>Tier counts before and after clean filtering</td>
-            <td>n/a</td>
-            <td>n/a</td>
-          </tr>
-          <tr>
-            <td>step1_unmapped_rates_by_source.csv</td>
-            <td>Unmapped rate inventory (pre-clean)</td>
-            <td>n/a</td>
-            <td>n/a</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Agency</th>
-            <th>Tier 1</th>
-            <th>Tier 2</th>
-            <th>Tier 3</th>
-            <th>Total rows</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>calyx</td>
-            <td>119</td>
-            <td>386</td>
-            <td>502</td>
-            <td>1007</td>
-          </tr>
-          <tr>
-            <td>bezero</td>
-            <td>73</td>
-            <td>409</td>
-            <td>147</td>
-            <td>629</td>
-          </tr>
-          <tr>
-            <td>sylvera</td>
-            <td>121</td>
-            <td>2360</td>
-            <td>687</td>
-            <td>3168</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>Decision notes from Step 1</h2>
-      <ul>
-        <li>Simple common labels reduce modeling confusion and prevent inconsistent targets.</li>
-        <li>Removing unrated rows now avoids weak supervisory signals.</li>
-        <li>Schema-only files are ready for Step 2 dedupe + final tier conflict logic.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Step 2 Merge projects, detect duplicates, and resolve final tiers</h2>
-      <p>
-        In this step, we merged the three schema-recommended datasets, removed exact duplicate source rows,
-        and then combined records that refer to the same project.
-      </p>
-
-      <h3>What was done</h3>
-      <ul>
-        <li>Loaded three files only:
-          <code>calyx_step1_schema_recommended.csv</code>,
-          <code>bezero_step1_schema_recommended.csv</code>,
-          <code>sylvera_step1_schema_recommended.csv</code>.
-        </li>
-        <li>
-          Applied country standardization to short uppercase codes:
-          <code>USA</code>, <code>IND</code>, <code>COL</code>, <code>BGD</code>, etc.
-        </li>
-        <li>
-          Added project key matching by:
-          <ul>
-            <li>same <code>project_key</code>, and</li>
-            <li>same normalized <code>project_name</code> + same country code</li>
-          </ul>
-        </li>
-        <li>Kept the same weighted conflict logic:
-          <ul>
-            <li>If any source gives Tier 1, final tier is 1.</li>
-            <li>Otherwise apply agency weights: Calyx 0.5, BeZero 0.3, Sylvera 0.2.</li>
-            <li>Reason:
-              Calyx is the original source with direct Tier ratings, so it is the most direct and reliable label format.
-              A simple baseline model test run separately on each agencyÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s data also showed better predictive quality when trained on
-              Calyx data only, so Calyx gets the strongest weight.</li>
-            <li>Weighted score <= 1.5 -> Tier 1; <= 2.5 -> Tier 2; else Tier 3.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <div class="grid">
-        <div class="metric">
-          <h3>Step 2 merged rows</h3>
-          <p>4,190</p>
-        </div>
-        <div class="metric">
-          <h3>Unique project groups</h3>
-          <p>3,747</p>
-        </div>
-        <div class="metric">
-          <h3>Projects with multiple ratings</h3>
-          <p>348</p>
-        </div>
-        <div class="metric">
-          <h3>Final Tier 1 / 2 / 3</h3>
-          <p>270 / 2,469 / 1,008</p>
+        <div class="card">
+          <strong>Weighted Joint CADT</strong>
+          <span class="small">Final selected XGBoost variant</span>
         </div>
       </div>
-
-      <p><span class="small">Step 2 result files</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step2_merged_schema_all.csv</td>
-            <td>All source rows after union + normalization + duplicate row cleanup</td>
-          </tr>
-          <tr>
-            <td>step2_project_level_final.csv</td>
-            <td>Final deduplicated project-level dataset used for modeling</td>
-          </tr>
-          <tr>
-            <td>step2_duplicate_project_keys.csv</td>
-            <td>Projects detected as duplicates/multi-rated for audit</td>
-          </tr>
-          <tr>
-            <td>step2_merge_summary.csv</td>
-            <td>Step 2 diagnostics and counts</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Step 2 decision update</h3>
-      <ul>
-        <li>Country standardization is now fully short uppercase.</li>
-        <li>Duplicate detection is now stronger by adding <code>project_name</code> + country matching on top of <code>project_key</code>.</li>
-        <li>Use <code>step2_project_level_final.csv</code> as the current training source for Step 3.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Step 3 Finalized preprocessing and modeling inputs</h2>
-      <p>
-        This is the finalized centralized preprocessing path used for the current modeling artifacts.
-        It starts from <code>step2_project_level_final.csv</code> and writes versioned
-        <code>_supervisor_v1</code> outputs.
-      </p>
-
-      <h3>What was finalized</h3>
-      <ul>
-        <li>Built the finalized modeling dataset from <code>step2_project_level_final.csv</code>.</li>
-        <li>Normalized <code>registry_name</code> abbreviations to full lowercase names:
-          <code>vcs</code> / <code>verra</code> ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ <code>verified carbon standard</code>,
-          <code>gs</code> ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ <code>gold standard</code>,
-          <code>acr</code> ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ <code>american carbon registry</code>,
-          <code>cdm</code> ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ <code>clean development mechanism</code>, etc.
-        </li>
-        <li>Normalized <code>project_type</code> and <code>project_subtype</code> variants:
-          <ul>
-            <li>replaces underscores, slash/dash variants, and case inconsistencies;</li>
-            <li>maps common duplicate abbreviations like <code>arr</code>, <code>ifm</code>, <code>lfm</code>, <code>clw</code>;</li>
-            <li>keeps explicit raw columns for traceability.</li>
-          </ul>
-        </li>
-        <li>Standardized <code>status</code> values (case + punctuation).</li>
-        <li>Dropped <code>credits_amount_hint</code> from the finalized modeling pipeline and removed credit-derived features that depend on it, including
-          <code>credits_amount_hint_log1p</code>, <code>credits_per_agency</code>, and <code>credits_per_rating</code>.</li>
-        <li>Dropped <code>proponent</code> completely from the modeling feature set.</li>
-        <li>Kept <code>methodology</code> as a cleaned raw field for traceability and encoded it with a reproducible ordinal mapping in
-          <code>methodology_ordinal</code>; missing values are tracked separately and unknown values are handled safely by a reserved code.</li>
-        <li>Created <code>y_encoded</code> from <code>final_tier</code> using Tier 1 -> 0, Tier 2 -> 1, Tier 3 -> 2, while keeping
-          <code>final_tier</code> for readable reporting.</li>
-        <li>Standardized <code>start_date_like</code> into a single date format:
-          <code>YYYY-MM-DD</code>.
-        </li>
-      </ul>
-
-      <p><span class="small">Finalized Step 3 output files</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step3_preprocess_supervisor_v1.py</td>
-            <td>Reproducible preprocessing script for the finalized centralized pipeline.</td>
-          </tr>
-          <tr>
-            <td>step3_model_ready_supervisor_v1.csv</td>
-            <td>Final cleaned project-level table with <code>final_tier</code>, <code>y_encoded</code>, and <code>methodology_ordinal</code>.</td>
-          </tr>
-          <tr>
-            <td>step3_features_tree_supervisor_v1.csv</td>
-            <td>Tree-model feature table with filtered inputs, date parts, missingness flags, and <code>methodology_ordinal</code>.</td>
-          </tr>
-          <tr>
-            <td>step3_features_linear_nn_supervisor_v1.csv</td>
-            <td>Numeric-only feature table for linear and neural models.</td>
-          </tr>
-          <tr>
-            <td>step3_methodology_ordinal_mapping_supervisor_v1.csv</td>
-            <td>Saved methodology-to-ordinal mapping for traceability.</td>
-          </tr>
-          <tr>
-            <td>step3_preprocessing_summary_supervisor_v1.json</td>
-            <td>Summary of preprocessing decisions, dropped fields, and output inventory.</td>
-          </tr>
-        </tbody>
-      </table>
-    <section class="card">
-      <h2>Step 3.1 Archived earlier KNN branch for <code>credits_amount_hint</code></h2>
-      <p>
-        This section records an earlier preprocessing branch that filled missing <code>credits_amount_hint</code> values with KNN imputation.
-        It is not part of the finalized <code>_supervisor_v1</code> modeling pipeline, where <code>credits_amount_hint</code> and its derived features are removed.
-      </p>
-      <h3>Method used</h3>
-      <ul>
-        <li>Input file: <code>step3_model_ready_cleaned_with_dates_v2.csv</code>.</li>
-        <li>Target column: <code>credits_amount_hint</code> (existing multi-value rows were normalized by median).</li>
-        <li>
-          Features used in distance:
-          <code>registry_name</code>, <code>country</code>, <code>project_type</code>, <code>project_subtype</code>, <code>status</code>, <code>methodology</code>,
-          <code>num_agencies</code>, <code>num_ratings</code>, <code>start_date_like</code>.
-        </li>
-        <li>Distance uses weighted categorical mismatch and scaled numeric distance.</li>
-        <li>For each missing row, K=7 nearest rows were averaged with inverse-distance weighting.</li>
-        <li>All imputed values were converted to integer with rounding.</li>
-      </ul>
-
-      <h3>Result</h3>
-      <ul>
-        <li><strong>Missing before:</strong> 683</li>
-        <li><strong>Imputed:</strong> 683</li>
-        <li><strong>Missing after:</strong> 0</li>
-        <li><strong>Range after imputation:</strong> 0 to 40,612,145</li>
-        <li><strong>Rows:</strong> 3,747</li>
-      </ul>
-
-      <p><span class="small">Step 3.1 result file</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step3_model_ready_cleaned_with_dates_v2_knn_imputed.csv</td>
-            <td>Model-ready dataset with all <code>credits_amount_hint</code> values filled as integer (KNN imputed)</td>
-          </tr>
-        </tbody>
-      </table>
-      </section>
-    <section class="card">
-      <h2>Step 3.2 Finalized feature engineering for model families</h2>
-      <p>
-        This step creates two finalized modeling tables from <code>step3_model_ready_supervisor_v1.csv</code>:
-        one for tree-based models and one for linear/NN models.
-      </p>
-      <h3>Why this split</h3>
-      <ul>
-        <li>Tree models use the filtered Step 3 feature set with <code>methodology_ordinal</code> already prepared.</li>
-        <li>Linear/NN models require numeric matrices, so the remaining categorical fields were converted to stable numeric encodings.</li>
-      </ul>
-
-      <h3>Common engineered features</h3>
-      <ul>
-        <li>Date decomposition: <code>start_year</code>, <code>start_month</code>, <code>start_quarter</code>, <code>start_dayofyear</code>.</li>
-        <li>Shared intensity feature: <code>ratings_per_agency</code>.</li>
-        <li>Rule feature: <code>project_type_equals_subtype</code>.</li>
-        <li>Missingness flags were kept where relevant, including methodology/date/agency-count coverage.</li>
-        <li>The finalized target columns are <code>final_tier</code> and <code>y_encoded</code>.</li>
-      </ul>
-
-      <h3>Tree-ready file</h3>
-      <ul>
-        <li>File: <code>step3_features_tree_supervisor_v1.csv</code></li>
-        <li>Columns: 21</li>
-        <li>Uses filtered categorical inputs plus <code>methodology_ordinal</code>; <code>proponent</code> and <code>credits_amount_hint</code> are excluded.</li>
-      </ul>
-
-      <h3>Linear/NN-ready file</h3>
-      <ul>
-        <li>File: <code>step3_features_linear_nn_supervisor_v1.csv</code></li>
-        <li>Columns: 33</li>
-        <li>All main categorical fields encoded as:</li>
-        <ul>
-          <li>integer codes</li>
-          <li>frequency ratio features</li>
-          <li>missing flags</li>
-        </ul>
-        <li>These are numeric-only and safe to load directly into linear/NN pipelines.</li>
-      </ul>
-
-      <h3>Step 3.2 data summary (both outputs)</h3>
-      <div class="grid">
-        <div class="metric">
-          <h3>Rows</h3>
-          <p>3,747</p>
-        </div>
-        <div class="metric">
-          <h3>Target distribution</h3>
-          <p>Tier 1: 270 | Tier 2: 2,469 | Tier 3: 1,008</p>
-        </div>
+      <div>
+        <span class="badge">Full raw-to-model pipeline</span>
+        <span class="badge good">Human-only validation and test</span>
+        <span class="badge warn">CADT used in training only</span>
       </div>
     </section>
-  </section>
-  </section>
-    <section class="card">
-      <h2>Step 4 Baseline modeling benchmark</h2>
-      <p>
-        Step 4 ran the centralized baseline benchmark on the finalized versioned Step 3 modeling tables using four models:
-        <strong>Random Forest</strong>, <strong>XGBoost</strong>, <strong>LightGBM</strong>, and <strong>RankNet</strong>.
-      </p>
 
-      <h3>What we ran</h3>
-      <ul>
-        <li>Load Step 3 artifacts:
-          <code>step3_features_tree_supervisor_v1.csv</code> and <code>step3_features_linear_nn_supervisor_v1.csv</code>.</li>
-        <li>Run quick data checks and distribution analysis: target class counts, missingness, duplicates, and numeric summaries.</li>
-        <li>Use <code>y_encoded</code> for all model training and keep <code>final_tier</code> only for readable reporting.</li>
-        <li>Use <code>stratify=y_encoded</code> for train/test splitting and print class distributions to verify preserved label proportions.</li>
-        <li>Carry the finalized preprocessing decisions into modeling:
-          <code>credits_amount_hint</code> removed, <code>proponent</code> removed, and <code>methodology</code> already ordinal-encoded.</li>
-        <li>Use training-split sample weights as the main imbalance-aware fit path for tree-model baselines.</li>
-        <li>Train baseline models on the same train/test split with the same metric set:
-          <code>Accuracy</code>, <code>F1-macro</code>, <code>Balanced Accuracy</code>.</li>
-        <li>Calculate train-test performance gaps (overfitting risk) and plot comparison charts.</li>
-        <li>Export final benchmark table to <code>step4_baseline_results_supervisor_v1.csv</code>.</li>
-      </ul>
-
-      <h3>Model benchmark results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Accuracy</th>
-            <th>F1-macro</th>
-            <th>Balanced Accuracy</th>
-            <th>Accuracy gap</th>
-            <th>F1 gap</th>
-            <th>Balanced Acc gap</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>XGBoost</td>
-            <td>0.7787</td>
-            <td>0.7080</td>
-            <td>0.7814</td>
-            <td>0.0799</td>
-            <td>0.1169</td>
-            <td>0.1206</td>
-          </tr>
-          <tr>
-            <td>LightGBM</td>
-            <td>0.7827</td>
-            <td>0.7040</td>
-            <td>0.7585</td>
-            <td>0.0882</td>
-            <td>0.1311</td>
-            <td>0.1516</td>
-          </tr>
-          <tr>
-            <td>Random Forest</td>
-            <td>0.8013</td>
-            <td>0.7161</td>
-            <td>0.7372</td>
-            <td>0.1189</td>
-            <td>0.1815</td>
-            <td>0.2029</td>
-          </tr>
-          <tr>
-            <td>RankNet</td>
-            <td>0.7280</td>
-            <td>0.5239</td>
-            <td>0.4904</td>
-            <td>0.0014</td>
-            <td>0.0251</td>
-            <td>0.0176</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Observed interpretation</h3>
-      <ul>
-        <li><strong>Best accuracy / F1:</strong> Random Forest in the baseline split (accuracy 0.8013, F1-macro 0.7161).</li>
-        <li><strong>Best balanced accuracy:</strong> XGBoost (0.7814).</li>
-        <li><strong>Overfitting risk:</strong> Random Forest and LightGBM still show the largest train-test gaps, which motivates Step 5 stratified CV and Step 6 tuning.</li>
-      </ul>
-
-      <h3>Environment and setup</h3>
-      <ul>
-        <li><code>step4_environment_setup.ps1</code>: creates <code>step4_venv</code> and installs dependencies.</li>
-        <li><code>step4_requirements.txt</code>: list of required packages for all Step 4 experiments.</li>
-      </ul>
-
-    <p><span class="small">Step 4 files</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step4_baseline_models.ipynb</td>
-            <td>Baseline benchmark notebook using <code>y_encoded</code>, stratified split checks, and versioned Step 3 inputs.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p><span class="small">Step 4 output file</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step4_baseline_results_supervisor_v1.csv</td>
-            <td>Combined validation metrics and train-test gaps for all baseline models in the finalized versioned run.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p><span class="small">Expected output</span></p>
-      <table>
-        <thead>
-          <tr>
-            <th>File</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>step4_baseline_results_supervisor_v1.csv</td>
-            <td>Combined validation metrics and train-test gaps for all baseline models.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>Step 5 Imbalance handling and gap-reduction experiments</h2>
-      <p>
-        This step moves from one train/test split to stratified cross-validation and makes sample-weight training
-        the main imbalance-aware path for tree models.
-      </p>
-      <ul>
-        <li>Use 5-fold stratified cross-validation on <code>y_encoded</code> to reduce split noise and overfitting optimism.</li>
-        <li>Compute sample weights from the training fold only and pass them during fit for
-          <code>RandomForest</code>, <code>XGBoost</code>, and <code>LightGBM</code>.</li>
-        <li>Keep <code>no_balance</code> as a reference row, but use <code>sample_weight</code> as the main imbalance-handling strategy for the finalized tree-model path.</li>
-        <li>Do not use random oversampling in the finalized tree-model pipeline.</li>
-        <li>Tree model settings are made more regularized than Step 4.</li>
-        <li>Final model metrics are tracked for <code>Accuracy</code>, <code>F1-macro</code>, <code>Balanced Accuracy</code> plus train-val gaps.</li>
-      </ul>
-
-      <h3>Implemented outputs</h3>
-      <ul>
-        <li>Main runnable script: <code>step5_imbalance_gap_tuning.py</code>.</li>
-        <li>Notebook mirror: <code>step5_imbalance_gap_tuning.ipynb</code>.</li>
-        <li>Core training code imports both modeling files:
-          <code>step3_features_tree_supervisor_v1.csv</code> and <code>step3_features_linear_nn_supervisor_v1.csv</code>.</li>
-        <li>Models covered in this step: <strong>RandomForest</strong>, <strong>XGBoost</strong>, <strong>LightGBM</strong>, and <strong>RankNet</strong>.</li>
-        <li>Tree-model comparison rows are kept for <code>no_balance</code> and <code>sample_weight</code>; RankNet keeps its neural-model reference options separately.</li>
-        <li>Step 4 vs Step 5 comparison uses <code>step4_baseline_results_supervisor_v1.csv</code>.</li>
-      </ul>
-
-      <h3>Run command</h3>
-      <p><code>python step5_imbalance_gap_tuning.py</code></p>
-
-      <h3>Notebook outputs and sections</h3>
-      <ul>
-        <li>The main run writes <code>step5_imbalance_results_supervisor_v1.csv</code>.</li>
-        <li>Cell 4: loads results and auto-generates fallback aliases if needed.</li>
-        <li>Cell 5: produces charts for validation metrics and F1 gap.</li>
-        <li>Cell 7 and Cell 8: produce Step 4 vs Step 5 comparison table and delta plots.</li>
-      </ul>
-
-      <h3>Expected output</h3>
-      <ul>
-        <li><code>step5_imbalance_results_supervisor_v1.csv</code>: average CV train/val metrics and generalization gap per model + strategy.</li>
-      </ul>
-
-      <h3>Step 5 selected CV results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Strategy</th>
-            <th>Val Accuracy</th>
-            <th>Val F1</th>
-            <th>Val Balanced Acc</th>
-            <th>F1 gap</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>LightGBM</td>
-            <td>no_balance</td>
-            <td>0.7948</td>
-            <td>0.6939</td>
-            <td>0.6666</td>
-            <td>0.1592</td>
-          </tr>
-          <tr>
-            <td>LightGBM</td>
-            <td>sample_weight</td>
-            <td>0.7585</td>
-            <td>0.6742</td>
-            <td>0.7275</td>
-            <td>0.1282</td>
-          </tr>
-          <tr>
-            <td>XGBoost</td>
-            <td>no_balance</td>
-            <td>0.8001</td>
-            <td>0.6939</td>
-            <td>0.6565</td>
-            <td>0.0695</td>
-          </tr>
-          <tr>
-            <td>XGBoost</td>
-            <td>sample_weight</td>
-            <td>0.7547</td>
-            <td>0.6788</td>
-            <td>0.7566</td>
-            <td>0.0678</td>
-          </tr>
-          <tr>
-            <td>RandomForest</td>
-            <td>sample_weight</td>
-            <td>0.7334</td>
-            <td>0.6528</td>
-            <td>0.7401</td>
-            <td>0.0254</td>
-          </tr>
-          <tr>
-            <td>RankNet</td>
-            <td>no_balance</td>
-            <td>0.7734</td>
-            <td>0.6338</td>
-            <td>0.5984</td>
-            <td>0.0394</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Interpretation</h3>
-      <ul>
-        <li><code>sample_weight</code> is the main imbalance-aware tree path because it improves minority-class sensitivity without duplicating rows and is computed only from each training fold.</li>
-        <li>In this run, <code>sample_weight</code> notably lifts balanced accuracy for all three tree families, even when the highest validation F1 for some models still appears under <code>no_balance</code>.</li>
-        <li>These Step 5 outputs are saved in <code>step5_imbalance_results_supervisor_v1.csv</code>.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Step 6 Optuna tuning and centralized model selection</h2>
-      <p>
-        In Step 6 we ran centralized hyperparameter optimization on the finalized versioned datasets to select the strongest final model candidate.
-        A common training objective was used across all models and tuned with Optuna experiments.
-      </p>
-
-      <h3>What was implemented</h3>
-      <ul>
-        <li>Notebook created: <code>step6_optuna_tuning.ipynb</code>.</li>
-        <li>Three-fold stratified cross-validation is used for all model objectives (<code>CV_SPLITS = 3</code>).</li>
-        <li>Evaluation objective:
-          <code>f1_macro_val - 0.30 f1_gap</code> (maximize, i.e., high validation F1 and low generalization gap).
-        </li>
-        <li>For tree models, the finalized tuning path uses <code>sample_weight</code> as the main imbalance-handling strategy.</li>
-        <li>XGBoost keeps explicit L1/L2 regularization in tuning through <code>reg_alpha</code> and <code>reg_lambda</code>, and these values are logged in the exported summaries.</li>
-        <li>Trial budgets:
-          RandomForest <strong>30</strong>, XGBoost <strong>40</strong>, LightGBM <strong>40</strong>, RankNet <strong>20</strong> (total 130 trials).</li>
-        <li>Output files saved:
-          <code>step6_optuna_results_supervisor_v1.csv</code>, <code>step6_optuna_summary_supervisor_v1.csv</code>, <code>step6_optuna_best_params_supervisor_v1.json</code>.</li>
-      </ul>
-
-      <h3>Step 6 results (best run per model)</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Best score</th>
-            <th>Best strategy</th>
-            <th>Val Accuracy</th>
-            <th>Val F1-macro</th>
-            <th>Val Balanced Acc</th>
-            <th>F1 gap</th>
-            <th>Accuracy gap</th>
-            <th>Balanced Acc gap</th>
-            <th>Trials</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>RandomForest</td>
-            <td>0.666003</td>
-            <td>sample_weight</td>
-            <td>0.7646</td>
-            <td>0.6831</td>
-            <td>0.7513</td>
-            <td>0.0572</td>
-            <td>0.0399</td>
-            <td>0.0670</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <td>XGBoost</td>
-            <td>0.656103</td>
-            <td>sample_weight</td>
-            <td>0.7387</td>
-            <td>0.6698</td>
-            <td>0.7554</td>
-            <td>0.0456</td>
-            <td>0.0355</td>
-            <td>0.0622</td>
-            <td>40</td>
-          </tr>
-          <tr>
-            <td>LightGBM</td>
-            <td>0.649694</td>
-            <td>sample_weight</td>
-            <td>0.7521</td>
-            <td>0.6780</td>
-            <td>0.7517</td>
-            <td>0.0943</td>
-            <td>0.0675</td>
-            <td>0.1231</td>
-            <td>40</td>
-          </tr>
-          <tr>
-            <td>RankNet</td>
-            <td>0.602879</td>
-            <td>nn_cv</td>
-            <td>0.7622</td>
-            <td>0.6118</td>
-            <td>0.5770</td>
-            <td>0.0296</td>
-            <td>0.0188</td>
-            <td>0.0255</td>
-            <td>20</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Winner decision</h3>
-      <ul>
-        <li><strong>Current centralized winner:</strong> <strong>RandomForest</strong> has the highest Step 6 score in the finalized versioned run.</li>
-        <li><strong>XGBoost regularization record:</strong> the tuned XGBoost row logs
-          <code>reg_alpha = 0.000482</code> and <code>reg_lambda = 0.031290</code> in the Step 6 exports.</li>
-        <li><strong>Primary references for the finalized centralized run:</strong>
-          <code>step6_optuna_results_supervisor_v1.csv</code>,
-          <code>step6_optuna_summary_supervisor_v1.csv</code>, and
-          <code>step6_optuna_best_params_supervisor_v1.json</code>.</li>
-      </ul>
-
-      <h3>Notebook outputs</h3>
-      <ul>
-        <li><code>step6_optuna_results_supervisor_v1.csv</code>: full row-level best score and params per model.</li>
-        <li><code>step6_optuna_summary_supervisor_v1.csv</code>: compact summary for final comparison and write-up.</li>
-        <li><code>step6_optuna_best_params_supervisor_v1.json</code>: selected best-record export for the finalized centralized run.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>Step 7 Move to federated learning and finalize deployment strategy</h2>
-      <p>
-        We also ran a federated experimentation track with the Flower framework using the <strong>XGBoost</strong> model family.
-        This section documents that federated branch separately from the finalized centralized <code>_supervisor_v1</code> results above.
-      </p>
-
-      <h3>Federated strategy chosen: FedXgbBagging</h3>
-      <p>
-        We adopted the <strong>FedXgbBagging</strong> strategy in Flower for model aggregation.
-        This is not just a different name for FedAvg. It is a tree-aware aggregation method designed for XGBoost.
-      </p>
-      <ul>
-        <li><strong>How it works:</strong>
-          <ul>
-            <li>At each round, the server sends the current global booster model to selected clients.</li>
-            <li>Each client trains locally for <code>local-epochs</code> and returns only the trees it added/updated.</li>
-            <li>The server merges these local trees into the global model using <strong>tree-level bagging</strong> (the <code>aggregate_bagging</code> step).</li>
-            <li>The merged model keeps the original tree structure and adds new trees without averaging incompatible model weights.</li>
-          </ul>
-        </li>
-        <li><strong>Why we chose it over FedAvg:</strong>
-          <ul>
-            <li><strong>Model compatibility:</strong> XGBoost is tree-based, so averaging model arrays (as FedAvg does for generic tensors) can be less aligned to how boosters learn.</li>
-            <li><strong>Stable updates with heterogeneous clients:</strong> bagging combines full local trees, which is a safer path when client data distributions differ.</li>
-            <li><strong>Better for our setting:</strong> with limited samples per client and 3-client federation, tree-aware aggregation is more suitable than generic weight averaging.</li>
-          </ul>
-        </li>
-        <li><strong>Why not cyclic/other FL variants in this stage:</strong>
-          <ul>
-            <li>Other XGBoost strategies in Flower are useful, but FedXgbBagging is the most direct choice when we want synchronized global updates from all participating clients per round in an ensemble-like FL flow.</li>
-            <li>For this phase, it gives the most transparent and reliable baseline before later adding stronger robustness add-ons.</li>
-          </ul>
-        </li>
-      </ul>
-      <p class="small">
-        In simple terms: <strong>FedXgbBagging lets each client contribute new trees, and the server keeps the best of each contribution by extending the global booster.</strong>
-      </p>
-
-      <h3>What was done</h3>
-      <ul>
-        <li>Framework: <strong>Flower</strong> federated learning runtime.</li>
-        <li>Model family: <strong>XGBoost</strong> using Step 6 tuned parameters and no imbalance strategy.</li>
-        <li>Deployment logic:
-          <ul>
-            <li>train the same preprocessing + schema used for centralized Step 6.</li>
-            <li>run FL on multiple client counts to test communication/performance tradeoffs.</li>
-            <li>we swept server rounds across <strong>50, 100, 150, 200, and 250</strong>.</li>
-            <li>we swept local epochs from <strong>1 to 10</strong>.</li>
-            <li>collect test <code>accuracy</code>, <code>f1_macro</code>, <code>f1_weighted</code> for every round.</li>
-          </ul>
-        </li>
-        <li>Client sweeps: <strong>3, 4, 5 clients</strong>.</li>
-        <li>For each client count, multiple (rounds, epochs) combinations were tested before selecting the best run.</li>
-      </ul>
-
-      <p><span class="small">Results used for Step 7 decision making</span></p>
-      <ul>
-        <li>Script-based sweep over client counts (3, 4, 5), rounds, and local epochs.</li>
-        <li>Single best run was selected for each client count by peak validation <code>test_accuracy</code>.</li>
-        <li><code>Best round</code> reports the first round where the best <code>test_accuracy</code> is reached.</li>
-        <li>Evaluation includes <code>accuracy</code>, <code>f1_macro</code>, and <code>f1_weighted</code> at every server round.</li>
-      </ul>
-
-      <h3>Comparison plots by client and round</h3>
-      <h4>3 clients</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Round</th>
-            <th>Accuracy comparison</th>
-            <th>F1 macro comparison</th>
-            <th>F1 weighted comparison</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>50</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r50_test_accuracy.png" alt="3 clients round 50 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r50_test_f1_macro.png" alt="3 clients round 50 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r50_test_f1_weighted.png" alt="3 clients round 50 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>100</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r100_test_accuracy.png" alt="3 clients round 100 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r100_test_f1_macro.png" alt="3 clients round 100 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r100_test_f1_weighted.png" alt="3 clients round 100 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>150</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r150_test_accuracy.png" alt="3 clients round 150 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r150_test_f1_macro.png" alt="3 clients round 150 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r150_test_f1_weighted.png" alt="3 clients round 150 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>200</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r200_test_accuracy.png" alt="3 clients round 200 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r200_test_f1_macro.png" alt="3 clients round 200 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r200_test_f1_weighted.png" alt="3 clients round 200 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>250</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r250_test_accuracy.png" alt="3 clients round 250 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r250_test_f1_macro.png" alt="3 clients round 250 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/compare_r250_test_f1_weighted.png" alt="3 clients round 250 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h4>4 clients</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Round</th>
-            <th>Accuracy comparison</th>
-            <th>F1 macro comparison</th>
-            <th>F1 weighted comparison</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>50</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r50_test_accuracy.png" alt="4 clients round 50 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r50_test_f1_macro.png" alt="4 clients round 50 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r50_test_f1_weighted.png" alt="4 clients round 50 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>100</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r100_test_accuracy.png" alt="4 clients round 100 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r100_test_f1_macro.png" alt="4 clients round 100 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r100_test_f1_weighted.png" alt="4 clients round 100 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>150</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r150_test_accuracy.png" alt="4 clients round 150 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r150_test_f1_macro.png" alt="4 clients round 150 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r150_test_f1_weighted.png" alt="4 clients round 150 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>200</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r200_test_accuracy.png" alt="4 clients round 200 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r200_test_f1_macro.png" alt="4 clients round 200 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r200_test_f1_weighted.png" alt="4 clients round 200 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>250</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r250_test_accuracy.png" alt="4 clients round 250 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r250_test_f1_macro.png" alt="4 clients round 250 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/compare_r250_test_f1_weighted.png" alt="4 clients round 250 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h4>5 clients</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Round</th>
-            <th>Accuracy comparison</th>
-            <th>F1 macro comparison</th>
-            <th>F1 weighted comparison</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>50</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r50_test_accuracy.png" alt="5 clients round 50 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r50_test_f1_macro.png" alt="5 clients round 50 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r50_test_f1_weighted.png" alt="5 clients round 50 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>100</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r100_test_accuracy.png" alt="5 clients round 100 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r100_test_f1_macro.png" alt="5 clients round 100 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r100_test_f1_weighted.png" alt="5 clients round 100 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>150</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r150_test_accuracy.png" alt="5 clients round 150 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r150_test_f1_macro.png" alt="5 clients round 150 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r150_test_f1_weighted.png" alt="5 clients round 150 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>200</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r200_test_accuracy.png" alt="5 clients round 200 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r200_test_f1_macro.png" alt="5 clients round 200 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r200_test_f1_weighted.png" alt="5 clients round 200 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>250</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r250_test_accuracy.png" alt="5 clients round 250 accuracy" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r250_test_f1_macro.png" alt="5 clients round 250 F1 macro" style="width:280px;max-width:100%;height:auto;" /></td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/compare_r250_test_f1_weighted.png" alt="5 clients round 250 F1 weighted" style="width:280px;max-width:100%;height:auto;" /></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Best FL results by client count</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Clients</th>
-            <th>Best round</th>
-            <th>Epochs</th>
-            <th>Best Test Accuracy</th>
-            <th>Best Test F1-macro</th>
-            <th>Best Test F1-weighted</th>
-            <th>Accuracy plot</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>3</td>
-            <td>140</td>
-            <td>6</td>
-            <td>0.684000000000000</td>
-            <td>0.4365079365079365</td>
-            <td>0.5692063492063493</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients/r250_e6/test_accuracy.png" alt="3 clients best run accuracy" style="max-width:240px;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>27</td>
-            <td>10</td>
-            <td>0.668</td>
-            <td>0.3388940877991973</td>
-            <td>0.5432957431322395</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients/r150_e10/test_accuracy.png" alt="4 clients best run accuracy" style="max-width:240px;height:auto;" /></td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>98</td>
-            <td>9</td>
-            <td>0.665333333333333</td>
-            <td>0.3280969908707135</td>
-            <td>0.5400119616528376</td>
-            <td><img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients/r250_e9/test_accuracy.png" alt="5 clients best run accuracy" style="max-width:240px;height:auto;" /></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Deployment recommendation from Step 7</h3>
-      <ul>
-        <li>
-          For deployment start with the <strong>3-client run</strong> as the best baseline checkpoint because it achieved the highest
-          observed <code>test_accuracy</code> among the tested FL topologies.
-        </li>
-        <li>
-          Keep the same hyperparameters used in Step 6 centralized XGBoost tuning and the selected strategy:
-          <ul>
-            <li>strategy: <code>no_balance</code></li>
-            <li>n_estimators: 1085</li>
-            <li>max_depth: 8</li>
-            <li>learning_rate: 0.007981182226543081</li>
-            <li>subsample: 0.8089242630917449</li>
-            <li>colsample_bytree: 0.863544688209312</li>
-            <li>reg_alpha: 0.0010801846604193484</li>
-            <li>reg_lambda: 0.01111338084249341</li>
-            <li>min_child_weight: 3</li>
-            <li>gamma: 2.2214400967238443</li>
-          </ul>
-        </li>
-        <li>Final artifact path for integration: <code>step6_optuna_best_params_supervisor_v1.json</code> in the same project workspace.</li>
-      </ul>
-
-      <h3>Result enhancement</h3>
-      <p>
-        The first enhancement was to improve class learning behavior in federated training.
-      </p>
-      <ul>
-        <li>Before this change, FL runs had weak macro-F1 behavior on class-imbalanced data, which is important for a 3-tier rating task.</li>
-        <li>We added class-weight handling in <code>carbon_fl_xgboost/task.py</code> using inverse-frequency weights from the global training labels.</li>
-        <li>Each client now receives per-sample training weights so minority classes have stronger impact during local updates.</li>
-      </ul>
-      <p>
-        Practical example (3 clients, rounds=50, epochs=6):
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Version</th>
-            <th>Max test_accuracy</th>
-            <th>Max test_f1_macro</th>
-            <th>Source file</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Before enhancement</td>
-            <td>0.6747</td>
-            <td>0.3885</td>
-            <td>3_clients_metrics/metrics_r50_e6.csv</td>
-          </tr>
-          <tr>
-            <td>After enhancement</td>
-            <td>0.7173</td>
-            <td>0.6485</td>
-            <td>3_clients_enhanced_metrics/metrics_r50_e6.csv</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        This means macro-F1 improved by about <strong>+0.26</strong> and accuracy improved by about <strong>+0.043</strong> in this run.
-      </p>
-
-      <h3>Early stopping</h3>
-      <p>
-        We then added server-side early stopping to prevent long runs once validation performance had converged.
-      </p>
-      <ul>
-        <li>Implemented in <code>carbon_fl_xgboost/server_app.py</code> and controlled through <code>pyproject.toml</code>.</li>
-        <li>Stopping is based on server validation <code>test_f1_macro</code>.</li>
-        <li>Configurable values:
-          <code>early-stop-enabled</code>, <code>early-stop-metric</code>, <code>early-stop-patience</code>, <code>early-stop-min-delta</code>, <code>early-stop-min-rounds</code>.
-        </li>
-        <li>Each round evaluates the global model, tracks best score, and saves the best model checkpoint.</li>
-        <li>Training stops after no improvement greater than <code>min_delta</code> for <code>patience</code> rounds, after passing <code>min_rounds</code>.</li>
-      </ul>
-      <p>
-        This also fixed the post-training crash path: the final model save now reads model bytes from
-        <code>final_arrays["0"]</code> (instead of calling <code>.numpy()</code> on the whole <code>ArrayRecord</code>).
-      </p>
-      <p>
-        After this update, an early-stop run for 3 clients at rounds=50 could stop around round 19 and still keep the best checkpoint.
-      </p>
-
-      <h3>Compare plot results (enhanced + early stop only)</h3>
-      <p>
-        We now show the compare plots first, then quickly explain convergence behavior.
-        Here, comparison is not about a single best spike, but about where each epoch stops improving and reaches a stable value.
-      </p>
-
-      <h4>3 clients</h4>
-      <p>
-        Most epochs converge to a final stable zone: accuracy from about <strong>0.6520 to 0.7387</strong> and F1-macro from about <strong>0.5950 to 0.6517</strong>.
-        The chosen convergence epoch is <strong>10</strong> (accuracy <strong>0.7307</strong>, F1-macro <strong>0.6517</strong>), at global round <strong>26</strong>.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_accuracy.png"
-               alt="3 clients enhanced early stop compare round 250 test accuracy"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_f1_macro.png"
-               alt="3 clients enhanced early stop compare round 250 F1 macro"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/3_clients_enhanced_earlyStop/compare_r250_test_f1_weighted.png"
-               alt="3 clients enhanced early stop compare round 250 F1 weighted"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
-        </figure>
-      </div>
-
-      <h4>4 clients</h4>
-      <p>
-        Most epochs converge to a final stable zone: accuracy from about <strong>0.5840 to 0.7080</strong> and F1-macro from about <strong>0.5330 to 0.6140</strong>.
-        The chosen convergence epoch is <strong>9</strong> (accuracy <strong>0.7067</strong>, F1-macro <strong>0.6140</strong>), at global round <strong>19</strong>.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_accuracy.png"
-               alt="4 clients enhanced early stop compare round 100 test accuracy"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_f1_macro.png"
-               alt="4 clients enhanced early stop compare round 100 F1 macro"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/4_clients_enhanced_earlyStop/compare_r100_test_f1_weighted.png"
-               alt="4 clients enhanced early stop compare round 100 F1 weighted"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
-        </figure>
-      </div>
-
-      <h4>5 clients</h4>
-      <p>
-        Most epochs converge to a final stable zone: accuracy from about <strong>0.5947 to 0.7173</strong> and F1-macro from about <strong>0.5450 to 0.6062</strong>.
-        The chosen convergence epoch is <strong>10</strong> (accuracy <strong>0.7160</strong>, F1-macro <strong>0.6062</strong>), at global round <strong>34</strong>.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_accuracy.png"
-               alt="5 clients enhanced early stop compare round 200 test accuracy"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_f1_macro.png"
-               alt="5 clients enhanced early stop compare round 200 F1 macro"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/plots/5_clients_enhanced_earlyStop/compare_r200_test_f1_weighted.png"
-               alt="5 clients enhanced early stop compare round 200 F1 weighted"
-               style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Test F1-weighted</figcaption>
-        </figure>
-      </div>
-
-      <h3>Best epoch summary (enhanced + early stop)</h3>
-      <p>
-        The table below summarizes the selected best epoch for each client setup based on the same convergence view used above.
-        Values shown are the final metrics at the stopping round for that epoch.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Clients</th>
-            <th>Best Epoch</th>
-            <th>Convergence Round</th>
-            <th>Final Accuracy</th>
-            <th>Final F1-macro</th>
-            <th>Final F1-weighted</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>3</td>
-            <td>10</td>
-            <td>26</td>
-            <td>0.7307</td>
-            <td>0.6517</td>
-            <td>0.7455</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>9</td>
-            <td>19</td>
-            <td>0.7067</td>
-            <td>0.6140</td>
-            <td>0.7210</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>10</td>
-            <td>34</td>
-            <td>0.7160</td>
-            <td>0.6062</td>
-            <td>0.7196</td>
-          </tr>
-        </tbody>
-      </table>
-
-    </section>
-    <section class="card">
-      <h2>Step 8 Enhancement loop: targeted FL auto-tuning with FedXgbBagging</h2>
-      <p>
-        After the first FL trials, we observed unstable convergence: scores rose quickly in the first rounds and then dropped.
-        The final step was to implement a focused automatic tuning process around this behavior.
-      </p>
-
-      <h3>Technique adopted</h3>
-      <ul>
-        <li>Run many FL experiments automatically with Flower.</li>
-        <li>
-          For each trial, change only a small controlled set of FL and XGBoost parameters:
-          server rounds, local epochs, train fraction, and selected XGBoost knobs.
-        </li>
-        <li>Store each run artifacts, especially <code>artifacts/metrics_history.csv</code>.</li>
-        <li>Rank all successful trials by the target business metric: <code>final_accuracy</code>.</li>
-        <li>Keep the top-performing run as the selected checkpoint (best FL configuration).</li>
-      </ul>
-      <p>
-        This is a lightweight <strong>AutoML-style loop</strong> built around the Flower simulator and our existing logging structure.
-      </p>
-
-      <h3>What we changed exactly</h3>
-      <ul>
-        <li>
-          <strong>Objective changed to <code>final_accuracy</code>.</strong>
-          We updated <code>scripts/auto_hpo_fl.py</code> so the HPO ranking and final selection default to
-          <code>final_accuracy</code>, matching deployment priority.
-        </li>
-        <li>
-          <strong>Early stopping became part of the search space.</strong>
-          We added optimization over:
-          <code>early-stop-min-rounds</code> and <code>early-stop-patience</code>.
-        </li>
-        <li>
-          <strong>Search space was recentered to reduce overfitting and cost.</strong>
-          We tightened ranges for:
-          <code>num-server-rounds</code>, <code>local-epochs</code>,
-          <code>params.eta</code>, <code>params.max_depth</code>,
-          <code>params.subsample</code>, and <code>params.colsample_bytree</code>.
-        </li>
-        <li>
-          <strong>Configuration loading reliability was fixed.</strong>
-          We improved <code>scripts/auto_hpo_fl.py</code> to handle config reads/writes safely (BOM-safe) so Flower receives valid settings and runs consistently.
-        </li>
-        <li>
-          <strong>Selection logic now targets model behavior we need at deployment.</strong>
-          We optimize directly for final validation quality instead of only best internal score snapshots.
-        </li>
-      </ul>
-
-      <h3>Why this helps</h3>
-      <p>
-        The observed pattern was:
-        <em>best score appears early, then drops</em>.
-        This tuning setup addresses it by:
-      </p>
-      <ul>
-        <li>Reducing rounds/epochs to limit over-training.</li>
-        <li>Allowing earlier automatic stopping when metrics stop improving.</li>
-        <li>Exploring regularization-heavy XGBoost settings for better generalization.</li>
-        <li>Ranking by <code>final_accuracy</code> so the chosen model is aligned with the final metric used for deployment comparison.</li>
-      </ul>
-
-      <h2>Final results: top-3 AutoHPO runs and comparison table</h2>
-      <h3>3 clients</h3>
-      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
-      <ul>
-        <li><strong>trial_0023</strong>: accuracy=0.7760, f1_macro=0.6536, f1_weighted=0.7679</li>
-        <li><strong>trial_0001</strong>: accuracy=0.7533, f1_macro=0.6129, f1_weighted=0.7280</li>
-        <li><strong>trial_0006</strong>: accuracy=0.7493, f1_macro=0.5854, f1_weighted=0.7227</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_accuracy.png" alt="3 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_f1_macro.png" alt="3 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_3_clients_test_f1_weighted.png" alt="3 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Best trial: <strong>trial_0023</strong>, with <code>num-server-rounds=6</code>, <code>local-epochs=3</code>, <code>fraction-train=1.0</code>.
-        Parameters: <code>eta=0.005</code>, <code>max_depth=6</code>, <code>subsample=0.9</code>, <code>colsample_bytree=0.7</code>.
-      </p>
-
-      <h3>4 clients</h3>
-      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
-      <ul>
-        <li><strong>trial_0008</strong>: accuracy=0.7267, f1_macro=0.5649, f1_weighted=0.7022</li>
-        <li><strong>trial_0005</strong>: accuracy=0.7107, f1_macro=0.5815, f1_weighted=0.7104</li>
-        <li><strong>trial_0017</strong>: accuracy=0.7080, f1_macro=0.5899, f1_weighted=0.7114</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_accuracy.png" alt="4 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_f1_macro.png" alt="4 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_4_clients_test_f1_weighted.png" alt="4 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Best trial: <strong>trial_0008</strong>, with <code>num-server-rounds=6</code>, <code>local-epochs=4</code>, <code>fraction-train=0.6</code>.
-        Parameters: <code>eta=0.01</code>, <code>max_depth=6</code>, <code>subsample=0.7</code>, <code>colsample_bytree=1.0</code>.
-      </p>
-
-      <h3>5 clients</h3>
-      <p>Top 3 AutoHPO runs by <code>final_accuracy</code>:</p>
-      <ul>
-        <li><strong>trial_0015</strong>: accuracy=0.6987, f1_macro=0.5719, f1_weighted=0.6966</li>
-        <li><strong>trial_0012</strong>: accuracy=0.6653, f1_macro=0.5268, f1_weighted=0.6678</li>
-        <li><strong>trial_0026</strong>: accuracy=0.6493, f1_macro=0.5376, f1_weighted=0.6690</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_accuracy.png" alt="5 clients top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_f1_macro.png" alt="5 clients top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top10_IID_by_client/compare_5_clients_test_f1_weighted.png" alt="5 clients top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Best trial: <strong>trial_0015</strong>, with <code>num-server-rounds=10</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>.
-        Parameters: <code>eta=0.03</code>, <code>max_depth=5</code>, <code>subsample=0.7</code>, <code>colsample_bytree=0.8</code>.
-      </p>
-
-      <h3>Previous step vs new top-3 results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Clients</th>
-            <th>Previous step (enhanced early stop)</th>
-            <th>Current top-3 (final_accuracy)</th>
-            <th>Delta</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>3</td>
-            <td>Acc=0.7307, F1m=0.6517, F1w=0.7455</td>
-            <td>Acc=0.7760, F1m=0.6605, F1w=0.7712</td>
-            <td>+0.0453, +0.0088, +0.0257</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td>Acc=0.7067, F1m=0.6140, F1w=0.7210</td>
-            <td>Acc=0.7267, F1m=0.5977, F1w=0.7179</td>
-            <td>+0.0200, -0.0163, -0.0031</td>
-          </tr>
-          <tr>
-            <td>5</td>
-            <td>Acc=0.7160, F1m=0.6062, F1w=0.7196</td>
-            <td>Acc=0.6987, F1m=0.5924, F1w=0.7049</td>
-            <td>-0.0173, -0.0138, -0.0147</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Conclusion from final comparison</h3>
-      <p>
-        The new top-3 FL AutoHPO selection improved results in a client-dependent way. The table shows that targeting early convergence behavior
-        and selecting by <code>final_accuracy</code> helps different topologies in different ways.
-      </p>
-      <ul>
-        <li><strong>3 clients:</strong> all three metrics improved (+4.53% accuracy, +0.88% F1-macro, +2.57% F1-weighted), which is a strong sign that this client setup was suffering from quick early overfitting and the new stopping-focused strategy fixed it well.</li>
-        <li><strong>4 clients:</strong> accuracy improved (+2.00%), but F1-macro and F1-weighted changed only slightly negative (ÃƒÂ¢Ã‹â€ Ã¢â‚¬â„¢1.63% and ÃƒÂ¢Ã‹â€ Ã¢â‚¬â„¢0.31%), indicating the new technique still helps class-averaged and weighted quality only marginally, or can still trade precision on minority classes for accuracy in this topology.</li>
-        <li><strong>5 clients:</strong> all three metrics dropped (-1.73% accuracy, -1.38% F1-macro, -1.47% F1-weighted), suggesting that this configuration needs more rounds to stabilize, so an early-round-focused selection is not ideal when convergence is slower.</li>
-      </ul>
-      <p>
-        In simple terms, this means the enhancement is most effective when overfitting appears in the first rounds (like the 3-client case), and less effective when the model needs longer training (like the 5-client case).
-      </p>
-    </section>
-    <section class="card">
-      <h2>Step 9 Add non-IID partitioning for realistic federated experiments</h2>
-      <p>
-        After completing the IID federated learning experiments, we added a second partitioning mode:
-        <strong>non-IID partitioning</strong>. The objective was not to replace IID, but to support both
-        a clean baseline setting and a more realistic federated setting in the same project.
-      </p>
-
-      <h3>What non-IID means</h3>
-      <p>
-        In IID partitioning, each client receives data that looks similar to the global dataset.
-        In non-IID partitioning, clients do not all receive the same class distribution.
-        For example, one client can contain mostly one rating class, while another client can contain
-        a different mix of classes. This makes federated learning more realistic, but also more difficult.
-      </p>
-
-      <h3>Why we added this mode</h3>
-      <ul>
-        <li>IID was useful as a baseline because it gives a stable and easy-to-interpret FL setup.</li>
-        <li>Real federated learning systems are rarely IID in practice.</li>
-        <li>To evaluate the model under more realistic client heterogeneity, we added non-IID as a second runtime option.</li>
-        <li>This allowed the project to compare IID and non-IID behavior using the same Flower and XGBoost pipeline.</li>
-      </ul>
-
-      <h3>Implementation strategy</h3>
-      <ul>
-        <li>We kept the original IID mode unchanged.</li>
-        <li>We added non-IID as an optional mode that can be selected at runtime.</li>
-        <li>Partitioning is now controlled through Flower run configuration instead of being hard-coded.</li>
-        <li>The same codebase can therefore run both IID and non-IID experiments without rewriting the training pipeline.</li>
-      </ul>
-
-      <h3>Partitioning modes supported</h3>
-      <ul>
-        <li><strong>IID mode:</strong> uses <code>IidPartitioner</code>, so each client gets a dataset close to the global distribution.</li>
-        <li><strong>Non-IID mode:</strong> uses <code>DirichletPartitioner</code>, so each client receives a different class distribution.</li>
-      </ul>
-
-      <h3>Why we chose Dirichlet partitioning</h3>
-      <p>
-        We selected <strong>Dirichlet partitioning</strong> because it is one of the standard ways to simulate
-        non-IID federated learning. It is flexible and allows us to control how different the clients are
-        using a single parameter: <code>alpha</code>.
-      </p>
-      <ul>
-        <li>Small <code>alpha</code> means stronger non-IID behavior, so clients become very different.</li>
-        <li>Larger <code>alpha</code> means milder non-IID behavior, so clients are still different but closer to IID.</li>
-        <li>In simple terms, <code>alpha</code> controls how uneven the client label distributions are.</li>
-      </ul>
-
-      <h3>Configuration added to the project</h3>
-      <ul>
-        <li><code>partition-type</code>: selects the partition mode. Supported values are <code>iid</code> and <code>dirichlet</code>.</li>
-        <li><code>partition-label-column</code>: defines which label column is used to build the non-IID split. In this project, the label column is <code>label</code>.</li>
-        <li><code>partition-alpha</code>: controls the strength of the non-IID effect.</li>
-        <li><code>partition-min-size</code>: guarantees that each client receives at least a minimum number of samples.</li>
-        <li><code>partition-seed</code>: keeps the client split reproducible across runs.</li>
-      </ul>
-
-      <h3>How it works during execution</h3>
-      <ul>
-        <li>The Flower client reads the partition configuration at runtime.</li>
-        <li>The shared data-loading layer checks whether the selected mode is IID or non-IID.</li>
-        <li>If IID is selected, the client data are created with <code>IidPartitioner</code>.</li>
-        <li>If non-IID is selected, the client data are created with <code>DirichletPartitioner</code>.</li>
-        <li>The selected client partition is then loaded and converted into the XGBoost training and validation matrices.</li>
-        <li>The federated learning strategy itself does not change: we still use <code>FedXgbBagging</code>.</li>
-        <li>Therefore, the main change in this step is the data distribution across clients, not the learning algorithm.</li>
-      </ul>
-
-      <h3>How this affected hyperparameter optimization</h3>
-      <p>
-        After adding non-IID partitioning, we observed that non-IID training was harder than IID training.
-        Some early non-IID trials produced repeated accuracy values, which showed that non-IID client imbalance
-        can make training collapse toward majority-class predictions.
-        For this reason, the HPO policy was adapted specifically for non-IID experiments.
-      </p>
-      <ul>
-        <li>IID HPO was kept unchanged.</li>
-        <li>Non-IID HPO was allowed to use longer server-round schedules.</li>
-        <li>Non-IID HPO was constrained to <code>fraction-train = 1.0</code> so all clients contribute in each round.</li>
-        <li>Non-IID HPO used longer early-stopping settings to give the model more time to improve.</li>
-        <li>Non-IID HPO searched multiple <code>partition-alpha</code> values to control the severity of client heterogeneity.</li>
-        <li>Non-IID HPO used <code>test_f1_macro</code> for early stopping and <code>final_f1_macro</code> for ranking, because accuracy alone can favor majority-class behavior under skewed data.</li>
-      </ul>
-
-      <h3>Why this distinction was important</h3>
-      <p>
-        Non-IID partitioning makes the federated setting more realistic, but it also makes optimization more difficult.
-        Under IID, clients look similar, so convergence is usually easier.
-        Under non-IID, clients can have very different local label distributions, so convergence can be slower
-        and the model can become biased toward dominant classes if tuning is not adjusted carefully.
-      </p>
-
-            <h3>Experiment outputs and traceability</h3>
-      <ul>
-        <li>The non-IID experiments were executed for 3-client, 4-client, and 5-client settings.</li>
-        <li>The corresponding artifacts were stored under <code>artifacts/auto_hpo/3_clients_NON_IID</code>, <code>artifacts/auto_hpo/4_clients_NON_IID</code>, and <code>artifacts/auto_hpo/5_clients_NON_IID</code>.</li>
-        <li>Each folder contains the run log, the best-run summary, and the per-trial metric histories.</li>
-        <li>The comparison plots used in this section were generated under <code>artifacts/auto_hpo/plots_top3_NON_IID_by_client</code>.</li>
-      </ul>
-
-      <h4>Top-3 non-IID runs by final_f1_macro</h4>
-      <p>
-        The plots below compare the top 3 runs for each client setting, ranked by <code>final_f1_macro</code>.
-        We used macro-F1 for the non-IID ranking because it gives a better view of class-level performance than accuracy alone when client data are imbalanced.
-      </p>
-
-      <h4>3 clients</h4>
-      <ul>
-        <li><strong>trial_0030</strong>: accuracy=0.7013, f1_macro=0.5976, f1_weighted=0.7168</li>
-        <li><strong>trial_0006</strong>: accuracy=0.6613, f1_macro=0.5894, f1_weighted=0.6853</li>
-        <li><strong>trial_0013</strong>: accuracy=0.7013, f1_macro=0.5873, f1_weighted=0.7090</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_accuracy.png" alt="3 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_f1_macro.png" alt="3 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_3_clients_NON_IID_test_f1_weighted.png" alt="3 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">3 clients non-IID - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: the 3-client non-IID case is the most uneven. <strong>trial_0030</strong> and <strong>trial_0013</strong> started with strong early scores and reached their best macro-F1 around round 2, then finished lower. In contrast, <strong>trial_0006</strong> started much lower and improved gradually until the late rounds. This shows that with only 3 non-IID clients, some runs overfit very early while others need more time to stabilize.
-      </p>
-      <p>
-        Best trial by <code>final_f1_macro</code>: <strong>trial_0030</strong>, with <code>num-server-rounds=20</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=5.0</code>.
-        Parameters: <code>eta=0.03</code>, <code>max_depth=4</code>, <code>subsample=0.8</code>, <code>colsample_bytree=0.7</code>.
-      </p>
-
-      <h4>4 clients</h4>
-      <ul>
-        <li><strong>trial_0028</strong>: accuracy=0.6933, f1_macro=0.5814, f1_weighted=0.6977</li>
-        <li><strong>trial_0021</strong>: accuracy=0.7000, f1_macro=0.5636, f1_weighted=0.6991</li>
-        <li><strong>trial_0006</strong>: accuracy=0.6867, f1_macro=0.5619, f1_weighted=0.6880</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_accuracy.png" alt="4 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_f1_macro.png" alt="4 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_4_clients_NON_IID_test_f1_weighted.png" alt="4 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">4 clients non-IID - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: the 4-client non-IID case is more compact than the 3-client case. The top runs finish in a narrow band, and the gap between them is small. <strong>trial_0028</strong> and <strong>trial_0021</strong> reached their best macro-F1 early, while <strong>trial_0006</strong> improved more gradually and ended close to its best round. This suggests a more stable compromise, but still with moderate separation between the top runs.
-      </p>
-      <p>
-        Best trial by <code>final_f1_macro</code>: <strong>trial_0028</strong>, with <code>num-server-rounds=50</code>, <code>local-epochs=2</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=5.0</code>.
-        Parameters: <code>eta=0.02</code>, <code>max_depth=4</code>, <code>subsample=1.0</code>, <code>colsample_bytree=0.9</code>.
-      </p>
-
-      <h4>5 clients</h4>
-      <ul>
-        <li><strong>trial_0013</strong>: accuracy=0.7160, f1_macro=0.6078, f1_weighted=0.7091</li>
-        <li><strong>trial_0006</strong>: accuracy=0.6960, f1_macro=0.5871, f1_weighted=0.7006</li>
-        <li><strong>trial_0026</strong>: accuracy=0.6800, f1_macro=0.5582, f1_weighted=0.6783</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_accuracy.png" alt="5 clients non-IID top-3 accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_f1_macro.png" alt="5 clients non-IID top-3 F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top3_NON_IID_by_client/compare_5_clients_NON_IID_test_f1_weighted.png" alt="5 clients non-IID top-3 F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">5 clients non-IID - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: the 5-client non-IID case gives the strongest overall result. <strong>trial_0013</strong> kept improving for many rounds and reached its best macro-F1 around round 37, which is much later than the early peaks seen in the smaller client settings. The other top runs also improved over time instead of collapsing immediately. This indicates that with 5 non-IID clients, longer training gives the model more opportunity to converge well.
-      </p>
-      <p>
-        Best trial by <code>final_f1_macro</code>: <strong>trial_0013</strong>, with <code>num-server-rounds=50</code>, <code>local-epochs=4</code>, <code>fraction-train=1.0</code>, <code>partition-alpha=2.0</code>.
-        Parameters: <code>eta=0.02</code>, <code>max_depth=6</code>, <code>subsample=1.0</code>, <code>colsample_bytree=1.0</code>.
-      </p>
-
-      <h3>Conclusion</h3>
-      <p>
-        In summary, this step extended the project from a single IID federated setting to a dual-mode design
-        that supports both IID and non-IID experiments. This improved the realism of the federated evaluation,
-        preserved comparability with the IID baseline, and made it possible to study how client heterogeneity
-        affects the final XGBoost federated model.
-      </p>
-    </section>
-    <section class="card">
-      <h2>Step 10 Add agency-aware federated partitioning and agency subset analysis</h2>
-      <p>
-        In this step, we added a third data partitioning mode called <strong>agency partitioning</strong>.
-        The goal was to make the federated learning experiment closer to a real deployment case.
-        Instead of splitting the data only randomly or synthetically, we now split the data using the real agency information available in the dataset.
-      </p>
-      <p>
-        The previous modes are still available. We did not remove IID partitioning and we did not remove non-IID Dirichlet partitioning.
-        Agency partitioning was added as a new option, so the same project can now run three different partitioning strategies:
-      </p>
-      <ul>
-        <li><strong>IID:</strong> clients receive similar random data distributions.</li>
-        <li><strong>Non-IID Dirichlet:</strong> clients receive different class distributions using a synthetic non-IID split.</li>
-        <li><strong>Agency:</strong> clients are created from real agency groups such as Calyx, BeZero, and Sylvera.</li>
-      </ul>
-
-      <h3>Why we added agency partitioning</h3>
-      <p>
-        The agency mode was added because it is more realistic for the final federated learning use case.
-        In practice, each agency can act as a separate data owner.
-        The agency keeps its own raw data, trains local clients, and only shares model updates through Flower.
-      </p>
-      <p>
-        This means the federated model can be trained without centralizing all raw agency data in one place.
-        This is aligned with the main objective of federated learning: train a shared model while keeping local data separated.
-      </p>
-
-      <h3>How agency partitioning works</h3>
-      <p>
-        The agency mode uses the column <code>final_source_agencies</code> from the feature dataset.
-        This column tells us which agency or agencies are linked to each project.
-        The implementation reads this information and creates agency-specific data groups.
-      </p>
-      <p>
-        If a project belongs to more than one agency, we keep it in every related agency.
-        For example, if one project appears in both Calyx and Sylvera, it is included in the Calyx data and also in the Sylvera data.
-        We chose this behavior because the same project can be relevant to multiple agencies, and we did not want to remove that information.
-      </p>
-      <p>
-        After the agency groups are created, the system can create several FL clients inside the selected agency or agencies.
-        For example, if we run with only Sylvera and 4 clients, then the 4 clients are created from Sylvera data only.
-        If we run with Calyx and Sylvera, the clients are distributed across both selected agencies.
-      </p>
-
-      <h3>Configuration used to choose agencies</h3>
-      <p>
-        The agency mode is controlled using the Flower run configuration.
-        The important values are:
-      </p>
-      <ul>
-        <li><code>partition-type = "agency"</code>: activates agency partitioning.</li>
-        <li><code>active-agencies = "calyx"</code>: runs the experiment only with Calyx data.</li>
-        <li><code>active-agencies = "sylvera"</code>: runs the experiment only with Sylvera data.</li>
-        <li><code>active-agencies = "bezero"</code>: runs the experiment only with BeZero data.</li>
-        <li><code>active-agencies = "calyx,sylvera"</code>: runs the experiment with Calyx and Sylvera.</li>
-        <li><code>active-agencies = "bezero,sylvera"</code>: runs the experiment with BeZero and Sylvera.</li>
-        <li><code>active-agencies = "calyx,bezero"</code>: runs the experiment with Calyx and BeZero.</li>
-      </ul>
-
-      <h3>Data distribution by agency</h3>
-      <p>
-        The generated agency training data shows that the agencies do not have the same amount of data.
-        This is important because agencies with more data usually give more stable local training.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Agency</th>
-            <th>Training rows</th>
-            <th>Test rows</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Sylvera</td><td>2119</td><td>525</td></tr>
-          <tr><td>Calyx</td><td>697</td><td>168</td></tr>
-          <tr><td>BeZero</td><td>483</td><td>125</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Sylvera has the largest amount of data. Calyx has less data, and BeZero has the smallest data volume.
-        This difference is one of the main reasons why the results are different from one agency to another.
-      </p>
-
-      <h3>Training label distribution by agency</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Agency</th>
-            <th>Tier 1</th>
-            <th>Tier 2</th>
-            <th>Tier 3</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>BeZero</td><td>67</td><td>291</td><td>125</td></tr>
-          <tr><td>Calyx</td><td>103</td><td>281</td><td>313</td></tr>
-          <tr><td>Sylvera</td><td>109</td><td>1528</td><td>482</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Sylvera is strongly dominated by Tier 2 projects.
-        This can help accuracy because the model sees many examples from the same class.
-        However, this is also why we look at <code>f1_macro</code>, not only accuracy.
-        Macro-F1 is useful because it checks whether the model performs well across all classes, not only the majority class.
-      </p>
-
-      <h3>Federated learning strategy</h3>
-      <p>
-        The federated strategy is still <strong>FedXgbBagging</strong>.
-        This means each selected client trains local XGBoost trees on its own local data.
-        Then the server combines the trees from the clients into one global ensemble.
-      </p>
-      <p>
-        We are not using FedAvg for this XGBoost model.
-        FedAvg is mainly used to average neural network weights.
-        XGBoost is tree-based, so it is more appropriate to use a strategy that combines trees from different clients.
-        This is why <strong>FedXgbBagging</strong> is the correct strategy for this project.
-      </p>
-
-      <h3>Experiment design</h3>
-      <p>
-        We extended the AutoHPO process so it can also tune agency-mode experiments.
-        The same AutoHPO logic is used to run many federated experiments automatically, change the FL and XGBoost parameters, save the metrics, and keep the best runs.
-      </p>
-      <p>
-        We tested agency mode using 3, 4, 5, and 6 clients.
-        We also tested different agency selections:
-      </p>
-      <ul>
-        <li>All agencies together: Calyx, BeZero, and Sylvera.</li>
-        <li>Single agency only: Calyx only, BeZero only, or Sylvera only.</li>
-        <li>Two agencies together: Calyx + BeZero, Calyx + Sylvera, or BeZero + Sylvera.</li>
-      </ul>
-      <p>
-        The main ranking metric for these experiments is <code>final_f1_macro</code>.
-        This is because the agency data is imbalanced, and accuracy alone can hide poor performance on minority classes.
-      </p>
-
-      <h3>All-agency results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Setup</th>
-            <th>Best trial</th>
-            <th>Final accuracy</th>
-            <th>Final F1 macro</th>
-            <th>Final F1 weighted</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>3 clients</td><td>trial_0046</td><td>65.28%</td><td>50.16%</td><td>61.36%</td></tr>
-          <tr><td>4 clients</td><td>trial_0046</td><td>66.26%</td><td>51.66%</td><td>62.79%</td></tr>
-          <tr><td>5 clients</td><td>trial_0022</td><td>60.64%</td><td>53.24%</td><td>62.26%</td></tr>
-          <tr><td>6 clients</td><td>trial_0035</td><td>61.00%</td><td>53.63%</td><td>62.28%</td></tr>
-        </tbody>
-      </table>
-      <p>
-        The best all-agency accuracy was obtained with 4 clients.
-        The best all-agency macro-F1 was obtained with 6 clients.
-        This means that more clients did not give the highest accuracy, but it helped improve class-level balance.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_AGENCY/compare_6_clients_AGENCY_test_accuracy.png" alt="All agencies 6 clients accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">All agencies - 6 clients - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_AGENCY/compare_6_clients_AGENCY_test_f1_macro.png" alt="All agencies 6 clients F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">All agencies - 6 clients - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_AGENCY/compare_6_clients_AGENCY_test_f1_weighted.png" alt="All agencies 6 clients F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">All agencies - 6 clients - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-
-      <h3>Single-agency results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Agency</th>
-            <th>Best client count</th>
-            <th>Final accuracy</th>
-            <th>Final F1 macro</th>
-            <th>Final F1 weighted</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Sylvera</td><td>4 clients</td><td>77.90%</td><td>62.48%</td><td>77.65%</td></tr>
-          <tr><td>Calyx</td><td>5 clients</td><td>52.38%</td><td>42.92%</td><td>39.13%</td></tr>
-          <tr><td>BeZero</td><td>5 clients</td><td>56.80%</td><td>46.12%</td><td>57.51%</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Sylvera is the strongest single agency.
-        This is expected because Sylvera has the largest amount of training data.
-        Calyx and BeZero are harder because they have less data and different class distributions.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_sylvera_AGENCY_by_client/compare_4_clients_sylvera_AGENCY_test_accuracy.png" alt="Sylvera 4 clients accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Sylvera - 4 clients - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_sylvera_AGENCY_by_client/compare_4_clients_sylvera_AGENCY_test_f1_macro.png" alt="Sylvera 4 clients F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Sylvera - 4 clients - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_sylvera_AGENCY_by_client/compare_4_clients_sylvera_AGENCY_test_f1_weighted.png" alt="Sylvera 4 clients F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Sylvera - 4 clients - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: the Sylvera-only experiment gives the best overall single-agency result.
-        The 4-client setup reaches 77.90% accuracy and 62.48% macro-F1.
-        This shows that Sylvera has enough data to support several FL clients without fragmenting the data too much.
-      </p>
-
-      <h3>Two-agency results</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Agency combination</th>
-            <th>Best client count</th>
-            <th>Final accuracy</th>
-            <th>Final F1 macro</th>
-            <th>Final F1 weighted</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Calyx + Sylvera</td><td>6 clients</td><td>69.99%</td><td>56.48%</td><td>67.00%</td></tr>
-          <tr><td>BeZero + Sylvera</td><td>5 clients</td><td>68.62%</td><td>54.30%</td><td>70.49%</td></tr>
-          <tr><td>Calyx + BeZero</td><td>3 clients</td><td>54.61%</td><td>52.11%</td><td>54.75%</td></tr>
-        </tbody>
-      </table>
-      <p>
-        The strongest two-agency result by macro-F1 is Calyx + Sylvera with 6 clients.
-        The strongest two-agency result by accuracy is BeZero + Sylvera with 4 clients, which reached 71.38% accuracy.
-        In both cases, Sylvera improves the result because it contributes more data and stronger signal.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_calyx_sylvera_AGENCY_by_client/compare_6_clients_calyx_sylvera_AGENCY_test_accuracy.png" alt="Calyx Sylvera 6 clients accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Calyx + Sylvera - 6 clients - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_calyx_sylvera_AGENCY_by_client/compare_6_clients_calyx_sylvera_AGENCY_test_f1_macro.png" alt="Calyx Sylvera 6 clients F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Calyx + Sylvera - 6 clients - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_calyx_sylvera_AGENCY_by_client/compare_6_clients_calyx_sylvera_AGENCY_test_f1_weighted.png" alt="Calyx Sylvera 6 clients F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">Calyx + Sylvera - 6 clients - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: Calyx + Sylvera benefits from using more clients.
-        The 6-client setup gives the best macro-F1 for this combination.
-        This means the model becomes more balanced across classes when enough clients participate and when the selected agencies have enough data.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;">
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_bezero_sylvera_AGENCY_by_client/compare_5_clients_bezero_sylvera_AGENCY_test_accuracy.png" alt="BeZero Sylvera 5 clients accuracy" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">BeZero + Sylvera - 5 clients - Test Accuracy</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_bezero_sylvera_AGENCY_by_client/compare_5_clients_bezero_sylvera_AGENCY_test_f1_macro.png" alt="BeZero Sylvera 5 clients F1 macro" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">BeZero + Sylvera - 5 clients - Test F1 Macro</figcaption>
-        </figure>
-        <figure style="margin:0;">
-          <img src="../carbon_fl_xgboost_app/artifacts/auto_hpo/plots_top5_bezero_sylvera_AGENCY_by_client/compare_5_clients_bezero_sylvera_AGENCY_test_f1_weighted.png" alt="BeZero Sylvera 5 clients F1 weighted" style="width:300px;max-width:100%;height:auto;" />
-          <figcaption style="font-size:12px;color:#444;">BeZero + Sylvera - 5 clients - Test F1 Weighted</figcaption>
-        </figure>
-      </div>
-      <p>
-        Analysis: BeZero + Sylvera gives a strong accuracy result and a good weighted-F1 result.
-        The best macro-F1 appears with 5 clients, while the best accuracy appears with 4 clients.
-        This shows that the best configuration depends on the metric we want to optimize.
-      </p>
-
-      <h3>Important model-development observations</h3>
-      <ul>
-        <li>Agency choice has a strong impact on FL performance.</li>
-        <li>Sylvera is the strongest single agency because it has the largest amount of data.</li>
-        <li>Calyx and BeZero are harder because they have less data and different class distributions.</li>
-        <li>Adding Sylvera to another agency usually improves the result.</li>
-        <li>More clients do not always improve performance.</li>
-        <li>When the selected agencies have limited data, too many clients can split the data too much and weaken local training.</li>
-        <li>Accuracy and macro-F1 do not always select the same best run, so macro-F1 is more reliable when class balance matters.</li>
-      </ul>
-
-      <h3>Final conclusion</h3>
-      <p>
-        This step made the federated learning evaluation more realistic.
-        IID partitioning is useful as a clean baseline, and Dirichlet non-IID partitioning is useful to simulate artificial client heterogeneity.
-        Agency partitioning is different because it uses the real source agencies from the dataset.
-      </p>
-      <p>
-        The results show that the best deployment choice depends on the selected agencies and on the number of clients.
-        Sylvera-only gives the strongest single-agency performance.
-        Calyx + Sylvera gives the strongest two-agency macro-F1.
-        The all-agency setup is the most realistic global deployment scenario, but it is also harder because it combines different agency distributions.
-      </p>
-      <p>
-        The main lesson is that federated learning performance is not only controlled by the model parameters.
-        It is also strongly controlled by how the data is distributed across clients.
-        For this reason, agency-aware partitioning gives us a better view of how the model would behave in a real multi-agency deployment.
-      </p>
-    </section>
+    <h2>1. Purpose of the Repository</h2>
+    <p>
+      The purpose of this repository is to build a complete machine learning pipeline for carbon project tier prediction.
+      The repository begins with the raw datasets, converts them into a common structure, merges them into one project-level
+      dataset, prepares the final features, and then trains and compares the models.
+    </p>
+    <p>
+      In this version of the project, CADT is added as an extra source of training data. CADT labels are model-predicted,
+      so the pipeline is designed to use CADT carefully without letting it replace the trusted agency labels.
+    </p>
+    <div class="note">
+      <strong>In simple Words:</strong> this repository shows the complete work we did, from raw files to final model.
+      We first prepared the real agency data, then added the CADT data, then cleaned everything, built the features,
+      and finally trained the models.
+    </div>
+
+    <h2>2. What We Exactly Did</h2>
+    <p>
+      The work in this repository can be understood as one clear story.
+    </p>
+    <ol>
+      <li>We started with the original agency datasets from Calyx, BeZero, and Sylvera.</li>
+      <li>We converted those three sources into one common schema so they could be merged.</li>
+      <li>We merged them into one trusted human-rated project base.</li>
+      <li>We then added the CADT dataset as an extra source of projects with predicted labels.</li>
+      <li>We made sure CADT did not replace trusted agency labels.</li>
+      <li>We cleaned the final combined dataset and built the final modeling features.</li>
+      <li>We trained the models and selected the strongest XGBoost version that still kept overfitting under control.</li>
+    </ol>
+    <p>
+      So the important idea is that CADT was used to expand the training data, but the trusted agency data remained
+      the reference point for validation and test.
+    </p>
+
+    <h2>3. Raw Input Data</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>File</th>
+          <th>Role in the Pipeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Calyx</td>
+          <td><code>calyx_projects.csv</code></td>
+          <td>Raw agency-rated project data</td>
+        </tr>
+        <tr>
+          <td>BeZero</td>
+          <td><code>bezero_projects.csv</code></td>
+          <td>Raw agency-rated project data</td>
+        </tr>
+        <tr>
+          <td>Sylvera</td>
+          <td><code>sylvera_projects.csv</code></td>
+          <td>Raw agency-rated project data</td>
+        </tr>
+        <tr>
+          <td>CADT</td>
+          <td><code>cadt_project_predictions.csv</code></td>
+          <td>Raw CADT project data with predicted tiers</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      These four files are the real starting point of the pipeline. Nothing is modeled yet at this stage.
+      They are just the raw project records collected from each source.
+    </p>
+    <p>
+      The three agency files are the trusted labeled data. The CADT file is different, because its project tiers are predicted.
+    </p>
+
+    <h2>4. Pipeline Stages</h2>
+
+    <h3>Step 1: Human source schema alignment</h3>
+    <p>
+      The raw Calyx, BeZero, and Sylvera files are converted into a common Step 1 schema.
+      This is done by <code>step1_prepare_human_sources_v1.py</code>.
+    </p>
+    <p>
+      In simple Words, this step makes the three agency files "speak the same language".
+      Each source has its own column names, formats, and rating style, so we convert them into one shared structure.
+    </p>
+    <ul>
+      <li>Calyx ratings are mapped directly from <code>Tier 1 / Tier 2 / Tier 3</code>.</li>
+      <li>BeZero letter ratings are converted into tiers.</li>
+      <li>Sylvera uses direct scores when available and otherwise falls back to the rating range minimum.</li>
+    </ul>
+    <p>Outputs:</p>
+    <ul>
+      <li><code>calyx_step1_schema_recommended.csv</code></li>
+      <li><code>bezero_step1_schema_recommended.csv</code></li>
+      <li><code>sylvera_step1_schema_recommended.csv</code></li>
+    </ul>
+
+    <h3>Step 2: Human source merge and project-level deduplication</h3>
+    <p>
+      The agency Step 1 files are merged into one human project base. This is done by
+      <code>step2_merge_human_sources_v1.py</code>.
+    </p>
+    <p>
+      In this step, rows that refer to the same real project are grouped together.
+      This is important because the same project may appear in more than one agency source.
+    </p>
+    <ul>
+      <li>The merge keeps the agency traceability.</li>
+      <li>Project duplicates are resolved at project level.</li>
+      <li>The final human project base is preserved as the trusted anchor for later CADT augmentation.</li>
+    </ul>
+    <p>Important rating resolution rules:</p>
+    <ul>
+      <li><code>calyx = 0.5</code></li>
+      <li><code>bezero = 0.3</code></li>
+      <li><code>sylvera = 0.2</code></li>
+      <li>If any trusted agency gives Tier 1, the final project tier becomes Tier 1.</li>
+    </ul>
+    <p>
+      The result of this step is the main trusted human project base:
+      <code>step2_project_level_final.csv</code>.
+      In the current repository state, this trusted project base contains <strong>3,747</strong> projects.
+    </p>
+
+    <h3>Step 3: CADT alignment</h3>
+    <p>
+      The raw CADT file is converted into the same common schema by
+      <code>step1_prepare_cadt_predicted_v1.py</code>.
+    </p>
+    <p>
+      CADT rows are marked as model-predicted labels, not trusted agency labels.
+    </p>
+    <p>
+      This distinction matters. CADT helps increase the amount of training data, but it is not treated in the same way as
+      the original agency labels.
+    </p>
+
+    <h3>Step 4: CADT augmentation of the trusted project base</h3>
+    <p>
+      The CADT Step 1 file is added to the trusted human project base by
+      <code>step2_merge_with_cadt_v1.py</code>.
+    </p>
+    <ul>
+      <li>Matched CADT rows are linked to existing human projects.</li>
+      <li>Unmatched CADT rows are added as new pseudo-labeled projects.</li>
+      <li>CADT never overrides trusted human labels.</li>
+    </ul>
+    <p>
+      In simple Words, we allow CADT to increase the size of the dataset, but we do not allow it to rewrite what the real
+      agency data says.
+    </p>
+    <p>Main outputs:</p>
+    <ul>
+      <li><code>step2_project_level_final_with_cadt_v1.csv</code></li>
+      <li><code>step2_merged_schema_all_with_cadt_v1.csv</code></li>
+    </ul>
+    <p>
+      In the current repository state, the final CADT-augmented project-level dataset contains
+      <strong>17,589</strong> projects.
+    </p>
+
+    <h3>Step 5: Preprocessing and feature engineering</h3>
+    <p>
+      The augmented project-level dataset is preprocessed by
+      <code>step3_preprocess_supervisor_v1.py</code> and orchestrated by
+      <code>run_cadt_augmented_pipeline_v1.py</code>.
+    </p>
+    <ul>
+      <li><code>credits_amount_hint</code> and credits-derived features are removed from the modeling features.</li>
+      <li><code>proponent</code> is removed.</li>
+      <li><code>methodology</code> is ordinal-encoded.</li>
+      <li><code>y_encoded</code> is created from <code>final_tier</code>.</li>
+    </ul>
+    <p>
+      This step is where the data becomes ready for machine learning. We clean the columns, remove features that are not part
+      of the final design, encode the remaining fields, and build the final feature tables used in modeling.
+    </p>
+    <p>Main outputs:</p>
+    <ul>
+      <li><code>step3_model_ready_with_cadt_v1.csv</code></li>
+      <li><code>step3_features_tree_with_cadt_v1.csv</code></li>
+      <li><code>step3_features_linear_nn_with_cadt_v1.csv</code></li>
+    </ul>
+
+    <h3>Step 6: Modeling</h3>
+    <p>The modeling stage is organized as three notebook steps:</p>
+    <ul>
+      <li><code>step4_cadt_train_only_holdout_pro_v1.ipynb</code></li>
+      <li><code>step5_cadt_imbalance_holdout_v1.ipynb</code></li>
+      <li><code>step6_cadt_xgboost_robust_v1.ipynb</code></li>
+    </ul>
+    <p>
+      The final robust model selection is done in Step 6 using Optuna and XGBoost only.
+    </p>
+    <p>
+      The modeling part answers this question: after all the data preparation work, which model setup gives the best results
+      while still staying stable and not overfitting too much?
+    </p>
+
+    <h2>5. Evaluation Policy</h2>
+    <p>
+      The repository uses a strict evaluation policy because CADT labels are pseudo-labels:
+    </p>
+    <ul>
+      <li>CADT is allowed in training.</li>
+      <li>CADT is not used in validation.</li>
+      <li>CADT is not used in test.</li>
+    </ul>
+    <p>
+      This keeps the final evaluation focused on the real agency-rated projects.
+    </p>
+    <div class="note">
+      <strong>Why this matters:</strong> if we also used CADT in validation and test, the model might look better than it really is,
+      because CADT labels are predicted labels. Using agency-only validation and test gives a more honest result.
+    </div>
+
+    <h2>6. How to Run the Pipeline</h2>
+    <h3>Environment</h3>
+    <pre>python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r step4_requirements.txt</pre>
+
+    <h3>Rebuild the human agency base from raw agency data</h3>
+    <pre>.\.venv\Scripts\python step1_prepare_human_sources_v1.py
+.\.venv\Scripts\python step2_merge_human_sources_v1.py</pre>
+
+    <h3>Build the CADT-augmented dataset</h3>
+    <pre>.\.venv\Scripts\python run_cadt_augmented_pipeline_v1.py</pre>
+
+    <h3>Full rebuild from raw agency data and CADT in one command</h3>
+    <pre>.\.venv\Scripts\python run_cadt_augmented_pipeline_v1.py --rebuild-human-base</pre>
+
+    <h3>Run the notebooks in order</h3>
+    <ol>
+      <li><code>step4_cadt_train_only_holdout_pro_v1.ipynb</code></li>
+      <li><code>step5_cadt_imbalance_holdout_v1.ipynb</code></li>
+      <li><code>step6_cadt_xgboost_robust_v1.ipynb</code></li>
+    </ol>
+
+    <h2>7. What the Main Metrics Mean</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Simple Meaning</th>
+          <th>Why We Care</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>accuracy</code></td>
+          <td>How many predictions are correct overall.</td>
+          <td>Good for the general picture, but not enough by itself when classes are imbalanced.</td>
+        </tr>
+        <tr>
+          <td><code>f1_macro</code></td>
+          <td>Average F1 score across all classes, giving each class equal importance.</td>
+          <td>This is important because it tells us whether the model is fairer across the three tiers.</td>
+        </tr>
+        <tr>
+          <td><code>bal_acc</code></td>
+          <td>Balanced accuracy. It checks class performance more evenly than plain accuracy.</td>
+          <td>Useful when one class appears much more than the others.</td>
+        </tr>
+        <tr>
+          <td><code>validation</code></td>
+          <td>The split used to choose the best model during development.</td>
+          <td>This is where model selection happens.</td>
+        </tr>
+        <tr>
+          <td><code>test</code></td>
+          <td>The final unseen split used after model selection.</td>
+          <td>This is the most honest estimate of final performance.</td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td>The difference between train and validation results.</td>
+          <td>A large positive gap usually means the model is overfitting.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      In this document, the gap values such as <code>accuracy_gap_val</code> or <code>f1_macro_gap_val</code> are used to judge
+      how much the model is fitting the training data more strongly than the validation data.
+    </p>
+
+    <h2>8. Final XGBoost Model to Use</h2>
+    <p>
+      When CADT must be included in the process, the final selected model is:
+    </p>
+    <p><strong>Variant:</strong> <code>weighted_joint_cadt</code></p>
+    <p>
+      This name means that the model is trained on both the human project base and the CADT projects together, but CADT is
+      given reduced trust through weighting. In other words, CADT helps the model learn more patterns, but the agency data
+      still has stronger influence.
+    </p>
+
+    <p>Why this version is selected:</p>
+    <ul>
+      <li>It gives the best validation selection score in the final robust XGBoost stage.</li>
+      <li>It keeps the train-vs-validation gap relatively small.</li>
+      <li>It gives the best practical balance between performance and stability in the CADT-required setting.</li>
+    </ul>
+
+    <h3>Final selected metrics</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>selection_score_val</td><td>0.6991</td></tr>
+        <tr><td>accuracy_val</td><td>0.7733</td></tr>
+        <tr><td>f1_macro_val</td><td>0.7052</td></tr>
+        <tr><td>bal_acc_val</td><td>0.7908</td></tr>
+        <tr><td>accuracy_test</td><td>0.7373</td></tr>
+        <tr><td>f1_macro_test</td><td>0.6663</td></tr>
+        <tr><td>bal_acc_test</td><td>0.7671</td></tr>
+        <tr><td>accuracy_gap_val</td><td>0.0093</td></tr>
+        <tr><td>f1_macro_gap_val</td><td>0.0205</td></tr>
+        <tr><td>bal_acc_gap_val</td><td>0.0485</td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      These values show that the final model has a strong validation profile and a relatively controlled overfitting gap.
+    </p>
+    <p>
+      The most important idea here is not only that the model performs well, but also that the gap stays small enough to make
+      the result more trustworthy.
+    </p>
+
+    <h3>Final CADT control parameters</h3>
+    <pre>min_domain_score = 0.25
+cadt_weight = 0.3614381770563153
+domain_weight_floor = 0.53128522691469
+best_iteration = 599</pre>
+    <p>
+      In simple Words:
+    </p>
+    <ul>
+      <li><code>min_domain_score</code> controls how strictly CADT rows must resemble the human data domain.</li>
+      <li><code>cadt_weight</code> controls how much trust is given to CADT rows during training.</li>
+      <li><code>domain_weight_floor</code> prevents very low CADT domain weights from collapsing too far.</li>
+      <li><code>best_iteration</code> is the selected number of boosting rounds.</li>
+    </ul>
+
+    <h3>Final XGBoost parameters</h3>
+    <pre>xgboost_params = {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss",
+    "tree_method": "hist",
+    "seed": 42,
+    "verbosity": 0,
+    "eta": 0.023475384196308638,
+    "max_depth": 7,
+    "subsample": 0.8071995413729056,
+    "colsample_bytree": 0.6769429684400776,
+    "min_child_weight": 3,
+    "gamma": 0.32244257450800884,
+    "alpha": 0.996913528597045,
+    "lambda": 1.5173740912703604,
+    "max_delta_step": 2
+}</pre>
+    <p>
+      These are the final tuned hyperparameters found by Optuna for the selected CADT-required XGBoost model.
+      They are the settings to use if you want to reproduce the final selected version.
+    </p>
+
+    <h2>9. Final Recommendation</h2>
+    <p>
+      If CADT must be part of the project pipeline, the best final choice in this repository is:
+    </p>
+    <ul>
+      <li>Use the full pipeline from raw agency data plus raw CADT data.</li>
+      <li>Keep human-only validation and human-only test.</li>
+      <li>Use the <code>weighted_joint_cadt</code> XGBoost variant.</li>
+      <li>Use the final parameters listed above.</li>
+    </ul>
+    <p>
+      So the final message of this repository is simple:
+      we start from the raw agency data and raw CADT data, we carefully prepare the combined dataset, we keep validation and
+      test focused on the trusted agency projects, and we use the weighted joint CADT XGBoost model because it gives the best
+      balance between performance and low overfitting.
+    </p>
+
+    <p class="footer">
+      This HTML log was recreated from the current repository state and the current saved outputs in the
+      CADT-augmented modeling branch.
+    </p>
   </div>
 </body>
 </html>

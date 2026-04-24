@@ -1,0 +1,16 @@
+{
+  "partition_type": "dirichlet",
+  "active_agencies": "all",
+  "agency_test_scope": "all",
+  "best_round": 20,
+  "rounds_completed": 32,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.6234285286852641,
+  "best_val_accuracy": 0.705,
+  "final_test": {
+    "test_accuracy": 0.6866666666666666,
+    "test_f1_macro": 0.6052530082078253,
+    "test_f1_weighted": 0.7171328520200814
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "calyx,cadt",
+  "agency_test_scope": "all",
+  "best_round": 29,
+  "rounds_completed": 41,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.28478400613546556,
+  "best_val_accuracy": 0.28833333333333333,
+  "final_test": {
+    "test_accuracy": 0.2693333333333333,
+    "test_f1_macro": 0.26723191403263374,
+    "test_f1_weighted": 0.22359650031811398
+  }
+}

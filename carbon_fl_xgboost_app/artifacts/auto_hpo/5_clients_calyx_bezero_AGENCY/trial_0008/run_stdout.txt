@@ -1,6 +1,0 @@
-Loading project configuration... 
-Success
-Early stopping: not triggered | best_round=12, metric='test_f1_macro', total_client_rounds=20
-
-Saved final model to final_model.json (trained for 20 rounds)
-Saved metrics history to artifacts\metrics_history.csv

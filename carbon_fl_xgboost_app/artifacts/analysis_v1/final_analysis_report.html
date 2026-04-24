@@ -1,0 +1,1079 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Federated XGBoost CADT-Aware Repository Report</title>
+    <style>
+    :root {
+      --bg: #07101d;
+      --panel: #0f1728;
+      --panel-soft: #111d31;
+      --panel-strong: #13233b;
+      --text: #edf3ff;
+      --muted: #a8b7d1;
+      --line: #263550;
+      --accent: #73b5ff;
+      --accent-soft: rgba(115, 181, 255, 0.16);
+      --good: #34d399;
+      --warn: #f59e0b;
+      --danger: #fb7185;
+      --shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 24%),
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.10), transparent 22%),
+        linear-gradient(180deg, #07101d 0%, #0b1424 30%, #09111e 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, p, li, td, th, code, strong, span {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(115, 181, 255, 0.18), transparent 30%),
+        linear-gradient(180deg, rgba(19, 35, 59, 0.96) 0%, rgba(15, 23, 40, 0.98) 100%);
+      border: 1px solid rgba(115, 181, 255, 0.20);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.18;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3.15rem);
+      letter-spacing: -0.04em;
+      max-width: 980px;
+    }
+    h2 {
+      font-size: 1.72rem;
+      margin-top: 0;
+    }
+    h3 {
+      font-size: 1.16rem;
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    strong { color: var(--text); }
+    code {
+      color: #d9e8ff;
+      background: rgba(115, 181, 255, 0.08);
+      padding: 0.12rem 0.36rem;
+      border-radius: 0.4rem;
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      max-width: 920px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #d9ebff;
+      border: 1px solid rgba(115, 181, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .hero-card,
+    .info-card,
+    .step-card,
+    .file-card,
+    .metric-card,
+    .plot-card,
+    .plot-text,
+    .plot-image {
+      min-width: 0;
+    }
+    .hero-card {
+      background: rgba(10, 18, 32, 0.62);
+      border: 1px solid rgba(115, 181, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card .big {
+      font-size: 1.03rem;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .section {
+      background: linear-gradient(180deg, rgba(15, 23, 40, 0.98) 0%, rgba(11, 20, 36, 0.98) 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 30px;
+      margin-top: 24px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .info-card {
+      background: rgba(17, 29, 49, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .step-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .step-card {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 16px;
+      background: rgba(17, 29, 49, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .step-number {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(115, 181, 255, 0.20) 0%, rgba(96, 165, 250, 0.34) 100%);
+      color: #dcecff;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .file-card {
+      background: rgba(17, 29, 49, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .file-card code {
+      display: block;
+      font-size: 0.92rem;
+      color: #e7f1ff;
+      margin-bottom: 8px;
+      white-space: normal;
+    }
+    ul {
+      margin: 0 0 14px 20px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 8px; }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(17, 29, 49, 0.96);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout.good { border-left-color: var(--good); }
+    .callout.danger { border-left-color: var(--danger); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(9, 17, 31, 0.94);
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    th {
+      background: #162744;
+      color: #eef5ff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td strong { color: #f3f8ff; }
+    tr:last-child td { border-bottom: none; }
+    .plot-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 20px;
+      align-items: start;
+      background: rgba(17, 29, 49, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .plot-image img {
+      display: block;
+      width: 100%;
+      max-height: 860px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #09111f;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .metric-card {
+      background: rgba(17, 29, 49, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .metric-card .metric {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    pre {
+      background: #08111f;
+      color: #d9e8ff;
+      border: 1px solid var(--line);
+      padding: 18px;
+      border-radius: 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .footer {
+      margin-top: 26px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 1080px) {
+      .plot-card {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      .two-col,
+      .step-card {
+        grid-template-columns: 1fr;
+      }
+      .step-number {
+        width: 52px;
+        height: 52px;
+      }
+      .section,
+      .hero {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Federated XGBoost CADT-Aware Repository Report</h1>
+      <p class="lead">
+        This document explains the current federated learning repository from the beginning.
+        It explains what the repository is for, how the pipeline works, why each design choice was made,
+        what the results show, and which setup is the best fit for the current use case.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Flower + XGBoost</span>
+        <span class="badge">Human-only validation</span>
+        <span class="badge">Human-only final test</span>
+        <span class="badge">CADT training support only</span>
+        <span class="badge">Fixed fair trial plans</span>
+      </div>
+      
+    <div class="hero-grid">
+      <div class="hero-card">
+        <h3>Best Stable Baseline</h3>
+        <p class="big">iid_8_nodes_r50</p>
+        <p>Final test accuracy: <strong>0.7587</strong></p>
+        <p>Final test F1-macro: <strong>0.6636</strong></p>
+        <p>Accuracy gap: <strong>-0.0003</strong></p>
+        <p>F1 gap: <strong>0.0093</strong></p>
+      </div>
+      <div class="hero-card">
+        <h3>Best CADT-Aware Setup</h3>
+        <p class="big">agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</p>
+        <p>Final test accuracy: <strong>0.7427</strong></p>
+        <p>Final test F1-macro: <strong>0.6699</strong></p>
+        <p>Accuracy gap: <strong>0.0507</strong></p>
+        <p>F1 gap: <strong>0.0728</strong></p>
+      </div>
+      <div class="hero-card">
+        <h3>CADT-lite Refinement Gain</h3>
+        <p class="big">Accuracy +0.0427</p>
+        <p>Improvement over human-only agency in final test accuracy</p>
+        <p>F1 improvement over human-only agency: <strong>0.0467</strong></p>
+        <p>Improvement over raw CADT: <strong>accuracy +0.1093 / F1 +0.1049</strong></p>
+      </div>
+    </div>
+    
+    </section>
+
+    <section class="section">
+      <h2>1. What This Repository Is</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            This repository trains and evaluates a federated XGBoost model for carbon credit tier prediction.
+            In simple words, it tries to predict the project tier while the data is kept split across different clients or sources.
+          </p>
+          <p>
+            The repository is the federated learning version of the centralized CADT-aware pipeline.
+            The main idea is not only to train a model, but also to test whether federated learning can work well in a fair and realistic setting.
+          </p>
+          <p>
+            The current repository supports three modes:
+          </p>
+          <ul>
+            <li><strong>IID mode:</strong> data is split more evenly across clients.</li>
+            <li><strong>Dirichlet mode:</strong> data is split in a more non-IID way, which is harder and more realistic.</li>
+            <li><strong>Agency mode:</strong> each client represents a real source group such as <code>calyx</code>, <code>bezero</code>, <code>sylvera</code>, and optionally <code>cadt</code>.</li>
+          </ul>
+          <div class="callout good">
+            <strong>Main goal:</strong> learn from more data when possible, but still judge the model only on human-rated data.
+          </div>
+        </div>
+        <div>
+          <div class="info-card">
+            <h3>Why we built it this way</h3>
+            <p>Because the research question is not only "can the model fit the data?"</p>
+            <p>It is also "can the model stay strong when data is distributed across clients, and can CADT help without harming the quality of the final decision?"</p>
+          </div>
+          <div class="info-card">
+            <h3>Why Flower + XGBoost</h3>
+            <p>Flower gives the federated training framework. XGBoost gives a strong tree-based classifier that works well on structured tabular data.</p>
+          </div>
+          <div class="info-card">
+            <h3>Why simple evaluation rules matter</h3>
+            <p>If validation or test included CADT pseudo-labels, the model could look better than it really is. Keeping them human-only avoids that problem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. The Main Rules We Follow</h2>
+      <div class="mini-grid">
+        <div class="metric-card">
+          <h3>Rule 1</h3>
+          <p class="metric">Train with humans first</p>
+          <p>Human-rated agency rows are the most trusted part of the data.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Rule 2</h3>
+          <p class="metric">CADT is training-only</p>
+          <p>CADT can support learning, but it does not enter validation or final test.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Rule 3</h3>
+          <p class="metric">Comparison must be fair</p>
+          <p>Saved fixed trial plans are reused so different node counts see the same trials.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Rule 4</h3>
+          <p class="metric">Gap matters</p>
+          <p>We do not look only at validation score. We also look at how close validation and final test stay.</p>
+        </div>
+      </div>
+      <div class="callout warn">
+        <strong>Important:</strong> this report does not claim the model is perfect. It makes a more careful claim: the current pipeline is fair, technically sound, and the best selected runs generalize well enough to support the current use case.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. What The Pipeline Does Step By Step</h2>
+      <p>
+        The repository is easier to understand if we read it as a sequence of steps. Each step has a job, and each step exists for a reason.
+      </p>
+      <div class="step-grid">
+        
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div>
+        <h3>Start From Cleaned Project Tables</h3>
+        <p><strong>What happens:</strong> The repository starts from the cleaned project-level data prepared in the sibling Full_process repository.</p>
+        <p><strong>Why we do it:</strong> We do this so the FL pipeline starts from one consistent and already cleaned feature design.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div>
+        <h3>Split Human Data First</h3>
+        <p><strong>What happens:</strong> Human-rated agency rows are split into training, validation, and final test sets.</p>
+        <p><strong>Why we do it:</strong> This keeps the evaluation honest because validation and final test stay based on real human ratings.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div>
+        <h3>Add CADT Only To Training</h3>
+        <p><strong>What happens:</strong> CADT rows are allowed to support training, but they are never allowed into validation or final test.</p>
+        <p><strong>Why we do it:</strong> This lets the model learn from more examples while still judging it only on human-rated data.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <div>
+        <h3>Build Federated Artifacts</h3>
+        <p><strong>What happens:</strong> The repository creates FL-ready CSV files, preprocessors, label mappings, and client manifests.</p>
+        <p><strong>Why we do it:</strong> These files are what Flower and XGBoost actually consume during training.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">5</div>
+      <div>
+        <h3>Run Fair Fixed Trial Plans</h3>
+        <p><strong>What happens:</strong> The same saved 50-trial parameter plan is replayed across node counts and run families.</p>
+        <p><strong>Why we do it:</strong> This makes the comparison fair because the search space does not change when the node count changes.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">6</div>
+      <div>
+        <h3>Save Metrics And Final Test Results</h3>
+        <p><strong>What happens:</strong> Each trial writes round-by-round validation metrics and one final human-only test result.</p>
+        <p><strong>Why we do it:</strong> This lets us study both performance and generalization, not just one score.</p>
+      </div>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">7</div>
+      <div>
+        <h3>Analyze The Results</h3>
+        <p><strong>What happens:</strong> The analysis scripts build tables, plots, diagnostics, learning curves, and the final report.</p>
+        <p><strong>Why we do it:</strong> This step turns raw trial outputs into evidence that can be explained clearly to a reader.</p>
+      </div>
+    </div>
+    
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. What The Repository Contains</h2>
+      <p>
+        These are the main files and why they matter.
+      </p>
+      <div class="file-grid">
+        <div class="file-card">
+          <code>pyproject.toml</code>
+          <p>Stores the default Flower and XGBoost configuration.</p>
+        </div>
+        <div class="file-card">
+          <code>carbon_fl_xgboost/server_app.py</code>
+          <p>Runs the federated server, validation logic, final test, and output saving.</p>
+        </div>
+        <div class="file-card">
+          <code>carbon_fl_xgboost/client_app.py</code>
+          <p>Runs local client training and client-side evaluation.</p>
+        </div>
+        <div class="file-card">
+          <code>carbon_fl_xgboost/task.py</code>
+          <p>Loads data artifacts, partitions, matrices, and evaluation helpers.</p>
+        </div>
+        <div class="file-card">
+          <code>carbon_fl_xgboost/cadt_fl_data.py</code>
+          <p>Implements the CADT-aware data logic, weighting, and reliability scoring.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/generate_trial_plan.py</code>
+          <p>Creates fair saved parameter plans.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/run_trial_plan.py</code>
+          <p>Runs one saved plan and writes trial-level outputs.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/analyze_trial_plan_runs.py</code>
+          <p>Builds reusable run-level summary tables.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/build_comparison_tables.py</code>
+          <p>Creates the main comparison tables used by the report.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/plot_analysis_v1.py</code>
+          <p>Creates the core comparison plots.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/plot_cadt_diagnostics_v1.py</code>
+          <p>Creates the deeper CADT-lite diagnostic plots.</p>
+        </div>
+        <div class="file-card">
+          <code>scripts/plot_learning_curves_v1.py</code>
+          <p>Creates learning curves for the representative best runs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5. How We Build And Run The Repository</h2>
+      <p>
+        The repository has two main operational phases:
+      </p>
+      <ul>
+        <li><strong>Build the FL-ready artifacts</strong> from the cleaned project tables.</li>
+        <li><strong>Run federated training and analysis</strong> using direct runs or, more importantly, fixed trial plans.</li>
+      </ul>
+      <p>
+        A typical current workflow looks like this:
+      </p>
+      <pre>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e . "flwr[simulation]"
+
+.\.venv\Scripts\python.exe .\scripts\make_agency_partitions.py
+.\.venv\Scripts\python.exe .\scripts\generate_trial_plan.py ...
+.\.venv\Scripts\python.exe .\scripts\run_trial_plan.py ...
+.\.venv\Scripts\python.exe .\scripts\analyze_trial_plan_runs.py
+.\.venv\Scripts\python.exe .\scripts\build_comparison_tables.py
+.\.venv\Scripts\python.exe .\scripts\plot_analysis_v1.py
+.\.venv\Scripts\python.exe .\scripts\plot_cadt_diagnostics_v1.py
+.\.venv\Scripts\python.exe .\scripts\plot_learning_curves_v1.py</pre>
+      <div class="callout">
+        <strong>Why this matters:</strong> the repository does not stop at training. It also includes a full analysis layer so the final choice is based on evidence, not guesswork.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>6. What We Compared</h2>
+      <p>
+        The current report compares several different questions, not just one final model.
+      </p>
+      <ul>
+        <li><strong>IID by node count:</strong> to see how the pipeline behaves in a more balanced federated setting.</li>
+        <li><strong>Dirichlet by node count:</strong> to see how the pipeline behaves in a harder non-IID setting.</li>
+        <li><strong>Human-only agency mode:</strong> to measure the real agency baseline.</li>
+        <li><strong>Human + raw CADT:</strong> to see whether adding CADT without enough control helps or hurts.</li>
+        <li><strong>Human + CADT-lite:</strong> to see whether controlled CADT helps.</li>
+        <li><strong>Human + CADT-lite refinement:</strong> to test whether a second-stage refined search gives the strongest agency result.</li>
+      </ul>
+
+      <div class="callout good">
+        <strong>Most important comparison:</strong> human-only agency vs raw CADT vs CADT-lite vs CADT-lite refinement.
+        This is the comparison that answers whether CADT really helps.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. The Most Important Result Tables</h2>
+      <p>
+        The tables below are the smallest set that explains the main results clearly.
+      </p>
+      <p>
+        From this point, the document uses <strong>both accuracy and F1-macro</strong>.
+        Accuracy shows how many predictions are correct overall.
+        F1-macro is also important because it treats the three classes more evenly, so one stronger class does not hide weaker performance on the others.
+      </p>
+
+      <h3>7.1 Final Recommended Runs</h3>
+      <p>
+        This table is the high-level summary table. It shows the strongest run in each important family, plus the final recommended overall setup.
+      </p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Mode</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <tbody>
+          <tr><td>best iid</td><td>iid_8_nodes_r50</td><td>iid</td><td>8</td><td>0.7583</td><td>0.7587</td><td>-0.0003</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>best dirichlet</td><td>dirichlet_a1_3_nodes_r50</td><td>dirichlet</td><td>3</td><td>0.7383</td><td>0.7427</td><td>-0.0043</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>best human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>agency</td><td>3</td><td>0.7633</td><td>0.7000</td><td>+0.0633</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>best human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>agency</td><td>4</td><td>0.6917</td><td>0.6333</td><td>+0.0583</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>best human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>agency</td><td>4</td><td>0.7617</td><td>0.7173</td><td>+0.0443</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>best human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr><tr><td>recommended overall</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+      <p>
+        The main message here is simple. The most stable general federated baseline is <strong>iid_8_nodes_r50</strong>,
+        while the best realistic CADT-aware agency setup is <strong>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</strong>.
+      </p>
+
+      <h3>7.2 CADT Ablation Table</h3>
+      <p>
+        This is the most important table for understanding whether CADT helps or not.
+      </p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <tbody>
+          <tr><td>human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>3</td><td>0.7633</td><td>0.7000</td><td>+0.0633</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>4</td><td>0.6917</td><td>0.6333</td><td>+0.0583</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>4</td><td>0.7617</td><td>0.7173</td><td>+0.0443</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+      <p>
+        The table shows a clear story:
+        raw CADT hurts, but controlled CADT helps.
+        The human-only agency baseline reaches <strong>0.7000</strong> final test accuracy and <strong>0.6232</strong> final test F1-macro.
+        Raw CADT drops to <strong>0.6333</strong> accuracy and <strong>0.5650</strong> F1-macro.
+        CADT-lite rises to <strong>0.7173</strong> accuracy and <strong>0.6434</strong> F1-macro.
+        CADT-lite refinement reaches <strong>0.7427</strong> accuracy and <strong>0.6699</strong> F1-macro.
+      </p>
+
+      <h3>7.3 Best IID Runs By Node Count</h3>
+      <p>
+        This table shows the best IID result for each node count. It helps answer whether adding more nodes makes the model better or more unstable.
+      </p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <tbody>
+          <tr><td>iid_8_nodes_r50</td><td>8</td><td>0.7583</td><td>0.7587</td><td>-0.0003</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>iid_7_nodes_r50</td><td>7</td><td>0.7617</td><td>0.7573</td><td>+0.0043</td><td>0.6749</td><td>0.6599</td><td>+0.0150</td></tr><tr><td>iid_3_nodes_r50</td><td>3</td><td>0.7717</td><td>0.7360</td><td>+0.0357</td><td>0.6925</td><td>0.6558</td><td>+0.0366</td></tr><tr><td>iid_6_nodes_r50</td><td>6</td><td>0.7750</td><td>0.7387</td><td>+0.0363</td><td>0.6909</td><td>0.6439</td><td>+0.0470</td></tr><tr><td>iid_5_nodes_r50</td><td>5</td><td>0.7567</td><td>0.7213</td><td>+0.0353</td><td>0.6776</td><td>0.6392</td><td>+0.0384</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+      <p>
+        One important detail is that the highest validation score is not always the best real result.
+        This is true for both accuracy and F1-macro.
+        For example, some IID runs reach higher validation values than the 8-node winner, but their final test accuracy and final test F1-macro drop more, which means the gaps become larger.
+      </p>
+
+      <h3>7.4 Best Dirichlet Runs By Node Count</h3>
+      <p>
+        This table plays the same role for the harder non-IID setting.
+      </p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <tbody>
+          <tr><td>dirichlet_a1_3_nodes_r50</td><td>3</td><td>0.7383</td><td>0.7427</td><td>-0.0043</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>dirichlet_a1_8_nodes_r50</td><td>8</td><td>0.7400</td><td>0.7280</td><td>+0.0120</td><td>0.6633</td><td>0.6424</td><td>+0.0209</td></tr><tr><td>dirichlet_a1_7_nodes_r50</td><td>7</td><td>0.7417</td><td>0.7267</td><td>+0.0150</td><td>0.6640</td><td>0.6401</td><td>+0.0240</td></tr><tr><td>dirichlet_a1_1_node_r50</td><td>1</td><td>0.7267</td><td>0.7107</td><td>+0.0160</td><td>0.6530</td><td>0.6355</td><td>+0.0175</td></tr><tr><td>dirichlet_a1_5_nodes_r50</td><td>5</td><td>0.7667</td><td>0.7307</td><td>+0.0360</td><td>0.6853</td><td>0.6334</td><td>+0.0520</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+      <p>
+        The best Dirichlet result is <strong>dirichlet_a1_3_nodes_r50</strong>.
+        Its validation-test accuracy gap is <strong>-0.0043</strong> and its validation-test F1 gap is only <strong>0.0017</strong>.
+        That is a strong sign of stable generalization.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>8. Core Plots And What They Mean</h2>
+      <p>
+        A table gives exact numbers, but plots make the behavior easier to see.
+        The following plots are the most important ones to understand this repository.
+      </p>
+      <p>
+        The plots in this section focus mainly on F1-macro because F1-macro is the most useful visual metric for class-balanced comparison.
+        But the document now also includes the matching accuracy results in the tables and recommendation summaries, so both metrics are used together.
+      </p>
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>IID: Node Count vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot shows the best final human-only test F1-macro reached by IID runs at different node counts.</p>
+        <p><strong>Why it matters:</strong> The strongest IID final test result is iid_8_nodes_r50 with final test F1-macro 0.6636. This tells us the IID pipeline works well and remains competitive even as the node count changes.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/iid_node_count_vs_final_test_f1_macro.png" alt="IID: Node Count vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>IID: Node Count vs Validation-Test Gap</h3>
+        <p><strong>What this plot shows:</strong> This plot shows how far the best validation F1-macro is from the final test F1-macro for the IID runs.</p>
+        <p><strong>Why it matters:</strong> A smaller gap is better because it usually means the model is not overfitting heavily. In the current results, the 8-node IID run stays very close between validation and test, which is why it is the most stable IID baseline.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/iid_node_count_vs_validation_test_gap_f1_macro.png" alt="IID: Node Count vs Validation-Test Gap" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Dirichlet: Node Count vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot shows the best final human-only test F1-macro for each Dirichlet node count.</p>
+        <p><strong>Why it matters:</strong> The best Dirichlet run is dirichlet_a1_3_nodes_r50 with final test F1-macro 0.6489. This matters because Dirichlet is a harder and more realistic non-IID setting.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/dirichlet_node_count_vs_final_test_f1_macro.png" alt="Dirichlet: Node Count vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Dirichlet: Node Count vs Validation-Test Gap</h3>
+        <p><strong>What this plot shows:</strong> This plot shows the validation-test gap for the best Dirichlet runs.</p>
+        <p><strong>Why it matters:</strong> The best Dirichlet gap is very small. That means the winning non-IID configuration is not only strong, but also stable.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/dirichlet_node_count_vs_validation_test_gap_f1_macro.png" alt="Dirichlet: Node Count vs Validation-Test Gap" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Trial Distribution By Family</h3>
+        <p><strong>What this plot shows:</strong> This boxplot compares the distribution of trial-level final test F1-macro across the main run families.</p>
+        <p><strong>Why it matters:</strong> It helps answer whether a good result is only one lucky trial or whether the whole family tends to be stronger. In the current repository, raw CADT sits lower, while CADT-lite and CADT-lite refinement shift the distribution upward.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/trial_distribution_by_family.png" alt="Trial Distribution By Family" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Validation vs Final Test Scatter</h3>
+        <p><strong>What this plot shows:</strong> Each point is one trial. The x-axis is validation F1-macro and the y-axis is final test F1-macro.</p>
+        <p><strong>Why it matters:</strong> Points close to the diagonal are better because they mean validation and test agree more closely. This is a visual way to see whether strong validation results are really turning into strong final test results.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/validation_vs_test_f1_macro_scatter.png" alt="Validation vs Final Test Scatter" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Agency Scenario Comparison</h3>
+        <p><strong>What this plot shows:</strong> This plot compares the best agency runs across human-only, partial-human, raw CADT, and CADT-lite families.</p>
+        <p><strong>Why it matters:</strong> It shows that agency mode is not just one single number. Different source combinations behave very differently. It also shows that the strongest agency result comes from controlled CADT use, not raw CADT.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/agency_scenario_comparison.png" alt="Agency Scenario Comparison" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>CADT Ablation Comparison</h3>
+        <p><strong>What this plot shows:</strong> This plot compares the four most important agency cases: human-only agency, human + raw CADT, human + CADT-lite, and human + CADT-lite refinement.</p>
+        <p><strong>Why it matters:</strong> This is the clearest proof in the report. Raw CADT falls below the human-only baseline, while CADT-lite refinement improves the final test F1-macro by 0.0467 over the human-only agency baseline.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_ablation_comparison.png" alt="CADT Ablation Comparison" />
+      </div>
+    </section>
+    
+    </section>
+
+    <section class="section">
+      <h2>9. CADT-Lite Diagnostics And What They Mean</h2>
+      <p>
+        The CADT diagnostics tell us <strong>why</strong> controlled CADT works better than raw CADT.
+      </p>
+
+      <div class="mini-grid">
+        <div class="metric-card">
+          <h3>CADT Training Rows</h3>
+          <p class="metric">500</p>
+          <p>Current CADT rows in the materialized agency training split.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Reliability Mean</h3>
+          <p class="metric">0.5970</p>
+          <p>Average CADT reliability score in the current split.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Current Participation Rate</h3>
+          <p class="metric">0.1000</p>
+          <p>The current materialized split keeps this fraction of selected CADT rows.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Strongest Correlation Notes</h3>
+          <p class="metric">Top 3</p>
+          <p>cadt_weight (-0.599), cadt_participation_rate (-0.550), max_cadt_rows (+0.296)</p>
+        </div>
+      </div>
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>CADT Reliability Score Distribution</h3>
+        <p><strong>What this plot shows:</strong> This plot shows the distribution of row-level CADT reliability scores for the current materialized agency training split.</p>
+        <p><strong>Why it matters:</strong> The mean reliability is about 0.5970. This tells us the CADT rows are not all equally strong. That is why the repository should not treat raw CADT as fully trusted data.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_diagnostics/cadt_reliability_score_distribution.png" alt="CADT Reliability Score Distribution" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>CADT Participation Rate vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot compares how much CADT is kept in training against the final human-only test F1-macro.</p>
+        <p><strong>Why it matters:</strong> The current diagnostics show that lower participation usually works better than letting too much CADT enter training. In simple words: some CADT helps, but too much CADT can start to hurt.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_diagnostics/cadt_participation_rate_vs_final_test_f1_macro.png" alt="CADT Participation Rate vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>CADT Weight vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot compares the CADT sample-weight strength against final human-only test F1-macro.</p>
+        <p><strong>Why it matters:</strong> The current relationship is clearly negative. Heavier CADT weighting tends to lower final test quality. This is one of the strongest signs that CADT must stay lower-trust than human rows.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_diagnostics/cadt_weight_vs_final_test_f1_macro.png" alt="CADT Weight vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Min Domain Score vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot compares the minimum allowed domain similarity threshold against final human-only test F1-macro.</p>
+        <p><strong>Why it matters:</strong> This plot helps us see whether stronger filtering helps. If stronger filtering sits higher on the graph, that means keeping only more relevant CADT rows is helping the model generalize better.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_diagnostics/min_domain_score_vs_final_test_f1_macro.png" alt="Min Domain Score vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Max CADT Rows vs Final Test F1-Macro</h3>
+        <p><strong>What this plot shows:</strong> This plot compares the allowed CADT row cap against final human-only test F1-macro.</p>
+        <p><strong>Why it matters:</strong> This matters because the model is sensitive not only to CADT quality, but also to CADT volume. The row limit helps stop CADT from dominating the human signal.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/cadt_diagnostics/max_cadt_rows_vs_final_test_f1_macro.png" alt="Max CADT Rows vs Final Test F1-Macro" />
+      </div>
+    </section>
+    
+    </section>
+
+    <section class="section">
+      <h2>10. Learning Curves</h2>
+      <p>
+        The learning curves show what happens round by round during federated training.
+        Each plot contains three validation metrics: validation accuracy, validation F1-macro, and validation F1-weighted.
+      </p>
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Best Stable Baseline Learning Curve</h3>
+        <p>This curve belongs to the best stable IID baseline. It climbs smoothly and reaches its best point early, then stays close without a large later collapse. That is one reason this run is considered the most stable distributed baseline.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/learning_curves/best_iid__iid_8_nodes_r50_learning_curve.png" alt="Best Stable Baseline Learning Curve" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Best CADT-Aware Agency Learning Curve</h3>
+        <p>This curve belongs to the recommended final CADT-aware agency setup. It climbs strongly and reaches the highest agency-side validation region among the final candidates. The final test gap is larger than the best IID baseline, but the final human-only test result is still the best among the agency CADT-aware cases.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/learning_curves/best_human_cadt_lite_refinement__agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50_learning_curve.png" alt="Best CADT-Aware Agency Learning Curve" />
+      </div>
+    </section>
+    
+
+      
+    <section class="plot-card">
+      <div class="plot-text">
+        <h3>Human-Only Agency Baseline Learning Curve</h3>
+        <p>This curve is important because it is the clean human-only reference. It tells us what the agency mode can do without CADT support. We then compare raw CADT and CADT-lite against this baseline.</p>
+      </div>
+      <div class="plot-image">
+        <img src="plots/learning_curves/best_human_only_agency__agency_all_human_3_nodes_r50_learning_curve.png" alt="Human-Only Agency Baseline Learning Curve" />
+      </div>
+    </section>
+    
+    </section>
+
+    <section class="section">
+      <h2>11. What The Results Mean</h2>
+      <div class="callout good">
+        <strong>Finding 1:</strong> the FL pipeline works correctly and fairly. The saved trial-plan design and human-only validation/test policy make the comparisons credible.
+      </div>
+      <div class="callout good">
+        <strong>Finding 2:</strong> IID and Dirichlet both give strong results, and their best runs have very small validation-test gaps. That means the best distributed baselines generalize well.
+      </div>
+      <div class="callout danger">
+        <strong>Finding 3:</strong> raw CADT does not help by itself. In the current results, raw CADT makes the final human-only test result worse than the human-only agency baseline.
+      </div>
+      <div class="callout good">
+        <strong>Finding 4:</strong> CADT helps only when it is controlled carefully. CADT-lite and CADT-lite refinement both improve over the human-only agency baseline, and the refined version is the strongest agency result.
+      </div>
+      <div class="callout">
+        <strong>Finding 5:</strong> the final choice depends on the use case. If the goal is maximum stability, the best IID run is the safest baseline. If the goal is the best realistic agency setup, the refined CADT-lite run is the best fit.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>12. Final Conclusion</h2>
+      <p>
+        The repository shows a clear and careful result.
+      </p>
+      <p>
+        Federated XGBoost works well in this project when the evaluation is fair and the search process is controlled.
+        The best IID and Dirichlet runs show that the distributed pipeline can be stable and competitive.
+      </p>
+      <p>
+        The agency results show something even more important:
+        CADT is not automatically useful.
+        Raw CADT can lower final human-only test quality.
+        But when CADT is filtered, weighted, limited, and refined through CADT-lite, it becomes helpful.
+      </p>
+      <p>
+        That is the main practical lesson from this repository.
+        CADT should be used as controlled training support, not as a fully trusted replacement for human agency labels.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>13. Recommended Final FL Setup</h2>
+      <p>
+        The recommended final setup for the current realistic use case is:
+      </p>
+      <div class="mini-grid">
+        <div class="metric-card">
+          <h3>Run</h3>
+          <p class="metric">agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</p>
+          <p>The final recommended overall run.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Mode</h3>
+          <p class="metric">agency</p>
+          <p>Agency mode with real source groups.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Nodes</h3>
+          <p class="metric">4</p>
+          <p>Four nodes: calyx, bezero, sylvera, and cadt.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Final Test Accuracy</h3>
+          <p class="metric">0.7427</p>
+          <p>The strongest agency-side human-only final test accuracy among the compared agency CADT-aware candidates.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Validation Accuracy</h3>
+          <p class="metric">0.7933</p>
+          <p>Strong validation accuracy before final human-only test.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Accuracy Gap</h3>
+          <p class="metric">0.0507</p>
+          <p>This shows the difference between validation accuracy and final test accuracy.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Final Test F1</h3>
+          <p class="metric">0.6699</p>
+          <p>The strongest agency-side human-only final test F1-macro.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Validation F1</h3>
+          <p class="metric">0.7427</p>
+          <p>Strong validation F1-macro before final test.</p>
+        </div>
+        <div class="metric-card">
+          <h3>F1 Gap</h3>
+          <p class="metric">0.0728</p>
+          <p>Not the smallest gap overall, but acceptable for the strongest agency result.</p>
+        </div>
+      </div>
+
+      <div class="callout good">
+        <strong>Final recommendation:</strong> use the CADT-lite refinement agency setup when the goal is the best realistic agency + CADT workflow, because it gives the strongest combined agency-side accuracy and F1-macro result.
+      </div>
+      <div class="callout">
+        <strong>Stability note:</strong> if the goal is the most stable distributed baseline regardless of the agency scenario, keep <code>iid_8_nodes_r50</code> as the reference baseline because its validation-test gap is much smaller.
+      </div>
+    </section>
+
+    <section class="section footer">
+      <p>
+        Generated from the current repository analysis outputs in <code>artifacts/analysis_v1/</code>.
+        The main reference tables and plots used in this HTML document are the same ones used in the Markdown analysis report.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
+
+

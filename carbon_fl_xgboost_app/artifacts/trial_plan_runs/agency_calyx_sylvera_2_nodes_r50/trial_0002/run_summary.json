@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "calyx,sylvera",
+  "agency_test_scope": "all",
+  "best_round": 34,
+  "rounds_completed": 40,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.5971956645400617,
+  "best_val_accuracy": 0.68,
+  "final_test": {
+    "test_accuracy": 0.6253333333333333,
+    "test_f1_macro": 0.5595182595182595,
+    "test_f1_weighted": 0.6548659340659341
+  }
+}

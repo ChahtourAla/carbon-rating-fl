@@ -1,0 +1,9 @@
+run_name,mode,node_count,active_agencies,cadt_used,cadt_lite_used,refinement_used,best_val_accuracy,best_val_f1_macro,final_test_accuracy,final_test_f1_macro,val_test_gap_accuracy,val_test_gap_f1_macro,run_folder_relative
+dirichlet_a1_3_nodes_r50,dirichlet,3,all,False,False,False,0.7383333333333333,0.6506738080444788,0.7426666666666667,0.6489277117493027,-0.0043333333333334,0.001746096295176,trial_plan_runs/dirichlet_a1_3_nodes_r50
+dirichlet_a1_8_nodes_r50,dirichlet,8,all,False,False,False,0.74,0.6633181554290296,0.728,0.6424499555692482,0.012,0.0208681998597813,trial_plan_runs/dirichlet_a1_8_nodes_r50
+dirichlet_a1_7_nodes_r50,dirichlet,7,all,False,False,False,0.7416666666666667,0.664029945735949,0.7266666666666667,0.6400534391273763,0.015,0.0239765066085726,trial_plan_runs/dirichlet_a1_7_nodes_r50
+dirichlet_a1_1_node_r50,dirichlet,1,all,False,False,False,0.7266666666666667,0.6529575026645779,0.7106666666666667,0.6354858497262413,0.016,0.0174716529383365,trial_plan_runs/dirichlet_a1_1_node_r50
+dirichlet_a1_5_nodes_r50,dirichlet,5,all,False,False,False,0.7666666666666667,0.6853476300914632,0.7306666666666667,0.6333958978616513,0.036,0.0519517322298118,trial_plan_runs/dirichlet_a1_5_nodes_r50
+dirichlet_a1_4_nodes_r50,dirichlet,4,all,False,False,False,0.7233333333333334,0.6454415617141813,0.696,0.6191181858495364,0.0273333333333334,0.0263233758646449,trial_plan_runs/dirichlet_a1_4_nodes_r50
+dirichlet_a1_6_nodes_r50,dirichlet,6,all,False,False,False,0.7066666666666667,0.637537516010017,0.6866666666666666,0.6132854472165806,0.02,0.0242520687934363,trial_plan_runs/dirichlet_a1_6_nodes_r50
+dirichlet_a1_2_nodes_r50,dirichlet,2,all,False,False,False,0.72,0.6433977769542086,0.7053333333333334,0.6009531081282211,0.0146666666666666,0.0424446688259875,trial_plan_runs/dirichlet_a1_2_nodes_r50

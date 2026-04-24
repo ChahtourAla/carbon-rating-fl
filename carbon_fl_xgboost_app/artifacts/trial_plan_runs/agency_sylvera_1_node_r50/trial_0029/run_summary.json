@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "sylvera",
+  "agency_test_scope": "all",
+  "best_round": 47,
+  "rounds_completed": 50,
+  "stopped_early": false,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.5718310489127789,
+  "best_val_accuracy": 0.72,
+  "final_test": {
+    "test_accuracy": 0.6626666666666666,
+    "test_f1_macro": 0.5178730311356542,
+    "test_f1_weighted": 0.6748339549362505
+  }
+}

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "carbon-fl-xgboost"
-version = "0.1.0"
-description = "Federated XGBoost (Flower) for carbon credit tier ratings"
+version = "0.2.0"
+description = "Federated XGBoost (Flower) for CADT-aware carbon credit tier ratings"
 requires-python = ">=3.10"
 dependencies = [
   "flwr>=1.5.0",
@@ -18,6 +18,7 @@ dependencies = [
   "scipy>=1.10.0",
   "joblib>=1.3.0",
   "matplotlib>=3.7.0",
+  "optuna>=3.6.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -33,7 +34,7 @@ serverapp = "carbon_fl_xgboost.server_app:app"
 clientapp = "carbon_fl_xgboost.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 50
+num-server-rounds = 30
 fraction-train = 1.0
 fraction-evaluate = 1.0
 partition-type = "agency"
@@ -41,36 +42,33 @@ partition-label-column = "label"
 partition-alpha = 1.0
 partition-min-size = 10
 partition-seed = 42
-active-agencies = "bezero,sylvera"
-agency-test-scope = "selected"
+client-valid-fraction = 0.0
+active-agencies = "all"
+agency-test-scope = "all"
 agency-auto-min-nodes = true
-local-epochs = 4
+local-epochs = 3
 early-stop-enabled = true
-early-stop-metric = "test_f1_macro"
+early-stop-metric = "val_f1_macro"
 early-stop-patience = 8
 early-stop-min-delta = 0.001
 early-stop-min-rounds = 10
-min-train-nodes = 3
-min-evaluate-nodes = 3
-min-available-nodes = 3
+min-train-nodes = 1
+min-evaluate-nodes = 1
+min-available-nodes = 1
 
 params.objective = "multi:softprob"
 params.num_class = 3
 params.eval_metric = "mlogloss"
-params.n_estimators = 1085
-params.eta = 0.02
-params.max_depth = 3
-params.subsample = 0.8
-params.colsample_bytree = 0.8
-params.min_child_weight = 1
-params.reg_alpha = 0.0
-params.reg_lambda = 1.0
-params.gamma = 0.0
-
-
-# reduce non-determinism from parallel threads
+params.eta = 0.023475384196308638
+params.max_depth = 7
+params.subsample = 0.8071995413729056
+params.colsample_bytree = 0.6769429684400776
+params.min_child_weight = 3
+params.reg_alpha = 0.996913528597045
+params.reg_lambda = 1.5173740912703604
+params.gamma = 0.32244257450800884
+params.max_delta_step = 2
 params.nthread = 1
-
 params.tree_method = "hist"
 params.seed = 42
 
@@ -78,30 +76,4 @@ params.seed = 42
 default = "local-simulation"
 
 [tool.flwr.federations.local-simulation]
-options.num-supernodes = 6
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+options.num-supernodes = 4

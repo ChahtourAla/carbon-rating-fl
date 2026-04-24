@@ -1,0 +1,16 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "calyx,bezero",
+  "agency_test_scope": "all",
+  "best_round": 22,
+  "rounds_completed": 30,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.34360793885783436,
+  "best_val_accuracy": 0.36,
+  "final_test": {
+    "test_accuracy": 0.4053333333333333,
+    "test_f1_macro": 0.3838039638724961,
+    "test_f1_weighted": 0.391703822154536
+  }
+}

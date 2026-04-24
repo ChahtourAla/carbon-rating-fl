@@ -1,0 +1,16 @@
+{
+  "partition_type": "iid",
+  "active_agencies": "all",
+  "agency_test_scope": "all",
+  "best_round": 24,
+  "rounds_completed": 34,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.6700907801502941,
+  "best_val_accuracy": 0.765,
+  "final_test": {
+    "test_accuracy": 0.748,
+    "test_f1_macro": 0.6535249504375645,
+    "test_f1_weighted": 0.7550117338367136
+  }
+}

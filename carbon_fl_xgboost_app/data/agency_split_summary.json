@@ -1,0 +1,32 @@
+{
+  "policy": {
+    "cadt_in_training_only": true,
+    "human_only_validation": true,
+    "human_only_test": true
+  },
+  "counts": {
+    "human_train_rows": 2397,
+    "cadt_train_rows": 500,
+    "cadt_available_after_domain_filter": 6542,
+    "cadt_rows_after_domain_filter": 6542,
+    "cadt_rows_after_max_rows": 5000,
+    "cadt_rows_after_participation": 500,
+    "total_train_rows": 2897,
+    "human_val_rows": 600,
+    "human_test_rows": 750
+  },
+  "weighting": {
+    "min_domain_score": 0.563286335166,
+    "cadt_weight": 0.006766689858,
+    "domain_weight_floor": 0.643644106242,
+    "max_cadt_rows": 5000,
+    "cadt_class_balance": false,
+    "cadt_participation_rate": 0.1,
+    "cadt_sample_seed": 42
+  },
+  "cadt_reliability_score": {
+    "min": 0.5185714285714286,
+    "mean": 0.5969657142857143,
+    "max": 0.7842857142857144
+  }
+}

@@ -1,0 +1,9 @@
+Saved:
+- data/agency_global_train.csv
+- data/agency_global_val.csv
+- data/agency_global_test.csv
+- data/agency_preprocess.joblib
+- data/agency_label_mapping.json
+- data/agency_client_manifest.csv
+- data/agency_split_summary.json
+Agency train rows: 6,390 | Val rows: 600 | Test rows: 750

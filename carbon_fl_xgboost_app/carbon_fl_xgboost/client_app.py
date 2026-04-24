@@ -30,10 +30,12 @@ def train(msg: Message, context: Context) -> Message:
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
     active_agencies = str(context.run_config.get("active-agencies", "all"))
+    client_valid_fraction = float(context.run_config.get("client-valid-fraction", 0.0))
 
     dtrain, _dvalid, num_train, _ = load_data(
         partition_id,
         num_partitions,
+        valid_fraction=client_valid_fraction,
         seed=partition_seed,
         partition_type=partition_type,
         partition_label_column=partition_label_column,
@@ -79,10 +81,12 @@ def evaluate(msg: Message, context: Context) -> Message:
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
     active_agencies = str(context.run_config.get("active-agencies", "all"))
+    client_valid_fraction = float(context.run_config.get("client-valid-fraction", 0.0))
 
     _dtrain, dvalid, _num_train, num_val = load_data(
         partition_id,
         num_partitions,
+        valid_fraction=client_valid_fraction,
         seed=partition_seed,
         partition_type=partition_type,
         partition_label_column=partition_label_column,
