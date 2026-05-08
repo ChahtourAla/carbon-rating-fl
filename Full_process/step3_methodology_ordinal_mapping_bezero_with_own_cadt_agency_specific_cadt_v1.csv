@@ -1,0 +1,529 @@
+methodology,methodology_ordinal
+__UNKNOWN__,-1
+missing,0
+acm0001,1
+acm0002,2
+acm0002 grid connected electricity generation from renewable sources acm0006 electricity and heat generation from biomass,3
+acm0002 v 20,4
+acm0002 v 20 0,5
+acm0002 v 21,6
+acm0002 v20 0,7
+acm0002 v21 0,8
+acm0002 version 20 0,9
+acm0003,10
+acm0005,11
+acm0006,12
+acm0007,13
+acm0008,14
+acm0009,15
+acm0010,16
+acm0011,17
+acm0012,18
+acm0013,19
+acm0014,20
+acm0014 tratamiento de aguas residuales,21
+acm0016,22
+acm0017,23
+acm0018,24
+acm0022,25
+acm0022 alternative waste treatment processes,26
+am0001,27
+am0009,28
+am0010,29
+am0014,30
+am0023,31
+am0024,32
+am0025,33
+am0026,34
+am0028,35
+am0029,36
+am0030,37
+am0031,38
+am0034,39
+am0036,40
+am0046,41
+am0047,42
+am0059,43
+am0064,44
+am0065,45
+am0070,46
+am0072,47
+am0073,48
+am0080,49
+am0090,50
+am0110,51
+ams i a,52
+ams i b,53
+ams i c,54
+ams i c thermal energy production with or without electricity,55
+ams i d,56
+ams i d grid connected renewable electricity generation version 18 0,57
+ams i d v 18,58
+ams i d v18,59
+ams i e,60
+ams i f,61
+ams i f v 03,62
+ams i f v3 0,63
+ams i j1,64
+ams i l,65
+ams i l electrification of rural communities using renewable energy,66
+ams ii b,67
+ams ii c,68
+ams ii d,69
+ams ii e,70
+ams ii f,71
+ams ii g,72
+ams ii h,73
+ams ii j,74
+ams ii l,75
+ams iii aj,76
+ams iii aj recovery and recycling of materials from solid wastes,77
+ams iii aj1,78
+ams iii ao,79
+ams iii ar,80
+ams iii as,81
+ams iii au,82
+ams iii av,83
+ams iii b,84
+ams iii bb,85
+ams iii bm,86
+ams iii c,87
+ams iii d,88
+ams iii e,89
+ams iii f,90
+ams iii g,91
+ams iii h,92
+ams iii i,93
+ams iii l,94
+ams iii m,95
+ams iii q,96
+ams iii r,97
+ams iii s,98
+ams iii u cable cars for mass rapid transit system mrts,99
+ams iii y,100
+ams iii z,101
+ar acm0001,102
+ar acm0002,103
+ar acm0003,104
+ar am0002,105
+ar am0003,106
+ar am0005,107
+ar am0007,108
+ar am0010,109
+ar am0014,110
+ar ams0001,111
+ar ams0002,112
+ar ams0003,113
+ar ams0004,114
+ar ams0005,115
+ar ams0006,116
+ar ams0007,117
+bcr0001 arr activities,118
+bcr0002 quantification of ghg emission reductions redd projects,119
+bcr0003 quantification of ghg emission reductions activities that prevent land use change in high mountain ecosystems,120
+bcr0007 conservation and restoration of natural continental wetlands,121
+cats fcpf,122
+cats tcaf,123
+ccb m e er01 methodology for the realization of ghg emissions reduction projects by the use of renewable energy,124
+ccb m e er01 metodologia para la ejecucion de proyectos de reduccion de emisiones de gei mediante el uso de energia renovable,125
+ccb m lu redd methodology for the implementation of redd projects consistent with national reference levels,126
+ccb m ut f a01 methodology to implement ghg removal projects through reforestation forest restoration and the establishment of woody crops,127
+ccb m ut f a01 metodologia para implementar proyectos de remocion de gei mediante reforestacion restauracion forestal y establecimiento de cultivos lenosos,128
+ccb m ut redd metodologia para la ejecucion de proyectos redd consistentes con niveles de referencia nacionales,129
+cdm acm0001,130
+cdm acm0001 flaring or use of landfill gas,131
+cdm acm0001 quema o uso de gas de relleno sanitario,132
+cdm acm0001;acm0001,133
+cdm acm0001;acm0002,134
+cdm acm0001;am0025,135
+cdm acm0001;am0025;ams i d,136
+cdm acm0001;am0069,137
+cdm acm0001;ams i d,138
+cdm acm0002,139
+cdm acm0002 generacion de electricidad conectada a la red a partir de fuentes renovables,140
+cdm acm0002 grid connected electricity generation from renewable sources,141
+cdm acm0002;acm0002,142
+cdm acm0002;acm0004,143
+cdm acm0002;acm0006,144
+cdm acm0002;acm0008,145
+cdm acm0002;am0025,146
+cdm acm0002;am0029,147
+cdm acm0002;am0029;acm0002,148
+cdm acm0002;am0038,149
+cdm acm0002;am0045,150
+cdm acm0002;ams i d,151
+cdm acm0002;ams i d;ams ii e,152
+cdm acm0002;ams i d;ams iii e;ams iii g,153
+cdm acm0003,154
+cdm acm0003 partial substitution of fossil fuels in cement or quicklime manufacture,155
+cdm acm0004,156
+cdm acm0004;am0018,157
+cdm acm0005,158
+cdm acm0006,159
+cdm acm0006 electricity and heat generation from biomass,160
+cdm acm0007,161
+cdm acm0007 conversion from single cycle to combined cycle power generation,162
+cdm acm0008,163
+cdm acm0008;acm0008,164
+cdm acm0009,165
+cdm acm0010,166
+cdm acm0010;ams i d,167
+cdm acm0011,168
+cdm acm0012,169
+cdm acm0012;ams iii q,170
+cdm acm0013,171
+cdm acm0014,172
+cdm acm0015,173
+cdm acm0016,174
+cdm acm0017,175
+cdm acm0018,176
+cdm acm0018;acm0018,177
+cdm acm0019,178
+cdm acm0022,179
+cdm acm0025,180
+cdm am0001,181
+cdm am0002,182
+cdm am0003,183
+cdm am0004,184
+cdm am0005,185
+cdm am0005;acm0002,186
+cdm am0006,187
+cdm am0008,188
+cdm am0009,189
+cdm am0010,190
+cdm am0011,191
+cdm am0013,192
+cdm am0013;ams i c,193
+cdm am0014,194
+cdm am0014;ams i d,195
+cdm am0015,196
+cdm am0016,197
+cdm am0018,198
+cdm am0019,199
+cdm am0021,200
+cdm am0022,201
+cdm am0023,202
+cdm am0024,203
+cdm am0025,204
+cdm am0025;am0025,205
+cdm am0025;am0053,206
+cdm am0026,207
+cdm am0027,208
+cdm am0028,209
+cdm am0028;am0034,210
+cdm am0029,211
+cdm am0029;am0029,212
+cdm am0030,213
+cdm am0031,214
+cdm am0032,215
+cdm am0033,216
+cdm am0034,217
+cdm am0035,218
+cdm am0036,219
+cdm am0037,220
+cdm am0039,221
+cdm am0041,222
+cdm am0044;am0058,223
+cdm am0045,224
+cdm am0046,225
+cdm am0048,226
+cdm am0049 methodology for gas based energy generation in an industrial facility,227
+cdm am0050,228
+cdm am0055,229
+cdm am0056,230
+cdm am0057,231
+cdm am0058,232
+cdm am0059,233
+cdm am0061,234
+cdm am0062,235
+cdm am0063,236
+cdm am0064,237
+cdm am0065,238
+cdm am0066,239
+cdm am0069,240
+cdm am0070,241
+cdm am0072,242
+cdm am0073,243
+cdm am0074,244
+cdm am0078,245
+cdm am0079,246
+cdm am0080,247
+cdm am0082,248
+cdm am0083,249
+cdm am0084,250
+cdm am0088,251
+cdm am0102,252
+cdm am0104,253
+cdm am0107,254
+cdm ams i a,255
+cdm ams i a;ams i d;ams iii e,256
+cdm ams i a;ams i d;ams iii h,257
+cdm ams i a;ams ii j,258
+cdm ams i a;ams iii d,259
+cdm ams i a;ams iii h,260
+cdm ams i b,261
+cdm ams i c,262
+cdm ams i c;ams i d,263
+cdm ams i c;ams i d;ams iii h,264
+cdm ams i c;ams i e,265
+cdm ams i c;ams i e;ams iii r,266
+cdm ams i c;ams i f,267
+cdm ams i c;ams i f;ams iii h,268
+cdm ams i c;ams ii c;ams ii e,269
+cdm ams i c;ams ii d,270
+cdm ams i c;ams iii d,271
+cdm ams i c;ams iii d;ams iii h;ams iii i,272
+cdm ams i c;ams iii e,273
+cdm ams i c;ams iii e;ams iii g,274
+cdm ams i c;ams iii g,275
+cdm ams i c;ams iii h,276
+cdm ams i c;ams iii h;ams iii i,277
+cdm ams i c;ams iii r,278
+cdm ams i d,279
+cdm ams i d grid connected renewable electricity generation,280
+cdm ams i d;ams i d,281
+cdm ams i d;ams i f,282
+cdm ams i d;ams i f;ams iii d,283
+cdm ams i d;ams i f;ams iii h,284
+cdm ams i d;ams ii b,285
+cdm ams i d;ams ii d,286
+cdm ams i d;ams iii ao,287
+cdm ams i d;ams iii d,288
+cdm ams i d;ams iii d;ams iii f,289
+cdm ams i d;ams iii e,290
+cdm ams i d;ams iii g,291
+cdm ams i d;ams iii h,292
+cdm ams i d;ams iii h;ams iii i,293
+cdm ams i d;ams iii k,294
+cdm ams i e,295
+cdm ams i e;ams iii r,296
+cdm ams i f,297
+cdm ams i f renewable electricity generation for captive use and mini grid,298
+cdm ams i f;ams iii d,299
+cdm ams i f;ams iii g,300
+cdm ams i f;ams iii h,301
+cdm ams i i,302
+cdm ams i j,303
+cdm ams i k,304
+cdm ams i l,305
+cdm ams ii a,306
+cdm ams ii b,307
+cdm ams ii b;ams ii d,308
+cdm ams ii b;ams ii e,309
+cdm ams ii c,310
+cdm ams ii c;ams ii d;ams iii b,311
+cdm ams ii d,312
+cdm ams ii d energy efficiency and fuel switching measures for industrial facilities,313
+cdm ams ii e,314
+cdm ams ii e;ams iii b,315
+cdm ams ii f,316
+cdm ams ii g,317
+cdm ams ii g;ams ii g,318
+cdm ams ii h,319
+cdm ams ii j,320
+cdm ams ii k,321
+cdm ams ii l,322
+cdm ams ii m,323
+cdm ams iii a,324
+cdm ams iii ad,325
+cdm ams iii ag,326
+cdm ams iii ah,327
+cdm ams iii al,328
+cdm ams iii al;ams iii q,329
+cdm ams iii am,330
+cdm ams iii an,331
+cdm ams iii ao,332
+cdm ams iii ao;ams iii aq,333
+cdm ams iii aq;ams iii g,334
+cdm ams iii ar,335
+cdm ams iii as,336
+cdm ams iii at,337
+cdm ams iii au,338
+cdm ams iii b,339
+cdm ams iii ba,340
+cdm ams iii bd,341
+cdm ams iii bi,342
+cdm ams iii c,343
+cdm ams iii d,344
+cdm ams iii d;ams iii h,345
+cdm ams iii e,346
+cdm ams iii f,347
+cdm ams iii g,348
+cdm ams iii h,349
+cdm ams iii h methane recovery in wastewater treatment,350
+cdm ams iii h recuperacion de metano en el tratamiento de aguas residuales,351
+cdm ams iii h;ams iii i,352
+cdm ams iii h;ams iii o,353
+cdm ams iii i,354
+cdm ams iii j,355
+cdm ams iii k,356
+cdm ams iii m,357
+cdm ams iii m;ams iii y,358
+cdm ams iii n,359
+cdm ams iii p,360
+cdm ams iii q,361
+cdm ams iii r,362
+cdm ams iii s,363
+cdm ams iii t,364
+cdm ams iii u,365
+cdm ams iii y,366
+cdm ams iii z,367
+cdm ar acm0001,368
+cdm ar acm0003,369
+cdm ar acm0003 afforestation and reforestation of lands except wetlands,370
+cdm ar am0001,371
+cdm ar am0002,372
+cdm ar am0003,373
+cdm ar am0004,374
+cdm ar am0005,375
+cdm ar am0009,376
+cdm ar am0010,377
+cdm ar ams0001,378
+cdm ar ams0003,379
+cdm ar ams0004,380
+cdm ar ams0007,381
+climate action reserve landfill project protocol,382
+gccm001,383
+gccm001 v03 0,384
+gccm001 v2 0,385
+gccm001 v3 0,386
+gccm001 version 3 0,387
+gccm002 v1 0,388
+gs adalys,389
+gs advanced hull coatings,390
+gs afforestation reforestation ghg emissions reduction & sequestration methodology,391
+gs afforestation reforestation ghg emissions reduction & sequestration methodology;cdm ar am0003,392
+gs afforestation reforestation ghg emissions reduction & sequestration methodology;cdm ar am0004,393
+gs alternative ignition coal fires,394
+gs baseline and monitoring methodology biodigester,395
+gs biodiesel from waste oil or fat,396
+gs methane emission reduction by adjusted water management practice in rice cultivation,397
+gs methodology for animal waste management and biogas application,398
+gs methodology for emission reductions from safe drinking water supply,399
+gs methodology for improved cook stoves and kitchen regimes,400
+gs methodology for metered & measured energy cooking devices,401
+gs methodology for retrofit energy efficiency measures in shipping,402
+gs ms microscale electrification and energization,403
+gs ms simplified methodology for efficient cookstoves,404
+gs other,405
+gs other;cdm am0025,406
+gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,407
+gs revised methodology for manure management systems and msw,408
+gs smallholder dairy methodology methodology for ghg emission reductions from smallholder dairy production systems,409
+gs soil organic carbon activity module for application of organic soil improvers from pulp and paper mill sludges,410
+gs ss ecologically sound fuel switch to biomass,411
+gs water access and wash methodology,412
+m lu f w01 modular methodology for climate change mitigation activities on forest lands and wetlands,413
+methodological guide for the certification of emissions reduced by the implementation of operational improvement projects in the hydrocarbons sector,414
+methodology for grid connected renewable energy generation projects gccm001 v2 0,415
+methodology under development,416
+not specified,417
+ntc 6208 mitigation actions in the land use change in land use and forestry sector at the rural level incorporating social and biodiversity considerations,418
+other,419
+plastic waste collection methodology,420
+redd reduced emissions from deforestation and degradation,421
+t ver meth tm 05 version 03 t ver meth tm 06 version 03,422
+tero 001,423
+tero 004,424
+vcs acm0001,425
+vcs acm0002,426
+vcs acm0003,427
+vcs acm0008,428
+vcs acm0009,429
+vcs acm0010,430
+vcs acm0016,431
+vcs acm0017,432
+vcs acm0022,433
+vcs am0080,434
+vcs ams i a,435
+vcs ams i b,436
+vcs ams i d,437
+vcs ams i e,438
+vcs ams i f,439
+vcs ams i l,440
+vcs ams ii c,441
+vcs ams ii d,442
+vcs ams ii g,443
+vcs ams iii ao,444
+vcs ams iii au,445
+vcs ams iii av,446
+vcs ams iii c,447
+vcs ams iii d,448
+vcs ams iii e,449
+vcs ams iii f,450
+vcs ams iii g,451
+vcs ams iii h,452
+vcs ams iii i,453
+vcs ams iii q,454
+vcs ams iii y,455
+vcs ams iii z,456
+vcs ar acm0003,457
+vcs ar ams0007,458
+vcs vm00015,459
+vcs vm0003,460
+vcs vm0006,461
+vcs vm0007,462
+vcs vm0008,463
+vcs vm0009,464
+vcs vm0010,465
+vcs vm0012,466
+vcs vm0015,467
+vcs vm0016,468
+vcs vm0017,469
+vcs vm0025,470
+vcs vm0026,471
+vcs vm0032,472
+vcs vm0033,473
+vcs vm0034,474
+vcs vm0038,475
+vcs vm0041,476
+vcs vm0041;vm0041,477
+vcs vm0042,478
+vcs vm0043;vm0043,479
+vcs vmr0003,480
+vcs vmr0006,481
+vm0001,482
+vm00015,483
+vm0003,484
+vm0004,485
+vm0005,486
+vm0006,487
+vm0007,488
+vm0008,489
+vm0009,490
+vm0010,491
+vm0011,492
+vm0012,493
+vm0013,494
+vm0014,495
+vm0015,496
+vm0016,497
+vm0017,498
+vm0018,499
+vm0019,500
+vm0021,501
+vm0022,502
+vm0024,503
+vm0025,504
+vm0026,505
+vm0032,506
+vm0033,507
+vm0034,508
+vm0036,509
+vm0037,510
+vm0038,511
+vm0040,512
+vm0041,513
+vm0042,514
+vm0043,515
+vm0044,516
+vm0045,517
+vm0046,518
+vm0047,519
+vm0048,520
+vmd0038,521
+vmr0001,522
+vmr0002,523
+vmr0003,524
+vmr0006,525
+vmr0007,526

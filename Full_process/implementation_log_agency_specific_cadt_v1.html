@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implementation Log - Agency-Specific CADT Augmentation v1</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --paper: #111925;
+      --ink: #ecf3fb;
+      --muted: #9fb0c3;
+      --line: #233041;
+      --accent: #7dd3fc;
+      --accent-soft: #132837;
+      --good: #86efac;
+      --warn: #f7c873;
+      --code: #16202c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #081018 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero, .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+      color: #f7fbff;
+    }
+
+    h1 { font-size: 2.15rem; }
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    h3 { font-size: 1.05rem; margin-top: 18px; }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 10px 0 16px 20px; padding: 0; }
+    li { margin: 6px 0; }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 860px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: #0f1722;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin: 6px 8px 0 0;
+      font-size: 0.92rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .note {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      background: #101722;
+      border-radius: 12px;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.94rem;
+    }
+
+    code {
+      background: var(--code);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #172231;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b9cadb;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>Agency-Specific CADT Augmentation v1</h1>
+      <p class="lede">
+        This document describes the new parallel branch added to this repository. It does not replace the current
+        global CADT pipeline. Instead, it adds a second experimental version where each agency receives its own
+        separately pseudo-labeled CADT extension.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <strong>3 Labelers</strong>
+          <span class="small">One trained on Sylvera, one on Calyx, one on BeZero</span>
+        </div>
+        <div class="card">
+          <strong>3 CADT Branches</strong>
+          <span class="small">Each agency keeps only its own predicted CADT rows</span>
+        </div>
+        <div class="card">
+          <strong>Human-Only Evaluation</strong>
+          <span class="small">Validation and test remain free from CADT rows</span>
+        </div>
+        <div class="card">
+          <strong>Parallel Version</strong>
+          <span class="small">Old global-CADT workflow remains intact</span>
+        </div>
+      </div>
+      <div>
+        <span class="badge">Parallel branch</span>
+        <span class="badge">Training-only CADT</span>
+        <span class="badge">No cross-agency CADT mixing</span>
+      </div>
+    </section>
+
+    <h2>1. What this new version means</h2>
+    <p>
+      The current repository already contains a global CADT augmentation version. In that version, one shared CADT
+      prediction file is added as one common pseudo-labeled pool.
+    </p>
+    <p>
+      The new <code>agency_specific_cadt_v1</code> version tests a different idea. Instead of using one shared CADT
+      pseudo-label source, each agency gets its own separate CADT extension.
+    </p>
+    <ul>
+      <li><strong>Sylvera branch</strong> = Sylvera human data + Sylvera-labeled CADT</li>
+      <li><strong>Calyx branch</strong> = Calyx human data + Calyx-labeled CADT</li>
+      <li><strong>BeZero branch</strong> = BeZero human data + BeZero-labeled CADT</li>
+    </ul>
+    <div class="note">
+      <strong>In simple words:</strong> the repository now supports two CADT ideas. One is shared global CADT.
+      The other is agency-specific CADT, where each agency predicts CADT separately and keeps only its own extension.
+    </div>
+
+    <h2>2. Why this version is different from the global CADT version</h2>
+    <p>
+      The global CADT version assumes one common pseudo-label source is enough for all agencies. The agency-specific
+      version tests whether each agency benefits more from a local CADT extension that reflects its own rating style.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Main idea</th>
+          <th>CADT usage style</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Global CADT version</td>
+          <td>One shared CADT pseudo-labeled pool</td>
+          <td>CADT is prepared once and reused as one common source</td>
+        </tr>
+        <tr>
+          <td>Agency-specific CADT v1</td>
+          <td>Three separate CADT pseudo-labeled pools</td>
+          <td>Each agency keeps only its own CADT-labeled extension</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Safety rules</h2>
+    <p>
+      The new branch keeps the same evaluation rules as the current main branch.
+    </p>
+    <ul>
+      <li>CADT is allowed in training only.</li>
+      <li>Validation remains human-only.</li>
+      <li>Test remains human-only.</li>
+      <li>Sylvera-labeled CADT must stay with Sylvera only.</li>
+      <li>Calyx-labeled CADT must stay with Calyx only.</li>
+      <li>BeZero-labeled CADT must stay with BeZero only.</li>
+      <li>The pseudo-labeler for each agency is trained on that agency's human training rows only.</li>
+    </ul>
+    <p>
+      These rules matter because CADT labels are still pseudo-labels. The new branch changes the augmentation design,
+      but it does not weaken the evaluation policy.
+    </p>
+
+    <h2>4. Data flow</h2>
+
+    <h3>Step 0: Train three separate pseudo-labelers</h3>
+    <p>
+      The script <code>step0_generate_agency_specific_cadt_labels_v1.py</code> trains:
+    </p>
+    <ul>
+      <li>one logistic regression model on Sylvera human training rows only</li>
+      <li>one logistic regression model on Calyx human training rows only</li>
+      <li>one logistic regression model on BeZero human training rows only</li>
+    </ul>
+    <p>
+      The same raw unlabeled CADT dataset is then predicted three times.
+    </p>
+
+    <h3>Step 1: Convert the three prediction files into the common schema</h3>
+    <p>
+      The script <code>step1_prepare_cadt_predicted_agency_specific_cadt_v1.py</code> maps the three new prediction
+      files into the same shared Step 1 schema already used by the repository.
+    </p>
+
+    <h3>Step 2: Build the three agency-specific augmented project datasets</h3>
+    <p>
+      The script <code>step2_merge_agency_specific_cadt_v1.py</code> builds three separate project-level datasets.
+      Each one uses its own human base plus its own predicted CADT extension only.
+    </p>
+
+    <h3>Step 3: Reuse the same accepted preprocessing design</h3>
+    <p>
+      The script <code>step3_preprocess_agency_specific_cadt_v1.py</code> applies the same preprocessing rules already
+      accepted in the main branch.
+    </p>
+    <ul>
+      <li>drop <code>credits_amount_hint</code> and credits-derived features</li>
+      <li>drop <code>proponent</code></li>
+      <li>ordinal-encode <code>methodology</code></li>
+      <li>create <code>y_encoded</code> from <code>final_tier</code></li>
+      <li>keep the same feature structure across the three branches</li>
+    </ul>
+
+    <h3>Step 4: Create holdout-safe pools</h3>
+    <p>
+      The script <code>step3_build_agency_specific_cadt_holdouts_v1.py</code> creates:
+    </p>
+    <ul>
+      <li><code>human_train</code></li>
+      <li><code>human_validation</code></li>
+      <li><code>human_test</code></li>
+      <li><code>augmented_train = human_train + own agency-specific CADT</code></li>
+    </ul>
+    <p>
+      This is where the training-only CADT policy is enforced for later centralized and federated experiments.
+    </p>
+
+    <h2>5. Generated files</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Main outputs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Step 0</td>
+          <td>
+            <code>cadt_project_predictions_sylvera_agency_specific_cadt_v1.csv</code><br>
+            <code>cadt_project_predictions_calyx_agency_specific_cadt_v1.csv</code><br>
+            <code>cadt_project_predictions_bezero_agency_specific_cadt_v1.csv</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Step 1</td>
+          <td>
+            <code>cadt_step1_schema_predicted_sylvera_agency_specific_cadt_v1.csv</code><br>
+            <code>cadt_step1_schema_predicted_calyx_agency_specific_cadt_v1.csv</code><br>
+            <code>cadt_step1_schema_predicted_bezero_agency_specific_cadt_v1.csv</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Step 2</td>
+          <td>
+            <code>step2_project_level_sylvera_with_own_cadt_agency_specific_cadt_v1.csv</code><br>
+            <code>step2_project_level_calyx_with_own_cadt_agency_specific_cadt_v1.csv</code><br>
+            <code>step2_project_level_bezero_with_own_cadt_agency_specific_cadt_v1.csv</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Step 3</td>
+          <td>
+            <code>step3_model_ready_*_agency_specific_cadt_v1.csv</code><br>
+            <code>step3_features_tree_*_agency_specific_cadt_v1.csv</code><br>
+            <code>step3_agency_specific_cadt_preprocessing_summary_v1.csv</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Holdout-safe pools</td>
+          <td>
+            <code>step2_project_level_*_human_train_agency_specific_cadt_holdout_v1.csv</code><br>
+            <code>step2_project_level_*_human_validation_agency_specific_cadt_holdout_v1.csv</code><br>
+            <code>step2_project_level_*_human_test_agency_specific_cadt_holdout_v1.csv</code><br>
+            <code>step2_project_level_*_augmented_train_agency_specific_cadt_holdout_v1.csv</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Centralized comparison</td>
+          <td>
+            <code>centralized_agency_specific_cadt_results_v1.csv</code><br>
+            <code>centralized_agency_specific_cadt_summary_v1.csv</code><br>
+            <code>centralized_agency_specific_cadt_notes_v1.md</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. How to run this branch</h2>
+    <p>
+      Run the new branch in this exact order:
+    </p>
+    <pre>.\.venv\Scripts\python step0_generate_agency_specific_cadt_labels_v1.py
+.\.venv\Scripts\python step1_prepare_cadt_predicted_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step2_merge_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step3_preprocess_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step3_build_agency_specific_cadt_holdouts_v1.py
+.\.venv\Scripts\python centralized_compare_agency_specific_cadt_v1.py</pre>
+
+    <h2>7. What this branch is for</h2>
+    <p>
+      This branch is meant to answer a new research question:
+    </p>
+    <div class="note">
+      <strong>Research question:</strong> does CADT become more useful if each agency labels the same CADT data
+      separately and then keeps only its own local CADT extension?
+    </div>
+    <p>
+      So this version is not a replacement. It is a comparison branch kept in parallel with the current global-CADT
+      pipeline so both ideas can be evaluated fairly.
+    </p>
+
+    <p class="footer">
+      This HTML file was created as a parallel implementation log for the <code>agency_specific_cadt_v1</code> branch.
+      The existing <code>implementation_log.html</code> file remains unchanged as the log for the current global-CADT version.
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "seed": 42,
+    "trials": 1,
+    "purpose": "Fair node-count comparison: identical trial configs reused across node counts.",
+    "strategy": "space_filling",
+    "fixed_server_rounds": 50,
+    "cadt_lite_search": false,
+    "cadt_lite_refinement": false,
+    "cadt_lite_refine_from": null
+  },
+  "trials": [
+    {
+      "trial_id": 1,
+      "run_config": {
+        "partition-type": "agency",
+        "active-agencies": "all",
+        "agency-test-scope": "all",
+        "agency-data-mode": "agency-specific-cadt-v1",
+        "agency-nodes-per-agency": 3,
+        "partition-alpha": 1.0,
+        "num-server-rounds": 50,
+        "local-epochs": 4,
+        "fraction-train": 1.0,
+        "fraction-evaluate": 1.0,
+        "early-stop-min-rounds": 15,
+        "early-stop-patience": 8,
+        "params.max_depth": 9,
+        "params.min_child_weight": 10,
+        "params.max_delta_step": 5,
+        "params.eta": 0.007410267872,
+        "params.subsample": 0.881747064503,
+        "params.colsample_bytree": 0.55110513826,
+        "params.gamma": 1.899636503187,
+        "params.reg_alpha": 0.006235867841,
+        "params.reg_lambda": 0.030155315703
+      },
+      "federation_config": {}
+    }
+  ]
+}

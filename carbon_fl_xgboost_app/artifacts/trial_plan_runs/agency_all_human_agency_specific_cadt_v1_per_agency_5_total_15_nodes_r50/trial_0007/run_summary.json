@@ -1,0 +1,18 @@
+{
+  "partition_type": "agency",
+  "active_agencies": "all",
+  "agency_test_scope": "all",
+  "agency_data_mode": "agency-specific-cadt-v1",
+  "agency_nodes_per_agency": 5,
+  "best_round": 1,
+  "rounds_completed": 19,
+  "stopped_early": true,
+  "early_stop_metric": "val_f1_macro",
+  "best_val_f1_macro": 0.41047522703526834,
+  "best_val_accuracy": 0.6257521058965102,
+  "final_test": {
+    "test_accuracy": 0.515625,
+    "test_f1_macro": 0.40684827338920154,
+    "test_f1_weighted": 0.5393311365344032
+  }
+}

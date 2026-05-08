@@ -219,6 +219,8 @@ def main() -> None:
     parser.add_argument("--partition-alpha", type=float, default=1.0)
     parser.add_argument("--active-agencies", default="all")
     parser.add_argument("--agency-test-scope", choices=["selected", "all"], default="all")
+    parser.add_argument("--agency-data-mode", choices=["default", "agency-specific-cadt-v1"], default="default")
+    parser.add_argument("--agency-nodes-per-agency", type=int, default=1)
     parser.add_argument(
         "--fixed-server-rounds",
         type=int,
@@ -271,6 +273,8 @@ def main() -> None:
             "partition-type": args.partition_type,
             "active-agencies": args.active_agencies,
             "agency-test-scope": args.agency_test_scope,
+            "agency-data-mode": args.agency_data_mode,
+            "agency-nodes-per-agency": args.agency_nodes_per_agency,
             "partition-alpha": args.partition_alpha,
         }
         idx = trial_id - 1

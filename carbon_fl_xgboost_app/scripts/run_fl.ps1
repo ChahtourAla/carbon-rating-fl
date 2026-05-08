@@ -6,6 +6,9 @@ param(
   [string]$ActiveAgencies,
   [ValidateSet("selected", "all")]
   [string]$AgencyTestScope,
+  [ValidateSet("default", "agency-specific-cadt-v1")]
+  [string]$AgencyDataMode,
+  [int]$AgencyNodesPerAgency,
   [int]$NumServerRounds,
   [int]$LocalEpochs,
   [switch]$DisableEarlyStop,
@@ -43,6 +46,12 @@ if ($PSBoundParameters.ContainsKey("ActiveAgencies")) {
 }
 if ($PSBoundParameters.ContainsKey("AgencyTestScope")) {
   $pythonArgs += @("--agency-test-scope", $AgencyTestScope)
+}
+if ($PSBoundParameters.ContainsKey("AgencyDataMode")) {
+  $pythonArgs += @("--agency-data-mode", $AgencyDataMode)
+}
+if ($PSBoundParameters.ContainsKey("AgencyNodesPerAgency")) {
+  $pythonArgs += @("--agency-nodes-per-agency", "$AgencyNodesPerAgency")
 }
 if ($PSBoundParameters.ContainsKey("NumServerRounds")) {
   $pythonArgs += @("--num-server-rounds", "$NumServerRounds")

@@ -207,6 +207,175 @@ The repository uses this evaluation policy on purpose:
 This is important because CADT labels are pseudo-labels.  
 The final evaluation should still reflect how well the model predicts the real agency-rated projects.
 
+## Parallel Experimental Branch: Agency-Specific CADT Augmentation v1
+
+This repository now also contains a **new parallel version** called:
+
+- `agency_specific_cadt_v1`
+
+This version does **not** replace the current global-CADT pipeline.  
+It is an additional experimental branch kept in the same repository.
+
+### What agency-specific CADT augmentation means
+
+The current global-CADT version works like this:
+
+- one CADT prediction file is used as one shared pseudo-labeled CADT pool
+- that shared CADT pool is later added into the training process
+
+The new agency-specific version works differently:
+
+- one pseudo-label model is trained on **Sylvera human training data only**
+- one pseudo-label model is trained on **Calyx human training data only**
+- one pseudo-label model is trained on **BeZero human training data only**
+- the same raw unlabeled CADT dataset is predicted **three times**
+- each agency keeps **only its own CADT-labeled extension**
+
+So the new logic is:
+
+- `Sylvera branch = Sylvera human data + Sylvera-labeled CADT`
+- `Calyx branch = Calyx human data + Calyx-labeled CADT`
+- `BeZero branch = BeZero human data + BeZero-labeled CADT`
+
+### Why it is different from the current global CADT version
+
+The current global version treats CADT as one shared pseudo-labeled pool.
+
+The new version tests a different idea:
+
+- each agency may rate CADT differently
+- each agency may trust different patterns
+- each agency may benefit more from its own locally-labeled CADT extension than from one shared global CADT pool
+
+In simple words:
+
+- **global CADT version** = one shared CADT pseudo-label source
+- **agency-specific CADT version** = three separate CADT pseudo-label sources, one per agency
+
+### Safety rules for the new version
+
+The same safety rules are preserved:
+
+- CADT remains **training-only**
+- validation remains **human-only**
+- test remains **human-only**
+- CADT from one agency branch must **not** be mixed into another agency branch
+- the pseudo-labeler for each agency must be trained on that agency's **human training rows only**
+
+This means the evaluation policy stays defensible even though CADT is being expanded in a new way.
+
+### Preprocessing continuity
+
+The new branch reuses the same accepted supervisor-compliant preprocessing design:
+
+- drop `credits_amount_hint` and credits-derived features
+- drop `proponent`
+- ordinal-encode `methodology`
+- create `y_encoded` from `final_tier`
+- keep the same clean feature design across all agency branches
+
+This is important because we want the new branch to be comparable to the current branch.  
+The augmentation idea changes, but the preprocessing logic stays aligned.
+
+### Main scripts for the new version
+
+#### Step 0: Agency-specific CADT pseudo-label generation
+
+- `step0_generate_agency_specific_cadt_labels_v1.py`
+
+Outputs:
+
+- `cadt_project_predictions_sylvera_agency_specific_cadt_v1.csv`
+- `cadt_project_predictions_calyx_agency_specific_cadt_v1.csv`
+- `cadt_project_predictions_bezero_agency_specific_cadt_v1.csv`
+- `cadt_agency_specific_labeling_summary_v1.csv`
+
+#### Step 1: Convert the three CADT prediction files into the common schema
+
+- `step1_prepare_cadt_predicted_agency_specific_cadt_v1.py`
+
+Outputs:
+
+- `cadt_step1_schema_predicted_sylvera_agency_specific_cadt_v1.csv`
+- `cadt_step1_schema_predicted_calyx_agency_specific_cadt_v1.csv`
+- `cadt_step1_schema_predicted_bezero_agency_specific_cadt_v1.csv`
+- `cadt_agency_specific_step1_summary_v1.csv`
+
+#### Step 2: Build the three agency-specific augmented project datasets
+
+- `step2_merge_agency_specific_cadt_v1.py`
+
+Outputs:
+
+- `step2_project_level_sylvera_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step2_project_level_calyx_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step2_project_level_bezero_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step2_agency_specific_cadt_merge_summary_v1.csv`
+
+#### Step 3: Apply the same preprocessing separately to the three branches
+
+- `step3_preprocess_agency_specific_cadt_v1.py`
+
+Outputs:
+
+- `step3_model_ready_sylvera_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_model_ready_calyx_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_model_ready_bezero_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_features_tree_sylvera_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_features_tree_calyx_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_features_tree_bezero_with_own_cadt_agency_specific_cadt_v1.csv`
+- `step3_agency_specific_cadt_preprocessing_summary_v1.csv`
+
+#### Step 4: Build holdout-safe human-only validation/test and augmented train pools
+
+- `step3_build_agency_specific_cadt_holdouts_v1.py`
+
+Outputs:
+
+- `step2_project_level_sylvera_human_train_agency_specific_cadt_holdout_v1.csv`
+- `step2_project_level_sylvera_human_validation_agency_specific_cadt_holdout_v1.csv`
+- `step2_project_level_sylvera_human_test_agency_specific_cadt_holdout_v1.csv`
+- `step2_project_level_sylvera_augmented_train_agency_specific_cadt_holdout_v1.csv`
+- matching files for `calyx`
+- matching files for `bezero`
+- `agency_specific_cadt_holdout_summary_v1.csv`
+
+#### Step 5: Centralized comparison for the new branch
+
+- `centralized_compare_agency_specific_cadt_v1.py`
+
+Outputs:
+
+- `centralized_agency_specific_cadt_results_v1.csv`
+- `centralized_agency_specific_cadt_summary_v1.csv`
+- `centralized_agency_specific_cadt_notes_v1.md`
+
+### How to run the new agency-specific CADT branch
+
+Run the steps in this order:
+
+```powershell
+.\.venv\Scripts\python step0_generate_agency_specific_cadt_labels_v1.py
+.\.venv\Scripts\python step1_prepare_cadt_predicted_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step2_merge_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step3_preprocess_agency_specific_cadt_v1.py
+.\.venv\Scripts\python step3_build_agency_specific_cadt_holdouts_v1.py
+.\.venv\Scripts\python centralized_compare_agency_specific_cadt_v1.py
+```
+
+### What this new branch is for
+
+This branch is designed to answer a new research question:
+
+- does CADT become more useful if each agency labels its own CADT extension separately?
+
+So this new version should be read as:
+
+- **current version** = shared global CADT augmentation
+- **new version** = agency-specific CADT augmentation
+
+Both are kept in the repository on purpose so they can be compared fairly.
+
 ## How to run the pipeline
 
 ### 1. Install the environment

@@ -4,84 +4,59 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Federated XGBoost CADT-Aware Repository Report</title>
-    <style>
+  <style>
     :root {
-      --bg: #07101d;
-      --panel: #0f1728;
-      --panel-soft: #111d31;
-      --panel-strong: #13233b;
+      --bg: #07111f;
+      --bg-soft: #0b1729;
+      --panel: #101c30;
+      --panel-strong: #16253c;
       --text: #edf3ff;
-      --muted: #a8b7d1;
-      --line: #263550;
-      --accent: #73b5ff;
-      --accent-soft: rgba(115, 181, 255, 0.16);
+      --muted: #a7b7d0;
+      --line: #233550;
+      --accent: #63a4ff;
+      --accent-soft: rgba(99, 164, 255, 0.14);
       --good: #34d399;
       --warn: #f59e0b;
       --danger: #fb7185;
-      --shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 24%),
-        radial-gradient(circle at top right, rgba(14, 165, 233, 0.10), transparent 22%),
-        linear-gradient(180deg, #07101d 0%, #0b1424 30%, #09111e 100%);
+        radial-gradient(circle at top right, rgba(99, 164, 255, 0.14), transparent 22%),
+        radial-gradient(circle at top left, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(180deg, #06101d 0%, #091423 26%, #07111f 100%);
       color: var(--text);
-      line-height: 1.7;
-    }
-    h1, h2, h3, h4, p, li, td, th, code, strong, span {
-      overflow-wrap: anywhere;
-      word-break: normal;
+      line-height: 1.65;
     }
     .page {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 36px 20px 72px;
     }
     .hero {
-      background:
-        radial-gradient(circle at top right, rgba(115, 181, 255, 0.18), transparent 30%),
-        linear-gradient(180deg, rgba(19, 35, 59, 0.96) 0%, rgba(15, 23, 40, 0.98) 100%);
-      border: 1px solid rgba(115, 181, 255, 0.20);
+      background: radial-gradient(circle at top right, rgba(99, 164, 255, 0.16), transparent 28%), var(--panel);
+      border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      border-radius: 28px;
-      padding: 40px;
-      margin-bottom: 30px;
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 28px;
     }
-    h1, h2, h3, h4 {
-      line-height: 1.18;
-      margin: 0 0 12px;
+    h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: 2.5rem; letter-spacing: -0.03em; }
+    h2 {
+      font-size: 1.65rem;
+      margin-top: 0;
       color: var(--text);
     }
-    h1 {
-      font-size: clamp(2.2rem, 4vw, 3.15rem);
-      letter-spacing: -0.04em;
-      max-width: 980px;
-    }
-    h2 {
-      font-size: 1.72rem;
-      margin-top: 0;
-    }
-    h3 {
-      font-size: 1.16rem;
-    }
-    p {
-      margin: 0 0 14px;
-      color: var(--muted);
-    }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 14px; color: var(--muted); }
     strong { color: var(--text); }
-    code {
-      color: #d9e8ff;
-      background: rgba(115, 181, 255, 0.08);
-      padding: 0.12rem 0.36rem;
-      border-radius: 0.4rem;
-    }
     .hero p.lead {
       font-size: 1.08rem;
-      max-width: 920px;
+      max-width: 900px;
     }
     .badge-row {
       display: flex;
@@ -94,8 +69,7 @@
       align-items: center;
       gap: 8px;
       background: var(--accent-soft);
-      color: #d9ebff;
-      border: 1px solid rgba(115, 181, 255, 0.22);
+      color: var(--accent);
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 0.93rem;
@@ -103,50 +77,38 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       margin-top: 24px;
     }
-    .hero-card,
-    .info-card,
-    .step-card,
-    .file-card,
-    .metric-card,
-    .plot-card,
-    .plot-text,
-    .plot-image {
-      min-width: 0;
-    }
     .hero-card {
-      background: rgba(10, 18, 32, 0.62);
-      border: 1px solid rgba(115, 181, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border: 1px solid #2b4161;
       border-radius: 18px;
       padding: 18px;
-      backdrop-filter: blur(6px);
     }
     .hero-card .big {
-      font-size: 1.03rem;
-      line-height: 1.55;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 10px;
+      overflow-wrap: anywhere;
     }
     .section {
-      background: linear-gradient(180deg, rgba(15, 23, 40, 0.98) 0%, rgba(11, 20, 36, 0.98) 100%);
+      background: var(--panel);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
       border-radius: 24px;
-      padding: 30px;
+      padding: 28px;
       margin-top: 24px;
     }
     .two-col {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
       align-items: start;
     }
     .info-card {
-      background: rgba(17, 29, 49, 0.95);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 18px;
@@ -159,9 +121,9 @@
     }
     .step-card {
       display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
+      grid-template-columns: 58px 1fr;
       gap: 16px;
-      background: rgba(17, 29, 49, 0.92);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 18px;
@@ -172,19 +134,19 @@
       border-radius: 16px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(115, 181, 255, 0.20) 0%, rgba(96, 165, 250, 0.34) 100%);
+      background: linear-gradient(135deg, rgba(99, 164, 255, 0.22) 0%, rgba(99, 164, 255, 0.12) 100%);
       color: #dcecff;
       font-size: 1.3rem;
       font-weight: 800;
     }
     .file-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
     .file-card {
-      background: rgba(17, 29, 49, 0.94);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 16px;
@@ -192,9 +154,9 @@
     .file-card code {
       display: block;
       font-size: 0.92rem;
-      color: #e7f1ff;
+      color: #dbeafe;
       margin-bottom: 8px;
-      white-space: normal;
+      overflow-wrap: anywhere;
     }
     ul {
       margin: 0 0 14px 20px;
@@ -203,8 +165,8 @@
     li { margin-bottom: 8px; }
     .callout {
       border-left: 4px solid var(--accent);
-      background: rgba(17, 29, 49, 0.96);
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
       padding: 16px 18px;
       margin: 16px 0;
     }
@@ -216,13 +178,13 @@
       overflow-x: auto;
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: rgba(9, 17, 31, 0.94);
+      background: var(--panel-strong);
       margin-top: 14px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 740px;
+      min-width: 720px;
     }
     th, td {
       padding: 12px 14px;
@@ -230,37 +192,39 @@
       text-align: left;
       vertical-align: top;
       font-size: 0.95rem;
-      color: var(--muted);
     }
     th {
-      background: #162744;
-      color: #eef5ff;
+      background: #182843;
+      color: var(--text);
       font-weight: 700;
       position: sticky;
       top: 0;
-      z-index: 1;
     }
-    td strong { color: #f3f8ff; }
     tr:last-child td { border-bottom: none; }
     .plot-card {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: 0.95fr 1.05fr;
       gap: 20px;
       align-items: start;
-      background: rgba(17, 29, 49, 0.94);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 18px;
       margin-top: 18px;
     }
+    .plot-text,
+    .plot-text p,
+    .plot-text h3,
+    td,
+    th {
+      overflow-wrap: anywhere;
+    }
     .plot-image img {
       display: block;
       width: 100%;
-      max-height: 860px;
-      object-fit: contain;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: #09111f;
+      background: #0b1422;
     }
     .mini-grid {
       display: grid;
@@ -269,7 +233,7 @@
       margin-top: 16px;
     }
     .metric-card {
-      background: rgba(17, 29, 49, 0.94);
+      background: var(--panel-strong);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 16px;
@@ -278,20 +242,20 @@
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
     pre {
-      background: #08111f;
-      color: #d9e8ff;
-      border: 1px solid var(--line);
-      padding: 18px;
+      background: #091321;
+      color: #d8e6ff;
+      padding: 16px;
       border-radius: 16px;
       overflow-x: auto;
+      font-size: 0.92rem;
+      border: 1px solid #233550;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 0.92rem;
-      line-height: 1.7;
     }
+    code { color: #cfe3ff; }
     .footer {
       margin-top: 26px;
       padding: 18px 0 0;
@@ -299,23 +263,9 @@
       color: var(--muted);
       font-size: 0.95rem;
     }
-    @media (max-width: 1080px) {
-      .plot-card {
-        grid-template-columns: 1fr;
-      }
-    }
     @media (max-width: 900px) {
-      .two-col,
-      .step-card {
+      .two-col, .plot-card {
         grid-template-columns: 1fr;
-      }
-      .step-number {
-        width: 52px;
-        height: 52px;
-      }
-      .section,
-      .hero {
-        padding: 24px;
       }
     }
   </style>
@@ -325,7 +275,7 @@
     <section class="hero">
       <h1>Federated XGBoost CADT-Aware Repository Report</h1>
       <p class="lead">
-        This document explains the current federated learning repository from the beginning.
+        This document explains the current federated learning repository from the beginning in simple English.
         It explains what the repository is for, how the pipeline works, why each design choice was made,
         what the results show, and which setup is the best fit for the current use case.
       </p>
@@ -341,25 +291,20 @@
       <div class="hero-card">
         <h3>Best Stable Baseline</h3>
         <p class="big">iid_8_nodes_r50</p>
-        <p>Final test accuracy: <strong>0.7587</strong></p>
         <p>Final test F1-macro: <strong>0.6636</strong></p>
-        <p>Accuracy gap: <strong>-0.0003</strong></p>
-        <p>F1 gap: <strong>0.0093</strong></p>
+        <p>Gap: <strong>0.0093</strong></p>
       </div>
       <div class="hero-card">
         <h3>Best CADT-Aware Setup</h3>
         <p class="big">agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</p>
-        <p>Final test accuracy: <strong>0.7427</strong></p>
         <p>Final test F1-macro: <strong>0.6699</strong></p>
-        <p>Accuracy gap: <strong>0.0507</strong></p>
-        <p>F1 gap: <strong>0.0728</strong></p>
+        <p>Gap: <strong>0.0728</strong></p>
       </div>
       <div class="hero-card">
         <h3>CADT-lite Refinement Gain</h3>
-        <p class="big">Accuracy +0.0427</p>
-        <p>Improvement over human-only agency in final test accuracy</p>
-        <p>F1 improvement over human-only agency: <strong>0.0467</strong></p>
-        <p>Improvement over raw CADT: <strong>accuracy +0.1093 / F1 +0.1049</strong></p>
+        <p class="big">0.0467</p>
+        <p>Improvement over human-only agency in final test F1-macro</p>
+        <p>Improvement over raw CADT: <strong>0.1049</strong></p>
       </div>
     </div>
     
@@ -621,11 +566,6 @@ python -m pip install -e . "flwr[simulation]"
       <p>
         The tables below are the smallest set that explains the main results clearly.
       </p>
-      <p>
-        From this point, the document uses <strong>both accuracy and F1-macro</strong>.
-        Accuracy shows how many predictions are correct overall.
-        F1-macro is also important because it treats the three classes more evenly, so one stronger class does not hide weaker performance on the others.
-      </p>
 
       <h3>7.1 Final Recommended Runs</h3>
       <p>
@@ -634,9 +574,9 @@ python -m pip install -e . "flwr[simulation]"
       
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Mode</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Mode</th><th>Node Count</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
         <tbody>
-          <tr><td>best iid</td><td>iid_8_nodes_r50</td><td>iid</td><td>8</td><td>0.7583</td><td>0.7587</td><td>-0.0003</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>best dirichlet</td><td>dirichlet_a1_3_nodes_r50</td><td>dirichlet</td><td>3</td><td>0.7383</td><td>0.7427</td><td>-0.0043</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>best human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>agency</td><td>3</td><td>0.7633</td><td>0.7000</td><td>+0.0633</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>best human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>agency</td><td>4</td><td>0.6917</td><td>0.6333</td><td>+0.0583</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>best human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>agency</td><td>4</td><td>0.7617</td><td>0.7173</td><td>+0.0443</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>best human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr><tr><td>recommended overall</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
+          <tr><td>best iid</td><td>iid_8_nodes_r50</td><td>iid</td><td>8</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>best dirichlet</td><td>dirichlet_a1_3_nodes_r50</td><td>dirichlet</td><td>3</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>best human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>agency</td><td>3</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>best human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>agency</td><td>4</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>best human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>agency</td><td>4</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>best human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr><tr><td>recommended overall</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>agency</td><td>4</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
         </tbody>
       </table>
     </div>
@@ -653,9 +593,9 @@ python -m pip install -e . "flwr[simulation]"
       
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <thead><tr><th>Comparison Group</th><th>Run Name</th><th>Node Count</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
         <tbody>
-          <tr><td>human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>3</td><td>0.7633</td><td>0.7000</td><td>+0.0633</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>4</td><td>0.6917</td><td>0.6333</td><td>+0.0583</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>4</td><td>0.7617</td><td>0.7173</td><td>+0.0443</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>4</td><td>0.7933</td><td>0.7427</td><td>+0.0507</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
+          <tr><td>human-only agency</td><td>agency_all_human_3_nodes_r50</td><td>3</td><td>0.6856</td><td>0.6232</td><td>+0.0624</td></tr><tr><td>human + raw CADT</td><td>agency_all_human_cadt_4_nodes_r50</td><td>4</td><td>0.6294</td><td>0.5650</td><td>+0.0644</td></tr><tr><td>human + CADT-lite</td><td>agency_all_human_cadt_lite_reliability_participation_v1_4_nodes_seed42_r50</td><td>4</td><td>0.6966</td><td>0.6434</td><td>+0.0532</td></tr><tr><td>human + CADT-lite refinement</td><td>agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50</td><td>4</td><td>0.7427</td><td>0.6699</td><td>+0.0728</td></tr>
         </tbody>
       </table>
     </div>
@@ -663,10 +603,10 @@ python -m pip install -e . "flwr[simulation]"
       <p>
         The table shows a clear story:
         raw CADT hurts, but controlled CADT helps.
-        The human-only agency baseline reaches <strong>0.7000</strong> final test accuracy and <strong>0.6232</strong> final test F1-macro.
-        Raw CADT drops to <strong>0.6333</strong> accuracy and <strong>0.5650</strong> F1-macro.
-        CADT-lite rises to <strong>0.7173</strong> accuracy and <strong>0.6434</strong> F1-macro.
-        CADT-lite refinement reaches <strong>0.7427</strong> accuracy and <strong>0.6699</strong> F1-macro.
+        The human-only agency baseline reaches <strong>0.6232</strong> final test F1-macro.
+        Raw CADT drops to <strong>0.5650</strong>.
+        CADT-lite rises to <strong>0.6434</strong>.
+        CADT-lite refinement reaches <strong>0.6699</strong>.
       </p>
 
       <h3>7.3 Best IID Runs By Node Count</h3>
@@ -676,17 +616,16 @@ python -m pip install -e . "flwr[simulation]"
       
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
         <tbody>
-          <tr><td>iid_8_nodes_r50</td><td>8</td><td>0.7583</td><td>0.7587</td><td>-0.0003</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>iid_7_nodes_r50</td><td>7</td><td>0.7617</td><td>0.7573</td><td>+0.0043</td><td>0.6749</td><td>0.6599</td><td>+0.0150</td></tr><tr><td>iid_3_nodes_r50</td><td>3</td><td>0.7717</td><td>0.7360</td><td>+0.0357</td><td>0.6925</td><td>0.6558</td><td>+0.0366</td></tr><tr><td>iid_6_nodes_r50</td><td>6</td><td>0.7750</td><td>0.7387</td><td>+0.0363</td><td>0.6909</td><td>0.6439</td><td>+0.0470</td></tr><tr><td>iid_5_nodes_r50</td><td>5</td><td>0.7567</td><td>0.7213</td><td>+0.0353</td><td>0.6776</td><td>0.6392</td><td>+0.0384</td></tr>
+          <tr><td>iid_8_nodes_r50</td><td>8</td><td>0.6729</td><td>0.6636</td><td>+0.0093</td></tr><tr><td>iid_7_nodes_r50</td><td>7</td><td>0.6749</td><td>0.6599</td><td>+0.0150</td></tr><tr><td>iid_3_nodes_r50</td><td>3</td><td>0.6925</td><td>0.6558</td><td>+0.0366</td></tr><tr><td>iid_6_nodes_r50</td><td>6</td><td>0.6909</td><td>0.6439</td><td>+0.0470</td></tr><tr><td>iid_5_nodes_r50</td><td>5</td><td>0.6776</td><td>0.6392</td><td>+0.0384</td></tr>
         </tbody>
       </table>
     </div>
     
       <p>
         One important detail is that the highest validation score is not always the best real result.
-        This is true for both accuracy and F1-macro.
-        For example, some IID runs reach higher validation values than the 8-node winner, but their final test accuracy and final test F1-macro drop more, which means the gaps become larger.
+        For example, the 4-node IID run has a strong validation F1-macro, but its final test F1-macro drops more, which means the gap becomes larger.
       </p>
 
       <h3>7.4 Best Dirichlet Runs By Node Count</h3>
@@ -696,16 +635,16 @@ python -m pip install -e . "flwr[simulation]"
       
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation Accuracy</th><th>Final Test Accuracy</th><th>Accuracy Gap</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
+        <thead><tr><th>Run Name</th><th>Node Count</th><th>Best Validation F1-Macro</th><th>Final Test F1-Macro</th><th>F1 Gap</th></tr></thead>
         <tbody>
-          <tr><td>dirichlet_a1_3_nodes_r50</td><td>3</td><td>0.7383</td><td>0.7427</td><td>-0.0043</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>dirichlet_a1_8_nodes_r50</td><td>8</td><td>0.7400</td><td>0.7280</td><td>+0.0120</td><td>0.6633</td><td>0.6424</td><td>+0.0209</td></tr><tr><td>dirichlet_a1_7_nodes_r50</td><td>7</td><td>0.7417</td><td>0.7267</td><td>+0.0150</td><td>0.6640</td><td>0.6401</td><td>+0.0240</td></tr><tr><td>dirichlet_a1_1_node_r50</td><td>1</td><td>0.7267</td><td>0.7107</td><td>+0.0160</td><td>0.6530</td><td>0.6355</td><td>+0.0175</td></tr><tr><td>dirichlet_a1_5_nodes_r50</td><td>5</td><td>0.7667</td><td>0.7307</td><td>+0.0360</td><td>0.6853</td><td>0.6334</td><td>+0.0520</td></tr>
+          <tr><td>dirichlet_a1_3_nodes_r50</td><td>3</td><td>0.6507</td><td>0.6489</td><td>+0.0017</td></tr><tr><td>dirichlet_a1_8_nodes_r50</td><td>8</td><td>0.6633</td><td>0.6424</td><td>+0.0209</td></tr><tr><td>dirichlet_a1_7_nodes_r50</td><td>7</td><td>0.6640</td><td>0.6401</td><td>+0.0240</td></tr><tr><td>dirichlet_a1_1_node_r50</td><td>1</td><td>0.6530</td><td>0.6355</td><td>+0.0175</td></tr><tr><td>dirichlet_a1_5_nodes_r50</td><td>5</td><td>0.6853</td><td>0.6334</td><td>+0.0520</td></tr>
         </tbody>
       </table>
     </div>
     
       <p>
-        The best Dirichlet result is <strong>dirichlet_a1_3_nodes_r50</strong>.
-        Its validation-test accuracy gap is <strong>-0.0043</strong> and its validation-test F1 gap is only <strong>0.0017</strong>.
+        The best Dirichlet result is <strong>dirichlet_a1_3_nodes_r50</strong>,
+        and its validation-test F1 gap is only <strong>0.0017</strong>.
         That is a strong sign of stable generalization.
       </p>
     </section>
@@ -715,10 +654,6 @@ python -m pip install -e . "flwr[simulation]"
       <p>
         A table gives exact numbers, but plots make the behavior easier to see.
         The following plots are the most important ones to understand this repository.
-      </p>
-      <p>
-        The plots in this section focus mainly on F1-macro because F1-macro is the most useful visual metric for class-balanced comparison.
-        But the document now also includes the matching accuracy results in the tables and recommendation summaries, so both metrics are used together.
       </p>
 
       
@@ -835,17 +770,17 @@ python -m pip install -e . "flwr[simulation]"
       <div class="mini-grid">
         <div class="metric-card">
           <h3>CADT Training Rows</h3>
-          <p class="metric">500</p>
+          <p class="metric">13250</p>
           <p>Current CADT rows in the materialized agency training split.</p>
         </div>
         <div class="metric-card">
           <h3>Reliability Mean</h3>
-          <p class="metric">0.5970</p>
+          <p class="metric">0.5736</p>
           <p>Average CADT reliability score in the current split.</p>
         </div>
         <div class="metric-card">
           <h3>Current Participation Rate</h3>
-          <p class="metric">0.1000</p>
+          <p class="metric">1.0000</p>
           <p>The current materialized split keeps this fraction of selected CADT rows.</p>
         </div>
         <div class="metric-card">
@@ -860,7 +795,7 @@ python -m pip install -e . "flwr[simulation]"
       <div class="plot-text">
         <h3>CADT Reliability Score Distribution</h3>
         <p><strong>What this plot shows:</strong> This plot shows the distribution of row-level CADT reliability scores for the current materialized agency training split.</p>
-        <p><strong>Why it matters:</strong> The mean reliability is about 0.5970. This tells us the CADT rows are not all equally strong. That is why the repository should not treat raw CADT as fully trusted data.</p>
+        <p><strong>Why it matters:</strong> The mean reliability is about 0.5736. This tells us the CADT rows are not all equally strong. That is why the repository should not treat raw CADT as fully trusted data.</p>
       </div>
       <div class="plot-image">
         <img src="plots/cadt_diagnostics/cadt_reliability_score_distribution.png" alt="CADT Reliability Score Distribution" />
@@ -966,7 +901,7 @@ python -m pip install -e . "flwr[simulation]"
     </section>
 
     <section class="section">
-      <h2>11. What The Results Mean</h2>
+      <h2>11. What The Results Mean In Simple English</h2>
       <div class="callout good">
         <strong>Finding 1:</strong> the FL pipeline works correctly and fairly. The saved trial-plan design and human-only validation/test policy make the comparisons credible.
       </div>
@@ -980,7 +915,7 @@ python -m pip install -e . "flwr[simulation]"
         <strong>Finding 4:</strong> CADT helps only when it is controlled carefully. CADT-lite and CADT-lite refinement both improve over the human-only agency baseline, and the refined version is the strongest agency result.
       </div>
       <div class="callout">
-        <strong>Finding 5:</strong> the final choice depends on the use case. If the goal is maximum stability, the best IID run is the safest baseline. If the goal is the best realistic agency setup, the refined CADT-lite run is the best fit.
+        <strong>Finding 5:</strong> the final choice depends on the use case. If the goal is maximum stability, the best IID run is the safest baseline. If the goal is the best realistic CADT-aware agency setup, the refined CADT-lite run is the best fit.
       </div>
     </section>
 
@@ -1027,21 +962,6 @@ python -m pip install -e . "flwr[simulation]"
           <p>Four nodes: calyx, bezero, sylvera, and cadt.</p>
         </div>
         <div class="metric-card">
-          <h3>Final Test Accuracy</h3>
-          <p class="metric">0.7427</p>
-          <p>The strongest agency-side human-only final test accuracy among the compared agency CADT-aware candidates.</p>
-        </div>
-        <div class="metric-card">
-          <h3>Validation Accuracy</h3>
-          <p class="metric">0.7933</p>
-          <p>Strong validation accuracy before final human-only test.</p>
-        </div>
-        <div class="metric-card">
-          <h3>Accuracy Gap</h3>
-          <p class="metric">0.0507</p>
-          <p>This shows the difference between validation accuracy and final test accuracy.</p>
-        </div>
-        <div class="metric-card">
           <h3>Final Test F1</h3>
           <p class="metric">0.6699</p>
           <p>The strongest agency-side human-only final test F1-macro.</p>
@@ -1049,7 +969,7 @@ python -m pip install -e . "flwr[simulation]"
         <div class="metric-card">
           <h3>Validation F1</h3>
           <p class="metric">0.7427</p>
-          <p>Strong validation F1-macro before final test.</p>
+          <p>Strong validation result before final test.</p>
         </div>
         <div class="metric-card">
           <h3>F1 Gap</h3>
@@ -1059,7 +979,7 @@ python -m pip install -e . "flwr[simulation]"
       </div>
 
       <div class="callout good">
-        <strong>Final recommendation:</strong> use the CADT-lite refinement agency setup when the goal is the best realistic agency + CADT workflow, because it gives the strongest combined agency-side accuracy and F1-macro result.
+        <strong>Final recommendation:</strong> use the CADT-lite refinement agency setup when the goal is the best realistic agency + CADT workflow.
       </div>
       <div class="callout">
         <strong>Stability note:</strong> if the goal is the most stable distributed baseline regardless of the agency scenario, keep <code>iid_8_nodes_r50</code> as the reference baseline because its validation-test gap is much smaller.
@@ -1075,5 +995,4 @@ python -m pip install -e . "flwr[simulation]"
   </main>
 </body>
 </html>
-
 

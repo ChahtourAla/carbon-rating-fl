@@ -9,9 +9,9 @@
 ## Reliability Distribution
 
 - CADT row-level reliability scores were available from `data/agency_global_train.csv`.
-- Current CADT training rows used for the plot: `500`.
-- Observed row-level mean reliability: `0.5970`.
-- Current materialized agency split summary reports min/mean/max of `0.5185714285714286`, `0.5969657142857143`, `0.7842857142857144`.
+- Current CADT training rows used for the plot: `13250`.
+- Observed row-level mean reliability: `0.5736`.
+- Current materialized agency split summary reports min/mean/max of `0.4028571428571429`, `0.5736183288409703`, `0.7842857142857144`.
 
 ## Which CADT-lite Parameters Look Most Important
 

@@ -21,6 +21,26 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_ROOT = REPO_ROOT.parent / "Full_process"
 DEFAULT_HUMAN_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final.csv"
 DEFAULT_AUGMENTED_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final_with_cadt_v1.csv"
+DEFAULT_AGENCY_SPECIFIC_HOLDOUT_FILES = {
+    "sylvera": {
+        "human_train": DEFAULT_SOURCE_ROOT / "step2_project_level_sylvera_human_train_agency_specific_cadt_holdout_v1.csv",
+        "human_validation": DEFAULT_SOURCE_ROOT / "step2_project_level_sylvera_human_validation_agency_specific_cadt_holdout_v1.csv",
+        "human_test": DEFAULT_SOURCE_ROOT / "step2_project_level_sylvera_human_test_agency_specific_cadt_holdout_v1.csv",
+        "augmented_train": DEFAULT_SOURCE_ROOT / "step2_project_level_sylvera_augmented_train_agency_specific_cadt_holdout_v1.csv",
+    },
+    "calyx": {
+        "human_train": DEFAULT_SOURCE_ROOT / "step2_project_level_calyx_human_train_agency_specific_cadt_holdout_v1.csv",
+        "human_validation": DEFAULT_SOURCE_ROOT / "step2_project_level_calyx_human_validation_agency_specific_cadt_holdout_v1.csv",
+        "human_test": DEFAULT_SOURCE_ROOT / "step2_project_level_calyx_human_test_agency_specific_cadt_holdout_v1.csv",
+        "augmented_train": DEFAULT_SOURCE_ROOT / "step2_project_level_calyx_augmented_train_agency_specific_cadt_holdout_v1.csv",
+    },
+    "bezero": {
+        "human_train": DEFAULT_SOURCE_ROOT / "step2_project_level_bezero_human_train_agency_specific_cadt_holdout_v1.csv",
+        "human_validation": DEFAULT_SOURCE_ROOT / "step2_project_level_bezero_human_validation_agency_specific_cadt_holdout_v1.csv",
+        "human_test": DEFAULT_SOURCE_ROOT / "step2_project_level_bezero_human_test_agency_specific_cadt_holdout_v1.csv",
+        "augmented_train": DEFAULT_SOURCE_ROOT / "step2_project_level_bezero_augmented_train_agency_specific_cadt_holdout_v1.csv",
+    },
+}
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
@@ -39,6 +59,7 @@ BEST_CADT_PARTICIPATION_RATE = 1.0
 MISSING_TOKEN = "missing"
 UNKNOWN_ORDINAL = -1
 CADT_RELIABILITY_COL = "cadt_reliability_score"
+OWNER_AGENCY_COL = "owner_agency"
 
 REGISTRY_ALIASES = {
     "vcs": "verified carbon standard",
@@ -335,6 +356,8 @@ def build_tree_dataset(
     tree["human_agencies"] = project_df["final_source_agencies"].apply(
         lambda value: ";".join(human_sources_from_value(value)) or MISSING_TOKEN
     ).to_numpy()
+    if OWNER_AGENCY_COL in project_df.columns:
+        tree[OWNER_AGENCY_COL] = project_df[OWNER_AGENCY_COL].fillna(MISSING_TOKEN).astype(str).str.lower().to_numpy()
     tree["source_group"] = np.where(tree["has_human_rating"] == 1, "human", "cadt")
     tree["sample_weight"] = 1.0
     if "domain_score" in project_df.columns:
@@ -736,6 +759,292 @@ def build_agency_training_frame(train_frame: pd.DataFrame) -> tuple[pd.DataFrame
     return agency_train, manifest
 
 
+def load_agency_specific_holdout_frames(
+    holdout_files: dict[str, dict[str, Path]] | None = None,
+) -> dict[str, dict[str, pd.DataFrame]]:
+    files = holdout_files or DEFAULT_AGENCY_SPECIFIC_HOLDOUT_FILES
+    loaded: dict[str, dict[str, pd.DataFrame]] = {}
+    for agency, split_paths in files.items():
+        loaded[agency] = {}
+        for split_name, split_path in split_paths.items():
+            if not split_path.exists():
+                raise FileNotFoundError(
+                    f"Missing agency-specific CADT holdout file {split_path}. "
+                    "Rebuild the Full_process agency-specific holdouts first."
+                )
+            loaded[agency][split_name] = pd.read_csv(split_path, low_memory=False)
+    return loaded
+
+
+def _prepare_agency_specific_branch_projects(
+    agency: str,
+    branch_frames: dict[str, pd.DataFrame],
+    min_domain_score: float,
+    max_cadt_rows: int | None,
+    cadt_class_balance: bool,
+    cadt_participation_rate: float,
+    cadt_sample_seed: int,
+) -> dict[str, Any]:
+    human_train_project = branch_frames["human_train"].copy().reset_index(drop=True)
+    human_val_project = branch_frames["human_validation"].copy().reset_index(drop=True)
+    human_test_project = branch_frames["human_test"].copy().reset_index(drop=True)
+    augmented_train_project = branch_frames["augmented_train"].copy().reset_index(drop=True)
+
+    cadt_only = augmented_train_project[
+        (augmented_train_project["has_human_rating"] == 0)
+        & (augmented_train_project["has_cadt_predicted"] == 1)
+    ].copy()
+    cadt_only = cadt_only.reset_index(drop=True)
+    cadt_domain_scores_full = build_domain_overlap_scores(human_train_project, cadt_only)
+    keep_mask = cadt_domain_scores_full >= float(min_domain_score)
+    cadt_only = cadt_only.loc[keep_mask].copy().reset_index(drop=True)
+    cadt_domain_scores = cadt_domain_scores_full[keep_mask]
+
+    cadt_rows_after_domain_filter = 0
+    cadt_rows_after_max_rows = 0
+    cadt_rows_after_participation = 0
+    if len(cadt_only) > 0:
+        cadt_only["domain_score"] = cadt_domain_scores
+        cadt_rows_after_domain_filter = int(len(cadt_only))
+        max_rows = int(max_cadt_rows or 0)
+        if max_rows > 0 and len(cadt_only) > max_rows:
+            cadt_only = sample_cadt_training_rows(
+                cadt_only,
+                max_rows=max_rows,
+                class_balance=bool(cadt_class_balance),
+                seed=int(cadt_sample_seed),
+            )
+        cadt_rows_after_max_rows = int(len(cadt_only))
+        cadt_only = apply_cadt_participation_rate(
+            cadt_only,
+            rate=float(cadt_participation_rate),
+            seed=int(cadt_sample_seed),
+        )
+        cadt_rows_after_participation = int(len(cadt_only))
+
+    branch_train_project = pd.concat([human_train_project, cadt_only], ignore_index=True)
+    for frame in [branch_train_project, human_val_project, human_test_project]:
+        frame[OWNER_AGENCY_COL] = agency
+
+    return {
+        "train_project": branch_train_project,
+        "val_project": human_val_project,
+        "test_project": human_test_project,
+        "summary": {
+            "human_train_rows": int(len(human_train_project)),
+            "cadt_available_after_domain_filter": int(cadt_rows_after_domain_filter),
+            "cadt_rows_after_domain_filter": int(cadt_rows_after_domain_filter),
+            "cadt_rows_after_max_rows": int(cadt_rows_after_max_rows),
+            "cadt_rows_after_participation": int(cadt_rows_after_participation),
+            "total_train_rows": int(len(branch_train_project)),
+            "human_val_rows": int(len(human_val_project)),
+            "human_test_rows": int(len(human_test_project)),
+        },
+    }
+
+
+def _apply_agency_specific_weights(
+    train_tree: pd.DataFrame,
+    agencies: list[str],
+    cadt_weight: float,
+    domain_weight_floor: float,
+) -> dict[str, dict[str, float | None]]:
+    train_tree["sample_weight"] = 1.0
+    train_tree[CADT_RELIABILITY_COL] = 1.0
+    reliability_summary: dict[str, dict[str, float | None]] = {}
+
+    for agency in agencies:
+        branch_mask = train_tree[OWNER_AGENCY_COL].astype(str).str.lower() == agency
+        human_mask = branch_mask & (train_tree["has_human_rating"] == 1)
+        cadt_mask = branch_mask & (train_tree["has_human_rating"] == 0) & (train_tree["has_cadt_predicted"] == 1)
+
+        human_y = train_tree.loc[human_mask, TARGET_COL].astype(int)
+        if human_y.empty:
+            raise ValueError(f"Agency-specific CADT branch {agency!r} has no human training rows.")
+
+        class_weight_map = build_class_weight_map(human_y)
+        human_props = get_class_proportions(human_y)
+        train_tree.loc[human_mask, "sample_weight"] = human_y.map(class_weight_map).astype(float).to_numpy()
+
+        if not cadt_mask.any():
+            reliability_summary[agency] = {"min": None, "mean": None, "max": None}
+            continue
+
+        cadt_y = train_tree.loc[cadt_mask, TARGET_COL].astype(int)
+        reliability_scores = compute_cadt_reliability_scores(train_tree.loc[cadt_mask])
+        train_tree.loc[cadt_mask, CADT_RELIABILITY_COL] = reliability_scores.to_numpy()
+
+        cadt_props = get_class_proportions(cadt_y)
+        class_adjust: dict[int, float] = {}
+        for cls in range(3):
+            if cadt_props[cls] <= 0:
+                class_adjust[cls] = 1.0
+            else:
+                ratio = human_props[cls] / cadt_props[cls]
+                class_adjust[cls] = float(np.clip(ratio, 0.6, 1.5))
+
+        domain_scores = train_tree.loc[cadt_mask, "domain_score"].astype(float).to_numpy()
+        if len(domain_scores) == 0:
+            domain_scores = np.ones(int(cadt_mask.sum()), dtype=float)
+        domain_weights = float(domain_weight_floor) + (1.0 - float(domain_weight_floor)) * domain_scores
+        cadt_weights = (
+            cadt_y.map(class_weight_map).astype(float).to_numpy()
+            * cadt_y.map(class_adjust).astype(float).to_numpy()
+            * domain_weights
+            * reliability_scores.to_numpy()
+            * float(cadt_weight)
+        )
+        train_tree.loc[cadt_mask, "sample_weight"] = cadt_weights
+        reliability_summary[agency] = summarize_numeric(reliability_scores)
+
+    return reliability_summary
+
+
+def prepare_agency_specific_cadt_frames(
+    holdout_files: dict[str, dict[str, Path]] | None = None,
+    min_domain_score: float = BEST_MIN_DOMAIN_SCORE,
+    cadt_weight: float = BEST_CADT_WEIGHT,
+    domain_weight_floor: float = BEST_DOMAIN_WEIGHT_FLOOR,
+    max_cadt_rows: int | None = BEST_MAX_CADT_ROWS,
+    cadt_class_balance: bool = BEST_CADT_CLASS_BALANCE,
+    cadt_participation_rate: float = BEST_CADT_PARTICIPATION_RATE,
+    cadt_sample_seed: int = RANDOM_STATE,
+) -> dict[str, pd.DataFrame | dict[str, Any]]:
+    branch_frames = load_agency_specific_holdout_frames(holdout_files=holdout_files)
+    agencies = sorted(branch_frames)
+    prepared_branches: dict[str, dict[str, Any]] = {}
+    combined_train_projects: list[pd.DataFrame] = []
+    combined_val_projects: list[pd.DataFrame] = []
+    combined_test_projects: list[pd.DataFrame] = []
+
+    for agency in agencies:
+        prepared = _prepare_agency_specific_branch_projects(
+            agency=agency,
+            branch_frames=branch_frames[agency],
+            min_domain_score=min_domain_score,
+            max_cadt_rows=max_cadt_rows,
+            cadt_class_balance=bool(cadt_class_balance),
+            cadt_participation_rate=float(cadt_participation_rate),
+            cadt_sample_seed=int(cadt_sample_seed),
+        )
+        prepared_branches[agency] = prepared
+        combined_train_projects.append(prepared["train_project"])
+        combined_val_projects.append(prepared["val_project"])
+        combined_test_projects.append(prepared["test_project"])
+
+    combined_train_project = pd.concat(combined_train_projects, ignore_index=True)
+    combined_val_project = pd.concat(combined_val_projects, ignore_index=True)
+    combined_test_project = pd.concat(combined_test_projects, ignore_index=True)
+
+    train_tree, methodology_mapping = build_tree_dataset(combined_train_project, methodology_mapping=None)
+    val_tree, _ = build_tree_dataset(combined_val_project, methodology_mapping=methodology_mapping)
+    test_tree, _ = build_tree_dataset(combined_test_project, methodology_mapping=methodology_mapping)
+
+    reliability_summary = _apply_agency_specific_weights(
+        train_tree=train_tree,
+        agencies=agencies,
+        cadt_weight=float(cadt_weight),
+        domain_weight_floor=float(domain_weight_floor),
+    )
+    val_tree["sample_weight"] = 1.0
+    test_tree["sample_weight"] = 1.0
+
+    branch_counts = {
+        agency: prepared_branches[agency]["summary"]
+        | {CADT_RELIABILITY_COL: reliability_summary.get(agency, {"min": None, "mean": None, "max": None})}
+        for agency in agencies
+    }
+    total_cadt_rows = int(((train_tree["has_human_rating"] == 0) & (train_tree["has_cadt_predicted"] == 1)).sum())
+    summary = {
+        "mode": "agency-specific-cadt-v1",
+        "policy": {
+            "cadt_in_training_only": True,
+            "human_only_validation": True,
+            "human_only_test": True,
+            "dedicated_cadt_client": False,
+        },
+        "agencies": branch_counts,
+        "counts": {
+            "human_train_rows": int((train_tree["has_human_rating"] == 1).sum()),
+            "cadt_train_rows": total_cadt_rows,
+            "total_train_rows": int(len(train_tree)),
+            "human_val_rows": int(len(val_tree)),
+            "human_test_rows": int(len(test_tree)),
+        },
+        "weighting": {
+            "min_domain_score": float(min_domain_score),
+            "cadt_weight": float(cadt_weight),
+            "domain_weight_floor": float(domain_weight_floor),
+            "max_cadt_rows": int(max_cadt_rows or 0),
+            "cadt_class_balance": bool(cadt_class_balance),
+            "cadt_participation_rate": float(np.clip(cadt_participation_rate, 0.0, 1.0)),
+            "cadt_sample_seed": int(cadt_sample_seed),
+        },
+        CADT_RELIABILITY_COL: summarize_numeric(train_tree.loc[train_tree["has_human_rating"] == 0, CADT_RELIABILITY_COL]),
+    }
+    return {
+        "train": train_tree,
+        "val": val_tree,
+        "test": test_tree,
+        "methodology_mapping": methodology_mapping,
+        "summary": summary,
+    }
+
+
+def build_agency_specific_training_frame(train_frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if OWNER_AGENCY_COL not in train_frame.columns:
+        raise ValueError("Agency-specific training frame requires owner_agency column.")
+    agency_train = train_frame.copy().reset_index(drop=True)
+    agency_train["agency_name"] = agency_train[OWNER_AGENCY_COL].fillna(MISSING_TOKEN).astype(str).str.lower()
+    invalid = sorted(set(agency_train["agency_name"]) - HUMAN_SOURCES)
+    if invalid:
+        raise ValueError(f"Unexpected owner agencies in agency-specific training frame: {invalid}")
+    agency_train.insert(0, "agency_record_id", range(len(agency_train)))
+    manifest = agency_train[
+        ["agency_record_id", "project_group_id", "project_key_primary", "agency_name", LABEL_COL, TARGET_COL, "label_source_type"]
+    ].copy()
+    manifest["split"] = "train"
+    return agency_train, manifest
+
+
+def build_agency_node_allocation_summary(
+    agency_train: pd.DataFrame,
+    nodes_per_agency: int,
+    seed: int = RANDOM_STATE,
+) -> pd.DataFrame:
+    if nodes_per_agency <= 0:
+        raise ValueError("nodes_per_agency must be >= 1.")
+    required_cols = {"agency_record_id", "agency_name", "has_human_rating", "has_cadt_predicted"}
+    missing = sorted(required_cols - set(agency_train.columns))
+    if missing:
+        raise ValueError(f"Agency node allocation summary requires columns: {missing}")
+
+    rows: list[dict[str, Any]] = []
+    global_node_id = 0
+    for agency in sorted(agency_train["agency_name"].dropna().astype(str).str.lower().unique().tolist()):
+        agency_rows = agency_train[agency_train["agency_name"].astype(str).str.lower() == agency].copy()
+        agency_rows = agency_rows.sample(frac=1.0, random_state=int(seed)).reset_index(drop=True)
+        record_ids = agency_rows["agency_record_id"].to_numpy(dtype=int)
+        chunks = [np.asarray(chunk, dtype=int) for chunk in np.array_split(record_ids, nodes_per_agency)]
+        for agency_node_id, chunk in enumerate(chunks, start=1):
+            chunk_rows = agency_rows[agency_rows["agency_record_id"].isin(chunk)].copy()
+            human_rows = int((chunk_rows["has_human_rating"] == 1).sum())
+            cadt_rows = int(((chunk_rows["has_human_rating"] == 0) & (chunk_rows["has_cadt_predicted"] == 1)).sum())
+            total_rows = int(len(chunk_rows))
+            rows.append(
+                {
+                    "agency": agency,
+                    "node_id": int(agency_node_id),
+                    "global_node_id": int(global_node_id),
+                    "human_rows": human_rows,
+                    "cadt_rows": cadt_rows,
+                    "total_rows": total_rows,
+                }
+            )
+            global_node_id += 1
+    return pd.DataFrame(rows)
+
+
 def feature_drop_columns(extra: list[str] | None = None) -> list[str]:
     cols = [
         DISPLAY_TARGET,
@@ -754,6 +1063,7 @@ def feature_drop_columns(extra: list[str] | None = None) -> list[str]:
         "human_agencies",
         "agency_name",
         "agency_record_id",
+        OWNER_AGENCY_COL,
     ]
     if extra:
         cols.extend(extra)

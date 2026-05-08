@@ -30,6 +30,8 @@ def train(msg: Message, context: Context) -> Message:
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
     active_agencies = str(context.run_config.get("active-agencies", "all"))
+    agency_data_mode = str(context.run_config.get("agency-data-mode", "default"))
+    agency_nodes_per_agency = int(context.run_config.get("agency-nodes-per-agency", 1))
     client_valid_fraction = float(context.run_config.get("client-valid-fraction", 0.0))
 
     dtrain, _dvalid, num_train, _ = load_data(
@@ -42,12 +44,14 @@ def train(msg: Message, context: Context) -> Message:
         partition_alpha=partition_alpha,
         partition_min_size=partition_min_size,
         active_agencies=active_agencies,
+        agency_data_mode=agency_data_mode,
+        agency_nodes_per_agency=agency_nodes_per_agency,
     )
 
     num_local_round = int(context.run_config["local-epochs"])
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    ensure_num_class(params, partition_type=partition_type)
+    ensure_num_class(params, partition_type=partition_type, agency_data_mode=agency_data_mode)
 
     global_round = int(msg.content["config"]["server-round"])
 
@@ -81,6 +85,8 @@ def evaluate(msg: Message, context: Context) -> Message:
     partition_min_size = int(context.run_config.get("partition-min-size", 10))
     partition_seed = int(context.run_config.get("partition-seed", 42))
     active_agencies = str(context.run_config.get("active-agencies", "all"))
+    agency_data_mode = str(context.run_config.get("agency-data-mode", "default"))
+    agency_nodes_per_agency = int(context.run_config.get("agency-nodes-per-agency", 1))
     client_valid_fraction = float(context.run_config.get("client-valid-fraction", 0.0))
 
     _dtrain, dvalid, _num_train, num_val = load_data(
@@ -93,11 +99,13 @@ def evaluate(msg: Message, context: Context) -> Message:
         partition_alpha=partition_alpha,
         partition_min_size=partition_min_size,
         active_agencies=active_agencies,
+        agency_data_mode=agency_data_mode,
+        agency_nodes_per_agency=agency_nodes_per_agency,
     )
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    num_class = ensure_num_class(params, partition_type=partition_type)
+    num_class = ensure_num_class(params, partition_type=partition_type, agency_data_mode=agency_data_mode)
 
     bst = xgb.Booster(params=params)
     global_model = bytearray(msg.content["arrays"]["0"].numpy().tobytes())

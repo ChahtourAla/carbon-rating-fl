@@ -76,6 +76,10 @@ def rebuild_data_artifacts(project_root: Path, run_config: dict[str, Any], run_e
             cmd.extend([flag, str(run_config[key])])
     if _is_true(run_config.get("data.cadt-class-balance", False)):
         cmd.append("--cadt-class-balance")
+    if partition_type == "agency" and "agency-data-mode" in run_config:
+        cmd.extend(["--agency-data-mode", str(run_config["agency-data-mode"])])
+    if partition_type == "agency" and "agency-nodes-per-agency" in run_config:
+        cmd.extend(["--agency-nodes-per-agency", str(run_config["agency-nodes-per-agency"])])
 
     completed = subprocess.run(cmd, cwd=project_root, shell=False, env=run_env, capture_output=True, text=True)
     (trial_dir / "artifact_rebuild_stdout.txt").write_text(completed.stdout or "", encoding="utf-8")
@@ -129,7 +133,18 @@ def main() -> None:
             partition_type = str(run_config.get("partition-type", "iid")).strip().lower()
             if partition_type == "agency":
                 active = str(run_config.get("active-agencies", "all")).strip().lower()
-                required_sources = 4 if active == "all" else len([token for token in active.split(",") if token.strip()])
+                agency_data_mode = str(run_config.get("agency-data-mode", "default")).strip().lower()
+                agency_nodes_per_agency = int(run_config.get("agency-nodes-per-agency", 1))
+                if agency_data_mode == "agency-specific-cadt-v1":
+                    if active == "all":
+                        required_sources = 3 * agency_nodes_per_agency
+                    else:
+                        selected_humans = [
+                            token for token in active.split(",") if token.strip() and token.strip().lower() != "cadt"
+                        ]
+                        required_sources = len(selected_humans) * agency_nodes_per_agency
+                else:
+                    required_sources = 4 if active == "all" else len([token for token in active.split(",") if token.strip()])
                 if args.num_supernodes < required_sources:
                     raise ValueError(
                         f"agency mode requires at least {required_sources} nodes for active-agencies={active!r}; "

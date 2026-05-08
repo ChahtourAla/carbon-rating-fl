@@ -155,13 +155,21 @@ def run_fed_with_early_stopping(
     return result, best_arrays, best_round, stopped_early
 
 
-def make_central_eval(params: dict, history: list[dict[str, float | int]], partition_type: str, active_agencies: str, agency_test_scope: str):
+def make_central_eval(
+    params: dict,
+    history: list[dict[str, float | int]],
+    partition_type: str,
+    active_agencies: str,
+    agency_test_scope: str,
+    agency_data_mode: str,
+):
     dval = load_global_validation(
         partition_type=partition_type,
         active_agencies=active_agencies,
         agency_test_scope=agency_test_scope,
+        agency_data_mode=agency_data_mode,
     )
-    num_class = ensure_num_class(params, partition_type=partition_type)
+    num_class = ensure_num_class(params, partition_type=partition_type, agency_data_mode=agency_data_mode)
 
     def _evaluate(server_round: int, arrays: ArrayRecord) -> MetricRecord | None:
         raw = arrays["0"].numpy().tobytes()
@@ -197,10 +205,12 @@ def main(grid: Grid, context: Context) -> None:
     partition_type = str(context.run_config.get("partition-type", "iid"))
     active_agencies = str(context.run_config.get("active-agencies", "all"))
     agency_test_scope = str(context.run_config.get("agency-test-scope", "selected"))
+    agency_data_mode = str(context.run_config.get("agency-data-mode", "default"))
+    agency_nodes_per_agency = _to_int(context.run_config.get("agency-nodes-per-agency"), 1)
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
-    ensure_num_class(params, partition_type=partition_type)
+    ensure_num_class(params, partition_type=partition_type, agency_data_mode=agency_data_mode)
 
     arrays = ArrayRecord([np.frombuffer(b"", dtype=np.uint8)])
     history: list[dict[str, float | int]] = []
@@ -216,10 +226,11 @@ def main(grid: Grid, context: Context) -> None:
     agency_auto_min_nodes = _as_bool(context.run_config.get("agency-auto-min-nodes"), True)
 
     if _normalize_partition_type(partition_type) == "agency" and agency_auto_min_nodes:
-        active_agency_count = len(resolve_active_agencies(active_agencies))
-        min_train_nodes = active_agency_count
-        min_evaluate_nodes = active_agency_count
-        min_available_nodes = active_agency_count
+        active_agency_count = len(resolve_active_agencies(active_agencies, agency_data_mode=agency_data_mode))
+        total_required_nodes = active_agency_count * max(1, agency_nodes_per_agency)
+        min_train_nodes = total_required_nodes
+        min_evaluate_nodes = total_required_nodes
+        min_available_nodes = total_required_nodes
 
     strategy = MulticlassFedXgbBagging(
         fraction_train=fraction_train,
@@ -235,6 +246,7 @@ def main(grid: Grid, context: Context) -> None:
         partition_type=partition_type,
         active_agencies=active_agencies,
         agency_test_scope=agency_test_scope,
+        agency_data_mode=agency_data_mode,
     )
 
     if early_stop_enabled:
@@ -265,8 +277,9 @@ def main(grid: Grid, context: Context) -> None:
         partition_type=partition_type,
         active_agencies=active_agencies,
         agency_test_scope=agency_test_scope,
+        agency_data_mode=agency_data_mode,
     )
-    num_class = ensure_num_class(params, partition_type=partition_type)
+    num_class = ensure_num_class(params, partition_type=partition_type, agency_data_mode=agency_data_mode)
     test_scores = evaluate_booster(bst, dtest, num_class=num_class)
 
     out_dir = Path("artifacts")
@@ -289,6 +302,8 @@ def main(grid: Grid, context: Context) -> None:
         "partition_type": partition_type,
         "active_agencies": active_agencies,
         "agency_test_scope": agency_test_scope,
+        "agency_data_mode": agency_data_mode,
+        "agency_nodes_per_agency": int(agency_nodes_per_agency),
         "best_round": int(best_round),
         "rounds_completed": int(final_rounds),
         "stopped_early": bool(stopped_early),

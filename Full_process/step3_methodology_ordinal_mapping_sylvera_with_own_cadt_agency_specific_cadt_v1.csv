@@ -1,0 +1,868 @@
+methodology,methodology_ordinal
+__UNKNOWN__,-1
+missing,0
+ac acm0003;ar acm0003,1
+acm0001,2
+acm0001 consolidated methodology for landfill gas project activities;ams i d ver 6 renewable electricity generation for a grid,3
+acm0001 flaring or use of landfill gas;cdm acm0001,4
+acm0001 ver 1 consolidated methodology for landfill gas project activities,5
+acm0001 ver 10 consolidated baseline and monitoring methodology for landfill gas project activities,6
+acm0001 ver 11 consolidated baseline and monitoring methodology for landfill gas project activities,7
+acm0001 ver 12 flaring or use of landfill gas,8
+acm0001 ver 13 flaring or use of landfill gas,9
+acm0001 ver 15 flaring or use of landfill gas,10
+acm0001 ver 19 flaring or use of landfill gas,11
+acm0001 ver 2 consolidated methodology for landfill gas project activities,12
+acm0001 ver 2 consolidated methodology for landfill gas project activities;ams i d ver 8 grid connected renewable electricity generation,13
+acm0001 ver 3 consolidated methodology for landfill gas project activities,14
+acm0001 ver 4 consolidated methodology for landfill gas project activities,15
+acm0001 ver 4 consolidated methodology for landfill gas project activities;acm0002 ver 6 consolidated methodology for grid connected electricity generation from renewable sources,16
+acm0001 ver 4 consolidated methodology for landfill gas project activities;ams i d ver 9 grid connected renewable electricity generation,17
+acm0001 ver 5 consolidated methodology for landfill gas project activities,18
+acm0001 ver 5 consolidated methodology for landfill gas project activities;acm0002 ver 6 consolidated methodology for grid connected electricity generation from renewable sources,19
+acm0001 ver 5 consolidated methodology for landfill gas project activities;ams i d ver 10 grid connected renewable electricity generation,20
+acm0001 ver 5 consolidated methodology for landfill gas project activities;ams i d ver 11 grid connected renewable electricity generation,21
+acm0001 ver 6 consolidated methodology for landfill gas project activities;acm0002 ver 6 consolidated methodology for grid connected electricity generation from renewable sources,22
+acm0001 ver 6 consolidated methodology for landfill gas project activities;ams i d ver 12 grid connected renewable electricity generation,23
+acm0001 ver 7 consolidated methodology for landfill gas project activities,24
+acm0001 ver 8 consolidated baseline and monitoring methodology for landfill gas project activities,25
+acm0001 ver 9 consolidated baseline and monitoring methodology for landfill gas project activities,26
+acm0001;acm0002,27
+acm0001;acm0022,28
+acm0001;acm0022;ams i d,29
+acm0001;ams i d,30
+acm0001;vcs acm0001,31
+acm0002,32
+acm0002 grid connected electricity generation from renewable sources acm0006 electricity and heat generation from biomass,33
+acm0002 grid connected electricity generation from renewable sources;cdm acm0002,34
+acm0002 v 13;acm0002 v 20;cdm acm0002,35
+acm0002 v 19;acm0002,36
+acm0002 v 20,37
+acm0002 v 20 0,38
+acm0002 v 20;cdm acm0002,39
+acm0002 v 21,40
+acm0002 v10;acm0002,41
+acm0002 v12 1 0;acm0002,42
+acm0002 v13 0 0,43
+acm0002 v13;acm0002 v17;cdm acm0002,44
+acm0002 v13;acm0002 v21;cdm acm0002,45
+acm0002 v15;acm0002 v20;cdm acm0002,46
+acm0002 v18 1;acm0002,47
+acm0002 v19 0;acm0002,48
+acm0002 v19;acm0002,49
+acm0002 v20 0,50
+acm0002 v20 0 0;cdm acm0002,51
+acm0002 v20;acm0002,52
+acm0002 v20;acm0002 v21;cdm acm0002,53
+acm0002 v20;cdm acm0002,54
+acm0002 v21 0,55
+acm0002 v22 0,56
+acm0002 v6 0 v16 0,57
+acm0002 ver 19,58
+acm0002 ver 20;cdm acm0002,59
+acm0002 version 10;acm0002,60
+acm0002 version 10;acm0002 version 17;acm0002,61
+acm0002 version 10;acm0002 version 20;acm0002,62
+acm0002 version 11;acm0002 version 20;acm0002,63
+acm0002 version 12 1 0;acm0002 version 20;acm0002,64
+acm0002 version 12 1;acm0002 version 20;acm0002,65
+acm0002 version 12 3 0;acm0002,66
+acm0002 version 12 3 0;acm0002 version 20;acm0002,67
+acm0002 version 12 3;acm0002,68
+acm0002 version 12;acm0002,69
+acm0002 version 13;acm0002,70
+acm0002 version 13;acm0002 version 20;acm0002,71
+acm0002 version 14;cdm acm0002,72
+acm0002 version 16;acm0002,73
+acm0002 version 16;acm0002 version 21;cdm acm0002,74
+acm0002 version 17;acm0002,75
+acm0002 version 17;acm0002 version 20;cdm acm0002,76
+acm0002 version 18 1;acm0002,77
+acm0002 version 19 0;acm0002,78
+acm0002 version 19;acm0002,79
+acm0002 version 19;acm0002 version 20;acm0002,80
+acm0002 version 20 0,81
+acm0002 version 20;acm0002 version 21;cdm acm0002,82
+acm0002 version 20;cdm acm0002,83
+acm0002 version 21;acm0002,84
+acm0002 version 6;acm0002,85
+acm0002 version 6;acm0002 version 13 0 0;cdm acm0002,86
+acm0002 version 6;acm0002 version 16;acm0002 version 19;cdm acm0002,87
+acm0002 version 6;acm0002 version 17;acm0002,88
+acm0002 version 6;cdm acm0002,89
+acm0002 version 8;acm0002 version 17;acm0002,90
+acm0002 version 9;acm0002 version 17;acm0002,91
+acm0002;ams i d,92
+acm0002;cdm acm0002,93
+acm0003,94
+acm0003;vcs acm0003,95
+acm0005,96
+acm0006,97
+acm0006 electricity and heat generation from biomass residues;cdm acm0006,98
+acm0007,99
+acm0008,100
+acm0009,101
+acm0010,102
+acm0011,103
+acm0012,104
+acm0013,105
+acm0014,106
+acm0014 tratamiento de aguas residuales,107
+acm0016,108
+acm0017,109
+acm0018,110
+acm002 version 17 0;acm0002,111
+acm0022,112
+acm0022 alternative waste treatment processes,113
+acr ifm on non federal u s forestlands methodology version 1 3,114
+acr improved forest management methodology version 1 3,115
+acr improved forest management on non federal u s forestlands methodology version 1 1,116
+acr improved forest management on non federal u s forestlands methodology version 1 3,117
+acr improved forest management on non federal u s forestlands v2 0,118
+acr improved forest management on non federal u s forestlands version 1 3,119
+acr methodology for afforestation and reforestation of degraded land v1,120
+afforestation and reforestation of lands except wetlands,121
+afforestation reforestation a r ghg emissions reduction & sequestration methodology v 2 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,122
+afforestation reforestation a r ghg emissions reduction and sequestration methodology v1 1;gs afforestation reforestation ghg emissions reduction & sequestration methodology,123
+afforestation reforestation a r ghgs emission reduction and sequestration v1 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,124
+afforestation reforestation ghg emissions reduction & sequestration methodology;gs afforestation reforestation ghg emissions reduction & sequestration methodology,125
+agriculture and forestry carbon benefit assessment methodology,126
+am0001,127
+am0002 greenhouse gas emission reductions through landfill gas capture and flaring where the baseline is established by a public concession contract,128
+am0003 simplified financial analysis for landfill gas capture projects,129
+am0003 ver 3 simplified financial analysis for landfill gas capture projects,130
+am0009,131
+am0010,132
+am0011 landfill gas recovery with electricity generation and no capture or destruction of methane in the baseline scenario,133
+am0011 ver 2 landfill gas recovery with electricity generation and no capture or destruction of methane in the baseline scenario,134
+am0014,135
+am0023,136
+am0024,137
+am0025,138
+am0026,139
+am0028,140
+am0029,141
+am0030,142
+am0031,143
+am0034,144
+am0036,145
+am0046,146
+am0047,147
+am0059,148
+am0064,149
+am0065,150
+am0070,151
+am0072,152
+am0073,153
+am0080,154
+am0090,155
+am0110,156
+amc0002 version 6;amc0002 version 12;amc0002 version 20;acm0002,157
+amc0002;acm0002,158
+amd i d;cdm ams i d,159
+american carbon registry s improved forest management on non federal u s forestlands v2 0,160
+american carbon registrys protocol for ifm projects on non federal us forestlands v1 3,161
+american carbon reserves improved forest management in non federal u s forestlands methodology version 2 0,162
+ams 1 d v14 0;ams i d,163
+ams i a,164
+ams i b,165
+ams i c,166
+ams i c thermal energy production with or without electricity,167
+ams i c;ams iii g,168
+ams i d,169
+ams i d grid connected renewable electricity generation version 18 0,170
+ams i d v 18,171
+ams i d v18,172
+ams i d ver 13 grid connected renewable electricity generation;ams iii g ver 6 landfill methane recovery,173
+ams i d ver 14 grid connected renewable electricity generation;ams iii g ver 6 landfill methane recovery,174
+ams i d ver 16 grid connected renewable electricity generation;ams iii g ver 6 landfill methane recovery,175
+ams i d ver 17 grid connected renewable electricity generation;ams iii g ver 6 landfill methane recovery,176
+ams i d ver 17 grid connected renewable electricity generation;ams iii g ver 7 landfill methane recovery,177
+ams i d ver 18 grid connected renewable electricity generation;ams iii g ver 9 landfill methane recovery,178
+ams i d version 17;ams i d version 18;ams i d,179
+ams i d;ams iii ao;ams iii g,180
+ams i d;ams iii g,181
+ams i d;cdm ams i d,182
+ams i e,183
+ams i e switch from non renewable biomass for thermal applications by the user;cdm ams i e,184
+ams i e;ams iii av,185
+ams i f,186
+ams i f v 03,187
+ams i f v3 0,188
+ams i j1,189
+ams i l,190
+ams i l electrification of rural communities using renewable energy,191
+ams ii b,192
+ams ii c,193
+ams ii d,194
+ams ii e,195
+ams ii f,196
+ams ii g,197
+ams ii g energy efficiency measures in thermal applications of non renewable biomass v 10 0;ams ii g,198
+ams ii g energy efficiency measures in thermal applications of non renewable biomass v 11 1 methodology;ams ii g,199
+ams ii g energy efficiency measures in thermal applications of non renewable biomass version 08 0;ams ii g energy efficiency measures in thermal applications of non renewable biomass version 12 0;cdm ams ii g,200
+ams ii g energy efficiency measures in thermal applications of non renewable biomass version 5 0;cdm ams ii g,201
+ams ii g energy efficiency measures in thermal applications of non renewable biomass;cdm ams ii g,202
+ams ii g v 1 1;vmr0006,203
+ams ii g v 10;methodology improved cook stoves and kitchen regimes v 02;ams ii g,204
+ams ii g v3 0;ams ii g,205
+ams ii g v6;cdm ams ii g,206
+ams ii g v8 0;ams ii g,207
+ams ii g ver 2 energy efficiency measures in thermal applications of non renewable biomass,208
+ams ii g ver 5 energy efficiency measures in thermal applications of non renewable biomass,209
+ams ii g version 09;ams ii g version 12;cdm ams ii g,210
+ams ii g version 11 1;cdm ams ii g,211
+ams ii g vmr0006 version 9;ams ii g vmr0006 version 12;gs other,212
+ams ii g vmr0006;cdm ams ii g,213
+ams ii g vmr0006;vmr0006,214
+ams ii g;cdm ams ii g,215
+ams ii g;vcs ams ii g,216
+ams ii g;vmr0006,217
+ams ii h,218
+ams ii j,219
+ams ii l,220
+ams iii aj,221
+ams iii aj recovery and recycling of materials from solid wastes,222
+ams iii aj1,223
+ams iii ao,224
+ams iii ar,225
+ams iii as,226
+ams iii au,227
+ams iii av,228
+ams iii av low greenhouse gas emitting water purification systems;cdm ams iii a,229
+ams iii av;vcs ams iii av,230
+ams iii b,231
+ams iii bb,232
+ams iii bg emission reduction through sustainable charcoal production and consumption;cdm ams iii b,233
+ams iii bm,234
+ams iii c,235
+ams iii d,236
+ams iii e,237
+ams iii f,238
+ams iii f;vm0042,239
+ams iii g,240
+ams iii g landfill methane recovery;cdm ams iii g,241
+ams iii h,242
+ams iii i,243
+ams iii l,244
+ams iii m,245
+ams iii q,246
+ams iii r,247
+ams iii s,248
+ams iii u cable cars for mass rapid transit system mrts,249
+ams iii y,250
+ams iii z,251
+amsi d v18 0;ams i d,252
+ar acm0001,253
+ar acm0001 afforestation and reforestation of degraded land,254
+ar acm0001 afforestation and reforestation of degraded land v3 0;ar acm0001,255
+ar acm0001 afforestation and reforestation of degraded land v5 0;ar acm0001,256
+ar acm0001 afforestation and reforestation of degraded land v5 1;ar acm0001,257
+ar acm0001 afforestation and reforestation of degraded land v5 2;ar acm0001,258
+ar acm0001 ver 3 afforestation and reforestation of degraded land,259
+ar acm0001 ver 4 afforestation and reforestation of degraded land,260
+ar acm0001 ver 5 afforestation and reforestation of degraded land,261
+ar acm0002,262
+ar acm0003,263
+ar acm0003 a r large scale consolidated methodology afforestation and reforestation of lands except wetlands v2 0;ar acm0003,264
+ar acm0003 afforestation and reforestation of lands except for wetlands v2 0;acm0003,265
+ar acm0003 afforestation and reforestation of lands except for wetlands v2 0;ar acm0003,266
+ar acm0003 afforestation and reforestation of lands except wetlands,267
+ar acm0003 afforestation and reforestation of lands except wetlands v02 0;ar acm0003,268
+ar acm0003 afforestation and reforestation of lands except wetlands v1 0;ar acm0003,269
+ar acm0003 afforestation and reforestation of lands except wetlands v2 0,270
+ar acm0003 afforestation and reforestation of lands except wetlands v2 0;acm0003,271
+ar acm0003 afforestation and reforestation of lands except wetlands v2 0;ar acm0003,272
+ar acm0003 afforestation and reforestation of lands except wetlands v2 0;ar am0003,273
+ar acm0003 afforestation and reforestation of lands except wetlands v2 0;ar ams0006,274
+ar acm0003 ar large scale afforestation and reforestation of lands except wetlands v2;ar acm0003,275
+ar acm0003 methodology for afforestation and reforestation of lands except wetlands v2 0;ar acm0003,276
+ar acm0003 v1 0;ar acm0003,277
+ar acm0003 v2 0 0;ar acm0003,278
+ar acm0003 v2 0;ar acm0003,279
+ar acm0003 v2;ar acm0003,280
+ar acm0003 version 02 0 afforestation and reforestation of lands except wetlands;ar acm0003,281
+ar acm0003 version 2 0 0;ar acm0003,282
+ar acm0003;acm0003,283
+ar acm0003;ar am0005,284
+ar acm0003;ar ams0007,285
+ar acm0003;vcs ar acm0003,286
+ar acm0014 afforestation and reforestation of degraded mangrove habitats v03 0;ar am0014,287
+ar acm0014 afforestation and reforestation of degraded mangrove habitats v3 0;ar am0014,288
+ar acm003 afforestation and reforestation of lands except wetlands v2 0;ar acm0003,289
+ar acm003 afforestation and reforestation of lands except wetlands v2 0;ar am0003,290
+ar am0001 ver 2 reforestation of degraded land,291
+ar am0002,292
+ar am0002 restoration of degraded lands through afforestation reforestation,293
+ar am0002 ver 3 restoration of degraded lands through afforestation reforestation,294
+ar am0003,295
+ar am0003 afforestation and reforestation of degraded land through tree planting assisted natural regeneration and control of animal grazing v4 0;ar am0003,296
+ar am0003 afforestation and reforestation of degraded land through tree planting assisted natural regeneration and control of animal grazing v4 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,297
+ar am0003 ver 4 afforestation and reforestation of degraded land through tree planting assisted natural regeneration and control of animal grazing,298
+ar am0004 ver 3 reforestation or afforestation of land currently under agricultural use,299
+ar am0004 ver 4 reforestation or afforestation of land currently under agricultural use,300
+ar am0004 version 04;gs afforestation reforestation ghg emissions reduction & sequestration methodology,301
+ar am0005,302
+ar am0005 ver 3 afforestation and reforestation project activities implemented for industrial and or commercial uses,303
+ar am0005 ver 4 afforestation and reforestation project activities implemented for industrial and or commercial uses,304
+ar am0009 ver 4 afforestation or reforestation on degraded land allowing for silvopastoral activities,305
+ar am0010,306
+ar am0010 ver 4 afforestation and reforestation project activities implemented on unmanaged grassland in reserve protected areas,307
+ar am0014,308
+ar am0014 afforestation and reforestation of degraded mangrove habitats v03 0;ar am0014,309
+ar am0014 afforestation and reforestation of degraded mangrove habitats v3 0;ar am0014,310
+ar am0014 v3 0;ar am0014,311
+ar ams0001,312
+ar ams0001 gold standard afforestation reforestation a r ghg emissions reduction & sequestration methodology v2 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,313
+ar ams0001 simplified baseline and monitoring methodologies for small scale a r cdm project activities implemented on grasslands or croplands with limited displacement of pre project activities v6 0;ar ams0001,314
+ar ams0001 simplified baseline and monitoring methodologies for small scale afforestation and reforestation project activities under the clean development mechanism implemented on grasslands or croplands v5 0;ar acm0001,315
+ar ams0001 simplified baseline and monitoring methodologies for small scale afforestation and reforestation project activities under the clean development mechanism implemented on grasslands or croplands v5 0;ar ams0001,316
+ar ams0001 ver 4 simplified baseline and monitoring methodologies for small scale afforestation and reforestation project activities under the clean development mechanism implemented on grasslands or croplands,317
+ar ams0001 ver 5 simplified baseline and monitoring methodologies for small scale afforestation and reforestation project activities under the clean development mechanism implemented on grasslands or croplands,318
+ar ams0001 ver 6 simplified baseline and monitoring methodologies for small scale a r cdm project activities implemented on grasslands or croplands with limited displacement of pre project activities,319
+ar ams0002,320
+ar ams0003,321
+ar ams0003 simplified baseline and monitoring methodology for small scale cdm afforestation and reforestation project activities implemented on wetlands,322
+ar ams0004,323
+ar ams0004 ver 2 simplified baseline and monitoring methodology for small scale agroforestry afforestation and reforestation project activities under the clean development mechanism,324
+ar ams0005,325
+ar ams0005 simplified baseline and monitoring methodology for small scale afforestation and reforestation project activities under the clean development mechanism implemented on lands having low inherent potential to support living biomass v2 0;ar ams0005,326
+ar ams0007,327
+ar ams0007 afforestation and reforestation project activities implemented on lands other than wetlands v3 0;ar ams0001,328
+ar ams0007 afforestation and reforestation project activities implemented on lands other than wetlands v3 1;ar am0007,329
+ar ams0007 afforestation and reforestation project activities implemented on lands other than wetlands v3 1;ar ams0007,330
+ar ams0007 ver 3 afforestation and reforestation project activities implemented on lands other than wetlands,331
+ar ams0007;vcs ar ams0007,332
+arb compliance offset protocol u s forest projects,333
+bcr0001 actividades arr;bcr0001 arr activities,334
+bcr0001 arr activities,335
+bcr0002 quantification of ghg emission reductions redd projects,336
+bcr0003 quantification of ghg emission reductions activities that prevent land use change in high mountain ecosystems,337
+bcr0007 conservation and restoration of natural continental wetlands,338
+bicrs,339
+biochar,340
+biochar methodology edition 2022 v3 0;puro standard general rules version 3 1,341
+biochar process,342
+biomass carbon removal and storage,343
+california air resources board carb compliance offset protocol u s forest projects copusfp dated october 20 2011,344
+california air resources board carb compliance offset protocol u s forest projects dated june 25 2015,345
+california air resources board carb compliance offset protocol u s forest projects dated october 20 2011,346
+california air resources board compliance offset protocol 11 october 2011,347
+california air resources board compliance offset protocol 14 november 2014,348
+california air resources board compliance offset protocol 14 november 2014;car forest project protocol version 3 2,349
+california climate action reserve ccar forest project protocol version 2 1 september 2007;california air resources board carb compliance offset protocol u s forest projects dated november 14 2014,350
+california climate action reserve ccar forest project protocol version 3 2 august 2010;california air resources board carb compliance offset protocol u s forest projects dated november 14 2014,351
+car forest project protocol version 3 1;california air resources board compliance offset protocol 20 october 2011,352
+car mexico forest protocol v1 5,353
+car mexico forest protocol v2 0,354
+car mexico forest protocol v3 0,355
+car mexico forest protocol version 3 0,356
+cats fcpf,357
+cats tcaf,358
+ccb m e er01 methodology for the realization of ghg emissions reduction projects by the use of renewable energy,359
+ccb m e er01 metodologia para la ejecucion de proyectos de reduccion de emisiones de gei mediante el uso de energia renovable,360
+ccb m lu redd methodology for the implementation of redd projects consistent with national reference levels,361
+ccb m ut f a01 methodology to implement ghg removal projects through reforestation forest restoration and the establishment of woody crops,362
+ccb m ut f a01 metodologia para implementar proyectos de remocion de gei mediante reforestacion restauracion forestal y establecimiento de cultivos lenosos,363
+ccb m ut f a01 to implement ghg removal projects through reforestation forest restoration and the establishment of woody crops v1 1,364
+ccb m ut redd metodologia para la ejecucion de proyectos redd consistentes con niveles de referencia nacionales,365
+cdm acm0001,366
+cdm acm0001 flaring or use of landfill gas,367
+cdm acm0001 quema o uso de gas de relleno sanitario,368
+cdm acm0001;acm0002,369
+cdm acm0001;am0025,370
+cdm acm0001;am0025;ams i d,371
+cdm acm0001;am0069,372
+cdm acm0001;ams i d,373
+cdm acm0002,374
+cdm acm0002 generacion de electricidad conectada a la red a partir de fuentes renovables,375
+cdm acm0002 grid connected electricity generation from renewable sources,376
+cdm acm0002 large scale consolidated methodology grid connected electricity generation from renewable sources version 14;acm0002,377
+cdm acm0002;acm0004,378
+cdm acm0002;acm0006,379
+cdm acm0002;acm0008,380
+cdm acm0002;am0025,381
+cdm acm0002;am0029,382
+cdm acm0002;am0038,383
+cdm acm0002;am0045,384
+cdm acm0002;ams i d,385
+cdm acm0002;ams i d;ams ii e,386
+cdm acm0002;ams i d;ams iii e;ams iii g,387
+cdm acm0003,388
+cdm acm0003 partial substitution of fossil fuels in cement or quicklime manufacture,389
+cdm acm0004,390
+cdm acm0004;am0018,391
+cdm acm0005,392
+cdm acm0006,393
+cdm acm0006 electricity and heat generation from biomass,394
+cdm acm0007,395
+cdm acm0007 conversion from single cycle to combined cycle power generation,396
+cdm acm0008,397
+cdm acm0009,398
+cdm acm0010,399
+cdm acm0010;ams i d,400
+cdm acm0011,401
+cdm acm0012,402
+cdm acm0012;ams iii q,403
+cdm acm0013,404
+cdm acm0014,405
+cdm acm0015,406
+cdm acm0016,407
+cdm acm0017,408
+cdm acm0018,409
+cdm acm0019,410
+cdm acm0022,411
+cdm acm0025,412
+cdm am0001,413
+cdm am0002,414
+cdm am0003,415
+cdm am0004,416
+cdm am0005,417
+cdm am0006,418
+cdm am0008,419
+cdm am0009,420
+cdm am0010,421
+cdm am0011,422
+cdm am0013,423
+cdm am0013;ams i c,424
+cdm am0014,425
+cdm am0014;ams i d,426
+cdm am0015,427
+cdm am0016,428
+cdm am0018,429
+cdm am0019,430
+cdm am0021,431
+cdm am0022,432
+cdm am0023,433
+cdm am0024,434
+cdm am0025,435
+cdm am0025;am0053,436
+cdm am0026,437
+cdm am0027,438
+cdm am0028,439
+cdm am0028;am0034,440
+cdm am0029,441
+cdm am0030,442
+cdm am0031,443
+cdm am0032,444
+cdm am0033,445
+cdm am0034,446
+cdm am0035,447
+cdm am0036,448
+cdm am0037,449
+cdm am0039,450
+cdm am0041,451
+cdm am0044;am0058,452
+cdm am0045,453
+cdm am0046,454
+cdm am0048,455
+cdm am0049 methodology for gas based energy generation in an industrial facility,456
+cdm am0050,457
+cdm am0055,458
+cdm am0056,459
+cdm am0057,460
+cdm am0058,461
+cdm am0059,462
+cdm am0061,463
+cdm am0062,464
+cdm am0063,465
+cdm am0064,466
+cdm am0065,467
+cdm am0066,468
+cdm am0069,469
+cdm am0070,470
+cdm am0072,471
+cdm am0073,472
+cdm am0074,473
+cdm am0078,474
+cdm am0079,475
+cdm am0080,476
+cdm am0082,477
+cdm am0083,478
+cdm am0084,479
+cdm am0088,480
+cdm am0102,481
+cdm am0104,482
+cdm am0107,483
+cdm ams i a,484
+cdm ams i a;ams i d;ams iii e,485
+cdm ams i a;ams i d;ams iii h,486
+cdm ams i a;ams ii j,487
+cdm ams i a;ams iii d,488
+cdm ams i a;ams iii h,489
+cdm ams i b,490
+cdm ams i c,491
+cdm ams i c;ams i d,492
+cdm ams i c;ams i d;ams iii h,493
+cdm ams i c;ams i e,494
+cdm ams i c;ams i e;ams iii r,495
+cdm ams i c;ams i f,496
+cdm ams i c;ams i f;ams iii h,497
+cdm ams i c;ams ii c;ams ii e,498
+cdm ams i c;ams ii d,499
+cdm ams i c;ams iii d,500
+cdm ams i c;ams iii d;ams iii h;ams iii i,501
+cdm ams i c;ams iii e,502
+cdm ams i c;ams iii e;ams iii g,503
+cdm ams i c;ams iii g,504
+cdm ams i c;ams iii h,505
+cdm ams i c;ams iii h;ams iii i,506
+cdm ams i c;ams iii r,507
+cdm ams i d,508
+cdm ams i d grid connected renewable electricity generation,509
+cdm ams i d;ams i f,510
+cdm ams i d;ams i f;ams iii d,511
+cdm ams i d;ams i f;ams iii h,512
+cdm ams i d;ams ii b,513
+cdm ams i d;ams ii d,514
+cdm ams i d;ams iii ao,515
+cdm ams i d;ams iii d,516
+cdm ams i d;ams iii d;ams iii f,517
+cdm ams i d;ams iii e,518
+cdm ams i d;ams iii g,519
+cdm ams i d;ams iii h,520
+cdm ams i d;ams iii h;ams iii i,521
+cdm ams i d;ams iii k,522
+cdm ams i e,523
+cdm ams i e;ams iii r,524
+cdm ams i f,525
+cdm ams i f renewable electricity generation for captive use and mini grid,526
+cdm ams i f;ams iii d,527
+cdm ams i f;ams iii g,528
+cdm ams i f;ams iii h,529
+cdm ams i i,530
+cdm ams i j,531
+cdm ams i k,532
+cdm ams i l,533
+cdm ams ii a,534
+cdm ams ii b,535
+cdm ams ii b;ams ii d,536
+cdm ams ii b;ams ii e,537
+cdm ams ii c,538
+cdm ams ii c;ams ii d;ams iii b,539
+cdm ams ii d,540
+cdm ams ii d energy efficiency and fuel switching measures for industrial facilities,541
+cdm ams ii e,542
+cdm ams ii e;ams iii b,543
+cdm ams ii f,544
+cdm ams ii g,545
+cdm ams ii h,546
+cdm ams ii j,547
+cdm ams ii k,548
+cdm ams ii l,549
+cdm ams ii m,550
+cdm ams iii a,551
+cdm ams iii ad,552
+cdm ams iii ag,553
+cdm ams iii ah,554
+cdm ams iii al,555
+cdm ams iii al;ams iii q,556
+cdm ams iii am,557
+cdm ams iii an,558
+cdm ams iii ao,559
+cdm ams iii ao;ams iii aq,560
+cdm ams iii aq;ams iii g,561
+cdm ams iii ar,562
+cdm ams iii as,563
+cdm ams iii at,564
+cdm ams iii au,565
+cdm ams iii b,566
+cdm ams iii ba,567
+cdm ams iii bd,568
+cdm ams iii bi,569
+cdm ams iii c,570
+cdm ams iii d,571
+cdm ams iii d;ams iii h,572
+cdm ams iii e,573
+cdm ams iii f,574
+cdm ams iii g,575
+cdm ams iii h,576
+cdm ams iii h methane recovery in wastewater treatment,577
+cdm ams iii h recuperacion de metano en el tratamiento de aguas residuales,578
+cdm ams iii h;ams iii i,579
+cdm ams iii h;ams iii o,580
+cdm ams iii i,581
+cdm ams iii j,582
+cdm ams iii k,583
+cdm ams iii m,584
+cdm ams iii m;ams iii y,585
+cdm ams iii n,586
+cdm ams iii p,587
+cdm ams iii q,588
+cdm ams iii r,589
+cdm ams iii s,590
+cdm ams iii t,591
+cdm ams iii u,592
+cdm ams iii y,593
+cdm ams iii z,594
+cdm ar acm0001,595
+cdm ar acm0003,596
+cdm ar acm0003 afforestation and reforestation of lands except wetlands,597
+cdm ar acm0003 cdm afforestation and reforestation of lands except wetlands;cdm ar acm0003,598
+cdm ar am0001,599
+cdm ar am0002,600
+cdm ar am0003,601
+cdm ar am0004,602
+cdm ar am0005,603
+cdm ar am0009,604
+cdm ar am0010,605
+cdm ar ams0001,606
+cdm ar ams0001 simplified baseline and monitoring methodologies for small scale a r cdm project activities implemented on grasslands or croplands with limited displacement of pre project activities v6 0;ar ams0001,607
+cdm ar ams0003,608
+cdm ar ams0004,609
+cdm ar ams0007,610
+clean air canada incorporated caci,611
+climate action reserve car soil enrichment protocol sep,612
+climate action reserve landfill project protocol,613
+climate action reserve landfill project protocol;not specified,614
+compliance offset protocol for us forest projects june 25 2015,615
+forest carbon code skogarkolefni,616
+gccm001,617
+gccm001 v03 0,618
+gccm001 v2 0,619
+gccm001 v3 0,620
+gccm001 version 3 0,621
+gccm002 v1 0,622
+global artisan c sink 2 0,623
+global artisan c sink 2 1a,624
+global biochar c sink 3 0,625
+gold standard a r ghg emissions reduction & sequestration methodology v1 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,626
+gold standard afforestation reforestation a r ghg emissions reduction & sequestration methodology v2 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,627
+gold standard methodology for afforestation reforestation a r ghg emission reduction & sequestration v 2 0;gs afforestation reforestation ghg emissions reduction & sequestration methodology,628
+gold standard methodology for afforestation reforestation a r ghg emission reduction & sequestration v 2 1,629
+gold standard technologies and practices to displace decentralized thermal energy consumption tpddtec v 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,630
+gs adalys,631
+gs advanced hull coatings,632
+gs afforestation reforestation ghg emissions reduction & sequestration methodology,633
+gs alternative ignition coal fires,634
+gs baseline and monitoring methodology biodigester,635
+gs biodiesel from waste oil or fat,636
+gs methane emission reduction by adjusted water management practice in rice cultivation,637
+gs methodology for animal waste management and biogas application,638
+gs methodology for emission reductions from safe drinking water supply,639
+gs methodology for improved cook stoves and kitchen regimes,640
+gs methodology for improved cook stoves and kitchen regimes v1;gs methodology for improved cook stoves and kitchen regimes,641
+gs methodology for improved cook stoves and kitchen regimes v2;gs methodology for improved cook stoves and kitchen regimes,642
+gs methodology for metered & measured energy cooking devices,643
+gs methodology for retrofit energy efficiency measures in shipping,644
+gs ms microscale electrification and energization,645
+gs ms simplified methodology for efficient cookstoves,646
+gs ms simplified methodology for efficient cookstoves v1 1,647
+gs ms simplified methodology for efficient cookstoves v1 1;gs ms simplified methodology for efficient cookstoves,648
+gs ms simplified methodology for efficient cookstoves v1;gs ms simplified methodology for efficient cookstoves,649
+gs other,650
+gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,651
+gs revised methodology for manure management systems and msw,652
+gs smallholder dairy methodology methodology for ghg emission reductions from smallholder dairy production systems,653
+gs soil organic carbon activity module for application of organic soil improvers from pulp and paper mill sludges,654
+gs ss ecologically sound fuel switch to biomass,655
+gs tpddtec v 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,656
+gs tpddtec v 2;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,657
+gs tpddtec v3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,658
+gs tpddtec v4 0 reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,659
+gs water access and wash methodology,660
+improved cook stoves and kitchen regimes version 1 0 approved by the gold standard foundation in 2008;technologies and practices to displace decentralized thermal energy consumption tpddtec version 1 0;technologies and practices to displace decentralized thermal energy consumption tpddtec version 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,661
+improved forest management ifm on non federal u s forestlands,662
+iso 14064 2,663
+landfill gas destruction and beneficial use projects,664
+m lu f w01 modular methodology for climate change mitigation activities on forest lands and wetlands,665
+methodological guide for the certification of emissions reduced by the implementation of operational improvement projects in the hydrocarbons sector,666
+methodology for grid connected renewable energy generation projects gccm001 v2 0,667
+methodology for metered & measured energy cooking devices;gs methodology for metered & measured energy cooking devices,668
+methodology for metered & measured energy cooking devices;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,669
+methodology under development,670
+monitoring reporting and verification protocol for landfill gas combustion,671
+not provided;gs other,672
+not specified,673
+ntc 6208 mitigation actions in the land use change in land use and forestry sector at the rural level incorporating social and biodiversity considerations,674
+offset project methodology for landfill methane collection and combustion,675
+other,676
+other;gs other,677
+plan vivo standard v4 0,678
+plastic waste collection methodology,679
+puro biochar,680
+puro biochar methodology,681
+puro earth biochar c03000000,682
+puro earth biochar methodology,683
+puro earth biochar methodology v3,684
+puro earth biochar methodology v3 1,685
+redd reduced emissions from deforestation and degradation,686
+t ver meth tm 05 version 03 t ver meth tm 06 version 03,687
+technologies and practices to displace decentralized thermal energy consumption s tpddtec v 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,688
+technologies and practices to displace decentralized thermal energy consumption tpddtec version 2 0;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,689
+technologies and practices to displace decentralized thermal energy consumption tpddtec version 3;technologies and practices to displace decentralized thermal energy consumption tpddtec version 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,690
+technologies and practices to displace decentralized thermal energy consumption tpddtec;version 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,691
+technologies and practices to displace decentralized thermal energy consumption version 1 0 dated 11 04 2011;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,692
+technologies and practices to displace decentralized thermal energy consumption version 3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,693
+tero 001,694
+tero 004,695
+the compliance offset protocol for us forest projects june 25 2015,696
+the compliance offset protocol for us forest projects november 14 2014,697
+the compliance offset protocol for us forest projects october 20 2011,698
+the gold standard afforestation reforestation a r requirements v0 9;gs afforestation reforestation ghg emissions reduction & sequestration methodology,699
+tpddtec v3 1;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,700
+tpddtec v4;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,701
+tpddtec;gs reduced emissions from cooking and heating technologies and practices to displace decentralized thermal energy consumption tpddtec,702
+vcs acm0001,703
+vcs acm0002,704
+vcs acm0003,705
+vcs acm0008,706
+vcs acm0009,707
+vcs acm0010,708
+vcs acm0016,709
+vcs acm0017,710
+vcs acm0022,711
+vcs am0080,712
+vcs ams i a,713
+vcs ams i b,714
+vcs ams i d,715
+vcs ams i e,716
+vcs ams i f,717
+vcs ams i l,718
+vcs ams ii c,719
+vcs ams ii d,720
+vcs ams ii g,721
+vcs ams iii ao,722
+vcs ams iii au,723
+vcs ams iii av,724
+vcs ams iii c,725
+vcs ams iii d,726
+vcs ams iii e,727
+vcs ams iii f,728
+vcs ams iii g,729
+vcs ams iii h,730
+vcs ams iii i,731
+vcs ams iii q,732
+vcs ams iii y,733
+vcs ams iii z,734
+vcs ar acm0003,735
+vcs ar ams0007,736
+vcs methodology vm0006 v2 1;vcs v3 0;ccb v3 0;vm0006,737
+vcs vm00015,738
+vcs vm0003,739
+vcs vm0006,740
+vcs vm0007,741
+vcs vm0008,742
+vcs vm0009,743
+vcs vm0010,744
+vcs vm0012,745
+vcs vm0015,746
+vcs vm0016,747
+vcs vm0017,748
+vcs vm0025,749
+vcs vm0026,750
+vcs vm0032,751
+vcs vm0033,752
+vcs vm0034,753
+vcs vm0038,754
+vcs vm0041,755
+vcs vm0042,756
+vcs vm0043,757
+vcs vmr0003,758
+vcs vmr0006,759
+vm0001,760
+vm00015,761
+vm00015;vm0015,762
+vm0003,763
+vm0003;vcs vm0003,764
+vm0004,765
+vm0005,766
+vm0005;vm0007;vm0017,767
+vm0006,768
+vm0006 methodology for carbon accounting for mosaic and landscape scale redd projects v2 1;vm0006,769
+vm0006 methodology for carbon accounting for mosaic and landscape scale redd projects v2 2;vm0006,770
+vm0006 v2 2;vm0006,771
+vm0007,772
+vm0007 redd methodology framework 1 8;vm0007,773
+vm0007 v 1 6;vm0007,774
+vm0007 v1 0;vm0007,775
+vm0007 v1 1;vm0007,776
+vm0007 v1 3;vm0007,777
+vm0007 v1 4;vm0007,778
+vm0007 v1 5;vm0007,779
+vm0007 v1 6;vm0007,780
+vm0007;vcs vm0007,781
+vm0007;vm0015,782
+vm0008,783
+vm0009,784
+vm0009 v1 1;vm0009,785
+vm0009 v2 0;vm0009,786
+vm0009 v3 0;vm0009,787
+vm0010,788
+vm0010 v1 3;vm0010,789
+vm0010;acm0010,790
+vm0010;vcs vm0010,791
+vm0011,792
+vm0012,793
+vm0012 v1 2;vm0012,794
+vm0012;vm0010,795
+vm0013,796
+vm0014,797
+vm0015,798
+vm0015 v1 1;vm0015,799
+vm0015;vm00015,800
+vm0015;vm0037,801
+vm0016,802
+vm0017,803
+vm0017 adoption of sustainable agricultural land management v1 0;vm0017,804
+vm0017 version 1 0;vm0017,805
+vm0018,806
+vm0019,807
+vm0021,808
+vm0022,809
+vm0024,810
+vm0025,811
+vm0026,812
+vm0026 v1 1 methodology for sustainable grassland management sgm;vm0026,813
+vm0032,814
+vm0033,815
+vm0033;ar am0014,816
+vm0033;vcs vm0033,817
+vm0034,818
+vm0034 v2 0;vm0034,819
+vm0034;vcs vm0034,820
+vm0036,821
+vm0037,822
+vm0038,823
+vm0040,824
+vm0041,825
+vm0042,826
+vm0042 improved agricultural land management v1;vm0042,827
+vm0042 improved agricultural land management v2 0;vm0042,828
+vm0042 improved agricultural land management v2 1;vm0042,829
+vm0042 v1 0;vcs vm0042,830
+vm0042 v1 0;vm0042,831
+vm0042 v2 0;vcs vm0042,832
+vm0042 v2 0;vm0042,833
+vm0043,834
+vm0044,835
+vm0044 biochar utilization in soil and non soil applications v1 2,836
+vm0044;not specified,837
+vm0045,838
+vm0045;not specified,839
+vm0046,840
+vm0047,841
+vm0047 afforestation reforestation and revegetation v1 0;vm0047,842
+vm0047;ar acm0003,843
+vm0047;ar ams0007,844
+vm0047;methodology under development,845
+vm0047;not specified,846
+vm0047;vcs acm0003,847
+vm0047;vcs acm0003;acm0003,848
+vm0047;vcs ar acm0003,849
+vm0047;vm0009,850
+vm0048,851
+vm0048;vm0015,852
+vm0050;vcs vmr0006,853
+vm0050;vmr0006,854
+vmd0038,855
+vmr0001,856
+vmr0002,857
+vmr0003,858
+vmr0006,859
+vmr0006 methodology for installation of high efficiency firewood cookstoves version 1 1;vmr0006,860
+vmr0006 v1 1;vmr0006,861
+vmr0006;vcs vmr0006,862
+vmr0006;vm0050,863
+vmr0007,864
+vrm0006 installation of high efficiency firewood cookstoves version 1 1;vmr0006,865

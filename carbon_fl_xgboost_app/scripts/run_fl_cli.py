@@ -43,6 +43,8 @@ def main() -> int:
     parser.add_argument("--num-supernodes", type=int, default=None)
     parser.add_argument("--active-agencies", default=None)
     parser.add_argument("--agency-test-scope", choices=["selected", "all"], default=None)
+    parser.add_argument("--agency-data-mode", choices=["default", "agency-specific-cadt-v1"], default=None)
+    parser.add_argument("--agency-nodes-per-agency", type=int, default=None)
     parser.add_argument("--num-server-rounds", type=int, default=None)
     parser.add_argument("--local-epochs", type=int, default=None)
     parser.add_argument("--disable-early-stop", action="store_true")
@@ -59,6 +61,8 @@ def main() -> int:
             "partition-alpha": args.partition_alpha,
             "active-agencies": args.active_agencies,
             "agency-test-scope": args.agency_test_scope,
+            "agency-data-mode": args.agency_data_mode,
+            "agency-nodes-per-agency": args.agency_nodes_per_agency,
             "num-server-rounds": args.num_server_rounds,
             "local-epochs": args.local_epochs,
             "early-stop-enabled": False if args.disable_early_stop else None,

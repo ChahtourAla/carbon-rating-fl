@@ -17,6 +17,9 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DEFAULT_AGENCY_DATA_MODE = "default"
+AGENCY_SPECIFIC_CADT_V1 = "agency-specific-cadt-v1"
+DEFAULT_AGENCY_NODES_PER_AGENCY = 1
 
 STANDARD_TRAIN = DATA_DIR / "global_train.csv"
 STANDARD_VAL = DATA_DIR / "global_val.csv"
@@ -30,6 +33,13 @@ AGENCY_TEST = DATA_DIR / "agency_global_test.csv"
 AGENCY_PREPROC = DATA_DIR / "agency_preprocess.joblib"
 AGENCY_MAPPING = DATA_DIR / "agency_label_mapping.json"
 AGENCY_MANIFEST = DATA_DIR / "agency_client_manifest.csv"
+
+AGENCY_SPECIFIC_TRAIN = DATA_DIR / "agency_specific_cadt_v1_global_train.csv"
+AGENCY_SPECIFIC_VAL = DATA_DIR / "agency_specific_cadt_v1_global_val.csv"
+AGENCY_SPECIFIC_TEST = DATA_DIR / "agency_specific_cadt_v1_global_test.csv"
+AGENCY_SPECIFIC_PREPROC = DATA_DIR / "agency_specific_cadt_v1_preprocess.joblib"
+AGENCY_SPECIFIC_MAPPING = DATA_DIR / "agency_specific_cadt_v1_label_mapping.json"
+AGENCY_SPECIFIC_MANIFEST = DATA_DIR / "agency_specific_cadt_v1_client_manifest.csv"
 
 TARGET_COL = "y_encoded"
 DISPLAY_TARGET = "final_tier"
@@ -58,6 +68,7 @@ STANDARD_DROP_COLS = {
     HUMAN_AGENCIES_COL,
     AGENCY_NAME_COL,
     AGENCY_RECORD_ID_COL,
+    "owner_agency",
 }
 AGENCY_DROP_COLS = set(STANDARD_DROP_COLS)
 
@@ -69,13 +80,52 @@ def _normalize_partition_type(partition_type: str) -> str:
     return normalized
 
 
+def _normalize_agency_data_mode(agency_data_mode: str | None) -> str:
+    normalized = str(agency_data_mode or DEFAULT_AGENCY_DATA_MODE).strip().lower().replace("_", "-")
+    if normalized in {"", DEFAULT_AGENCY_DATA_MODE, "legacy"}:
+        return DEFAULT_AGENCY_DATA_MODE
+    if normalized == AGENCY_SPECIFIC_CADT_V1:
+        return normalized
+    raise ValueError(
+        f"Unsupported agency-data-mode={agency_data_mode!r}. "
+        f"Use {DEFAULT_AGENCY_DATA_MODE!r} or {AGENCY_SPECIFIC_CADT_V1!r}."
+    )
+
+
 def _dataset_mode(partition_type: str) -> str:
     return "agency" if _normalize_partition_type(partition_type) == "agency" else "standard"
 
 
-def _paths_for_mode(mode: str) -> tuple[Path, Path, Path, Path, Path]:
+def _normalize_agency_nodes_per_agency(value: int | str | None) -> int:
+    if value is None:
+        return DEFAULT_AGENCY_NODES_PER_AGENCY
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid agency-nodes-per-agency={value!r}.") from exc
+    if parsed < 1:
+        raise ValueError("agency-nodes-per-agency must be >= 1.")
+    return parsed
+
+
+def _agency_paths_for_mode(agency_data_mode: str) -> tuple[Path, Path, Path, Path, Path, Path]:
+    normalized = _normalize_agency_data_mode(agency_data_mode)
+    if normalized == AGENCY_SPECIFIC_CADT_V1:
+        return (
+            AGENCY_SPECIFIC_TRAIN,
+            AGENCY_SPECIFIC_VAL,
+            AGENCY_SPECIFIC_TEST,
+            AGENCY_SPECIFIC_PREPROC,
+            AGENCY_SPECIFIC_MAPPING,
+            AGENCY_SPECIFIC_MANIFEST,
+        )
+    return AGENCY_TRAIN, AGENCY_VAL, AGENCY_TEST, AGENCY_PREPROC, AGENCY_MAPPING, AGENCY_MANIFEST
+
+
+def _paths_for_mode(mode: str, agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> tuple[Path, Path, Path, Path, Path]:
     if mode == "agency":
-        return AGENCY_TRAIN, AGENCY_VAL, AGENCY_TEST, AGENCY_PREPROC, AGENCY_MAPPING
+        train_path, val_path, test_path, preproc_path, mapping_path, _manifest_path = _agency_paths_for_mode(agency_data_mode)
+        return train_path, val_path, test_path, preproc_path, mapping_path
     return STANDARD_TRAIN, STANDARD_VAL, STANDARD_TEST, STANDARD_PREPROC, STANDARD_MAPPING
 
 
@@ -83,9 +133,9 @@ def _feature_drop_cols(mode: str) -> set[str]:
     return AGENCY_DROP_COLS if mode == "agency" else STANDARD_DROP_COLS
 
 
-@lru_cache(maxsize=2)
-def _load_artifacts(mode: str) -> tuple[Any, dict[str, int]]:
-    _train_path, _val_path, _test_path, preproc_path, mapping_path = _paths_for_mode(mode)
+@lru_cache(maxsize=4)
+def _load_artifacts(mode: str, agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> tuple[Any, dict[str, int]]:
+    _train_path, _val_path, _test_path, preproc_path, mapping_path = _paths_for_mode(mode, agency_data_mode=agency_data_mode)
     preproc = joblib.load(preproc_path)
     raw_mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
     mapping = {str(key): int(value) for key, value in raw_mapping.items()}
@@ -99,11 +149,12 @@ def _load_standard_train_frame() -> pd.DataFrame:
     return pd.read_csv(STANDARD_TRAIN, low_memory=False)
 
 
-@lru_cache(maxsize=1)
-def _load_agency_train_frame() -> pd.DataFrame:
-    if not AGENCY_TRAIN.exists():
-        raise FileNotFoundError(f"Missing {AGENCY_TRAIN}. Run scripts/make_agency_partitions.py first.")
-    return pd.read_csv(AGENCY_TRAIN, low_memory=False)
+@lru_cache(maxsize=4)
+def _load_agency_train_frame(agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> pd.DataFrame:
+    train_path, _val_path, _test_path, _preproc_path, _mapping_path, _manifest_path = _agency_paths_for_mode(agency_data_mode)
+    if not train_path.exists():
+        raise FileNotFoundError(f"Missing {train_path}. Run scripts/make_agency_partitions.py first.")
+    return pd.read_csv(train_path, low_memory=False)
 
 
 @lru_cache(maxsize=1)
@@ -120,25 +171,28 @@ def _load_standard_test_frame() -> pd.DataFrame:
     return pd.read_csv(STANDARD_TEST, low_memory=False)
 
 
-@lru_cache(maxsize=1)
-def _load_agency_val_frame() -> pd.DataFrame:
-    if not AGENCY_VAL.exists():
-        raise FileNotFoundError(f"Missing {AGENCY_VAL}. Run scripts/make_agency_partitions.py first.")
-    return pd.read_csv(AGENCY_VAL, low_memory=False)
+@lru_cache(maxsize=4)
+def _load_agency_val_frame(agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> pd.DataFrame:
+    _train_path, val_path, _test_path, _preproc_path, _mapping_path, _manifest_path = _agency_paths_for_mode(agency_data_mode)
+    if not val_path.exists():
+        raise FileNotFoundError(f"Missing {val_path}. Run scripts/make_agency_partitions.py first.")
+    return pd.read_csv(val_path, low_memory=False)
 
 
-@lru_cache(maxsize=1)
-def _load_agency_test_frame() -> pd.DataFrame:
-    if not AGENCY_TEST.exists():
-        raise FileNotFoundError(f"Missing {AGENCY_TEST}. Run scripts/make_agency_partitions.py first.")
-    return pd.read_csv(AGENCY_TEST, low_memory=False)
+@lru_cache(maxsize=4)
+def _load_agency_test_frame(agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> pd.DataFrame:
+    _train_path, _val_path, test_path, _preproc_path, _mapping_path, _manifest_path = _agency_paths_for_mode(agency_data_mode)
+    if not test_path.exists():
+        raise FileNotFoundError(f"Missing {test_path}. Run scripts/make_agency_partitions.py first.")
+    return pd.read_csv(test_path, low_memory=False)
 
 
-@lru_cache(maxsize=1)
-def _load_agency_manifest() -> pd.DataFrame:
-    if not AGENCY_MANIFEST.exists():
-        raise FileNotFoundError(f"Missing {AGENCY_MANIFEST}. Run scripts/make_agency_partitions.py first.")
-    return pd.read_csv(AGENCY_MANIFEST, low_memory=False)
+@lru_cache(maxsize=4)
+def _load_agency_manifest(agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> pd.DataFrame:
+    _train_path, _val_path, _test_path, _preproc_path, _mapping_path, manifest_path = _agency_paths_for_mode(agency_data_mode)
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Missing {manifest_path}. Run scripts/make_agency_partitions.py first.")
+    return pd.read_csv(manifest_path, low_memory=False)
 
 
 def _parse_active_agencies(active_agencies: str, available_agencies: Iterable[str]) -> list[str]:
@@ -153,9 +207,25 @@ def _parse_active_agencies(active_agencies: str, available_agencies: Iterable[st
     return sorted(dict.fromkeys(tokens))
 
 
-def resolve_active_agencies(active_agencies: str) -> list[str]:
-    manifest = _load_agency_manifest()
-    return _parse_active_agencies(active_agencies, manifest[AGENCY_NAME_COL].tolist())
+def _normalize_active_agencies_for_mode(active_agencies: str, agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE) -> str:
+    text = str(active_agencies).strip().lower()
+    if _normalize_agency_data_mode(agency_data_mode) != AGENCY_SPECIFIC_CADT_V1:
+        return text
+    if not text or text == "all":
+        return "all"
+    tokens = [token.strip().lower() for token in text.replace(";", ",").split(",") if token.strip() and token.strip().lower() != "cadt"]
+    if not tokens:
+        raise ValueError("agency-specific-cadt-v1 requires at least one human agency in active-agencies.")
+    return ",".join(tokens)
+
+
+def resolve_active_agencies(
+    active_agencies: str,
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+) -> list[str]:
+    manifest = _load_agency_manifest(agency_data_mode=agency_data_mode)
+    normalized_active = _normalize_active_agencies_for_mode(active_agencies, agency_data_mode=agency_data_mode)
+    return _parse_active_agencies(normalized_active, manifest[AGENCY_NAME_COL].tolist())
 
 
 def _normalize_agency_test_scope(value: str) -> str:
@@ -171,11 +241,20 @@ def _split_tags(value: object) -> list[str]:
     return [token.strip().lower() for token in str(value).split(";") if token.strip()]
 
 
-def _filter_human_eval_rows(df: pd.DataFrame, active_agencies: str, scope: str) -> pd.DataFrame:
+def _filter_human_eval_rows(
+    df: pd.DataFrame,
+    active_agencies: str,
+    scope: str,
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+) -> pd.DataFrame:
     scope = _normalize_agency_test_scope(scope)
     if scope == "all":
         return df.copy()
-    selected_human = [agency for agency in resolve_active_agencies(active_agencies) if agency != "cadt"]
+    selected_human = [
+        agency
+        for agency in resolve_active_agencies(active_agencies, agency_data_mode=agency_data_mode)
+        if agency != "cadt"
+    ]
     if not selected_human:
         raise ValueError(
             "Selected agency evaluation requires at least one human agency. "
@@ -267,16 +346,51 @@ def _build_dirichlet_partition_ids(
     raise ValueError("Unable to build Dirichlet partitions satisfying partition_min_size.")
 
 
-def _allocate_clients_per_agency(counts: pd.Series, num_partitions: int) -> dict[str, int]:
+def _allocate_clients_per_agency(
+    counts: pd.Series,
+    num_partitions: int,
+    strategy: str = "proportional",
+    nodes_per_agency: int | None = None,
+) -> dict[str, int]:
     positive = counts[counts > 0].sort_index()
     agencies = positive.index.tolist()
     if num_partitions < len(agencies):
         raise ValueError(
             f"num-partitions={num_partitions} is smaller than the number of active agencies ({len(agencies)})."
         )
+    if nodes_per_agency is not None:
+        normalized_nodes_per_agency = _normalize_agency_nodes_per_agency(nodes_per_agency)
+        expected = len(agencies) * normalized_nodes_per_agency
+        if num_partitions != expected:
+            raise ValueError(
+                f"agency-specific-cadt-v1 with agency-nodes-per-agency={normalized_nodes_per_agency} "
+                f"requires num-partitions={expected}; received {num_partitions}."
+            )
+        for agency in agencies:
+            if int(positive.loc[agency]) < normalized_nodes_per_agency:
+                raise ValueError(
+                    f"Agency {agency!r} has only {int(positive.loc[agency])} rows, which is fewer than "
+                    f"agency-nodes-per-agency={normalized_nodes_per_agency}."
+                )
+        return {agency: normalized_nodes_per_agency for agency in agencies}
     allocation = {agency: 1 for agency in agencies}
     remaining = num_partitions - len(agencies)
     if remaining <= 0:
+        return allocation
+    if strategy == "equal":
+        while remaining > 0:
+            progressed = False
+            for agency in agencies:
+                if remaining <= 0:
+                    break
+                capacity = int(positive.loc[agency])
+                if allocation[agency] >= capacity:
+                    continue
+                allocation[agency] += 1
+                remaining -= 1
+                progressed = True
+            if not progressed:
+                raise ValueError("Unable to allocate the requested number of agency clients without creating empty partitions.")
         return allocation
     total = float(positive.sum())
     quotas = (positive / total) * remaining
@@ -291,29 +405,57 @@ def _allocate_clients_per_agency(counts: pd.Series, num_partitions: int) -> dict
     return allocation
 
 
-def _build_agency_partition_ids(num_partitions: int, seed: int, active_agencies: str) -> dict[int, np.ndarray]:
-    manifest = _load_agency_manifest()
-    selected_agencies = _parse_active_agencies(active_agencies, manifest[AGENCY_NAME_COL].tolist())
+def _build_agency_partition_ids(
+    num_partitions: int,
+    seed: int,
+    active_agencies: str,
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+    agency_nodes_per_agency: int = DEFAULT_AGENCY_NODES_PER_AGENCY,
+) -> dict[int, np.ndarray]:
+    normalized_mode = _normalize_agency_data_mode(agency_data_mode)
+    normalized_nodes_per_agency = _normalize_agency_nodes_per_agency(agency_nodes_per_agency)
+    manifest = _load_agency_manifest(agency_data_mode=normalized_mode)
+    selected_agencies = resolve_active_agencies(active_agencies, agency_data_mode=normalized_mode)
     filtered = manifest[manifest[AGENCY_NAME_COL].isin(selected_agencies)].copy()
     counts = filtered[AGENCY_NAME_COL].value_counts().sort_index()
-    allocation = _allocate_clients_per_agency(counts, num_partitions)
+    allocation_strategy = "equal" if normalized_mode == AGENCY_SPECIFIC_CADT_V1 else "proportional"
+    explicit_nodes_per_agency = normalized_nodes_per_agency if normalized_mode == AGENCY_SPECIFIC_CADT_V1 else None
+    allocation = _allocate_clients_per_agency(
+        counts,
+        num_partitions,
+        strategy=allocation_strategy,
+        nodes_per_agency=explicit_nodes_per_agency,
+    )
     partition_map: dict[int, np.ndarray] = {}
     next_partition_id = 0
     for agency in sorted(selected_agencies):
         agency_rows = filtered[filtered[AGENCY_NAME_COL] == agency].copy()
         agency_rows = agency_rows.sample(frac=1.0, random_state=seed).reset_index(drop=True)
         record_ids = agency_rows[AGENCY_RECORD_ID_COL].to_numpy(dtype=int)
-        chunks = np.array_split(record_ids, allocation[agency])
+        chunks = [np.asarray(chunk, dtype=int) for chunk in np.array_split(record_ids, allocation[agency]) if len(chunk)]
         for chunk in chunks:
-            partition_map[next_partition_id] = np.asarray(chunk, dtype=int)
+            partition_map[next_partition_id] = chunk
             next_partition_id += 1
     return partition_map
 
 
-def _load_agency_client_dataframe(partition_id: int, num_partitions: int, seed: int, active_agencies: str) -> pd.DataFrame:
-    partition_map = _build_agency_partition_ids(num_partitions, seed, active_agencies)
+def _load_agency_client_dataframe(
+    partition_id: int,
+    num_partitions: int,
+    seed: int,
+    active_agencies: str,
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+    agency_nodes_per_agency: int = DEFAULT_AGENCY_NODES_PER_AGENCY,
+) -> pd.DataFrame:
+    partition_map = _build_agency_partition_ids(
+        num_partitions,
+        seed,
+        active_agencies,
+        agency_data_mode=agency_data_mode,
+        agency_nodes_per_agency=agency_nodes_per_agency,
+    )
     selected_ids = partition_map[partition_id]
-    train_df = _load_agency_train_frame()
+    train_df = _load_agency_train_frame(agency_data_mode=agency_data_mode)
     selected = train_df[train_df[AGENCY_RECORD_ID_COL].isin(selected_ids)].copy()
     if selected.empty:
         raise ValueError(f"Agency partition {partition_id} is empty.")
@@ -329,6 +471,8 @@ def load_client_dataframe(
     partition_alpha: float = 0.5,
     partition_min_size: int = 10,
     active_agencies: str = "all",
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+    agency_nodes_per_agency: int = DEFAULT_AGENCY_NODES_PER_AGENCY,
 ) -> pd.DataFrame:
     normalized_type = _normalize_partition_type(partition_type)
     if normalized_type == "agency":
@@ -337,6 +481,8 @@ def load_client_dataframe(
             num_partitions=num_partitions,
             seed=seed,
             active_agencies=active_agencies,
+            agency_data_mode=agency_data_mode,
+            agency_nodes_per_agency=agency_nodes_per_agency,
         )
     if normalized_type == "iid":
         partition_map = _build_iid_partition_ids(num_partitions=num_partitions, seed=seed)
@@ -414,9 +560,12 @@ def load_data(
     partition_alpha: float = 0.5,
     partition_min_size: int = 10,
     active_agencies: str = "all",
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+    agency_nodes_per_agency: int = DEFAULT_AGENCY_NODES_PER_AGENCY,
 ) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
     mode = _dataset_mode(partition_type)
-    preproc, mapping = _load_artifacts(mode)
+    normalized_agency_data_mode = _normalize_agency_data_mode(agency_data_mode) if mode == "agency" else DEFAULT_AGENCY_DATA_MODE
+    preproc, mapping = _load_artifacts(mode, agency_data_mode=normalized_agency_data_mode)
     df = load_client_dataframe(
         partition_id=partition_id,
         num_partitions=num_partitions,
@@ -426,6 +575,8 @@ def load_data(
         partition_alpha=partition_alpha,
         partition_min_size=partition_min_size,
         active_agencies=active_agencies,
+        agency_data_mode=normalized_agency_data_mode,
+        agency_nodes_per_agency=agency_nodes_per_agency,
     )
     train_df, valid_df = _split_client_train_valid(df, valid_fraction=valid_fraction, seed=seed)
     dtrain = transform_to_dmatrix(train_df, preproc, mapping, use_row_weights=True, mode=mode)
@@ -437,11 +588,18 @@ def load_global_validation(
     partition_type: str = "iid",
     active_agencies: str = "all",
     agency_test_scope: str = "selected",
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
 ) -> xgb.DMatrix:
     mode = _dataset_mode(partition_type)
-    preproc, mapping = _load_artifacts(mode)
+    normalized_agency_data_mode = _normalize_agency_data_mode(agency_data_mode) if mode == "agency" else DEFAULT_AGENCY_DATA_MODE
+    preproc, mapping = _load_artifacts(mode, agency_data_mode=normalized_agency_data_mode)
     if mode == "agency":
-        df = _filter_human_eval_rows(_load_agency_val_frame(), active_agencies, agency_test_scope)
+        df = _filter_human_eval_rows(
+            _load_agency_val_frame(agency_data_mode=normalized_agency_data_mode),
+            active_agencies,
+            agency_test_scope,
+            agency_data_mode=normalized_agency_data_mode,
+        )
         return transform_to_dmatrix(df, preproc, mapping, mode=mode)
     return transform_to_dmatrix(_load_standard_val_frame(), preproc, mapping, mode=mode)
 
@@ -450,11 +608,18 @@ def load_global_test(
     partition_type: str = "iid",
     active_agencies: str = "all",
     agency_test_scope: str = "selected",
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
 ) -> xgb.DMatrix:
     mode = _dataset_mode(partition_type)
-    preproc, mapping = _load_artifacts(mode)
+    normalized_agency_data_mode = _normalize_agency_data_mode(agency_data_mode) if mode == "agency" else DEFAULT_AGENCY_DATA_MODE
+    preproc, mapping = _load_artifacts(mode, agency_data_mode=normalized_agency_data_mode)
     if mode == "agency":
-        df = _filter_human_eval_rows(_load_agency_test_frame(), active_agencies, agency_test_scope)
+        df = _filter_human_eval_rows(
+            _load_agency_test_frame(agency_data_mode=normalized_agency_data_mode),
+            active_agencies,
+            agency_test_scope,
+            agency_data_mode=normalized_agency_data_mode,
+        )
         return transform_to_dmatrix(df, preproc, mapping, mode=mode)
     return transform_to_dmatrix(_load_standard_test_frame(), preproc, mapping, mode=mode)
 
@@ -507,9 +672,14 @@ def replace_keys(obj: Any) -> Any:
     return obj
 
 
-def ensure_num_class(params: dict[str, Any], partition_type: str = "iid") -> int:
+def ensure_num_class(
+    params: dict[str, Any],
+    partition_type: str = "iid",
+    agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+) -> int:
     mode = _dataset_mode(partition_type)
-    _, mapping = _load_artifacts(mode)
+    normalized_agency_data_mode = _normalize_agency_data_mode(agency_data_mode) if mode == "agency" else DEFAULT_AGENCY_DATA_MODE
+    _, mapping = _load_artifacts(mode, agency_data_mode=normalized_agency_data_mode)
     expected = len(mapping)
     current = params.get("num_class")
     if current is None:
