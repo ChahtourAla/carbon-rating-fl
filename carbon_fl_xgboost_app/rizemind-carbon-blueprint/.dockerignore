@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+
+# Docker
+.dockerignore
+Dockerfile
+docker/*
+!docker/patch_flower_runtime.py
+
+# Python virtual environment
+.venv
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.uv_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+mlartifacts/
+mlruns/

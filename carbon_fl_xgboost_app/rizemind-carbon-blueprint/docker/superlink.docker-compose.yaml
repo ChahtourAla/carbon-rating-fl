@@ -1,0 +1,51 @@
+services:
+  superlink:
+    build:
+      context: ..
+      dockerfile: docker/superlink.Dockerfile
+    image: rizemind_flwr_superlink:1.21.0-local
+    container_name: superlink
+    restart: unless-stopped
+    ports:
+      - "9091:9091"
+      - "9092:9092"
+      - "9093:9093"
+    networks:
+      - flwr-network
+    command:
+      - --insecure
+      - --isolation
+      - process
+
+  superexec-serverapp:
+    build:
+      context: ..
+      dockerfile: docker/superexec.Dockerfile
+    image: rizemind_superexec:0.0.1
+    container_name: superexec-serverapp
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    networks:
+      - flwr-network
+    depends_on:
+      - superlink
+    volumes:
+      - ~/.rzmnd/keystore:/app/.rzmnd/keystore
+      - ../pyproject.toml:/app/pyproject.toml:ro
+      - ../forge:/app/forge:ro
+      - ../../data:/app/data:ro
+      - ../../artifacts/rizemind_local_chain:/app/artifacts
+    environment:
+      - CARBON_ARTIFACTS_DIR=/app/artifacts
+      - GIT_PYTHON_REFRESH=quiet
+    command:
+      - --insecure
+      - --plugin-type
+      - serverapp
+      - --appio-api-address
+      - superlink:9091
+
+networks:
+  flwr-network:
+    external: true

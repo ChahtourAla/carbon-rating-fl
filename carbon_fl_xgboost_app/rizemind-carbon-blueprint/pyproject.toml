@@ -1,0 +1,138 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rizemind-flower-blueprint"
+version = "0.1.0"
+description = "A blueprint on how to use rizemind with flower."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "flwr>=1.19.0",
+    "joblib>=1.3.0",
+    "mlflow>=3.2.0",
+    "numpy>=2.3.2",
+    "pandas>=2.0.0",
+    "python-dotenv>=1.1.1",
+    "rizemind>=0.0.3",
+    "scikit-learn>=1.7.1",
+    "scipy>=1.10.0",
+    "xgboost>=1.7.0",
+]
+
+[dependency-groups]
+dev = [
+    "altair[all]>=5.5.0",
+    "flwr[simulation]>=1.19.0",
+    "ruff>=0.12.5",
+    "marimo[lsp]>=0.14.13",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "t-rize"
+
+[tool.flwr.app.components]
+serverapp = "src.server:app"
+clientapp = "src.client:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 50
+fraction-train = 1.0
+fraction-evaluate = 1.0
+partition-type = "agency"
+partition-label-column = "label"
+partition-alpha = 1.0
+partition-min-size = 10
+partition-seed = 42
+client-valid-fraction = 0.0
+active-agencies = "calyx,bezero,sylvera,cadt"
+agency-test-scope = "all"
+agency-data-mode = "default"
+agency-nodes-per-agency = 1
+agency-auto-min-nodes = true
+local-epochs = 8
+early-stop-enabled = true
+early-stop-metric = "val_f1_macro"
+early-stop-patience = 10
+early-stop-min-delta = 0.001
+early-stop-min-rounds = 18
+min-train-nodes = 4
+min-evaluate-nodes = 4
+min-available-nodes = 4
+num-supernodes = 4
+
+params.objective = "multi:softprob"
+params.num_class = 3
+params.eval_metric = "mlogloss"
+params.eta = 0.036960145938
+params.max_depth = 8
+params.subsample = 0.552967060276
+params.colsample_bytree = 0.888871685232
+params.min_child_weight = 4
+params.reg_alpha = 0.018553400991
+params.reg_lambda = 2.016814137192
+params.gamma = 0.71305290459
+params.max_delta_step = 2
+params.nthread = 1
+params.tree_method = "hist"
+params.seed = 42
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 4
+options.backend.client-resources.num-cpus = 1
+options.backend.client-resources.num-gpus = 0
+
+[tool.flwr.federations.local-simulation-smoke]
+options.num-supernodes = 2
+options.backend.client-resources.num-cpus = 1
+options.backend.client-resources.num-gpus = 0
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "RUF001", "RUF002", "RUF003"]
+ignore = []
+allowed-confusables = []
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+explicit-preview-rules = true
+exclude = ["*.marimo.py"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+exclude = ["*.marimo.py"]
+
+[tool.web3.swarm.factory_v1]
+name = "test_model"
+local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/31337/run-latest.json"
+
+[tool.eth.account]
+mnemonic = "$RIZENET_MNEMONIC"
+
+[tool.web3]
+url = "http://host.docker.internal:8545"
+
+[tool.mlflow.config]
+run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e8"
+experiment_name = "rizemind_local_chain_stable"
+mlflow_uri = "file:./artifacts/mlruns"
+
+[tool.flwr.federations.local-deployment]
+address = "127.0.0.1:9093"
+insecure = true
+
+[tool.flwr.federations.local-deployment-smoke]
+address = "127.0.0.1:9093"
+insecure = true
