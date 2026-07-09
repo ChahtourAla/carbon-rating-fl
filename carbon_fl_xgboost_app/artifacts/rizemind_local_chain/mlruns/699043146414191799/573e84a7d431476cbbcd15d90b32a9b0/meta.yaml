@@ -1,0 +1,14 @@
+artifact_uri: file:///app/artifacts/mlruns/699043146414191799/573e84a7d431476cbbcd15d90b32a9b0/artifacts
+end_time: 1781283749275
+entry_point_name: ''
+experiment_id: '699043146414191799'
+lifecycle_stage: active
+run_id: 573e84a7d431476cbbcd15d90b32a9b0
+run_name: agency_all_human_cadt_local_chain_r15_e2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1781283748326
+status: 3
+tags: []
+user_id: app

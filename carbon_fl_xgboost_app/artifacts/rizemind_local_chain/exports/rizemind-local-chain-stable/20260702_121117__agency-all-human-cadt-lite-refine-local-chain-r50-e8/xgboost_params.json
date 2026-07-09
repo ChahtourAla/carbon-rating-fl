@@ -1,0 +1,17 @@
+{
+  "objective": "multi:softprob",
+  "num_class": 3,
+  "eval_metric": "mlogloss",
+  "eta": 0.036960145938,
+  "max_depth": 8,
+  "subsample": 0.552967060276,
+  "colsample_bytree": 0.888871685232,
+  "min_child_weight": 4,
+  "reg_alpha": 0.018553400991,
+  "reg_lambda": 2.016814137192,
+  "gamma": 0.71305290459,
+  "max_delta_step": 2,
+  "nthread": 1,
+  "tree_method": "hist",
+  "seed": 42
+}

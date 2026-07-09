@@ -1,0 +1,77 @@
+{
+  "mode": "agency-specific-cadt-v1",
+  "policy": {
+    "cadt_in_training_only": true,
+    "human_only_validation": true,
+    "human_only_test": true,
+    "dedicated_cadt_client": false
+  },
+  "agencies": {
+    "bezero": {
+      "human_train_rows": 374,
+      "cadt_available_after_domain_filter": 7112,
+      "cadt_rows_after_domain_filter": 7112,
+      "cadt_rows_after_max_rows": 7112,
+      "cadt_rows_after_participation": 7112,
+      "total_train_rows": 7486,
+      "human_val_rows": 125,
+      "human_test_rows": 125,
+      "cadt_reliability_score": {
+        "min": 0.4385714285714286,
+        "mean": 0.6226799775028122,
+        "max": 0.7042857142857143
+      }
+    },
+    "calyx": {
+      "human_train_rows": 525,
+      "cadt_available_after_domain_filter": 8508,
+      "cadt_rows_after_domain_filter": 8508,
+      "cadt_rows_after_max_rows": 8508,
+      "cadt_rows_after_participation": 8508,
+      "total_train_rows": 9033,
+      "human_val_rows": 175,
+      "human_test_rows": 176,
+      "cadt_reliability_score": {
+        "min": 0.4028571428571429,
+        "mean": 0.5746433608704412,
+        "max": 0.6242857142857143
+      }
+    },
+    "sylvera": {
+      "human_train_rows": 1592,
+      "cadt_available_after_domain_filter": 4183,
+      "cadt_rows_after_domain_filter": 4183,
+      "cadt_rows_after_max_rows": 4183,
+      "cadt_rows_after_participation": 4183,
+      "total_train_rows": 5775,
+      "human_val_rows": 531,
+      "human_test_rows": 531,
+      "cadt_reliability_score": {
+        "min": 0.4028571428571429,
+        "mean": 0.5857815648372665,
+        "max": 0.7042857142857143
+      }
+    }
+  },
+  "counts": {
+    "human_train_rows": 2491,
+    "cadt_train_rows": 19803,
+    "total_train_rows": 22294,
+    "human_val_rows": 831,
+    "human_test_rows": 832
+  },
+  "weighting": {
+    "min_domain_score": 0.25,
+    "cadt_weight": 0.3614381770563153,
+    "domain_weight_floor": 0.53128522691469,
+    "max_cadt_rows": 0,
+    "cadt_class_balance": false,
+    "cadt_participation_rate": 1.0,
+    "cadt_sample_seed": 42
+  },
+  "cadt_reliability_score": {
+    "min": 0.4028571428571429,
+    "mean": 0.5942478412361764,
+    "max": 0.7042857142857143
+  }
+}
