@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "configuration_version": "conflicting_rating_resolution_v2",
+  "primary_policy": "majority_vote",
+  "selection_status": "approved",
+  "primary_policy_scope": {
+    "uses_resolved_project_label": [
+      "centralized_project_level_models",
+      "controlled_iid_federation",
+      "controlled_dirichlet_federation"
+    ],
+    "retains_agency_specific_labels": [
+      "calyx_local_model",
+      "bezero_local_model",
+      "sylvera_local_model",
+      "real_agency_federated_learning"
+    ]
+  },
+  "unresolved_project_policy": {
+    "model_ready_project_data": "exclude",
+    "audit_data": "retain",
+    "invented_tier_allowed": false
+  },
+  "metadata_consolidation": {
+    "primary_record_agency_priority": ["calyx", "bezero", "sylvera"],
+    "primary_record_fields": ["registry_name", "registry_project_id", "country"],
+    "first_nonempty_fields": ["project_name", "project_name_norm", "project_type", "project_subtype", "status", "start_date_like"],
+    "merge_unique_text_fields": ["methodology", "proponent", "source_tier_raw"],
+    "numeric_max_fields": ["credits_amount_hint"],
+    "evidence": "Behavior preserved from Full_process/step2_merge_human_sources_v1.py; scientific superiority is not established."
+  },
+  "common_tiers": [1, 2, 3],
+  "policies": {
+    "keep_agency_records_separate": {
+      "description": "Preserve every agency rating and do not create one group label.",
+      "resolved_tier": "none"
+    },
+    "majority_vote": {
+      "description": "Each rating record has one vote; a tied maximum is unresolved.",
+      "vote_unit": "rating_record",
+      "tie_policy": "unresolved"
+    },
+    "unweighted_average": {
+      "description": "Arithmetic mean of rating records followed by explicit half-to-even rounding.",
+      "rounding": "round_half_to_even"
+    },
+    "existing_weighted_rule": {
+      "description": "Historical baseline only: any Tier 1 forces Tier 1; otherwise use configured agency weights and half-to-even rounding.",
+      "tier_1_override": true,
+      "agency_weights": {"calyx": 0.5, "bezero": 0.3, "sylvera": 0.2},
+      "rounding": "round_half_to_even",
+      "scientific_justification_status": "not_found"
+    },
+    "conservative_worst_tier": {
+      "description": "Select the numerically largest (worst) observed tier."
+    },
+    "mark_disagreement_and_exclude": {
+      "description": "Retain a tier only when every record agrees; otherwise mark disagreement and exclude from resolved-label data."
+    }
+  },
+  "decision_record": {
+    "decision_id": "conflicting_rating_primary_policy_2026-09-20",
+    "selected_policy": "majority_vote",
+    "approval_date": "2026-09-20",
+    "approval_source": "research_team_delegated_selection_to_technical_review_based_on_current_repository_evidence",
+    "rationale": "Majority vote is transparent, avoids unsupported agency weights, avoids treating ordinal tiers as interval-scaled values, and preserves more projects than excluding every disagreement. It is limited to experiment families requiring one project-level target; local and real agency-federated experiments retain agency-specific ratings.",
+    "affected_dataset_version": "human_only_project_dataset_v1",
+    "tie_treatment": "leave_unresolved",
+    "unresolved_project_treatment": "retain_in_audit_data_and_exclude_from_project_level_model_ready_data",
+    "known_limitation": "The current implementation votes per rating record. Same-agency duplicates must be resolved or collapsed before producing the next model-ready project dataset so that duplicate rows cannot create extra votes.",
+    "planned_sensitivity_policies": [
+      "unweighted_average",
+      "conservative_worst_tier",
+      "mark_disagreement_and_exclude",
+      "existing_weighted_rule"
+    ],
+    "agency_specific_primary_representation": "keep_agency_records_separate"
+  },
+  "report_input": "derived_data/project_matching/project_matching_v2/matched_rating_rows.csv",
+  "output_root": "metadata/conflicting_rating_reports"
+}

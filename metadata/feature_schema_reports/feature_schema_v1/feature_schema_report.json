@@ -1,0 +1,1320 @@
+{
+  "datasets": [
+    {
+      "column_count": 34,
+      "columns": [
+        {
+          "column": "project_group_id",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "project_key_primary",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 0.0006144393241167435,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "project_name",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "High-cardinality project identity proxy.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "project_name_norm",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "Normalized project identity proxy.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "registry_name",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 0.0006144393241167435,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "registry_project_id",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 0.0006144393241167435,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "country",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 1,
+          "missing_fraction": 0.00030721966205837174,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_type",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 16,
+          "missing_fraction": 0.004915514592933948,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_subtype",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 16,
+          "missing_fraction": 0.004915514592933948,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "status",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 53,
+          "missing_fraction": 0.0162826420890937,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "start_date_like",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "Replaced by configured date-derived fields.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "methodology",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 263,
+          "missing_fraction": 0.08079877112135177,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "proponent",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 263,
+          "missing_fraction": 0.08079877112135177,
+          "reason": "High-cardinality entity identity proxy; no approved treatment yet.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "credits_amount_hint",
+          "dataset": "clean_projects",
+          "dtype": "float64",
+          "missing_count": 320,
+          "missing_fraction": 0.09831029185867896,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "source_tier_raw",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "num_source_project_keys",
+          "dataset": "clean_projects",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "source_project_keys",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 0.0006144393241167435,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "num_agencies",
+          "dataset": "clean_projects",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings",
+          "dataset": "clean_projects",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "final_source_agencies",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "source_tier_breakdown",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "match_policy_version",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "match_method",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "match_fields_compared",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "match_original_keys",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "match_confidence",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "match_status",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "ambiguity_reason",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 3234,
+          "missing_fraction": 0.9935483870967742,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "rating_records_json",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "has_rating_disagreement",
+          "dataset": "clean_projects",
+          "dtype": "bool",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "conflict_resolution_policy",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "resolved_target_tier",
+          "dataset": "clean_projects",
+          "dtype": "float64",
+          "missing_count": 3255,
+          "missing_fraction": 1.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "dataset_version",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        },
+        {
+          "column": "dataset_kind",
+          "dataset": "clean_projects",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "audit_only"
+        }
+      ],
+      "compatible": false,
+      "dataset": "clean_projects",
+      "missing_included_features": [
+        "methodology_missing",
+        "project_type_equals_subtype",
+        "start_date_missing",
+        "start_dayofyear",
+        "start_month",
+        "start_quarter",
+        "start_year"
+      ],
+      "row_count": 3255,
+      "unknown_columns": []
+    },
+    {
+      "column_count": 33,
+      "columns": [
+        {
+          "column": "registry_name",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "country",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_type",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_subtype",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "status",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "final_source_agencies",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "methodology_ordinal",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "Methodologies have no evidenced ordinal ordering.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "methodology_missing",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_year",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_month",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_quarter",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_dayofyear",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_date_missing",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "num_agencies",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_agencies_missing",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings_missing",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "ratings_per_agency",
+          "dataset": "legacy_global_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "project_type_equals_subtype",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "final_tier",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "y_encoded",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "final_rating",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "label",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "project_group_id",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "project_key_primary",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "label_source_type",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "has_human_rating",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "has_cadt_predicted",
+          "dataset": "legacy_global_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "human_agencies",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "source_group",
+          "dataset": "legacy_global_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "sample_weight",
+          "dataset": "legacy_global_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "domain_score",
+          "dataset": "legacy_global_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "cadt_reliability_score",
+          "dataset": "legacy_global_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        }
+      ],
+      "compatible": false,
+      "dataset": "legacy_global_train",
+      "missing_included_features": [
+        "credits_amount_hint",
+        "methodology"
+      ],
+      "row_count": 15647,
+      "unknown_columns": []
+    },
+    {
+      "column_count": 35,
+      "columns": [
+        {
+          "column": "agency_record_id",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "registry_name",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "country",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_type",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_subtype",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "status",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "final_source_agencies",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "methodology_ordinal",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "Methodologies have no evidenced ordinal ordering.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "methodology_missing",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_year",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_month",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_quarter",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_dayofyear",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_date_missing",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "num_agencies",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_agencies_missing",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings_missing",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "ratings_per_agency",
+          "dataset": "legacy_agency_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "project_type_equals_subtype",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "final_tier",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "y_encoded",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "final_rating",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "label",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "project_group_id",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "project_key_primary",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "label_source_type",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "has_human_rating",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "has_cadt_predicted",
+          "dataset": "legacy_agency_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "human_agencies",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "source_group",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "sample_weight",
+          "dataset": "legacy_agency_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "domain_score",
+          "dataset": "legacy_agency_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "cadt_reliability_score",
+          "dataset": "legacy_agency_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "agency_name",
+          "dataset": "legacy_agency_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        }
+      ],
+      "compatible": false,
+      "dataset": "legacy_agency_train",
+      "missing_included_features": [
+        "credits_amount_hint",
+        "methodology"
+      ],
+      "row_count": 3140,
+      "unknown_columns": []
+    },
+    {
+      "column_count": 36,
+      "columns": [
+        {
+          "column": "agency_record_id",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "registry_name",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "country",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_type",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "project_subtype",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "status",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_categorical"
+        },
+        {
+          "column": "final_source_agencies",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "methodology_ordinal",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "Methodologies have no evidenced ordinal ordering.",
+          "role": "excluded_other"
+        },
+        {
+          "column": "methodology_missing",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_year",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_month",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_quarter",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_dayofyear",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "start_date_missing",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "num_agencies",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_agencies_missing",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "num_ratings_missing",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "ratings_per_agency",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "project_type_equals_subtype",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "included_numeric"
+        },
+        {
+          "column": "final_tier",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "y_encoded",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "final_rating",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "label",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "target"
+        },
+        {
+          "column": "project_group_id",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 8.971023593792052e-05,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "project_key_primary",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 2,
+          "missing_fraction": 8.971023593792052e-05,
+          "reason": "",
+          "role": "identifier"
+        },
+        {
+          "column": "label_source_type",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "has_human_rating",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "has_cadt_predicted",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "evaluation_control"
+        },
+        {
+          "column": "human_agencies",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "owner_agency",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "source_group",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        },
+        {
+          "column": "sample_weight",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "domain_score",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "cadt_reliability_score",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "excluded_leakage"
+        },
+        {
+          "column": "agency_name",
+          "dataset": "legacy_agency_specific_train",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_fraction": 0.0,
+          "reason": "",
+          "role": "source_provenance"
+        }
+      ],
+      "compatible": false,
+      "dataset": "legacy_agency_specific_train",
+      "missing_included_features": [
+        "credits_amount_hint",
+        "methodology"
+      ],
+      "row_count": 22294,
+      "unknown_columns": []
+    }
+  ],
+  "feature_schema_version": "feature_schema_v1",
+  "included_features": [
+    "credits_amount_hint",
+    "methodology_missing",
+    "start_year",
+    "start_month",
+    "start_quarter",
+    "start_dayofyear",
+    "start_date_missing",
+    "project_type_equals_subtype",
+    "registry_name",
+    "country",
+    "project_type",
+    "project_subtype",
+    "status",
+    "methodology"
+  ]
+}

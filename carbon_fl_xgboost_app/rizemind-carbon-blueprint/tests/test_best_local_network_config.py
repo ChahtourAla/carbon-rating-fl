@@ -22,7 +22,7 @@ class BestLocalNetworkConfigTests(unittest.TestCase):
             AGENCY_SUMMARY_PATH.read_text(encoding="utf-8")
         )
 
-    def test_defaults_match_winning_local_network_training_profile(self) -> None:
+    def test_defaults_match_stable_rizemind_local_chain_profile(self) -> None:
         expected = {
             "num-server-rounds": 50,
             "partition-type": "agency",
@@ -30,23 +30,24 @@ class BestLocalNetworkConfigTests(unittest.TestCase):
             "agency-test-scope": "all",
             "agency-data-mode": "default",
             "agency-nodes-per-agency": 1,
-            "local-epochs": 8,
+            "local-epochs": 1,
             "early-stop-enabled": True,
             "early-stop-metric": "val_f1_macro",
-            "early-stop-patience": 10,
+            "early-stop-patience": 12,
             "early-stop-min-delta": 0.001,
-            "early-stop-min-rounds": 18,
+            "early-stop-min-rounds": 10,
             "min-train-nodes": 4,
             "min-evaluate-nodes": 4,
             "min-available-nodes": 4,
             "num-supernodes": 4,
+            "rizemind-network": "localnet",
         }
         for key, expected_value in expected.items():
             self.assertEqual(self.flwr_config[key], expected_value, key)
 
         self.assertEqual(
             self.mlflow_config["run_name"],
-            "agency_all_human_cadt_lite_refine_local_chain_r50_e8",
+            "agency_all_human_cadt_lite_refine_local_chain_r50_e1",
         )
 
     def test_xgboost_params_match_winning_pre_rizemind_run(self) -> None:
@@ -93,6 +94,40 @@ class BestLocalNetworkConfigTests(unittest.TestCase):
 
         self.assertEqual(counts["cadt_rows_after_max_rows"], 5000)
         self.assertEqual(counts["cadt_rows_after_participation"], 500)
+
+    def test_network_profiles_cover_localnet_base_sepolia_and_arc(self) -> None:
+        rizemind_config = self.pyproject["tool"]["rizemind"]
+        self.assertEqual(rizemind_config["default-network"], "localnet")
+
+        localnet = rizemind_config["networks"]["localnet"]
+        base_sepolia = rizemind_config["networks"]["base-sepolia"]
+        arc_testnet = rizemind_config["networks"]["arc-testnet"]
+        testnet = rizemind_config["networks"]["testnet"]
+
+        self.assertEqual(self.pyproject["tool"]["web3"], localnet["web3"])
+        self.assertEqual(self.pyproject["tool"]["mlflow"], localnet["mlflow"])
+        self.assertEqual(base_sepolia["web3"]["url"], "https://sepolia.base.org")
+        self.assertEqual(
+            base_sepolia["web3"]["swarm"]["factory_v1"]["name"], "test_model"
+        )
+        self.assertEqual(
+            base_sepolia["web3"]["swarm"]["factory_v1"]["local_factory_deployment_path"],
+            "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json",
+        )
+        self.assertEqual(
+            base_sepolia["mlflow"]["config"]["experiment_name"],
+            "rizemind_base_sepolia",
+        )
+        self.assertEqual(arc_testnet["web3"]["url"], "https://rpc.testnet.arc.network")
+        self.assertEqual(
+            arc_testnet["web3"]["swarm"]["factory_v1"]["local_factory_deployment_path"],
+            "forge/broadcast/SwarmV1Factory.s.sol/5042002/run-latest.json",
+        )
+        self.assertEqual(
+            arc_testnet["mlflow"]["config"]["experiment_name"],
+            "rizemind_arc_testnet",
+        )
+        self.assertEqual(testnet, base_sepolia)
 
     def _lookup_config_value(self, dotted_key: str):
         value = self.flwr_config

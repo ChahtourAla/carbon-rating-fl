@@ -1,0 +1,26 @@
+[
+  {
+    "agency": "calyx",
+    "mapped_rows": 1007,
+    "raw_rows": 1027,
+    "training_rows": null,
+    "training_rows_status": "available_in_training_by_seed_table",
+    "unique_projects": 876
+  },
+  {
+    "agency": "bezero",
+    "mapped_rows": 629,
+    "raw_rows": 629,
+    "training_rows": null,
+    "training_rows_status": "available_in_training_by_seed_table",
+    "unique_projects": 629
+  },
+  {
+    "agency": "sylvera",
+    "mapped_rows": 3168,
+    "raw_rows": 3412,
+    "training_rows": null,
+    "training_rows_status": "available_in_training_by_seed_table",
+    "unique_projects": 2655
+  }
+]

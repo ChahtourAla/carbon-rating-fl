@@ -143,6 +143,7 @@ class CarbonFedXgbBagging(FedXgbBagging):
         self.final_test_payload: dict[str, float] | None = None
         self.rizemind_audit_metadata: dict[str, Any] = {}
         self.contribution_history: list[dict[str, Any]] = []
+        self.decentralized_history: list[dict[str, float | int]] = []
 
     def set_rizemind_audit_metadata(self, metadata: dict[str, Any]) -> None:
         self.rizemind_audit_metadata = dict(metadata)
@@ -151,6 +152,7 @@ class CarbonFedXgbBagging(FedXgbBagging):
         self,
         *,
         round_id: int,
+        swarm_round_id: int | None = None,
         trainer_scores: list[tuple[str, float]],
         model_score: float,
         total_contributions: float,
@@ -162,6 +164,11 @@ class CarbonFedXgbBagging(FedXgbBagging):
         self.contribution_history.append(
             {
                 "round": int(round_id),
+                "swarm_round": (
+                    int(swarm_round_id)
+                    if swarm_round_id is not None
+                    else int(round_id)
+                ),
                 "trainer_scores": [
                     {
                         "trainer_address": trainer_address,
@@ -203,7 +210,18 @@ class CarbonFedXgbBagging(FedXgbBagging):
                 return
         self.history.append(history_row)
 
-    def _record_validation_state(
+    def _upsert_decentralized_history_row(
+        self,
+        history_row: dict[str, float | int],
+    ) -> None:
+        round_id = int(history_row["round"])
+        for index, row in enumerate(self.decentralized_history):
+            if int(row["round"]) == round_id:
+                self.decentralized_history[index] = history_row
+                return
+        self.decentralized_history.append(history_row)
+
+    def _record_central_validation_state(
         self,
         *,
         server_round: int,
@@ -234,7 +252,23 @@ class CarbonFedXgbBagging(FedXgbBagging):
         tracked_score = float(
             history_row.get(self.early_stop_metric, history_row["val_f1_macro"])
         )
-        if tracked_score > self.best_score + self.early_stop_min_delta:
+        if server_round <= 0:
+            if self.best_score == float("-inf"):
+                self.best_score = tracked_score
+                if model_bytes is not None:
+                    self.best_model = model_bytes
+            return
+
+        if self.best_score == float("-inf"):
+            self.best_score = tracked_score
+            self.best_round = server_round
+            if model_bytes is not None:
+                self.best_model = model_bytes
+            self.no_improve = 0
+        elif (
+            server_round >= self.early_stop_min_rounds
+            and tracked_score > self.best_score + self.early_stop_min_delta
+        ):
             self.best_score = tracked_score
             self.best_round = server_round
             if model_bytes is not None:
@@ -250,6 +284,33 @@ class CarbonFedXgbBagging(FedXgbBagging):
         ):
             self.stopped_early = True
 
+    def _record_decentralized_evaluate_state(
+        self,
+        *,
+        server_round: int,
+        loss: float,
+        metrics: dict[str, Scalar],
+    ) -> None:
+        accuracy = self._metric_to_float(metrics, "val_accuracy", "accuracy")
+        f1_macro = self._metric_to_float(metrics, "val_f1_macro", "f1_macro")
+        f1_weighted = self._metric_to_float(
+            metrics,
+            "val_f1_weighted",
+            "f1_weighted",
+        )
+        if accuracy is None or f1_macro is None or f1_weighted is None:
+            return
+        self._upsert_decentralized_history_row(
+            {
+                "round": int(server_round),
+                "val_accuracy": accuracy,
+                "val_f1_macro": f1_macro,
+                "val_f1_weighted": f1_weighted,
+                "loss_aggregated": float(loss),
+            }
+        )
+        self.rounds_completed = max(self.rounds_completed, server_round)
+
     def finalize_after_distributed_evaluate(
         self,
         *,
@@ -257,16 +318,18 @@ class CarbonFedXgbBagging(FedXgbBagging):
         loss: float,
         metrics: dict[str, Scalar],
     ) -> None:
-        latest_model = self.global_model
-        self._record_validation_state(
+        self._record_decentralized_evaluate_state(
             server_round=server_round,
             loss=loss,
             metrics=metrics,
-            model_bytes=latest_model,
         )
-        if latest_model is None:
+
+    def finalize_if_ready(self, *, server_round: int) -> None:
+        latest_model = self.global_model or self.best_model
+        if latest_model is None or self.finalized:
             return
-        if (server_round >= self.num_rounds or self.stopped_early) and not self.finalized:
+        self.rounds_completed = max(self.rounds_completed, server_round)
+        if server_round >= self.num_rounds or self.stopped_early:
             self._write_outputs(latest_model)
 
     def configure_fit(self, server_round, parameters, client_manager):
@@ -341,11 +404,13 @@ class CarbonFedXgbBagging(FedXgbBagging):
 
         model_payload = ndarray_to_model_payload(arrays[0])
         raw = decompress_model_bytes(model_payload)
+        if not raw:
+            return None
         bst = xgb.Booster(params=self.params)
         bst.load_model(bytearray(raw))
         scores = evaluate_booster(bst, self.dval, num_class=self.num_class)
         loss = _score_to_loss(self.early_stop_metric, scores)
-        self._record_validation_state(
+        self._record_central_validation_state(
             server_round=server_round,
             loss=loss,
             metrics={
@@ -355,8 +420,6 @@ class CarbonFedXgbBagging(FedXgbBagging):
             },
             model_bytes=raw,
         )
-        if (server_round >= self.num_rounds or self.stopped_early) and not self.finalized:
-            self._write_outputs(raw)
 
         return loss, {
             "val_accuracy": float(scores["accuracy"]),
@@ -399,6 +462,22 @@ class CarbonFedXgbBagging(FedXgbBagging):
             )
             writer.writeheader()
             writer.writerows(self.history)
+
+        with (self.output_dir / "rizemind_evaluate_history.csv").open(
+            "w", newline="", encoding="utf-8"
+        ) as handle:
+            writer = csv.DictWriter(
+                handle,
+                fieldnames=[
+                    "round",
+                    "val_accuracy",
+                    "val_f1_macro",
+                    "val_f1_weighted",
+                    "loss_aggregated",
+                ],
+            )
+            writer.writeheader()
+            writer.writerows(self.decentralized_history)
 
         (self.output_dir / "final_test_metrics.json").write_text(
             json.dumps(self.final_test_payload, indent=2),
@@ -492,6 +571,9 @@ class CarbonFedXgbBagging(FedXgbBagging):
                 "final_model_path": str(final_model_path),
                 "final_model_sha256": final_model_sha256,
                 "metrics_history_path": str(self.output_dir / "metrics_history.csv"),
+                "decentralized_metrics_history_path": str(
+                    self.output_dir / "rizemind_evaluate_history.csv"
+                ),
                 "contributions_path": str(
                     self.output_dir / "rizemind_contributions.csv"
                 ),
@@ -540,6 +622,9 @@ class CarbonFedXgbBagging(FedXgbBagging):
                 ),
                 "final_model_sha256": final_model_sha256,
                 "audit_path": str(self.output_dir / "rizemind_audit.json"),
+                "decentralized_metrics_path": str(
+                    self.output_dir / "rizemind_evaluate_history.csv"
+                ),
                 "contribution_rounds_recorded": len(self.contribution_history),
             },
         }

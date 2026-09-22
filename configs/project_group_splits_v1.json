@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "split_version": "project_group_splits_v1",
+  "human_dataset_version": "human_only_project_dataset_v1",
+  "human_dataset_root": "derived_data/human_only_project_datasets/human_only_project_dataset_v1",
+  "projects_file": "human_projects_audit.csv",
+  "policy_outcomes_file": "conflict_policy_outcomes.csv",
+  "group_column": "project_group_id",
+  "target_column": "resolved_target_tier",
+  "approved_conflict_resolution_policy": null,
+  "unresolved_target_action": null,
+  "blocked_reason": "A project-level target policy and unresolved-outcome action require research-team approval.",
+  "seeds": [42, 123, 2026, 777, 1001],
+  "fractions": {"train": 0.64, "validation": 0.16, "test": 0.20},
+  "stratification": "project_level_harmonized_tier",
+  "split_order": "locked_test_first_then_validation_from_remaining_train_pool",
+  "common_within_seed_across": ["centralized", "local", "federated", "cadt"],
+  "human_only_required": true,
+  "output_root": "derived_data/project_group_splits"
+}

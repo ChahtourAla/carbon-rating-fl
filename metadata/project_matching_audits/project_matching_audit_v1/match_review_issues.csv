@@ -1,0 +1,25 @@
+issue_type,group_id,match_key,rows,agencies,details,possible_false_match
+large_name_country_bucket_not_matched,,burn stoves project in kenya||KEN,183;933;939;1185,bezero;calyx,4 rows exceed the current fallback maximum of 3.,False
+large_name_country_bucket_not_matched,,reducing gas leakages within the titas gas distribution network in bangladesh||BGD,662;988;1047;1055,bezero;calyx,4 rows exceed the current fallback maximum of 3.,False
+multiple_ids_same_registry_family,audit_group_00190,,194;297;517;600;832;875;904;1008;1043;1072;1086;1110;1168,bezero;calyx,"{""puro"": [""6.43E+17"", ""PE175613"", ""PE226049"", ""PE432524"", ""PE631817""]}",True
+multiple_ids_same_registry_family,audit_group_00306,,323;948;1301;1528;1789;2132,bezero;calyx;sylvera,"{""verra"": [""2410"", ""987""]}",True
+multiple_ids_same_registry_family,audit_group_00676,,763;1011;1761,bezero;calyx;sylvera,"{""puro"": [""292788"", ""PE292788""]}",True
+multiple_ids_same_registry_family,audit_group_00680,,767;1071,bezero;calyx,"{""cdm"": [""5461"", ""CDM5461""]}",True
+name_country_conflicting_canonical_ids,audit_group_00063,reducing gas leakages within the bakhrabad gas distribution network in bangladesh||BGD,1057;1061,bezero,cdm|10559 != verra|2736,True
+name_country_conflicting_canonical_ids,audit_group_00063,reducing gas leakages within the bakhrabad gas distribution network in bangladesh||BGD,63;1057,bezero;calyx,verra|2736 != cdm|10559,True
+name_country_conflicting_canonical_ids,audit_group_00190,aperam bioenergia||BRA,517;1168,bezero;calyx,puro|PE175613 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,aperam bioenergia||BRA,832;1168,bezero;calyx,puro|PE175613 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,exomad green concepcion||BOL,194;1043,bezero;calyx,puro|PE432524 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,exomad green concepcion||BOL,297;1043,bezero;calyx,puro|PE432524 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,farm gai kaisa 159||NAM,875;1086,bezero;calyx,puro|PE226049 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,farm gai kaisa 159||NAM,904;1086,bezero;calyx,puro|PE226049 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00190,orca plant||ISL,600;1008,bezero;calyx,puro|PE631817 != puro|6.43E+17,True
+name_country_conflicting_canonical_ids,audit_group_00306,reforestation of degraded forest reserves in ghana||GHA,323;948,calyx,verra|987 != verra|2410,True
+name_country_conflicting_canonical_ids,audit_group_00306,reforestation of degraded forest reserves in ghana||GHA,948;1528,bezero;calyx,verra|2410 != verra|987,True
+name_country_conflicting_canonical_ids,audit_group_00489,reducing gas leakages within the jalalabad gas distribution network in bangladesh||BGD,1059;1062,bezero,cdm|10561 != verra|2737,True
+name_country_conflicting_canonical_ids,audit_group_00489,reducing gas leakages within the jalalabad gas distribution network in bangladesh||BGD,532;1059,bezero;calyx,verra|2737 != cdm|10561,True
+name_country_conflicting_canonical_ids,audit_group_00676,exomad green riberalta||BOL,763;1011,bezero;calyx,puro|PE292788 != puro|292788,True
+name_country_conflicting_canonical_ids,audit_group_00680,fatima n2o abatement project||PAK,767;1071,bezero;calyx,cdm|CDM5461 != cdm|5461,True
+transitive_component,audit_group_00190,,194;297;517;600;832;875;904;1008;1043;1072;1086;1110;1168,bezero;calyx,53 row pairs have no direct matching evidence.,True
+transitive_component,audit_group_00306,,323;948;1301;1528;1789;2132,bezero;calyx;sylvera,7 row pairs have no direct matching evidence.,True
+transitive_component,audit_group_00676,,763;1011;1761,bezero;calyx;sylvera,1 row pairs have no direct matching evidence.,True

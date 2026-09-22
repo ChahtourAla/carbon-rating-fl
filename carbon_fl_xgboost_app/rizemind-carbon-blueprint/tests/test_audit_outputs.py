@@ -236,11 +236,13 @@ class AuditOutputTests(unittest.TestCase):
                     "f1_weighted": 0.8,
                 },
             )
+            strategy.finalize_if_ready(server_round=2)
 
             run_summary = json.loads((output_dir / "run_summary.json").read_text())
             self.assertTrue((output_dir / "final_model.json").exists())
             self.assertTrue((output_dir / "rizemind_audit.json").exists())
             self.assertTrue((output_dir / "rizemind_contributions.csv").exists())
+            self.assertTrue((output_dir / "rizemind_evaluate_history.csv").exists())
             self.assertEqual(run_summary["rounds_completed"], 2)
             self.assertEqual(
                 run_summary["rizemind"]["contribution_rounds_recorded"],

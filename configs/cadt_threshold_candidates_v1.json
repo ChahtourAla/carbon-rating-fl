@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "cadt_threshold_candidates_v1",
+  "approval_status": "approved",
+  "approval_date": "2026-09-20",
+  "approved_by": "research owner request to generate a comprehensive predefined candidate set",
+  "selection_source": "human_validation_only",
+  "selection_metric": "mean_macro_f1_across_five_seeds",
+  "seeds": [42, 123, 2026, 777, 1001],
+  "candidate_design_rule": "Structured one-factor-at-a-time plus balanced diagonal design declared from CADT score ranges before threshold-candidate validation results are inspected. It is deliberately not an unrestricted Cartesian search.",
+  "design_evidence": {
+    "data_used": "CADT confidence, margin, and reliability distributions only; no human validation metrics and no final-test data",
+    "observed_confidence_range_across_seeds": [0.3861, 0.8175],
+    "observed_margin_range_across_seeds": [0.0004, 0.7254],
+    "observed_reliability_range_across_seeds": [0.2786, 0.84],
+    "levels": {
+      "minimum_teacher_confidence": [0.0, 0.4, 0.5, 0.6],
+      "minimum_prediction_margin": [0.0, 0.05, 0.15, 0.3],
+      "minimum_reliability": [0.0, 0.4, 0.55, 0.7]
+    },
+    "search_limit_reason": "A full 4x4x4 factorial would require 64 candidates and 320 federated fits, reuse validation excessively, and increase validation-overfitting risk."
+  },
+  "candidates": [
+    {"candidate_id": "reference_no_thresholds", "rationale": "Reference retaining all CADT rows; isolates reliability-aware weighting without threshold rejection.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.0}},
+    {"candidate_id": "confidence_low", "rationale": "Low confidence-only gate that remains reachable for the least confident teacher seed.", "thresholds": {"minimum_teacher_confidence": 0.4, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.0}},
+    {"candidate_id": "confidence_medium", "rationale": "Moderate confidence-only gate testing whether clearly preferred pseudo-labels improve validation performance.", "thresholds": {"minimum_teacher_confidence": 0.5, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.0}},
+    {"candidate_id": "confidence_high", "rationale": "Strict confidence-only gate testing the high-certainty subset and permitting an empty auxiliary subset for weakly calibrated seeds.", "thresholds": {"minimum_teacher_confidence": 0.6, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.0}},
+    {"candidate_id": "margin_low", "rationale": "Low top-two margin gate designed to remove only nearly tied pseudo-labels.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.05, "minimum_reliability": 0.0}},
+    {"candidate_id": "margin_medium", "rationale": "Moderate margin-only gate testing clearer separation between the two most likely tiers.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.15, "minimum_reliability": 0.0}},
+    {"candidate_id": "margin_high", "rationale": "Strict margin-only gate retaining only strongly separated pseudo-label predictions.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.3, "minimum_reliability": 0.0}},
+    {"candidate_id": "reliability_low", "rationale": "Low reliability-only gate removing the weakest metadata and domain-support records.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.4}},
+    {"candidate_id": "reliability_medium", "rationale": "Moderate reliability-only gate near the upper-middle observed reliability levels.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.55}},
+    {"candidate_id": "reliability_high", "rationale": "Strict reliability-only gate retaining CADT records with strong metadata and domain support.", "thresholds": {"minimum_teacher_confidence": 0.0, "minimum_prediction_margin": 0.0, "minimum_reliability": 0.7}},
+    {"candidate_id": "balanced_low", "rationale": "Joint permissive gate requiring minimally useful teacher certainty, separation, and reliability.", "thresholds": {"minimum_teacher_confidence": 0.4, "minimum_prediction_margin": 0.05, "minimum_reliability": 0.4}},
+    {"candidate_id": "balanced_medium", "rationale": "Joint moderate gate testing a balanced trade-off between auxiliary quantity and pseudo-label reliability.", "thresholds": {"minimum_teacher_confidence": 0.5, "minimum_prediction_margin": 0.15, "minimum_reliability": 0.55}},
+    {"candidate_id": "balanced_strict", "rationale": "Joint strict gate retaining only high-confidence, well-separated, high-reliability CADT records.", "thresholds": {"minimum_teacher_confidence": 0.6, "minimum_prediction_margin": 0.3, "minimum_reliability": 0.7}}
+  ]
+}

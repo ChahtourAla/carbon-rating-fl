@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "report_id": "controlled_partition_report_v1",
+  "seeds": [42, 123, 2026, 777, 1001],
+  "partition_families": [
+    {"partition_type": "iid", "alpha": null},
+    {"partition_type": "dirichlet", "alpha": 1.0},
+    {"partition_type": "dirichlet", "alpha": 0.5},
+    {"partition_type": "dirichlet", "alpha": 0.1}
+  ],
+  "client_ids": [0, 1, 2],
+  "record_id_column": "project_group_id",
+  "label_column": "y_encoded",
+  "tier_names": {"0": "Tier 1", "1": "Tier 2", "2": "Tier 3"},
+  "source_dataset_identifier": "canonical_source_pool_sha256",
+  "require_complete_matrix": true,
+  "outputs": {
+    "json": "controlled_partition_report.json",
+    "csv": "controlled_partition_report.csv",
+    "markdown": "controlled_partition_report.md",
+    "overwrite_allowed": false
+  }
+}

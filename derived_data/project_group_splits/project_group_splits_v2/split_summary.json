@@ -1,0 +1,29 @@
+{
+  "common_within_seed_across": [
+    "centralized",
+    "local",
+    "federated",
+    "cadt"
+  ],
+  "conflict_resolution_policy": "majority_vote",
+  "excluded_unresolved_groups": 260,
+  "fractions": {
+    "test": 0.2,
+    "train": 0.64,
+    "validation": 0.16
+  },
+  "human_dataset_version": "human_only_project_dataset_v2",
+  "included_project_groups": 2995,
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "source_manifest_sha256": "cc71433c18b99c83cfccbd6be3ea44ced2a7ecce584c0c2385c1709bc62b6436",
+  "source_manifest_version": "human_only_dataset_manifest_v2_1",
+  "source_projects_sha256": "18983d3ba70115eddc7b3fea7a1c8a6324042f04ea22db5e638d4bb3d156bad0",
+  "split_version": "project_group_splits_v2",
+  "unresolved_target_action": "exclude"
+}

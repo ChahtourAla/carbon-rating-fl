@@ -13,10 +13,16 @@ fs_permissions = [
 
 [rpc_endpoints]
 local = "http://127.0.0.1:8545"
-rizenet-testnet = "https://testnet.rizenet.io"
+base-sepolia = "https://sepolia.base.org"
+base-sepolia-preconf = "https://sepolia-preconf.base.org"
+arc-testnet = "https://rpc.testnet.arc.network"
+testnet = "https://sepolia.base.org"
+# Compatibility aliases kept so older deployment commands still target the
+# current public testnet profile without further edits.
+rizenet-testnet = "https://sepolia.base.org"
+rise-testnet = "https://sepolia.base.org"
 
 [dependencies]
 forge-std = "1.9.6"
 "@openzeppelin-contracts" = "5.2.0"
 "@openzeppelin-contracts-upgradeable" = "5.2.0"
-

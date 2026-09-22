@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "manifest_version": "human_only_dataset_manifest_v2_1",
+  "dataset_version": "human_only_project_dataset_v2",
+  "label_mapping_version": "label_harmonization_v1",
+  "matching_policy_version": "project_matching_v2",
+  "conflict_resolution_policy_version": "conflicting_rating_resolution_v2",
+  "artifacts": [
+    {"role": "input", "path": "Full_process/calyx_projects.csv", "tabular": true},
+    {"role": "input", "path": "Full_process/bezero_projects.csv", "tabular": true},
+    {"role": "input", "path": "Full_process/sylvera_projects.csv", "tabular": true},
+    {"role": "input", "path": "configs/label_harmonization_v1.json", "tabular": false},
+    {"role": "input", "path": "configs/project_matching_v2.json", "tabular": false},
+    {"role": "input", "path": "configs/conflicting_rating_resolution_v2.json", "tabular": false},
+    {"role": "input", "path": "configs/human_only_project_dataset_v2.json", "tabular": false},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_rating_records.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_audit.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_model_ready.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/conflict_policy_outcomes.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/group_match_evidence.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/pair_match_evidence.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/manual_review.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/row_count_reconciliation.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/class_distribution_reconciliation.csv", "tabular": true},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/dataset_summary.json", "tabular": false},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/dataset_config_snapshot.json", "tabular": false},
+    {"role": "output", "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/output_hashes.json", "tabular": false}
+  ],
+  "output_root": "metadata/dataset_manifests"
+}

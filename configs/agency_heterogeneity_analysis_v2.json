@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "analysis_version": "agency_heterogeneity_analysis_v2",
+  "agencies": ["calyx", "bezero", "sylvera"],
+  "raw_inputs": {
+    "calyx": "Full_process/calyx_projects.csv",
+    "bezero": "Full_process/bezero_projects.csv",
+    "sylvera": "Full_process/sylvera_projects.csv"
+  },
+  "mapped_records": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_rating_records.csv",
+  "dataset_version": "human_only_project_dataset_v2",
+  "split_version": "project_group_splits_v2",
+  "agency_partition_version": "real_agency_human_only_partitions_v2",
+  "agency_column": "source_agency",
+  "project_group_column": "match_group_id",
+  "tier_column": "harmonized_tier",
+  "distribution_fields": {
+    "tier": "harmonized_tier",
+    "project_type": "project_type",
+    "registry": "registry_name",
+    "country": "country",
+    "methodology": "methodology"
+  },
+  "date_field": "start_date_like",
+  "missing_tokens": ["", "missing", "nan", "none", "null", "unknown", "n/a", "na"],
+  "training_membership": {
+    "split_assignment_registry": null,
+    "seed": null,
+    "group_column": "project_group_id",
+    "split_column": "split",
+    "training_value": "train",
+    "status": "available_in_versioned_real_agency_partitions"
+  },
+  "training_partitions": {
+    "root": "derived_data/real_agency_partitions/real_agency_human_only_partitions_v2",
+    "seeds": [42, 123, 2026, 777, 1001],
+    "seed_directory_pattern": "seed_{seed}",
+    "agency_summary_file": "agency_partition_summary.csv",
+    "observation_registry_file": "agency_observation_registry.csv"
+  },
+  "plots": {"top_categories": 15, "format": "png"},
+  "output_root": "metadata/agency_heterogeneity",
+  "overwrite_allowed": false
+}

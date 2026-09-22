@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from carbon_fl_xgboost.output_layout import RUN_DIR_ENV, reserve_run_directory
+
 
 def format_run_config_value(value: Any) -> str:
     """Format values for Flower CLI --run-config / --federation-config."""
@@ -48,6 +50,8 @@ def main() -> int:
     parser.add_argument("--num-server-rounds", type=int, default=None)
     parser.add_argument("--local-epochs", type=int, default=None)
     parser.add_argument("--disable-early-stop", action="store_true")
+    parser.add_argument("--experiment-id", default="direct-fl-run")
+    parser.add_argument("--run-dir", type=Path, default=None)
     parser.add_argument("extra_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
 
@@ -101,6 +105,15 @@ def main() -> int:
     if run_env.get("PYTHONPATH"):
         base_pythonpath = f"{base_pythonpath}{os.pathsep}{run_env['PYTHONPATH']}"
     run_env["PYTHONPATH"] = base_pythonpath
+
+    run_dir = reserve_run_directory(
+        project_root,
+        experiment_id=args.experiment_id,
+        requested_path=args.run_dir,
+        repo_root=project_root.parent,
+    )
+    run_env[RUN_DIR_ENV] = str(run_dir)
+    print(f"Reserved run directory: {run_dir}")
 
     completed = subprocess.run(cmd, cwd=project_root, shell=False, env=run_env)
     return int(completed.returncode)

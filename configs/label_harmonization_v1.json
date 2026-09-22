@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "mapping_version": "label_harmonization_v1",
+  "normalization": "Unicode NFKD to ASCII, trim whitespace, uppercase; blank values become __MISSING__.",
+  "agencies": {
+    "calyx": {
+      "source_agency": "Calyx Global",
+      "dataset_name": "calyx_projects",
+      "exact_original_match_required": true,
+      "rating_field_precedence": ["ghg_rating"],
+      "informational_unused_fields": [],
+      "entries": [
+        {"source_rating_field": "ghg_rating", "original_rating": "Tier 1", "normalized_rating": "TIER 1", "harmonized_tier": "Tier 1", "mapping_rule_id": "calyx_direct_tier_v1", "explanation_evidence": "Direct mapping implemented by CALYX_TIER_MAP in Full_process/step1_prepare_human_sources_v1.py; observed in the dataset.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "ghg_rating", "original_rating": "Tier 2", "normalized_rating": "TIER 2", "harmonized_tier": "Tier 2", "mapping_rule_id": "calyx_direct_tier_v1", "explanation_evidence": "Direct mapping implemented by CALYX_TIER_MAP in Full_process/step1_prepare_human_sources_v1.py; observed in the dataset.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "ghg_rating", "original_rating": "Tier 3", "normalized_rating": "TIER 3", "harmonized_tier": "Tier 3", "mapping_rule_id": "calyx_direct_tier_v1", "explanation_evidence": "Direct mapping implemented by CALYX_TIER_MAP in Full_process/step1_prepare_human_sources_v1.py; observed in the dataset.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "ghg_rating", "original_rating": "Analyzed, not rated", "normalized_rating": "ANALYZED, NOT RATED", "harmonized_tier": null, "mapping_rule_id": "calyx_unrated_exclusion_v1", "explanation_evidence": "Observed in the dataset and absent from the former CALYX_TIER_MAP, so existing code excluded these rows.", "excluded": true, "exclusion_reason": "No agency rating tier is available."},
+        {"source_rating_field": "ghg_rating", "original_rating": null, "normalized_rating": "__MISSING__", "harmonized_tier": null, "mapping_rule_id": "missing_rating_exclusion_v1", "explanation_evidence": "Explicit representation of the former missing/unmapped drop behavior.", "excluded": true, "exclusion_reason": "Rating is missing."}
+      ]
+    },
+    "bezero": {
+      "source_agency": "BeZero Carbon",
+      "dataset_name": "bezero_projects",
+      "exact_original_match_required": true,
+      "rating_field_precedence": ["rating_headline"],
+      "informational_unused_fields": [],
+      "entries": [
+        {"source_rating_field": "rating_headline", "original_rating": "AAA", "normalized_rating": "AAA", "harmonized_tier": "Tier 1", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "AA", "normalized_rating": "AA", "harmonized_tier": "Tier 1", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "A", "normalized_rating": "A", "harmonized_tier": "Tier 1", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "BBB", "normalized_rating": "BBB", "harmonized_tier": "Tier 2", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "BB", "normalized_rating": "BB", "harmonized_tier": "Tier 2", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "B", "normalized_rating": "B", "harmonized_tier": "Tier 2", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "C", "normalized_rating": "C", "harmonized_tier": "Tier 3", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": "D", "normalized_rating": "D", "harmonized_tier": "Tier 3", "mapping_rule_id": "letter_scale_grouping_v1", "explanation_evidence": "Mapping implemented by LETTER_TIER_MAP in the existing preparation code; observed in BeZero data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "rating_headline", "original_rating": null, "normalized_rating": "__MISSING__", "harmonized_tier": null, "mapping_rule_id": "missing_rating_exclusion_v1", "explanation_evidence": "Explicit representation of the former missing/unmapped drop behavior.", "excluded": true, "exclusion_reason": "Rating is missing."}
+      ]
+    },
+    "sylvera": {
+      "source_agency": "Sylvera",
+      "dataset_name": "sylvera_projects",
+      "exact_original_match_required": true,
+      "rating_field_precedence": ["latest_rating_score", "latest_rating_range_min"],
+      "informational_unused_fields": ["latest_rating_range_max"],
+      "entries": [
+        {"source_rating_field": "latest_rating_score", "original_rating": "AAA", "normalized_rating": "AAA", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Supported by the former shared LETTER_TIER_MAP; not observed in the current direct-score column.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "AA", "normalized_rating": "AA", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "A", "normalized_rating": "A", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "BBB", "normalized_rating": "BBB", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "BB", "normalized_rating": "BB", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "B", "normalized_rating": "B", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "C", "normalized_rating": "C", "harmonized_tier": "Tier 3", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": "D", "normalized_rating": "D", "harmonized_tier": "Tier 3", "mapping_rule_id": "sylvera_score_letter_grouping_v1", "explanation_evidence": "Former LETTER_TIER_MAP behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_score", "original_rating": null, "normalized_rating": "__MISSING__", "harmonized_tier": null, "mapping_rule_id": "sylvera_try_range_min_v1", "explanation_evidence": "Existing select_sylvera_tier used latest_rating_range_min when latest_rating_score was blank.", "excluded": true, "exclusion_reason": "Try the next configured field before excluding the record."},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "AAA", "normalized_rating": "AAA", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Supported by the former shared LETTER_TIER_MAP fallback; not observed in the current range-min column.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "AA", "normalized_rating": "AA", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Supported by the former shared LETTER_TIER_MAP fallback; not observed in the current range-min column.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "A", "normalized_rating": "A", "harmonized_tier": "Tier 1", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Supported by the former shared LETTER_TIER_MAP fallback; not observed in the current range-min column.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "BBB", "normalized_rating": "BBB", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Former LETTER_TIER_MAP fallback behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "BB", "normalized_rating": "BB", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Former LETTER_TIER_MAP fallback behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "B", "normalized_rating": "B", "harmonized_tier": "Tier 2", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Former LETTER_TIER_MAP fallback behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "C", "normalized_rating": "C", "harmonized_tier": "Tier 3", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Former LETTER_TIER_MAP fallback behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": "D", "normalized_rating": "D", "harmonized_tier": "Tier 3", "mapping_rule_id": "sylvera_range_min_fallback_v1", "explanation_evidence": "Former LETTER_TIER_MAP fallback behavior; observed in current data.", "excluded": false, "exclusion_reason": null},
+        {"source_rating_field": "latest_rating_range_min", "original_rating": null, "normalized_rating": "__MISSING__", "harmonized_tier": null, "mapping_rule_id": "missing_rating_exclusion_v1", "explanation_evidence": "Both fields were blank and existing code dropped the row.", "excluded": true, "exclusion_reason": "No direct score or range-minimum rating is available."}
+      ]
+    }
+  }
+}

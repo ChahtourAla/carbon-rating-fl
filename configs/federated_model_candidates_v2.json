@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "federated_model_candidates_v2",
+  "selection_scope": "human_validation_only",
+  "final_test_access": false,
+  "primary_metric": "macro_f1",
+  "tie_breakers": ["accuracy", "candidate_id"],
+  "candidates": [
+    {"candidate_id":"fed_01","comparison_cycles":40,"local_boosting_rounds":1,"eta":0.03,"max_depth":3,"min_child_weight":1,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.0,"reg_lambda":1.0,"gamma":0.0,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_02","comparison_cycles":40,"local_boosting_rounds":1,"eta":0.03,"max_depth":5,"min_child_weight":1,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_03","comparison_cycles":40,"local_boosting_rounds":1,"eta":0.05,"max_depth":3,"min_child_weight":3,"subsample":0.9,"colsample_bytree":0.9,"reg_alpha":0.1,"reg_lambda":2.0,"gamma":0.1,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_04","comparison_cycles":40,"local_boosting_rounds":1,"eta":0.05,"max_depth":5,"min_child_weight":3,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.2,"reg_lambda":3.0,"gamma":0.1,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_05","comparison_cycles":50,"local_boosting_rounds":1,"eta":0.02,"max_depth":4,"min_child_weight":2,"subsample":0.9,"colsample_bytree":0.9,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_06","comparison_cycles":30,"local_boosting_rounds":2,"eta":0.03,"max_depth":4,"min_child_weight":3,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.2,"reg_lambda":3.0,"gamma":0.2,"training_weight_policy":"global_balanced"},
+    {"candidate_id":"fed_07","comparison_cycles":40,"local_boosting_rounds":1,"eta":0.03,"max_depth":5,"min_child_weight":1,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"training_weight_policy":"none"},
+    {"candidate_id":"fed_08","comparison_cycles":30,"local_boosting_rounds":2,"eta":0.05,"max_depth":3,"min_child_weight":5,"subsample":0.9,"colsample_bytree":1.0,"reg_alpha":0.2,"reg_lambda":3.0,"gamma":0.2,"training_weight_policy":"global_balanced"}
+  ]
+}

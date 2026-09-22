@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from cadt_pipeline_utils import build_project_key, normalize_ascii, normalize_country_to_iso3
+from label_harmonization import harmonize_ratings, validate_label_provenance
 
 
 RAW_CALYX = Path("calyx_projects.csv")
@@ -16,19 +17,6 @@ RAW_SYLVERA = Path("sylvera_projects.csv")
 OUT_CALYX = Path("calyx_step1_schema_recommended.csv")
 OUT_BEZERO = Path("bezero_step1_schema_recommended.csv")
 OUT_SYLVERA = Path("sylvera_step1_schema_recommended.csv")
-
-
-CALYX_TIER_MAP = {"tier 1": 1, "tier 2": 2, "tier 3": 3}
-LETTER_TIER_MAP = {
-    "AAA": 1,
-    "AA": 1,
-    "A": 1,
-    "BBB": 2,
-    "BB": 2,
-    "B": 2,
-    "C": 3,
-    "D": 3,
-}
 
 
 def build_step1_columns(
@@ -49,6 +37,7 @@ def build_step1_columns(
     methodology: pd.Series,
     proponent: pd.Series,
     credits_amount_hint: pd.Series,
+    rating_provenance: pd.DataFrame,
 ) -> pd.DataFrame:
     frame = pd.DataFrame(
         {
@@ -70,6 +59,10 @@ def build_step1_columns(
             "credits_amount_hint": credits_amount_hint,
         }
     )
+    for column in rating_provenance.columns:
+        if column != "target_tier":
+            frame[column] = rating_provenance[column]
+    validate_label_provenance(frame)
     frame = frame.dropna(subset=["target_tier"]).copy()
     frame["target_tier"] = pd.to_numeric(frame["target_tier"], errors="coerce").astype(int)
     return frame
@@ -81,7 +74,7 @@ def prepare_calyx(df: pd.DataFrame) -> pd.DataFrame:
     project_key = pd.Series(
         [build_project_key(reg, pid) for reg, pid in zip(registry_name, registry_project_id, strict=False)]
     )
-    target_tier = df["ghg_rating"].map(lambda value: CALYX_TIER_MAP.get(normalize_ascii(value).lower().strip()))
+    rating_provenance = harmonize_ratings(df, "calyx")
 
     return build_step1_columns(
         project_key=project_key,
@@ -95,11 +88,12 @@ def prepare_calyx(df: pd.DataFrame) -> pd.DataFrame:
         project_subtype=df["project_type_display"].map(normalize_ascii).str.strip(),
         status=df["project_workflow_state"].map(normalize_ascii).str.strip(),
         start_date_like=df["first_live_date"].fillna(df["ghg_rating_updated_date"]).map(normalize_ascii).str.strip(),
-        target_tier=target_tier,
+        target_tier=rating_provenance["target_tier"],
         source_tier_raw=df["ghg_rating"].map(normalize_ascii).str.strip(),
         methodology=df["methodology"].map(normalize_ascii).str.strip(),
         proponent=df["proponent_name"].map(normalize_ascii).str.strip(),
         credits_amount_hint=pd.Series(np.nan, index=df.index, dtype="float64"),
+        rating_provenance=rating_provenance,
     )
 
 
@@ -110,6 +104,7 @@ def prepare_bezero(df: pd.DataFrame) -> pd.DataFrame:
         [build_project_key(reg, pid) for reg, pid in zip(registry_name, registry_project_id, strict=False)]
     )
 
+    rating_provenance = harmonize_ratings(df, "bezero")
     return build_step1_columns(
         project_key=project_key,
         agency="bezero",
@@ -122,11 +117,12 @@ def prepare_bezero(df: pd.DataFrame) -> pd.DataFrame:
         project_subtype=df["sector"].map(normalize_ascii).str.strip(),
         status=df["rating_status"].map(normalize_ascii).str.strip(),
         start_date_like=df["start_date"].fillna(df["startDate"]).map(normalize_ascii).str.strip(),
-        target_tier=df["rating_headline"].map(lambda value: LETTER_TIER_MAP.get(normalize_ascii(value).upper().strip())),
+        target_tier=rating_provenance["target_tier"],
         source_tier_raw=df["rating_headline"].map(normalize_ascii).str.strip(),
         methodology=pd.Series(pd.NA, index=df.index, dtype="object"),
         proponent=pd.Series(pd.NA, index=df.index, dtype="object"),
         credits_amount_hint=pd.to_numeric(df["credits_remaining"], errors="coerce"),
+        rating_provenance=rating_provenance,
     )
 
 
@@ -135,13 +131,6 @@ def normalize_sylvera_country(country_value: object, country_iso2_value: object)
     if len(iso2) == 2:
         return iso2
     return normalize_country_to_iso3(country_value)
-
-
-def select_sylvera_tier(df: pd.DataFrame) -> pd.Series:
-    direct = df["latest_rating_score"].map(normalize_ascii).str.upper().str.strip()
-    ranged = df["latest_rating_range_min"].map(normalize_ascii).str.upper().str.strip()
-    selected = direct.where(direct != "", ranged)
-    return selected.map(LETTER_TIER_MAP)
 
 
 def prepare_sylvera(df: pd.DataFrame) -> pd.DataFrame:
@@ -157,6 +146,7 @@ def prepare_sylvera(df: pd.DataFrame) -> pd.DataFrame:
         ]
     )
 
+    rating_provenance = harmonize_ratings(df, "sylvera")
     return build_step1_columns(
         project_key=project_key,
         agency="sylvera",
@@ -169,11 +159,12 @@ def prepare_sylvera(df: pd.DataFrame) -> pd.DataFrame:
         project_subtype=df["project_type_short"].map(normalize_ascii).str.strip(),
         status=df["status"].map(normalize_ascii).str.strip(),
         start_date_like=df["latest_assessment_date"].map(normalize_ascii).str.strip(),
-        target_tier=select_sylvera_tier(df),
-        source_tier_raw=df["latest_rating_score"].map(normalize_ascii).str.strip().replace("", pd.NA),
+        target_tier=rating_provenance["target_tier"],
+        source_tier_raw=rating_provenance["original_rating"],
         methodology=df["methodologies_json"].map(normalize_ascii).str.strip(),
         proponent=df["proponents_json"].map(normalize_ascii).str.strip(),
         credits_amount_hint=pd.to_numeric(df["estimated_credits_supply"], errors="coerce"),
+        rating_provenance=rating_provenance,
     )
 
 

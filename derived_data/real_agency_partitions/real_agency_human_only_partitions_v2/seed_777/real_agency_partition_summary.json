@@ -1,0 +1,61 @@
+{
+  "agencies": [
+    {
+      "agency": "calyx",
+      "client_id": 0,
+      "same_tier_duplicate_records_collapsed": 48,
+      "source_rating_records": 486,
+      "tier_1_count": 54,
+      "tier_1_proportion": 0.1232876712328767,
+      "tier_2_count": 202,
+      "tier_2_proportion": 0.4611872146118721,
+      "tier_3_count": 182,
+      "tier_3_proportion": 0.4155251141552511,
+      "total_rows": 438
+    },
+    {
+      "agency": "bezero",
+      "client_id": 1,
+      "same_tier_duplicate_records_collapsed": 0,
+      "source_rating_records": 360,
+      "tier_1_count": 40,
+      "tier_1_proportion": 0.1111111111111111,
+      "tier_2_count": 222,
+      "tier_2_proportion": 0.6166666666666667,
+      "tier_3_count": 98,
+      "tier_3_proportion": 0.2722222222222222,
+      "total_rows": 360
+    },
+    {
+      "agency": "sylvera",
+      "client_id": 2,
+      "same_tier_duplicate_records_collapsed": 284,
+      "source_rating_records": 1829,
+      "tier_1_count": 21,
+      "tier_1_proportion": 0.013592233009708738,
+      "tier_2_count": 991,
+      "tier_2_proportion": 0.6414239482200648,
+      "tier_3_count": 533,
+      "tier_3_proportion": 0.34498381877022655,
+      "total_rows": 1545
+    }
+  ],
+  "agency_training_observations": 2343,
+  "cadt_rows": 0,
+  "client_count": 3,
+  "human_only": true,
+  "locked_test_group_ids_sha256": "f1dc86ba52cc8a66dcc843de83b083b6a772b1261d85337a8ef67cb655a38c8b",
+  "multi_agency_training_groups": 290,
+  "out_of_scope_unresolved_rating_groups": 260,
+  "out_of_scope_unresolved_rating_records": 632,
+  "partition_family": "real_agency",
+  "policy_id": "real_agency_human_only_partitions_v2",
+  "seed": 777,
+  "source_dataset_version": "human_only_project_dataset_v2",
+  "source_split_version": "project_group_splits_v2",
+  "test_group_count": 599,
+  "training_group_ids_sha256": "59c3bab588ba8e796243e80691a432b8f3c58d53d4be788ffc94b09eecafa659",
+  "unique_training_project_groups": 1916,
+  "validation_group_count": 480,
+  "validation_group_ids_sha256": "8747fe1672aeb141f6c81f565df62ce0e066005868c2461c44b81377c5f750db"
+}

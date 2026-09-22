@@ -1,0 +1,18 @@
+{
+  "schema_version":"1.0",
+  "configuration_id":"federated_model_candidates_v3",
+  "selection_scope":"human_validation_only",
+  "final_test_access":false,
+  "primary_metric":"macro_f1",
+  "diagnostic_basis":"v3 validation showed unweighted shallow/moderate-depth models strongest and many best rounds at the cycle limit",
+  "candidates":[
+    {"candidate_id":"fedr_01","comparison_cycles":60,"local_boosting_rounds":1,"eta":0.02,"max_depth":4,"min_child_weight":1,"subsample":0.9,"colsample_bytree":0.9,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"training_weight_policy":"none"},
+    {"candidate_id":"fedr_02","comparison_cycles":60,"local_boosting_rounds":1,"eta":0.03,"max_depth":5,"min_child_weight":1,"subsample":0.8,"colsample_bytree":0.8,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"training_weight_policy":"none"},
+    {"candidate_id":"fedr_03","comparison_cycles":80,"local_boosting_rounds":1,"eta":0.02,"max_depth":5,"min_child_weight":2,"subsample":0.9,"colsample_bytree":0.8,"reg_alpha":0.1,"reg_lambda":3.0,"gamma":0.05,"training_weight_policy":"none"},
+    {"candidate_id":"fedr_04","comparison_cycles":60,"local_boosting_rounds":1,"eta":0.03,"max_depth":4,"min_child_weight":2,"subsample":0.9,"colsample_bytree":0.9,"reg_alpha":0.1,"reg_lambda":3.0,"gamma":0.1,"training_weight_policy":"global_balanced_power_0.25"},
+    {"candidate_id":"fedr_05","comparison_cycles":80,"local_boosting_rounds":1,"eta":0.02,"max_depth":3,"min_child_weight":1,"subsample":1.0,"colsample_bytree":0.9,"reg_alpha":0.0,"reg_lambda":2.0,"gamma":0.0,"max_delta_step":1,"training_weight_policy":"global_balanced_power_0.25"},
+    {"candidate_id":"fedr_06","comparison_cycles":50,"local_boosting_rounds":2,"eta":0.02,"max_depth":4,"min_child_weight":2,"subsample":0.9,"colsample_bytree":0.9,"reg_alpha":0.1,"reg_lambda":3.0,"gamma":0.1,"training_weight_policy":"none"},
+    {"candidate_id":"fedr_07","comparison_cycles":60,"local_boosting_rounds":1,"eta":0.04,"max_depth":3,"min_child_weight":3,"subsample":0.9,"colsample_bytree":1.0,"reg_alpha":0.1,"reg_lambda":3.0,"gamma":0.1,"max_delta_step":1,"training_weight_policy":"global_balanced_power_0.25"},
+    {"candidate_id":"fedr_08","comparison_cycles":80,"local_boosting_rounds":1,"eta":0.015,"max_depth":5,"min_child_weight":3,"subsample":0.85,"colsample_bytree":0.85,"reg_alpha":0.2,"reg_lambda":4.0,"gamma":0.15,"max_delta_step":2,"training_weight_policy":"none"}
+  ]
+}

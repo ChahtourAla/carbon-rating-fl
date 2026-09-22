@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "audit_version": "split_integrity_v1",
+  "project_matching_config": "configs/project_matching_v2.json",
+  "output_root": "metadata/split_integrity_reports",
+  "source_tag_columns": ["agency", "agency_name", "source_agency", "source_file", "source_group", "label_source_type"],
+  "cadt_flag_columns": ["has_cadt_predicted"],
+  "human_flag_columns": ["has_human_rating"],
+  "pseudo_label_patterns": ["pseudo", "predicted"],
+  "cadt_patterns": ["cadt", "cadt_predicted", "cadt predicted"],
+  "families": [
+    {"name": "full_process_sylvera_agency_holdout_v1", "scope": "authoritative_processed", "splits": {"train": "Full_process/step2_project_level_sylvera_human_train_agency_specific_cadt_holdout_v1.csv", "validation": "Full_process/step2_project_level_sylvera_human_validation_agency_specific_cadt_holdout_v1.csv", "test": "Full_process/step2_project_level_sylvera_human_test_agency_specific_cadt_holdout_v1.csv"}},
+    {"name": "full_process_calyx_agency_holdout_v1", "scope": "authoritative_processed", "splits": {"train": "Full_process/step2_project_level_calyx_human_train_agency_specific_cadt_holdout_v1.csv", "validation": "Full_process/step2_project_level_calyx_human_validation_agency_specific_cadt_holdout_v1.csv", "test": "Full_process/step2_project_level_calyx_human_test_agency_specific_cadt_holdout_v1.csv"}},
+    {"name": "full_process_bezero_agency_holdout_v1", "scope": "authoritative_processed", "splits": {"train": "Full_process/step2_project_level_bezero_human_train_agency_specific_cadt_holdout_v1.csv", "validation": "Full_process/step2_project_level_bezero_human_validation_agency_specific_cadt_holdout_v1.csv", "test": "Full_process/step2_project_level_bezero_human_test_agency_specific_cadt_holdout_v1.csv"}},
+    {"name": "full_process_feature_holdout_v1", "scope": "authoritative_processed_legacy", "splits": {"train": "Full_process/step3_features_tree_human_train_holdout_v1.csv", "test": "Full_process/step3_features_tree_human_test_holdout_v1.csv"}},
+    {"name": "federated_global", "scope": "federated_ready", "splits": {"train": "carbon_fl_xgboost_app/data/global_train.csv", "test": "carbon_fl_xgboost_app/data/global_test.csv"}},
+    {"name": "federated_agency", "scope": "federated_ready", "splits": {"train": "carbon_fl_xgboost_app/data/agency_global_train.csv", "test": "carbon_fl_xgboost_app/data/agency_global_test.csv"}},
+    {"name": "federated_agency_specific_cadt_v1", "scope": "federated_ready", "splits": {"train": "carbon_fl_xgboost_app/data/agency_specific_cadt_v1_global_train.csv", "test": "carbon_fl_xgboost_app/data/agency_specific_cadt_v1_global_test.csv"}},
+    {"name": "blueprint_global", "scope": "separate_subproject_copy", "splits": {"train": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/global_train.csv", "test": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/global_test.csv"}},
+    {"name": "blueprint_agency", "scope": "separate_subproject_copy", "splits": {"train": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/agency_global_train.csv", "test": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/agency_global_test.csv"}},
+    {"name": "blueprint_agency_specific_cadt_v1", "scope": "separate_subproject_copy", "splits": {"train": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/agency_specific_cadt_v1_global_train.csv", "test": "carbon_fl_xgboost_app/rizemind-carbon-blueprint/data/agency_specific_cadt_v1_global_test.csv"}}
+  ],
+  "excluded_locations": [
+    {"path": "carbon_fl_xgboost_app/artifacts/_smoke_local_run", "reason": "Historical generated snapshot, not an independent authoritative split family."},
+    {"path": "carbon_fl_xgboost_app/artifacts/local_dry_runs", "reason": "Historical code/data snapshots, not authoritative sources."},
+    {"path": "carbon_fl_xgboost_app/artifacts/trial_plan_runs", "reason": "Historical experiment artifacts, preserved but not reclassified as source splits."}
+  ]
+}

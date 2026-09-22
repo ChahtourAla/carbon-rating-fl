@@ -16,6 +16,7 @@ from cadt_pipeline_utils import (
     normalize_country_to_iso3,
     normalize_project_name,
 )
+from conflicting_rating_resolution import load_resolution_config
 
 
 CALYX_STEP1 = Path("calyx_step1_schema_recommended.csv")
@@ -27,8 +28,15 @@ OUT_DUPLICATES = Path("step2_duplicate_project_keys.csv")
 OUT_SUMMARY = Path("step2_merge_summary.csv")
 OUT_PROJECT_FINAL = Path("step2_project_level_final.csv")
 
-AGENCY_PRIORITY = {"calyx": 0, "bezero": 1, "sylvera": 2}
-AGENCY_WEIGHTS = {"calyx": 0.5, "bezero": 0.3, "sylvera": 0.2}
+RESOLUTION_CONFIG = load_resolution_config()
+AGENCY_PRIORITY = {
+    agency: index
+    for index, agency in enumerate(
+        RESOLUTION_CONFIG["metadata_consolidation"]["primary_record_agency_priority"]
+    )
+}
+HISTORICAL_WEIGHTED_POLICY = RESOLUTION_CONFIG["policies"]["existing_weighted_rule"]
+AGENCY_WEIGHTS = HISTORICAL_WEIGHTED_POLICY["agency_weights"]
 
 
 class UnionFind:
@@ -156,11 +164,13 @@ def combine_source_tier_breakdown(group: pd.DataFrame) -> str:
 
 def compute_weighted_outcome(group: pd.DataFrame) -> tuple[float | float, str, int]:
     tiers = pd.to_numeric(group["target_tier_num"], errors="coerce").astype(int).tolist()
-    if any(tier == 1 for tier in tiers):
+    if HISTORICAL_WEIGHTED_POLICY["tier_1_override"] and any(tier == 1 for tier in tiers):
         return (math.nan, "tier1_override", 1)
 
     weights = [AGENCY_WEIGHTS.get(str(agency), 0.0) for agency in group["agency"].tolist()]
     weighted_score = float(np.average(tiers, weights=weights))
+    if HISTORICAL_WEIGHTED_POLICY["rounding"] != "round_half_to_even":
+        raise ValueError("The legacy merger only supports configured half-to-even rounding")
     final_tier = int(round(weighted_score))
     return (weighted_score, "weighted_average", final_tier)
 

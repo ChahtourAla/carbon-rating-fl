@@ -174,7 +174,7 @@ def client_fn(context: Context):
     partition_id = int(context.node_config["partition-id"])
     num_partitions = int(context.node_config["num-partitions"])
 
-    toml_config = load_runtime_toml_config()
+    toml_config = load_runtime_toml_config(run_config=context.run_config)
     account_config = build_client_account_config(
         toml_config,
         partition_id=partition_id,

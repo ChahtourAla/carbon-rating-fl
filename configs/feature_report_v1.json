@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "feature_report_version": "feature_report_v1",
+  "dataset": {
+    "name": "human_projects_audit",
+    "path": "derived_data/human_only_project_datasets/human_only_project_dataset_v1/human_projects_audit.csv",
+    "source": "Consolidated Calyx, BeZero, and Sylvera human-rating project data"
+  },
+  "feature_schema_reference": "configs/feature_schema_v1.json",
+  "preprocessing_reference": "configs/preprocessing_v1.json",
+  "preprocessing_artifact_root": "metadata/preprocessing_artifacts",
+  "preprocessing_artifact_version": null,
+  "split_seeds": [42, 123, 2026, 777, 1001],
+  "example_value_limit": 3,
+  "field_lineage": {
+    "registry_name": "Calyx registry_name; BeZero accreditorName; Sylvera registry_name",
+    "country": "Calyx country_display/country; BeZero countryIso; Sylvera country/country_iso2",
+    "project_type": "Calyx project_type; BeZero creditType; Sylvera project_type",
+    "project_subtype": "Calyx project_type_display; BeZero sector; Sylvera project_type_short",
+    "status": "Calyx project_workflow_state; BeZero rating_status; Sylvera status",
+    "start_date_like": "Calyx first_live_date/ghg_rating_updated_date; BeZero start_date/startDate; Sylvera latest_assessment_date",
+    "methodology": "Calyx methodology; BeZero unavailable; Sylvera methodologies_json",
+    "proponent": "Calyx proponent_name; BeZero unavailable; Sylvera proponents_json",
+    "credits_amount_hint": "Calyx unavailable; BeZero credits_remaining; Sylvera estimated_credits_supply"
+  },
+  "output_root": "metadata/feature_reports"
+}

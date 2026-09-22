@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "cadt_reliability_existing_formula_v1",
+  "components": {
+    "domain_similarity": {"coefficient": 0.40, "required_columns": ["domain_score"], "range": [0.0, 1.0]},
+    "metadata_completeness": {"coefficient": 0.25, "required_columns": ["registry_name", "country", "project_type", "project_subtype", "status", "methodology_ordinal", "start_year"], "range": [0.0, 1.0]},
+    "registry_recognition": {"coefficient": 0.15, "required_columns": ["registry_name"], "range": [0.0, 1.0]},
+    "methodology_availability_recognition": {"coefficient": 0.10, "required_columns": ["methodology_ordinal", "methodology_missing"], "range": [0.0, 1.0]},
+    "date_availability_validity": {"coefficient": 0.10, "required_columns": ["start_year", "start_date_missing"], "range": [0.0, 1.0]}
+  },
+  "combination": "weighted_sum",
+  "raw_score_range": [0.0, 1.0],
+  "legacy_output_floor": 0.05,
+  "output_ceiling": 1.0,
+  "missing_column_behavior": "component_evidence_is_absent_and_scores_zero",
+  "missing_value_behavior": "missing_or_malformed_values_score_zero",
+  "audit_column_prefix": "cadt_reliability_component_",
+  "output_column": "cadt_reliability_score"
+}

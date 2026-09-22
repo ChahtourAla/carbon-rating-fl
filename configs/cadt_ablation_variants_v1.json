@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "cadt_ablation_variants_v1",
+  "common_experiment": {
+    "base_scenario": "fully_federated_human_only",
+    "scenario_b": "cadt_augmented_federated",
+    "teacher_type": "scenario_a_federated_global",
+    "clients": ["calyx", "bezero", "sylvera"],
+    "client_count": 3,
+    "preprocessor": "scenario_a_training_fitted_preprocessor",
+    "model_name": "federated_xgboost_cadt_ablation",
+    "development_evaluation": "shared_human_only_validation",
+    "final_evaluation": "locked_human_only_test_after_freezing_only",
+    "selection_metric": "macro_f1",
+    "final_test_access_during_comparison": false
+  },
+  "variants": [
+    {"variant_id": "human_only", "display_name": "Human only", "cadt_policy": {"cadt_enabled": false, "filtering": "not_applicable", "weighting": "not_applicable", "final_method": false, "status": "executable"}},
+    {"variant_id": "human_raw_cadt", "display_name": "Human + raw CADT", "cadt_policy": {"cadt_enabled": true, "filtering": "none", "weighting": "raw_unit_relative_factor", "final_method": false, "status": "executable"}},
+    {"variant_id": "human_filtered_cadt", "display_name": "Human + filtered CADT", "cadt_policy": {"cadt_enabled": true, "filtering": "existing_domain_threshold_0_25", "weighting": "raw_unit_relative_factor", "final_method": false, "status": "executable"}},
+    {"variant_id": "human_weighted_cadt", "display_name": "Human + weighted CADT", "cadt_policy": {"cadt_enabled": true, "filtering": "none", "weighting": "configured_reliability_weighting", "final_method": false, "status": "executable"}},
+    {"variant_id": "human_filtered_weighted_cadt", "display_name": "Human + filtered and weighted CADT", "cadt_policy": {"cadt_enabled": true, "filtering": "existing_domain_threshold_0_25", "weighting": "configured_reliability_weighting", "final_method": false, "status": "executable"}},
+    {"variant_id": "final_confidence_reliability_aware", "display_name": "Final confidence- and reliability-aware CADT", "cadt_policy": {"cadt_enabled": true, "filtering": "validation_selected_confidence_margin_domain_reliability", "weighting": "configured_confidence_and_reliability_weighting", "final_method": true, "status": "validation_selection_required", "unresolved_thresholds": ["minimum_teacher_confidence", "minimum_prediction_margin", "minimum_reliability"]}}
+  ],
+  "output_root": "carbon_fl_xgboost_app/artifacts/cadt_ablations",
+  "overwrite_allowed": false
+}

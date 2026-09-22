@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Federated XGBoost (Flower) for CADT-aware carbon credit tier ratings"
 requires-python = ">=3.10"
 dependencies = [
-  "flwr>=1.5.0",
+  "flwr==1.25.0",
   "flwr-datasets>=0.1.0",
   "datasets>=2.18.0",
   "xgboost>=1.7.0",
@@ -19,12 +19,23 @@ dependencies = [
   "joblib>=1.3.0",
   "matplotlib>=3.7.0",
   "optuna>=3.6.0",
+  "python-docx>=1.2.0",
+  "tabulate>=0.9.0",
+]
+
+[project.optional-dependencies]
+baselines = [
+  "lightgbm>=4.3.0",
+  "catboost>=1.2.0",
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["carbon_fl_xgboost*"]
 exclude = ["data*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.flwr.app]
 publisher = "local"
@@ -34,6 +45,10 @@ serverapp = "carbon_fl_xgboost.server_app:app"
 clientapp = "carbon_fl_xgboost.client_app:app"
 
 [tool.flwr.app.config]
+scenario = "legacy"
+scenario-a-artifact-root = ""
+scenario-b-artifact-root = ""
+federated-strategy = "fedxgb_bagging"
 num-server-rounds = 30
 fraction-train = 1.0
 fraction-evaluate = 1.0

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "federated_model_selection_v1",
+  "selection_metric": "val_f1_macro",
+  "selection_direction": "maximize",
+  "tie_breakers": ["val_accuracy", "earliest_round"],
+  "early_stopping": {
+    "enabled": true,
+    "patience": 8,
+    "min_delta": 0.001,
+    "minimum_rounds_before_stopping": 10,
+    "best_model_tracking_starts_at_round": 1
+  },
+  "data_policy": {
+    "training": "human_training_only",
+    "round_evaluation": "centralized_human_validation_only",
+    "final_test_access": false,
+    "test_metrics_in_selection": false,
+    "preprocessing_refit": false
+  },
+  "outputs": {
+    "per_round_csv": "metrics_history.csv",
+    "per_round_json": "validation_metrics_history.json",
+    "best_model": "candidate_model.json",
+    "selected_configuration": "selected_configuration.json",
+    "trial_configuration": "trial_config.json",
+    "frozen_directory": "frozen",
+    "frozen_artifact": "frozen_configuration.json",
+    "overwrite_allowed": false
+  }
+}

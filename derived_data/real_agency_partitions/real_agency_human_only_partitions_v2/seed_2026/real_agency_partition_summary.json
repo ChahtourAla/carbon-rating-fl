@@ -1,0 +1,61 @@
+{
+  "agencies": [
+    {
+      "agency": "calyx",
+      "client_id": 0,
+      "same_tier_duplicate_records_collapsed": 46,
+      "source_rating_records": 486,
+      "tier_1_count": 54,
+      "tier_1_proportion": 0.12272727272727273,
+      "tier_2_count": 202,
+      "tier_2_proportion": 0.4590909090909091,
+      "tier_3_count": 184,
+      "tier_3_proportion": 0.41818181818181815,
+      "total_rows": 440
+    },
+    {
+      "agency": "bezero",
+      "client_id": 1,
+      "same_tier_duplicate_records_collapsed": 0,
+      "source_rating_records": 350,
+      "tier_1_count": 41,
+      "tier_1_proportion": 0.11714285714285715,
+      "tier_2_count": 215,
+      "tier_2_proportion": 0.6142857142857143,
+      "tier_3_count": 94,
+      "tier_3_proportion": 0.26857142857142857,
+      "total_rows": 350
+    },
+    {
+      "agency": "sylvera",
+      "client_id": 2,
+      "same_tier_duplicate_records_collapsed": 310,
+      "source_rating_records": 1854,
+      "tier_1_count": 22,
+      "tier_1_proportion": 0.014248704663212436,
+      "tier_2_count": 991,
+      "tier_2_proportion": 0.6418393782383419,
+      "tier_3_count": 531,
+      "tier_3_proportion": 0.3439119170984456,
+      "total_rows": 1544
+    }
+  ],
+  "agency_training_observations": 2334,
+  "cadt_rows": 0,
+  "client_count": 3,
+  "human_only": true,
+  "locked_test_group_ids_sha256": "0a416a05d601fd52eee3bb896c8fad53bba0a4b369a708fde82bb9001b6667a9",
+  "multi_agency_training_groups": 296,
+  "out_of_scope_unresolved_rating_groups": 260,
+  "out_of_scope_unresolved_rating_records": 632,
+  "partition_family": "real_agency",
+  "policy_id": "real_agency_human_only_partitions_v2",
+  "seed": 2026,
+  "source_dataset_version": "human_only_project_dataset_v2",
+  "source_split_version": "project_group_splits_v2",
+  "test_group_count": 599,
+  "training_group_ids_sha256": "ecd3aa04cf6b9ff00fcb7cc7dcc74d6b53a3a774517417ee0b649cd0d796afb2",
+  "unique_training_project_groups": 1916,
+  "validation_group_count": 480,
+  "validation_group_ids_sha256": "e216c714c1655b21dd420290ad1108727375d293184efc5ac44a8e03c629df69"
+}

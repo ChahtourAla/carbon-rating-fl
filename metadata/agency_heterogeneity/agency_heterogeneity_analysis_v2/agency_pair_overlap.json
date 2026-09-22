@@ -1,0 +1,23 @@
+[
+  {
+    "agency_a": "bezero",
+    "agency_b": "calyx",
+    "disagreement_rate": 0.63099631,
+    "rating_disagreements": 171,
+    "shared_projects": 271
+  },
+  {
+    "agency_a": "bezero",
+    "agency_b": "sylvera",
+    "disagreement_rate": 0.65,
+    "rating_disagreements": 195,
+    "shared_projects": 300
+  },
+  {
+    "agency_a": "calyx",
+    "agency_b": "sylvera",
+    "disagreement_rate": 0.5640074212,
+    "rating_disagreements": 304,
+    "shared_projects": 539
+  }
+]

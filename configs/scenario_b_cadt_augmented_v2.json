@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "scenario_b_cadt_augmented_v2",
+  "scenario": "cadt_augmented_federated",
+  "model_name": "federated_xgboost_cadt_augmented",
+  "base_scenario": "fully_federated_human_only",
+  "clients": [
+    {"partition_id": 0, "agency": "calyx"},
+    {"partition_id": 1, "agency": "bezero"},
+    {"partition_id": 2, "agency": "sylvera"}
+  ],
+  "client_count": 3,
+  "teacher": {"required_type": "scenario_a_federated_global", "required_scenario": "fully_federated_human_only", "frozen_required": true},
+  "cadt_allocation": {
+    "policy": "class_compatible_balanced_by_stable_record_id",
+    "replication_allowed": false,
+    "dedicated_cadt_client_allowed": false,
+    "each_retained_row_assigned_exactly_once": true
+  },
+  "policy_references": {
+    "domain_similarity": "configs/cadt_domain_similarity_v1.json",
+    "reliability": "configs/cadt_reliability_v1.json",
+    "filtering": "configs/cadt_filtering_v1.json",
+    "sample_weighting": "configs/cadt_sample_weighting_v1.json",
+    "feature_schema": "configs/feature_schema_v1.json",
+    "preprocessing": "configs/preprocessing_v2.json"
+  },
+  "evaluation_policy": {
+    "development": "same_shared_human_only_validation_as_scenario_a",
+    "final": "same_locked_human_only_test_as_scenario_a_after_freezing_only",
+    "cadt_in_validation_or_test": false
+  },
+  "output_root": "carbon_fl_xgboost_app/artifacts/experiments_v2/scenario_b",
+  "overwrite_allowed": false
+}

@@ -1,0 +1,821 @@
+[
+  {
+    "agency": "calyx",
+    "field": "agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "canonical_match_key_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "country",
+    "missing_count": 207,
+    "missing_rate": 0.2055610725,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "country_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "country_short",
+    "missing_count": 207,
+    "missing_rate": 0.2055610725,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "credits_amount_hint",
+    "missing_count": 1007,
+    "missing_rate": 1.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "exact_match_key",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "harmonized_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "invalid_project_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "mapping_explanation",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "mapping_rule_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "match_group_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "methodology",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "name_country_match_key_v2",
+    "missing_count": 207,
+    "missing_rate": 0.2055610725,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "normalized_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "original_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_id_canonical_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_id_exact_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_key",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_name",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_name_country_key",
+    "missing_count": 207,
+    "missing_rate": 0.2055610725,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_name_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_subtype",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "project_type",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "proponent",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "rating_excluded",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "rating_exclusion_reason",
+    "missing_count": 1007,
+    "missing_rate": 1.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "registry_exact_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "registry_family_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "registry_name",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "registry_project_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "source_agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "source_file",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "source_rating_field",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "source_tier_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "start_date_like",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "status",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "target_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "calyx",
+    "field": "target_tier_num",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 1007
+  },
+  {
+    "agency": "bezero",
+    "field": "agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "canonical_match_key_v2",
+    "missing_count": 8,
+    "missing_rate": 0.012718601,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "country",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "country_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "country_short",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "credits_amount_hint",
+    "missing_count": 42,
+    "missing_rate": 0.066772655,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "exact_match_key",
+    "missing_count": 8,
+    "missing_rate": 0.012718601,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "harmonized_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "invalid_project_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "mapping_explanation",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "mapping_rule_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "match_group_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "methodology",
+    "missing_count": 629,
+    "missing_rate": 1.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "name_country_match_key_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "normalized_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "original_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_id_canonical_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_id_exact_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_key",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_name",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_name_country_key",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_name_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_subtype",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "project_type",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "proponent",
+    "missing_count": 629,
+    "missing_rate": 1.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "rating_excluded",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "rating_exclusion_reason",
+    "missing_count": 629,
+    "missing_rate": 1.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "registry_exact_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "registry_family_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "registry_name",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "registry_project_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "source_agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "source_file",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "source_rating_field",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "source_tier_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "start_date_like",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "status",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "target_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "bezero",
+    "field": "target_tier_num",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 629
+  },
+  {
+    "agency": "sylvera",
+    "field": "agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "canonical_match_key_v2",
+    "missing_count": 6,
+    "missing_rate": 0.0018939394,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "country",
+    "missing_count": 1,
+    "missing_rate": 0.0003156566,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "country_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "country_short",
+    "missing_count": 1,
+    "missing_rate": 0.0003156566,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "credits_amount_hint",
+    "missing_count": 20,
+    "missing_rate": 0.0063131313,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "exact_match_key",
+    "missing_count": 6,
+    "missing_rate": 0.0018939394,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "harmonized_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "invalid_project_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "mapping_explanation",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "mapping_rule_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "match_group_id",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "methodology",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "name_country_match_key_v2",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "normalized_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "original_rating",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_id_canonical_v2",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_id_exact_norm",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_key",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_name",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_name_country_key",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_name_norm",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_subtype",
+    "missing_count": 19,
+    "missing_rate": 0.0059974747,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "project_type",
+    "missing_count": 19,
+    "missing_rate": 0.0059974747,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "proponent",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "rating_excluded",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "rating_exclusion_reason",
+    "missing_count": 3168,
+    "missing_rate": 1.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "registry_exact_norm",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "registry_family_v2",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "registry_name",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "registry_project_id",
+    "missing_count": 2,
+    "missing_rate": 0.0006313131,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "source_agency",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "source_file",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "source_rating_field",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "source_tier_raw",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "start_date_like",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "status",
+    "missing_count": 54,
+    "missing_rate": 0.0170454545,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "target_tier",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  },
+  {
+    "agency": "sylvera",
+    "field": "target_tier_num",
+    "missing_count": 0,
+    "missing_rate": 0.0,
+    "total_rows": 3168
+  }
+]

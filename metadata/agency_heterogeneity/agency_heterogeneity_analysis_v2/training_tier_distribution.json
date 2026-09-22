@@ -1,0 +1,317 @@
+[
+  {
+    "agency": "calyx",
+    "count": 57,
+    "proportion": 0.1275167785,
+    "seed": 42,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "calyx",
+    "count": 214,
+    "proportion": 0.4787472036,
+    "seed": 42,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "calyx",
+    "count": 176,
+    "proportion": 0.3937360179,
+    "seed": 42,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "bezero",
+    "count": 37,
+    "proportion": 0.1075581395,
+    "seed": 42,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "bezero",
+    "count": 218,
+    "proportion": 0.6337209302,
+    "seed": 42,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "bezero",
+    "count": 89,
+    "proportion": 0.2587209302,
+    "seed": 42,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "sylvera",
+    "count": 21,
+    "proportion": 0.0135309278,
+    "seed": 42,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "sylvera",
+    "count": 981,
+    "proportion": 0.6320876289,
+    "seed": 42,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "sylvera",
+    "count": 550,
+    "proportion": 0.3543814433,
+    "seed": 42,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "calyx",
+    "count": 55,
+    "proportion": 0.1322115385,
+    "seed": 123,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "calyx",
+    "count": 202,
+    "proportion": 0.4855769231,
+    "seed": 123,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "calyx",
+    "count": 159,
+    "proportion": 0.3822115385,
+    "seed": 123,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "bezero",
+    "count": 39,
+    "proportion": 0.1178247734,
+    "seed": 123,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "bezero",
+    "count": 204,
+    "proportion": 0.6163141994,
+    "seed": 123,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "bezero",
+    "count": 88,
+    "proportion": 0.2658610272,
+    "seed": 123,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "sylvera",
+    "count": 22,
+    "proportion": 0.013968254,
+    "seed": 123,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "sylvera",
+    "count": 1011,
+    "proportion": 0.6419047619,
+    "seed": 123,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "sylvera",
+    "count": 542,
+    "proportion": 0.3441269841,
+    "seed": 123,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "calyx",
+    "count": 54,
+    "proportion": 0.1227272727,
+    "seed": 2026,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "calyx",
+    "count": 202,
+    "proportion": 0.4590909091,
+    "seed": 2026,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "calyx",
+    "count": 184,
+    "proportion": 0.4181818182,
+    "seed": 2026,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "bezero",
+    "count": 41,
+    "proportion": 0.1171428571,
+    "seed": 2026,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "bezero",
+    "count": 215,
+    "proportion": 0.6142857143,
+    "seed": 2026,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "bezero",
+    "count": 94,
+    "proportion": 0.2685714286,
+    "seed": 2026,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "sylvera",
+    "count": 22,
+    "proportion": 0.0142487047,
+    "seed": 2026,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "sylvera",
+    "count": 991,
+    "proportion": 0.6418393782,
+    "seed": 2026,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "sylvera",
+    "count": 531,
+    "proportion": 0.3439119171,
+    "seed": 2026,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "calyx",
+    "count": 54,
+    "proportion": 0.1232876712,
+    "seed": 777,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "calyx",
+    "count": 202,
+    "proportion": 0.4611872146,
+    "seed": 777,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "calyx",
+    "count": 182,
+    "proportion": 0.4155251142,
+    "seed": 777,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "bezero",
+    "count": 40,
+    "proportion": 0.1111111111,
+    "seed": 777,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "bezero",
+    "count": 222,
+    "proportion": 0.6166666667,
+    "seed": 777,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "bezero",
+    "count": 98,
+    "proportion": 0.2722222222,
+    "seed": 777,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "sylvera",
+    "count": 21,
+    "proportion": 0.013592233,
+    "seed": 777,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "sylvera",
+    "count": 991,
+    "proportion": 0.6414239482,
+    "seed": 777,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "sylvera",
+    "count": 533,
+    "proportion": 0.3449838188,
+    "seed": 777,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "calyx",
+    "count": 53,
+    "proportion": 0.1299019608,
+    "seed": 1001,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "calyx",
+    "count": 183,
+    "proportion": 0.4485294118,
+    "seed": 1001,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "calyx",
+    "count": 172,
+    "proportion": 0.4215686275,
+    "seed": 1001,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "bezero",
+    "count": 39,
+    "proportion": 0.1160714286,
+    "seed": 1001,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "bezero",
+    "count": 198,
+    "proportion": 0.5892857143,
+    "seed": 1001,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "bezero",
+    "count": 99,
+    "proportion": 0.2946428571,
+    "seed": 1001,
+    "tier": "Tier 3"
+  },
+  {
+    "agency": "sylvera",
+    "count": 20,
+    "proportion": 0.0128700129,
+    "seed": 1001,
+    "tier": "Tier 1"
+  },
+  {
+    "agency": "sylvera",
+    "count": 1009,
+    "proportion": 0.6492921493,
+    "seed": 1001,
+    "tier": "Tier 2"
+  },
+  {
+    "agency": "sylvera",
+    "count": 525,
+    "proportion": 0.3378378378,
+    "seed": 1001,
+    "tier": "Tier 3"
+  }
+]

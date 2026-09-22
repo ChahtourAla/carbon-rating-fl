@@ -1,0 +1,572 @@
+{
+  "agency_partitions": {
+    "per_seed": {
+      "1001": {
+        "hash_manifest_sha256": "6388d544af4b3eeb617e4f821235162c4d25351ece8a3dd90cdd2ac0df4962d9",
+        "outputs": {
+          "agency_summary": {
+            "path": "agency_partition_summary.csv",
+            "sha256": "69467f700563a82c91aa6cae69c7ce0023fea9f99802c8fd89e042eb7d8e57b6"
+          },
+          "client_0": {
+            "path": "clients/0_calyx_human_train.csv",
+            "sha256": "aef62d9c848258cbc58b1739c839b150ffbe63d5ce6112434113a885e33c8366"
+          },
+          "client_1": {
+            "path": "clients/1_bezero_human_train.csv",
+            "sha256": "066935219c72b0d1bc84497040ba855c84d8214e58e6b67391b5bf965c71fa5d"
+          },
+          "client_2": {
+            "path": "clients/2_sylvera_human_train.csv",
+            "sha256": "7b50d9ec646c23f82bd5b8bdd49264fc440455a402dad0d50bd0980c4a22a90c"
+          },
+          "config": {
+            "path": "real_agency_partition_config_snapshot.json",
+            "sha256": "c190113def6b46ac6333d47bdb9391eea46f528f464e9cb81e43f0e34f9d3851"
+          },
+          "locked_evaluation": {
+            "path": "locked_evaluation_reference.json",
+            "sha256": "90de37b77a1ac4b0e2eb53aa05d797d8efcf269e76fa189333767fb2ea56ab6a"
+          },
+          "multi_agency_audit": {
+            "path": "multi_agency_representation.csv",
+            "sha256": "90a111cd25dc073f35d07bb02e42eeb05c9412016135dee20d7ba765a0352640"
+          },
+          "observations": {
+            "path": "agency_observation_registry.csv",
+            "sha256": "73d8ca2b43867f392a7bd64752cfb795d27f6951a7a882b2f81cd6a3b59a5c95"
+          },
+          "summary": {
+            "path": "real_agency_partition_summary.json",
+            "sha256": "c5d358f79e02b7aef11229494470dda124ac03da2531e5cbf3f62622d2148ed7"
+          }
+        }
+      },
+      "123": {
+        "hash_manifest_sha256": "023347a51f6f4ad9923514bcfc9b96b9d9b50e1661acb2faf674f21da6f3970c",
+        "outputs": {
+          "agency_summary": {
+            "path": "agency_partition_summary.csv",
+            "sha256": "822b090e294ac31dd3255fdccf827e29e924f69296f005102a1171b7d41ae1ec"
+          },
+          "client_0": {
+            "path": "clients/0_calyx_human_train.csv",
+            "sha256": "5efe62a33e744dc1b903fb5b2cf8dcac4fbb9f67e79458134cb1322138feffa3"
+          },
+          "client_1": {
+            "path": "clients/1_bezero_human_train.csv",
+            "sha256": "26f0c306c963ab3f6f96c59d58d629742701e70162bc85d6cee3a139c20917b4"
+          },
+          "client_2": {
+            "path": "clients/2_sylvera_human_train.csv",
+            "sha256": "413675d54a2b98ddbb0095716b46a6e0dcb0676929edc2be4bcb368ceea75397"
+          },
+          "config": {
+            "path": "real_agency_partition_config_snapshot.json",
+            "sha256": "c190113def6b46ac6333d47bdb9391eea46f528f464e9cb81e43f0e34f9d3851"
+          },
+          "locked_evaluation": {
+            "path": "locked_evaluation_reference.json",
+            "sha256": "997b665151cfda3592fa4710a23547dabdad20badfd90415b04fbe1114f880a3"
+          },
+          "multi_agency_audit": {
+            "path": "multi_agency_representation.csv",
+            "sha256": "2c705d296a5490ec730069fb927ab612eb90020b87d09ed73edcc190320107fa"
+          },
+          "observations": {
+            "path": "agency_observation_registry.csv",
+            "sha256": "08276ddb620e1547aead3b574c5dc343d5bb2e9e4d0f12633d0445b8549c9b47"
+          },
+          "summary": {
+            "path": "real_agency_partition_summary.json",
+            "sha256": "9b6d2e06a3df227987211fc16ab4c53449f7da227469b3f89fd39879341b5afd"
+          }
+        }
+      },
+      "2026": {
+        "hash_manifest_sha256": "c8e588dfd0e2d1abf7f9b7e6e6cd73ccf7a849a28a25e747feeef121a8a78fd9",
+        "outputs": {
+          "agency_summary": {
+            "path": "agency_partition_summary.csv",
+            "sha256": "adc2b3f6dcbb57f57c2de45a5da91206d2cf47a9f14876a5cdfe0b0990bb7282"
+          },
+          "client_0": {
+            "path": "clients/0_calyx_human_train.csv",
+            "sha256": "081759d77a50201856b47973927974a70d21fe6366d19130118decca16e77ed0"
+          },
+          "client_1": {
+            "path": "clients/1_bezero_human_train.csv",
+            "sha256": "935f4ed4a9ff9deef0a48b3f2ad50b7ac0e07b95e2f21ac6dd13b1a3b3238d8f"
+          },
+          "client_2": {
+            "path": "clients/2_sylvera_human_train.csv",
+            "sha256": "a036e2c4bdc8d0488984cad6543aa4e017f5f66c89748cbc9ec976fd0fa3128d"
+          },
+          "config": {
+            "path": "real_agency_partition_config_snapshot.json",
+            "sha256": "c190113def6b46ac6333d47bdb9391eea46f528f464e9cb81e43f0e34f9d3851"
+          },
+          "locked_evaluation": {
+            "path": "locked_evaluation_reference.json",
+            "sha256": "5ae26c2f436dce0b0a2a901c23b6cf01c0f5d73d2c3c29d1e896045103fedd85"
+          },
+          "multi_agency_audit": {
+            "path": "multi_agency_representation.csv",
+            "sha256": "da28ee9a3c2c963a1407eecd4b9b7f8ef86b88224a20d6bab546af59590daca7"
+          },
+          "observations": {
+            "path": "agency_observation_registry.csv",
+            "sha256": "ccd071a19260f1dbb1009453a63b5948de22b8fc0d8428354c3571b6eced58b3"
+          },
+          "summary": {
+            "path": "real_agency_partition_summary.json",
+            "sha256": "e653afb4f39516004d6c90f995ef3337569978fcca7a76f1e89ed1f9a09366fa"
+          }
+        }
+      },
+      "42": {
+        "hash_manifest_sha256": "f7b15a2182b9fa808fd2c681e36dc6aa5507d70a12f78f430d454858f0374e84",
+        "outputs": {
+          "agency_summary": {
+            "path": "agency_partition_summary.csv",
+            "sha256": "48930ac51bd6cae05b8adc2832523437d499d2ca1f642b43f9cbb1948e0458d6"
+          },
+          "client_0": {
+            "path": "clients/0_calyx_human_train.csv",
+            "sha256": "b788d6548923cefae54945cea4302aa32e1dedc18d641cfb402fda21ece56442"
+          },
+          "client_1": {
+            "path": "clients/1_bezero_human_train.csv",
+            "sha256": "940a8d94e6d6650016a782f104f87f43bda9e9580bb11671400890dba5073b15"
+          },
+          "client_2": {
+            "path": "clients/2_sylvera_human_train.csv",
+            "sha256": "4d544548742ff54d7ebb1206685fbf991ee38a66ffea41d38bc7c2c3e80e1ea8"
+          },
+          "config": {
+            "path": "real_agency_partition_config_snapshot.json",
+            "sha256": "c190113def6b46ac6333d47bdb9391eea46f528f464e9cb81e43f0e34f9d3851"
+          },
+          "locked_evaluation": {
+            "path": "locked_evaluation_reference.json",
+            "sha256": "0f0d7e57f1328ea4c5e7ce131463243ab1b6dbd701733a639d100e0747a40042"
+          },
+          "multi_agency_audit": {
+            "path": "multi_agency_representation.csv",
+            "sha256": "8549cc82b06eba07ca85489a3845cdee17bcc3fd9ef8c139d84d6dc8b0b7e46c"
+          },
+          "observations": {
+            "path": "agency_observation_registry.csv",
+            "sha256": "46866bfc86a36cbed82fb12f53ea3a12b10c79c1476c24805a9e68de6f5be93a"
+          },
+          "summary": {
+            "path": "real_agency_partition_summary.json",
+            "sha256": "35098ff398ce383bb338d4133bbd141c6eee2d194f5578548cda60947ff11b98"
+          }
+        }
+      },
+      "777": {
+        "hash_manifest_sha256": "f4b6897fd44a4af1dedd90d0dfc77cba0a20caa7af9cec946653017e3270a3dc",
+        "outputs": {
+          "agency_summary": {
+            "path": "agency_partition_summary.csv",
+            "sha256": "c79a45afb39f0703e658f7e31460ad5dbed83bcd7e19d5de91db4300c13b5fe8"
+          },
+          "client_0": {
+            "path": "clients/0_calyx_human_train.csv",
+            "sha256": "07693a4817e6af31614a018c2d560afebdda8f5068bd9924d6ad639fec7bd4b1"
+          },
+          "client_1": {
+            "path": "clients/1_bezero_human_train.csv",
+            "sha256": "f3d6d996e0381fa8251eff1ae073c565c9c1fb8b1180ded8795b45834968e30b"
+          },
+          "client_2": {
+            "path": "clients/2_sylvera_human_train.csv",
+            "sha256": "4dede96b13b9173632148e4fbe1897c8dcb9949d628f5afb23926691cfcc5efc"
+          },
+          "config": {
+            "path": "real_agency_partition_config_snapshot.json",
+            "sha256": "c190113def6b46ac6333d47bdb9391eea46f528f464e9cb81e43f0e34f9d3851"
+          },
+          "locked_evaluation": {
+            "path": "locked_evaluation_reference.json",
+            "sha256": "683f6a9bcb30a3945703b80de0bbd5e3cd90327671f24945ff87043a8d51baf4"
+          },
+          "multi_agency_audit": {
+            "path": "multi_agency_representation.csv",
+            "sha256": "bb5195354292c92912a58177dc896f35c4f1ff93af22bec56039dd87cdf33bbc"
+          },
+          "observations": {
+            "path": "agency_observation_registry.csv",
+            "sha256": "5790a101d7a60ba926da3fe4116ee7b5e6c7649cd04a243a18366f44f142c022"
+          },
+          "summary": {
+            "path": "real_agency_partition_summary.json",
+            "sha256": "f9ded298c011a1a0e6adb74cff8fca3276ae138cc767005f986911fad35feadb"
+          }
+        }
+      }
+    },
+    "version": "real_agency_human_only_partitions_v2"
+  },
+  "approved_dataset": {
+    "manifest_sha256": "cc71433c18b99c83cfccbd6be3ea44ced2a7ecce584c0c2385c1709bc62b6436",
+    "manifest_version": "human_only_dataset_manifest_v2_1",
+    "model_ready_sha256": "18983d3ba70115eddc7b3fea7a1c8a6324042f04ea22db5e638d4bb3d156bad0",
+    "version": "human_only_project_dataset_v2"
+  },
+  "client_count": 3,
+  "conflict_resolution": {
+    "primary_policy": "majority_vote",
+    "tie_policy": "flag_unresolved_and_exclude_from_model_ready_projects",
+    "unresolved_behavior": "retain_in_audit_dataset_and_exclude_from_model_ready_project_dataset",
+    "version": "conflicting_rating_resolution_v2"
+  },
+  "evaluation_metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "weighted_f1",
+    "tier_1_precision",
+    "tier_1_recall",
+    "tier_1_f1",
+    "tier_1_support",
+    "tier_2_precision",
+    "tier_2_recall",
+    "tier_2_f1",
+    "tier_2_support",
+    "tier_3_precision",
+    "tier_3_recall",
+    "tier_3_f1",
+    "tier_3_support",
+    "confusion_matrix"
+  ],
+  "feature_schema_version": "feature_schema_v1",
+  "final_test_access_policy": {
+    "final_test_access_log_name": "final_test_access_log.json",
+    "forbidden_development_metric_patterns": [
+      "final_test",
+      "test_accuracy",
+      "test_f1",
+      "val_test_gap"
+    ],
+    "frozen_artifact_name": "frozen_configuration.json",
+    "historical_outputs_policy": "Preserve legacy outputs but never use their final-test fields for new selection, recommendations, correlations, or development tables.",
+    "schema_version": "1.0",
+    "selection_direction": "maximize",
+    "selection_metric": "best_val_f1_macro",
+    "stages": [
+      "prepare_data",
+      "tune",
+      "freeze",
+      "final_test"
+    ],
+    "test_loader_policy": "A validated frozen configuration artifact is required before the underlying test frame may be read.",
+    "tie_breakers": [
+      "best_val_accuracy",
+      "trial_id"
+    ],
+    "workflow_version": "development_workflow_v1"
+  },
+  "generated_at_utc": "2026-09-20T17:34:26.731813+00:00",
+  "label_mapping_version": "label_harmonization_v1",
+  "manifest_verification": {
+    "approved_dataset": {
+      "failures": [],
+      "passed": true
+    },
+    "raw_inputs": {
+      "failures": [],
+      "passed": true
+    }
+  },
+  "partition_rules": {
+    "dirichlet": {
+      "client_count": 3,
+      "controlled_constants": [
+        "source_training_pool",
+        "total_sample_count",
+        "client_count",
+        "validation_set",
+        "test_set",
+        "seed",
+        "model_family",
+        "feature_pipeline",
+        "training_policy"
+      ],
+      "heterogeneity_metric": "mean_client_total_variation_distance_from_global_tier_distribution",
+      "human_only_required": true,
+      "label_column": "y_encoded",
+      "label_mapping": {
+        "0": "Tier 1",
+        "1": "Tier 2",
+        "2": "Tier 3"
+      },
+      "maximum_allocation_attempts": 128,
+      "minimum_client_size": 10,
+      "outputs": {
+        "allocation_attempts": "allocation_attempts.csv",
+        "assignment_registry": "partition_assignments.csv",
+        "client_summary_csv": "client_partition_summary.csv",
+        "clients_directory": "clients",
+        "configuration_snapshot": "partition_config_snapshot.json",
+        "failure_json": "partition_failure.json",
+        "overwrite_allowed": false,
+        "summary_json": "partition_summary.json"
+      },
+      "partition_type": "dirichlet",
+      "policy_id": "controlled_dirichlet_three_clients_v1",
+      "record_id_column": "project_group_id",
+      "required_control_context": [
+        "validation_ids_sha256",
+        "locked_test_ids_sha256",
+        "model_family",
+        "feature_pipeline_sha256",
+        "training_policy_sha256"
+      ],
+      "required_split": "train",
+      "schema_version": "1.0",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        1001
+      ],
+      "selection_rule": "first_seeded_allocation_attempt_satisfying_minimum_client_size_only",
+      "source_pool": "locked_human_only_training_pool_shared_with_controlled_iid_experiments",
+      "supported_alphas": [
+        1.0,
+        0.5,
+        0.1
+      ]
+    },
+    "iid": {
+      "assignment_algorithm": "seeded_within_tier_shuffle_then_lowest_tier_count_lowest_total_count_deterministic_tie_break",
+      "balance_limits": {
+        "maximum_per_tier_count_difference": 1,
+        "maximum_total_count_difference": 1
+      },
+      "client_count": 3,
+      "human_only_required": true,
+      "label_column": "y_encoded",
+      "label_mapping": {
+        "0": "Tier 1",
+        "1": "Tier 2",
+        "2": "Tier 3"
+      },
+      "minimum_client_size": 10,
+      "outputs": {
+        "assignment_registry": "partition_assignments.csv",
+        "client_summary_csv": "client_partition_summary.csv",
+        "clients_directory": "clients",
+        "configuration_snapshot": "partition_config_snapshot.json",
+        "overwrite_allowed": false,
+        "summary_json": "partition_summary.json"
+      },
+      "partition_type": "iid",
+      "policy_id": "controlled_iid_three_clients_v1",
+      "record_id_column": "project_group_id",
+      "required_split": "train",
+      "schema_version": "1.0",
+      "seeds": [
+        42,
+        123,
+        2026,
+        777,
+        1001
+      ],
+      "source_pool": "locked_human_only_training_pool_shared_with_controlled_dirichlet_experiments"
+    }
+  },
+  "preprocessing": {
+    "per_seed": {
+      "1001": {
+        "artifact_sha256": "41f62e7e700ac7648ca394ae69c94a9232aae6c29395d201293a167a13d40e78",
+        "bundle_hash_manifest_sha256": "84bd71f07b1b8f5f4fcc154cb6334b1ab1e8c7c52216936cfbdb1c56031aade1",
+        "isolation_pass": true,
+        "leakage_pass": true,
+        "output_feature_count": 645
+      },
+      "123": {
+        "artifact_sha256": "1c1a34133fdd14e305ffc1801e0ad0e1df8e7e865bde8c1956063d200a927aaa",
+        "bundle_hash_manifest_sha256": "a767d128bca78c9ef2507351b0469f8fadca0fa8453f2529d2010cc45f27ca84",
+        "isolation_pass": true,
+        "leakage_pass": true,
+        "output_feature_count": 637
+      },
+      "2026": {
+        "artifact_sha256": "fffb10b97bb45a27ed56b52a2c094390d65041bf106343c1ed51e9e0f229a46a",
+        "bundle_hash_manifest_sha256": "646a25abccda6f9caf95215f17ea7099a5075a2249214e55d3cab47a3ed9df76",
+        "isolation_pass": true,
+        "leakage_pass": true,
+        "output_feature_count": 640
+      },
+      "42": {
+        "artifact_sha256": "811a67b5e5efac44ee3c0fd415116d1298152277ce2a71e139cba92bfcf837ad",
+        "bundle_hash_manifest_sha256": "8805b23b1bfacbff53492b7d6d8fbecd71eb54d982ef6265bf82ed8921744580",
+        "isolation_pass": true,
+        "leakage_pass": true,
+        "output_feature_count": 648
+      },
+      "777": {
+        "artifact_sha256": "e72f70e055fb8dbfc86ee40d081a445db5d97a06854b31db8ebf4f5cbbc2a97f",
+        "bundle_hash_manifest_sha256": "f889a48c01ace199e4e4ca77e144d445079477a3900e272da84c6a45c88e907d",
+        "isolation_pass": true,
+        "leakage_pass": true,
+        "output_feature_count": 621
+      }
+    },
+    "version": "preprocessing_v2"
+  },
+  "project_matching_version": "project_matching_v2",
+  "protocol": {
+    "alignment": {
+      "conflict_policy_approved": true,
+      "dataset_v2": true,
+      "preprocessing_v2": true,
+      "protocol_declares_stable": true,
+      "split_v2": true
+    },
+    "declared_status": "stable",
+    "version": "federated_carbon_rating_protocol_v2"
+  },
+  "protocol_status": "STABLE",
+  "report_schema_version": "1.0",
+  "report_version": "protocol_stability_report_v2",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "splits": {
+    "audit": {
+      "1001": {
+        "failed_checks": 0,
+        "seed": 1001,
+        "status": "pass"
+      },
+      "123": {
+        "failed_checks": 0,
+        "seed": 123,
+        "status": "pass"
+      },
+      "2026": {
+        "failed_checks": 0,
+        "seed": 2026,
+        "status": "pass"
+      },
+      "42": {
+        "failed_checks": 0,
+        "seed": 42,
+        "status": "pass"
+      },
+      "777": {
+        "failed_checks": 0,
+        "seed": 777,
+        "status": "pass"
+      }
+    },
+    "per_seed_sha256": {
+      "1001": "f086954b9f6934dfd7e984426bdeef45dfacc2869305fad94f1c6bef67c54558",
+      "123": "89f477508fbe2cabfabe2fbdba944c77fa2e804104d23d76dcc7c884b1e4bbc8",
+      "2026": "d3f2d18bae10d51ad080163c97a7a01b0edfb7bafc47ed766b2be6c39378063b",
+      "42": "501a9ffdfbf8af748607fd0ca5cb01e73408282470d8f063ce4b95c3663aa98e",
+      "777": "7ce10972217159aba4d4ed407919efc3749583385ae9db8b4faaee2015fb6ac1"
+    },
+    "version": "project_group_splits_v2"
+  },
+  "stability_gates": {
+    "all_five_splits_pass_integrity": true,
+    "all_leakage_checks_pass": true,
+    "all_manifests_verify": true,
+    "preprocessing_isolation_passes": true,
+    "required_scientific_decisions_approved": true,
+    "scientifically_critical_tests_pass": true,
+    "validation_smoke_passes_without_final_test": true
+  },
+  "test_suite": {
+    "blueprint": {
+      "collection_errors": 6,
+      "scientifically_critical": false,
+      "status": "collection_blocked"
+    },
+    "scientific": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 327,
+      "path": "C:/Users/AV11150/Desktop/RESEARCH/DATA/metadata/protocol_stability_evidence/protocol_stability_v2/scientific_tests.xml",
+      "sha256": "0f09f87938e32778675828b762809fcbd15faec019e8d2805f02b3502d9416ee",
+      "skipped": 0,
+      "subtests": 33,
+      "tests": 327,
+      "xml_cases": 360
+    }
+  },
+  "unresolved_risks": [
+    {
+      "required_action": "Run the blueprint suite under Python >=3.12 with rizemind, eth-account, and python-dotenv installed.",
+      "risk": "The separate RizeMind blueprint tests cannot be collected in the Python 3.10 research environment.",
+      "severity": "non_scientific_environment"
+    },
+    {
+      "required_action": "Retain the exclusion count in reporting and include planned conflict-policy sensitivity analyses.",
+      "risk": "260 conflicting-rating projects are excluded from model-ready data under the approved policy.",
+      "severity": "documented_dataset_limitation"
+    }
+  ],
+  "validation_only_smoke_test": {
+    "status": "pass",
+    "summary": {
+      "comparable_total_local_boosting_steps": true,
+      "created_at_utc": "2026-09-20T16:36:07.374451+00:00",
+      "dataset_version": "human_only_project_dataset_v2",
+      "evaluation_split": "human_validation_only",
+      "feature_schema": "configs/feature_schema_v1.json",
+      "federated_budget_comparison": {
+        "fedxgb_bagging": {
+          "central_validation_interval_server_rounds": 1,
+          "client_count": 3,
+          "clients_per_server_round": 3,
+          "comparison_cycles": 1,
+          "local_boosting_rounds_per_update": 1,
+          "server_rounds": 1,
+          "strategy": "fedxgb_bagging",
+          "total_client_updates": 3,
+          "total_local_boosting_steps": 3
+        },
+        "fedxgb_cyclic": {
+          "central_validation_interval_server_rounds": 3,
+          "client_count": 3,
+          "clients_per_server_round": 1,
+          "comparison_cycles": 1,
+          "local_boosting_rounds_per_update": 1,
+          "server_rounds": 3,
+          "strategy": "fedxgb_cyclic",
+          "total_client_updates": 3,
+          "total_local_boosting_steps": 3
+        }
+      },
+      "final_test_loaded": false,
+      "human_projects_sha256": "18983d3ba70115eddc7b3fea7a1c8a6324042f04ea22db5e638d4bb3d156bad0",
+      "preprocessor_path": "metadata/preprocessing_artifacts/preprocessing_v2/seed_42/preprocessor.joblib",
+      "preprocessor_sha256": "811a67b5e5efac44ee3c0fd415116d1298152277ce2a71e139cba92bfcf837ad",
+      "purpose": "pipeline_validation_only_not_scientific_comparison",
+      "runs": [
+        "centralized_xgboost",
+        "local_calyx_xgboost",
+        "local_bezero_xgboost",
+        "local_sylvera_xgboost",
+        "scenario_a_fedxgb_bagging",
+        "scenario_a_fedxgb_cyclic"
+      ],
+      "seed": 42,
+      "split_registry_sha256": "b82b16abe189fa63fb2ca596bd28da631e4a1a03cd91fe96c266067451f3bd66",
+      "validation_rows": 480
+    }
+  }
+}

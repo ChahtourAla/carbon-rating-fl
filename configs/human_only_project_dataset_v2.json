@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "human_only_project_dataset_v2",
+  "dataset_kind": "human_only",
+  "allowed_agencies": ["calyx", "bezero", "sylvera"],
+  "forbidden_source_tags": ["cadt", "cadt_predicted"],
+  "raw_inputs": {
+    "calyx": "Full_process/calyx_projects.csv",
+    "bezero": "Full_process/bezero_projects.csv",
+    "sylvera": "Full_process/sylvera_projects.csv"
+  },
+  "label_harmonization_config": "configs/label_harmonization_v1.json",
+  "project_matching_config": "configs/project_matching_v2.json",
+  "conflict_resolution_config": "configs/conflicting_rating_resolution_v2.json",
+  "primary_conflict_resolution_policy": "majority_vote",
+  "selection_status": "approved",
+  "voting_unit": "one_harmonized_tier_per_agency_per_canonical_project",
+  "same_agency_duplicate_policy": {
+    "identical_harmonized_tiers": "collapse_for_voting_only_and_preserve_all_audit_rows",
+    "conflicting_harmonized_tiers": "flag_unresolved_and_exclude_from_model_ready_projects"
+  },
+  "tie_policy": "flag_unresolved_and_exclude_from_model_ready_projects",
+  "unresolved_primary_policy_behavior": "retain_in_audit_dataset_and_exclude_from_model_ready_project_dataset",
+  "output_root": "derived_data/human_only_project_datasets",
+  "column_roles": {
+    "audit_only": [
+      "agency", "source_agency", "source_file", "source_rating_field",
+      "original_rating", "normalized_rating", "harmonized_tier", "target_tier",
+      "target_tier_num", "mapping_rule_id", "mapping_explanation",
+      "rating_excluded", "rating_exclusion_reason", "project_key",
+      "match_group_id", "match_method", "match_status", "match_confidence",
+      "conflict_resolution_policy", "resolved_target_tier", "resolution_status",
+      "model_ready", "exclusion_reason", "rating_records_json"
+    ],
+    "model_feature_eligibility": "No column is automatically eligible; the feature-schema configuration controls predictive inputs."
+  }
+}

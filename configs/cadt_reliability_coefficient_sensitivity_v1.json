@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cadt_reliability_coefficient_sensitivity_v1",
+  "study_type": "predefined_interpretable_candidates_not_an_unrestricted_search",
+  "base_reliability_policy": "configs/cadt_reliability_v1.json",
+  "common_experiment": {
+    "scenario": "cadt_augmented_federated",
+    "base_cadt_policy": "frozen_validation_selected_final_confidence_reliability_aware",
+    "training_data": "identical_across_candidates",
+    "cadt_predictions": "identical_across_candidates",
+    "model_settings": "identical_across_candidates",
+    "validation_set": "identical_shared_human_only_validation",
+    "selection_metric": "macro_f1",
+    "final_test_access": false
+  },
+  "candidates": [
+    {"candidate_id": "current_coefficients", "operation": "current", "rationale": "Reference formula: 0.40/0.25/0.15/0.10/0.10."},
+    {"candidate_id": "equal_coefficients", "operation": "equal", "rationale": "Neutral 0.20 allocation to every component."},
+    {"candidate_id": "higher_domain_emphasis", "operation": "emphasize", "component": "domain_similarity", "target_coefficient": 0.55, "rationale": "Increase the current domain coefficient by 0.15 and proportionally shrink all other coefficients."},
+    {"candidate_id": "higher_completeness_emphasis", "operation": "emphasize", "component": "metadata_completeness", "target_coefficient": 0.40, "rationale": "Increase the current completeness coefficient by 0.15 and proportionally shrink all other coefficients."},
+    {"candidate_id": "reduced_metadata_indicator_emphasis", "operation": "reduce_group", "components": ["registry_recognition", "methodology_availability_recognition", "date_availability_validity"], "factor": 0.5, "redistribute_to": ["domain_similarity", "metadata_completeness"], "rationale": "Halve the three binary metadata-indicator coefficients and redistribute released weight to the two continuous components in their current ratio."}
+  ],
+  "outputs": {
+    "directory_root": "carbon_fl_xgboost_app/artifacts/reliability_coefficient_sensitivity",
+    "candidate_configs_directory": "candidate_configs",
+    "json": "coefficient_sensitivity_validation_results.json",
+    "csv": "coefficient_sensitivity_validation_results.csv",
+    "markdown": "coefficient_sensitivity_validation_results.md",
+    "overwrite_allowed": false
+  }
+}

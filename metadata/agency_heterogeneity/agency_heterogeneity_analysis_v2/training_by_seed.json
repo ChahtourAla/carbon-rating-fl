@@ -1,0 +1,92 @@
+[
+  {
+    "agency": "calyx",
+    "seed": 42,
+    "training_projects": 447,
+    "training_rows": 447
+  },
+  {
+    "agency": "bezero",
+    "seed": 42,
+    "training_projects": 344,
+    "training_rows": 344
+  },
+  {
+    "agency": "sylvera",
+    "seed": 42,
+    "training_projects": 1552,
+    "training_rows": 1552
+  },
+  {
+    "agency": "calyx",
+    "seed": 123,
+    "training_projects": 416,
+    "training_rows": 416
+  },
+  {
+    "agency": "bezero",
+    "seed": 123,
+    "training_projects": 331,
+    "training_rows": 331
+  },
+  {
+    "agency": "sylvera",
+    "seed": 123,
+    "training_projects": 1575,
+    "training_rows": 1575
+  },
+  {
+    "agency": "calyx",
+    "seed": 2026,
+    "training_projects": 440,
+    "training_rows": 440
+  },
+  {
+    "agency": "bezero",
+    "seed": 2026,
+    "training_projects": 350,
+    "training_rows": 350
+  },
+  {
+    "agency": "sylvera",
+    "seed": 2026,
+    "training_projects": 1544,
+    "training_rows": 1544
+  },
+  {
+    "agency": "calyx",
+    "seed": 777,
+    "training_projects": 438,
+    "training_rows": 438
+  },
+  {
+    "agency": "bezero",
+    "seed": 777,
+    "training_projects": 360,
+    "training_rows": 360
+  },
+  {
+    "agency": "sylvera",
+    "seed": 777,
+    "training_projects": 1545,
+    "training_rows": 1545
+  },
+  {
+    "agency": "calyx",
+    "seed": 1001,
+    "training_projects": 408,
+    "training_rows": 408
+  },
+  {
+    "agency": "bezero",
+    "seed": 1001,
+    "training_projects": 336,
+    "training_rows": 336
+  },
+  {
+    "agency": "sylvera",
+    "seed": 1001,
+    "training_projects": 1554,
+    "training_rows": 1554
+  }
+]

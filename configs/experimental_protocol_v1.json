@@ -1,0 +1,147 @@
+{
+  "protocol_id": "federated_carbon_rating_protocol_v1",
+  "protocol_schema_version": "1.0",
+  "status": "pre_model_revision",
+  "study_definition": {
+    "task": "Predict harmonized agency-derived Tier 1, Tier 2, or Tier 3 ratings from carbon-project metadata.",
+    "interpretation_limit": "Predictions are rating-tier estimates, not direct measurements of additionality, permanence, leakage, or true environmental integrity."
+  },
+  "dataset": {
+    "manifest_version": "dataset_inputs_v1",
+    "manifest_path": "metadata/dataset_manifests/dataset_inputs_v1/manifest.json",
+    "manifest_schema_version": "1",
+    "human_only_dataset_version": "human_only_project_dataset_v1",
+    "human_only_dataset_configuration": "configs/human_only_project_dataset_v1.json",
+    "human_only_dataset_path": "derived_data/human_only_project_datasets/human_only_project_dataset_v1",
+    "human_only_target_status": "unset_pending_conflict_policy_approval",
+    "sources": [
+      {"id": "calyx", "dataset_name": "calyx_projects", "kind": "human_rating_agency"},
+      {"id": "bezero", "dataset_name": "bezero_projects", "kind": "human_rating_agency"},
+      {"id": "sylvera", "dataset_name": "sylvera_projects", "kind": "human_rating_agency"},
+      {"id": "cadt", "dataset_name": "cadt_project_predictions", "kind": "auxiliary_unrated_projects_with_generated_legacy_labels"}
+    ],
+    "change_policy": "Any intended input change requires a new dataset manifest version and a new protocol version."
+  },
+  "duplicate_resolution": {
+    "status": "project_matching_v2_implemented_pending_manual_review_and_downstream_adoption",
+    "configuration_reference": "configs/project_matching_v2.json",
+    "match_keys_in_order": ["exact_normalized_registry_and_project_id", "approved_registry_alias_and_normalized_project_id", "constrained_normalized_project_name_and_country", "manual_review"],
+    "primary_record_agency_priority": ["calyx", "bezero", "sylvera"],
+    "multi_rating_resolution": {"configuration_reference": "configs/conflicting_rating_resolution_v1.json", "primary_policy": null, "selection_status": "research_team_decision_required"},
+    "ambiguity_policy": "Do not automatically merge ambiguous candidates; emit them to the versioned machine-readable manual-review file."
+  },
+  "label_harmonization": {
+    "status": "configuration_implemented_and_human_only_audit_dataset_regenerated",
+    "configuration_reference": "configs/label_harmonization_v1.json",
+    "common_labels": ["Tier 1", "Tier 2", "Tier 3"],
+    "encoded_labels": {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2},
+    "current_code_reference": "Full_process/step1_prepare_human_sources_v1.py",
+    "unmapped_or_ambiguous_policy": "Fail validation and require documented human review; never invent a mapping."
+  },
+  "feature_schema": {
+    "status": "implemented_feature_schema_v1",
+    "leakage_configuration_reference": "configs/forbidden_features_v1.json",
+    "configuration_reference": "configs/feature_schema_v1.json",
+    "input_scope": "Project metadata available independently of the harmonized target.",
+    "forbidden_feature_roles": ["identifier", "target", "target_derived", "rating_source", "agency_source", "sample_weight", "domain_score", "cadt_reliability_score", "split_assignment", "evaluation_control", "pseudo_label_confidence"],
+    "fail_on_forbidden_feature": true,
+    "schema_change_policy": "Any feature inclusion or exclusion change requires a new feature-schema and protocol version."
+  },
+  "preprocessing": {
+    "fit_scope": "human_training_only",
+    "fit_once_per_locked_split": true,
+    "validation_and_test_fit_allowed": false,
+    "numeric": {"missing_values": "median_from_human_training_only", "scaling": "standard_scaler_fit_on_human_training_only"},
+    "categorical": {"missing_values": "most_frequent_from_human_training_only", "encoding": "one_hot", "unknown_categories": "infrequent_if_exist", "minimum_frequency": 0.01},
+    "cadt_transform_policy": "Transform CADT with preprocessing fitted only on human training data.",
+    "implementation_status": "implemented_preprocessing_v1_and_feature_reporting_pending_approved_split_artifacts"
+  },
+  "splits": {
+    "unit": "consolidated_project_group_id",
+    "stratification_target": "harmonized_tier",
+    "configuration_reference": "configs/project_group_splits_v1.json",
+    "integrity_configuration_reference": "configs/split_integrity_v1.json",
+    "integrity_policy": "Fail before writing new outputs on overlap, missing identifier evidence, or CADT/pseudo-label contamination of human validation/test sets.",
+    "split_seeds": [42, 123, 2026, 777, 1001],
+    "implementation_status": "implemented_but_generation_blocked_pending_conflict_policy_approval",
+    "human_training": {"fraction": 0.64, "allowed_uses": ["fit_preprocessing", "train_models", "train_teacher", "fit_class_weights"]},
+    "human_validation": {"fraction": 0.16, "human_only": true, "allowed_uses": ["hyperparameter_selection", "early_stopping", "method_selection"], "training_allowed": false, "teacher_training_allowed": false, "preprocessing_fit_allowed": false},
+    "human_test": {"fraction": 0.20, "human_only": true, "locked": true, "allowed_uses": ["final_evaluation_only"], "training_allowed": false, "teacher_training_allowed": false, "preprocessing_fit_allowed": false, "tuning_allowed": false},
+    "overlap_policy": "No project identifier or resolved duplicate group may occur in more than one split.",
+    "shared_across_all_models_and_partitions_within_seed": true,
+    "shared_across_split_seeds": false
+  },
+  "cadt": {
+    "allowed_in_human_validation": false,
+    "allowed_in_human_test": false,
+    "primary_teacher": "federated_human_training_only",
+    "centralized_teacher_role": "explicit_baseline_or_ablation_only",
+    "teacher_inputs": "agency-local human training records only",
+    "pseudo_label_targets": "CADT auxiliary records only",
+    "pseudo_label_probability_required": true,
+    "validation_or_test_in_teacher_or_pseudo_labeling": false,
+    "reliability_formula": {"domain_similarity": 0.40, "metadata_completeness": 0.25, "registry_recognition": 0.15, "methodology_availability_recognition": 0.10, "date_availability_validity": 0.10},
+    "filtering_and_weighting": "Thresholds and weights selected using human-only validation; never final test.",
+    "implementation_status": "pending_federated_teacher_and_reliability_revision"
+  },
+  "randomness": {
+    "experiment_seeds": [42, 123, 2026, 777, 1001],
+    "split_seeds": [42, 123, 2026, 777, 1001],
+    "split_seed_is_fixed_across_experiment_seeds": false,
+    "seed_targets": ["model", "partition", "sampling", "hyperparameter_sampler_when_applicable"]
+  },
+  "evaluation": {
+    "primary_metric": "macro_f1",
+    "metrics": ["accuracy", "balanced_accuracy", "macro_precision", "macro_recall", "macro_f1", "weighted_f1", "tier_1_precision", "tier_1_recall", "tier_1_f1", "tier_1_support", "tier_2_precision", "tier_2_recall", "tier_2_f1", "tier_2_support", "tier_3_precision", "tier_3_recall", "tier_3_f1", "tier_3_support", "confusion_matrix"],
+    "implementation_reference": "carbon_fl_xgboost_app/carbon_fl_xgboost/evaluation.py",
+    "class_order": ["Tier 1", "Tier 2", "Tier 3"],
+    "zero_division": 0,
+    "raw_formats": ["json", "csv"],
+    "seed_aggregation": ["mean", "standard_deviation", "minimum", "maximum"],
+    "manual_metric_copying_allowed": false
+  },
+  "federation": {
+    "controlled_client_count": 3,
+    "agency_clients": ["calyx", "bezero", "sylvera"],
+    "agency_partition_role": "real_source_heterogeneity_kept_separate_from_controlled_partitions",
+    "controlled_partitions": [
+      {"name": "iid", "type": "iid", "client_count": 3, "alpha": null},
+      {"name": "dirichlet_alpha_1_0", "type": "dirichlet", "client_count": 3, "alpha": 1.0},
+      {"name": "dirichlet_alpha_0_5", "type": "dirichlet", "client_count": 3, "alpha": 0.5},
+      {"name": "dirichlet_alpha_0_1", "type": "dirichlet", "client_count": 3, "alpha": 0.1}
+    ],
+    "partition_source": "same_locked_human_training_set",
+    "deterministic_for_seed": true,
+    "minimum_client_size": 10,
+    "save_client_class_counts_and_proportions": true,
+    "controlled_constants": ["source_training_dataset", "total_samples", "validation_set", "test_set", "client_count", "feature_pipeline", "model_family", "hyperparameter_policy", "communication_rounds", "local_training_policy", "evaluation_metrics"]
+  },
+  "hyperparameter_selection": {
+    "workflow_configuration_reference": "configs/development_workflow_v1.json",
+    "selection_data": "human_validation_only",
+    "primary_objective": "macro_f1",
+    "final_test_allowed": false,
+    "same_policy_within_model_family": true,
+    "search_spaces": "To be versioned before tuning; no implicit code-only search space is allowed.",
+    "refit_after_selection": "Train on human training only; validation remains evaluation-only under this protocol.",
+    "record_all_trials": true,
+    "implementation_status": "validation_only_tuning_and_freeze_gate_implemented"
+  },
+  "final_test_access": {
+    "workflow_configuration_reference": "configs/development_workflow_v1.json",
+    "frozen_configuration_required": true,
+    "policy": "The locked human-only test set may be evaluated only after data, features, methods, hyperparameters, and CADT policy are frozen using training and validation data.",
+    "allowed_stage": "final_evaluation",
+    "development_access_allowed": false,
+    "selection_from_test_metrics_allowed": false,
+    "access_must_be_logged": true,
+    "repeat_seed_evaluation": "Each frozen seed run may be evaluated once for final statistical reporting; test results cannot trigger configuration changes."
+  },
+  "outputs": {
+    "root": "carbon_fl_xgboost_app/artifacts/runs",
+    "run_directory_pattern": "YYYYMMDDTHHMMSSZ__experiment-id__git-commit__unique-suffix",
+    "reuse_nonempty_directory_allowed": false,
+    "result_schema_reference": "configs/experiment_result_schema_v1.json",
+    "required_provenance": ["experiment_id", "timestamp_utc", "git", "dataset", "protocol_version", "configuration", "seed", "scenario", "model", "client_count", "partition", "dirichlet_alpha", "cadt_policy", "teacher_type", "hyperparameters", "split_counts", "class_distributions", "validation_metrics", "final_test_metrics", "final_test_authorization", "artifacts", "runtime", "software_versions", "status", "error"]
+  }
+}

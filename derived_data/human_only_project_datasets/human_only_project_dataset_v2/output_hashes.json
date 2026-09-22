@@ -1,0 +1,60 @@
+{
+  "algorithm": "sha256",
+  "outputs": {
+    "class_distribution": {
+      "relative_path": "class_distribution_reconciliation.csv",
+      "sha256": "2384af5ae7132cad60be7db01f4ea1b9f0cda53456893e5c514dd0dc22aea271",
+      "size_bytes": 1392
+    },
+    "config_snapshot": {
+      "relative_path": "dataset_config_snapshot.json",
+      "sha256": "89f5f1e6b271a56b5db139159340377225559da7bd7a7be7301db897b53120b9",
+      "size_bytes": 2128
+    },
+    "group_evidence": {
+      "relative_path": "group_match_evidence.csv",
+      "sha256": "f3f037f31fa3136f22348085ae5a172e92ca25263d784318946f206fc4a7c04a",
+      "size_bytes": 324496
+    },
+    "manual_review": {
+      "relative_path": "manual_review.csv",
+      "sha256": "941cf6ef726c60125e88c54c97d54e8de5fdf209da906bdb7d8f21c870b13bd4",
+      "size_bytes": 28078
+    },
+    "model_ready_projects": {
+      "relative_path": "human_projects_model_ready.csv",
+      "sha256": "18983d3ba70115eddc7b3fea7a1c8a6324042f04ea22db5e638d4bb3d156bad0",
+      "size_bytes": 3612958
+    },
+    "pair_evidence": {
+      "relative_path": "pair_match_evidence.csv",
+      "sha256": "a52ccc930855afea5bf5df775c8d399bd7132261a4cf30847c18c7f6456931ab",
+      "size_bytes": 312109
+    },
+    "policy_outcomes": {
+      "relative_path": "conflict_policy_outcomes.csv",
+      "sha256": "c12b8e6ad1e808e0a2ec4412caa960ee105dc447bc8f194c8f2aadfa8ca13b03",
+      "size_bytes": 1370865
+    },
+    "projects": {
+      "relative_path": "human_projects_audit.csv",
+      "sha256": "aa9ea2dc6f224a2cc9188ddc353acb1a217ccf334acb1eec24266f495c712806",
+      "size_bytes": 4095368
+    },
+    "rating_records": {
+      "relative_path": "human_rating_records.csv",
+      "sha256": "1de1517c0e262388dec37453cfe181ab50cde5661a344bb5632891c871cab2e8",
+      "size_bytes": 3288129
+    },
+    "row_reconciliation": {
+      "relative_path": "row_count_reconciliation.csv",
+      "sha256": "1163e31e64030a05a4b851a65fda8c265fbde794c91ed48ca74bcee806e1aba8",
+      "size_bytes": 131
+    },
+    "summary": {
+      "relative_path": "dataset_summary.json",
+      "sha256": "4fbf1f1a4173f7d7b066f8185e6b517a5d5db813781ca00933f4def3065a93a4",
+      "size_bytes": 970
+    }
+  }
+}

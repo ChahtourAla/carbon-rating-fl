@@ -10,20 +10,41 @@ from logging import INFO
 from pathlib import Path
 from typing import cast
 
+from eth_account.signers.base import BaseAccount
+from eth_account.types import TransactionDictType
 from flwr.common import Context, Metrics, Scalar, ndarrays_to_parameters
 from flwr.common.logger import log
+from hexbytes import HexBytes
 import numpy as np
 from flwr.server import ServerApp, ServerAppComponents, ServerConfig
 from flwr.server.client_manager import SimpleClientManager
+from flwr.server.client_proxy import ClientProxy
 from flwr.server.history import History
 from flwr.server.server import Server
+from rizemind.authentication.authenticated_client_manager import (
+    AuthenticatedClientManager,
+)
+from rizemind.authentication.can_train_criterion import CanTrainCriterion
 from rizemind.authentication.eth_account_strategy import EthAccountStrategy
+from rizemind.authentication.notary.model.config import prepare_model_notary_config
+from rizemind.authentication.notary.model.model_signature import (
+    hash_parameters,
+    sign_parameters_model,
+)
+from rizemind.contracts.swarm.constants import (
+    CONTRIBUTION_DECIMALS,
+    MODEL_SCORE_DECIMALS,
+)
 from rizemind.logging.metrics_storage_strategy import (
     MetricPhases,
     MetricsStorageStrategy,
 )
 from rizemind.logging.mlflow.config import MLFlowConfig
 from rizemind.logging.mlflow.metrics_storage import MLFLowMetricStorage
+from rizemind.contracts.swarm.swarm_v1.swarm_v1_factory import (
+    SwarmV1Factory,
+    abi as swarm_v1_factory_abi,
+)
 from rizemind.strategies.contribution.calculators.calculator import PlayerScore
 from rizemind.strategies.contribution.shapley.decentralized.shapley_value_strategy import (
     DecentralShapleyValueStrategy as BaseDecentralShapleyValueStrategy,
@@ -32,13 +53,16 @@ from rizemind.strategies.contribution.shapley.shapley_value_strategy import (
     TrainerSetAggregate,
 )
 from rizemind.swarm.config import SwarmConfig
+from rizemind.swarm.swarm import Swarm
 from rizemind.web3.config import Web3Config
-
+from web3 import Web3
+from web3.exceptions import BadFunctionCallOutput, Web3RPCError
 from src.multiclass_fedxgb_bagging import CarbonFedXgbBagging
 from src.runtime_config import (
     build_server_account_bundle,
     describe_account_source,
     load_runtime_toml_config,
+    selected_rizemind_network,
 )
 from src.task import (
     ensure_num_class,
@@ -48,6 +72,14 @@ from src.task import (
     resolve_active_agencies,
     unflatten_dict,
 )
+
+SWARM_READY_ATTEMPTS = 20
+SWARM_READY_DELAY_SECONDS = 3.0
+CHAIN_TX_RETRY_ATTEMPTS = 4
+CHAIN_TX_RETRY_DELAY_SECONDS = 3.0
+ARC_TESTNET_CHAIN_ID = 5_042_002
+ARC_TESTNET_MIN_MAX_FEE_PER_GAS_WEI = 20_000_000_000
+ARC_TESTNET_MIN_PRIORITY_FEE_PER_GAS_WEI = 1_000_000_000
 
 
 def _to_bool(value: object, default: bool) -> bool:
@@ -76,6 +108,355 @@ def _normalize_partition_type(value: object) -> str:
     return str(value).strip().lower().replace("_", "-")
 
 
+def _wait_for_swarm_readiness(
+    *,
+    w3: Web3,
+    address: str,
+    account,
+    attempts: int = SWARM_READY_ATTEMPTS,
+    delay_seconds: float = SWARM_READY_DELAY_SECONDS,
+) -> Swarm:
+    swarm_address = Web3.to_checksum_address(address)
+    last_error: Exception | None = None
+
+    for attempt in range(1, attempts + 1):
+        code = w3.eth.get_code(swarm_address)
+        if len(code) == 0:
+            print(
+                "WARNING: deployed swarm address has no bytecode yet; "
+                f"retrying ({attempt}/{attempts}) after {delay_seconds:.1f}s. "
+                f"Address: {swarm_address}"
+            )
+            if attempt < attempts:
+                time.sleep(delay_seconds)
+            continue
+
+        try:
+            swarm = Swarm(w3=w3, address=swarm_address, account=account)
+            domain = swarm.get_eip712_domain()
+            print(
+                "INFO: swarm contract is readable. "
+                f"Address: {swarm_address}, version: {domain.version}"
+            )
+            return swarm
+        except BadFunctionCallOutput as exc:
+            last_error = exc
+            print(
+                "WARNING: deployed swarm address is not readable yet; "
+                f"retrying ({attempt}/{attempts}) after {delay_seconds:.1f}s. "
+                f"Address: {swarm_address}"
+            )
+        except Exception as exc:  # pragma: no cover - defensive chain integration
+            last_error = exc
+            print(
+                "WARNING: deployed swarm contract is not ready yet; "
+                f"retrying ({attempt}/{attempts}) after {delay_seconds:.1f}s. "
+                f"Address: {swarm_address}, error: {type(exc).__name__}: {exc}"
+            )
+
+        if attempt < attempts:
+            time.sleep(delay_seconds)
+
+    raise RuntimeError(
+        "Timed out while waiting for the deployed swarm contract to become "
+        f"readable at {swarm_address}."
+    ) from last_error
+
+
+def _get_or_deploy_swarm(*, swarm_config: SwarmConfig, account, members, w3: Web3) -> Swarm:
+    if swarm_config.factory_v1 is None:
+        return swarm_config.get(account=account, w3=w3)
+
+    factory = SwarmV1Factory(swarm_config.factory_v1)
+    deployment = _deploy_swarm_via_factory(
+        factory=factory,
+        deployer=account,
+        member_addresses=members,
+        w3=w3,
+    )
+    print(f"INFO: swarm deployment returned address: {deployment.address}")
+    return _wait_for_swarm_readiness(
+        w3=w3,
+        address=deployment.address,
+        account=account,
+    )
+
+
+def _is_replacement_underpriced(exc: BaseException) -> bool:
+    return "replacement transaction underpriced" in str(exc).lower()
+
+
+def _bump_transaction_fees(
+    tx: dict[str, object],
+    *,
+    multiplier: float,
+) -> dict[str, object]:
+    bumped = dict(tx)
+    for key in ("gasPrice", "maxFeePerGas", "maxPriorityFeePerGas"):
+        value = bumped.get(key)
+        if isinstance(value, int):
+            bumped[key] = max(value + 1, int(value * multiplier))
+    return bumped
+
+
+def _is_arc_testnet_chain(w3: Web3) -> bool:
+    try:
+        return int(w3.eth.chain_id) == ARC_TESTNET_CHAIN_ID
+    except Exception:  # pragma: no cover - defensive provider guard
+        return False
+
+
+def _apply_network_fee_overrides(
+    tx: dict[str, object],
+    *,
+    w3: Web3,
+) -> dict[str, object]:
+    adjusted = dict(tx)
+    if not _is_arc_testnet_chain(w3):
+        return adjusted
+
+    if isinstance(adjusted.get("gasPrice"), int):
+        adjusted["gasPrice"] = max(
+            int(adjusted["gasPrice"]),
+            ARC_TESTNET_MIN_MAX_FEE_PER_GAS_WEI,
+        )
+        return adjusted
+
+    current_max_fee = adjusted.get("maxFeePerGas")
+    current_priority_fee = adjusted.get("maxPriorityFeePerGas")
+    adjusted["maxFeePerGas"] = max(
+        int(current_max_fee) if isinstance(current_max_fee, int) else 0,
+        ARC_TESTNET_MIN_MAX_FEE_PER_GAS_WEI,
+    )
+    adjusted["maxPriorityFeePerGas"] = max(
+        int(current_priority_fee) if isinstance(current_priority_fee, int) else 0,
+        ARC_TESTNET_MIN_PRIORITY_FEE_PER_GAS_WEI,
+    )
+    return adjusted
+
+
+def _submit_contract_transaction_receipt(
+    *,
+    contract_fn,
+    account: BaseAccount,
+    w3: Web3,
+    label: str,
+    max_attempts: int = CHAIN_TX_RETRY_ATTEMPTS,
+    retry_delay_seconds: float = CHAIN_TX_RETRY_DELAY_SECONDS,
+) -> tuple[HexBytes, dict]:
+    last_error: BaseException | None = None
+
+    for attempt in range(1, max_attempts + 1):
+        nonce = w3.eth.get_transaction_count(account.address, "pending")
+        tx = contract_fn.build_transaction({"from": account.address, "nonce": nonce})
+        tx = _apply_network_fee_overrides(tx, w3=w3)
+        if attempt > 1:
+            tx = _bump_transaction_fees(
+                tx,
+                multiplier=1.0 + (0.15 * attempt),
+            )
+            tx = _apply_network_fee_overrides(tx, w3=w3)
+
+        signed_tx = account.sign_transaction(cast(TransactionDictType, tx))
+        try:
+            tx_hash = w3.eth.send_raw_transaction(signed_tx.raw_transaction)
+            tx_receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
+            assert tx_receipt["status"] != 0, f"{label} returned an error"
+            return tx_hash, tx_receipt
+        except Web3RPCError as exc:
+            last_error = exc
+            if not _is_replacement_underpriced(exc) or attempt >= max_attempts:
+                raise
+            print(
+                f"WARNING: {label}: replacement transaction underpriced; "
+                f"retrying ({attempt}/{max_attempts}) after "
+                f"{retry_delay_seconds:.1f}s."
+            )
+            time.sleep(retry_delay_seconds)
+
+    raise RuntimeError(f"{label} failed after {max_attempts} attempts.") from last_error
+
+
+def _submit_contract_transaction(
+    *,
+    contract_fn,
+    account: BaseAccount,
+    w3: Web3,
+    label: str,
+    max_attempts: int = CHAIN_TX_RETRY_ATTEMPTS,
+    retry_delay_seconds: float = CHAIN_TX_RETRY_DELAY_SECONDS,
+) -> HexBytes:
+    tx_hash, _receipt = _submit_contract_transaction_receipt(
+        contract_fn=contract_fn,
+        account=account,
+        w3=w3,
+        label=label,
+        max_attempts=max_attempts,
+        retry_delay_seconds=retry_delay_seconds,
+    )
+    return tx_hash
+
+
+def _deploy_swarm_via_factory(
+    *,
+    factory: SwarmV1Factory,
+    deployer: BaseAccount,
+    member_addresses: list[str],
+    w3: Web3,
+):
+    factory_meta = factory.config.get_factory_deployment(w3.eth.chain_id)
+    factory_contract = w3.eth.contract(
+        abi=swarm_v1_factory_abi,
+        address=factory_meta.address_as_bytes(),
+    )
+    log(INFO, "Web3 swarm contract address: %s", factory_meta.address)
+
+    trainer_selector_params = factory.config.trainer_selector.get_selector_params()
+    evaluator_selector_params = factory.config.evaluator_selector.get_selector_params()
+    salt = os.urandom(32)
+    swarm_params = {
+        "swarm": {
+            "name": factory.config.name,
+            "symbol": factory.config.ticker,
+            "aggregator": deployer.address,
+            "trainers": member_addresses,
+        },
+        "trainerSelector": {
+            "id": trainer_selector_params.id,
+            "initData": trainer_selector_params.init_data,
+        },
+        "evaluatorSelector": {
+            "id": evaluator_selector_params.id,
+            "initData": evaluator_selector_params.init_data,
+        },
+    }
+
+    tx_hash, tx_receipt = _submit_contract_transaction_receipt(
+        contract_fn=factory_contract.functions.createSwarm(salt, swarm_params),
+        account=deployer,
+        w3=w3,
+        label="createSwarm",
+    )
+    logs = factory_contract.events.ContractCreated().process_receipt(tx_receipt)
+    assert len(logs) == 1, "no events discovered, factory might not be deployed"
+    proxy_address = Web3.to_checksum_address(logs[0]["args"]["proxyAddress"])
+    print(f"INFO: createSwarm transaction hash: {tx_hash.to_0x_hex()}")
+    return type(factory_meta)(address=proxy_address)
+
+
+def _safe_swarm_distribute(
+    swarm: Swarm,
+    *,
+    trainer_scores: list[tuple[str, float]],
+) -> str:
+    account = swarm.swarm.get_account()
+    trainers = [trainer for trainer, _ in trainer_scores]
+    contributions = [
+        int(contribution * 10**CONTRIBUTION_DECIMALS)
+        for _, contribution in trainer_scores
+    ]
+    tx_hash = _submit_contract_transaction(
+        contract_fn=swarm.swarm.contract.functions.distribute(trainers, contributions),
+        account=account,
+        w3=swarm.w3,
+        label="distribute",
+    )
+    log(INFO, "distribute: trainers rewards distributed:")
+    log(INFO, "Reward (Address, Value):")
+    for trainer, contribution in zip(trainers, contributions):
+        log(INFO, "\t(%s, %s)", trainer, contribution)
+    return tx_hash.to_0x_hex()
+
+
+def _safe_swarm_next_round(
+    swarm: Swarm,
+    *,
+    round_id: int,
+    n_trainers: int,
+    model_score: float,
+    total_contributions: float,
+) -> str:
+    training = swarm.training
+    account = training.get_account()
+    round_summary_data: tuple[int, int, int, int] = (
+        round_id,
+        n_trainers,
+        math.floor(model_score * 10**MODEL_SCORE_DECIMALS),
+        math.floor(total_contributions * 10**CONTRIBUTION_DECIMALS),
+    )
+    tx_hash = _submit_contract_transaction(
+        contract_fn=training.contract.functions.nextRound(round_summary_data),
+        account=account,
+        w3=training.w3,
+        label="nextRound",
+    )
+    return tx_hash.to_0x_hex()
+
+
+class FilteredAuthenticatedClientManager(AuthenticatedClientManager):
+    """Count only Rizemind-authorized clients for Flower sampling decisions."""
+
+    def num_available(self) -> int:
+        criterion = CanTrainCriterion(self.round_id, self.swarm)
+        count = 0
+        for client in self._base.all().values():
+            try:
+                if criterion.select(client):
+                    count += 1
+            except Exception:  # pragma: no cover - defensive auth integration
+                continue
+        return count
+
+
+class StableEthAccountStrategy(EthAccountStrategy):
+    """Use authenticated client counts when sampling fit/evaluate participants."""
+
+    account: BaseAccount
+    strat: object
+
+    def configure_fit(self, server_round, parameters, client_manager):
+        auth_cm = FilteredAuthenticatedClientManager(
+            client_manager, server_round, self.swarm
+        )
+        authenticated_clients = auth_cm.num_available()
+        raw_clients = client_manager.num_available()
+        print(
+            "INFO: authenticated fit clients: "
+            f"{authenticated_clients} / raw connected clients: {raw_clients}"
+        )
+        client_instructions = self.strat.configure_fit(
+            server_round, parameters, auth_cm
+        )
+        domain = self.swarm.get_eip712_domain()
+        for _, fit_ins in client_instructions:
+            signature = sign_parameters_model(
+                account=self.account,
+                domain=domain,
+                parameters=fit_ins.parameters,
+                round=server_round,
+            )
+            notary_config = prepare_model_notary_config(
+                round_id=server_round,
+                domain=domain,
+                signature=signature,
+                model_hash=hash_parameters(fit_ins.parameters),
+            )
+            fit_ins.config = fit_ins.config | notary_config
+        return client_instructions
+
+    def configure_evaluate(self, server_round, parameters, client_manager):
+        auth_cm = FilteredAuthenticatedClientManager(
+            client_manager, server_round, self.swarm
+        )
+        authenticated_clients = auth_cm.num_available()
+        raw_clients = client_manager.num_available()
+        print(
+            "INFO: authenticated evaluate clients: "
+            f"{authenticated_clients} / raw connected clients: {raw_clients}"
+        )
+        return self.strat.configure_evaluate(server_round, parameters, auth_cm)
+
+
 class EarlyStoppingServer(Server):
     """Stop the Flower run immediately after the round that triggers early stop."""
 
@@ -84,8 +465,31 @@ class EarlyStoppingServer(Server):
         self.config_ref = config_ref
 
     @staticmethod
-    def _stopped_early(strategy: object) -> bool:
-        return bool(getattr(strategy, "stopped_early", False))
+    def _iter_strategy_chain(strategy: object):
+        seen: set[int] = set()
+        current = strategy
+        while current is not None and id(current) not in seen:
+            seen.add(id(current))
+            yield current
+            next_strategy = getattr(current, "strategy", None)
+            if next_strategy is None:
+                next_strategy = getattr(current, "strat", None)
+            current = next_strategy
+
+    @classmethod
+    def _stopped_early(cls, strategy: object) -> bool:
+        return any(
+            bool(getattr(candidate, "stopped_early", False))
+            for candidate in cls._iter_strategy_chain(strategy)
+        )
+
+    @classmethod
+    def _finalize_if_ready(cls, strategy: object, server_round: int) -> None:
+        for candidate in cls._iter_strategy_chain(strategy):
+            hook = getattr(candidate, "finalize_if_ready", None)
+            if callable(hook):
+                hook(server_round=server_round)
+                return
 
     def _truncate_config_rounds(self, completed_round: int) -> None:
         if self.config_ref is None:
@@ -171,6 +575,8 @@ class EarlyStoppingServer(Server):
                         metrics=evaluate_metrics_fed,
                     )
 
+            self._finalize_if_ready(self.strategy, current_round)
+
             if self._stopped_early(self.strategy):
                 self._truncate_config_rounds(current_round)
                 log(INFO, "Early stop triggered at round %s, terminating run.", current_round)
@@ -252,6 +658,7 @@ class StableDecentralShapleyValueStrategy(BaseDecentralShapleyValueStrategy):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self.last_coalition_round: int | None = None
+        self.last_swarm_round: int | None = None
 
     @staticmethod
     def _finite_or_default(value: object, default: float = 0.0) -> float:
@@ -288,6 +695,11 @@ class StableDecentralShapleyValueStrategy(BaseDecentralShapleyValueStrategy):
         self.set_aggregates.clear()
         coalitions = super().create_coalitions(server_round, results)
         self.last_coalition_round = int(server_round)
+        current_round_fn = getattr(self.swarm, "current_round", None)
+        if callable(current_round_fn):
+            self.last_swarm_round = int(current_round_fn())
+        else:
+            self.last_swarm_round = int(server_round)
         return coalitions
 
     def configure_evaluate(self, server_round, parameters, client_manager):
@@ -304,6 +716,15 @@ class StableDecentralShapleyValueStrategy(BaseDecentralShapleyValueStrategy):
             )
             return []
         return super().configure_evaluate(server_round, parameters, client_manager)
+
+    def evaluate(self, server_round, parameters):
+        # Keep Rizemind's decentralized contribution evaluation in
+        # `aggregate_evaluate`, but forward Flower's centralized validation hook
+        # to the wrapped FL strategy so best-model selection and early stop work.
+        evaluate_fn = getattr(self.strategy, "evaluate", None)
+        if not callable(evaluate_fn):
+            return None
+        return evaluate_fn(server_round, parameters)
 
     def close_round(self, round_id: int) -> tuple[float, dict[str, Scalar]]:
         if self.last_coalition_round != int(round_id):
@@ -332,7 +753,10 @@ class StableDecentralShapleyValueStrategy(BaseDecentralShapleyValueStrategy):
             )
             for player_score in player_scores
         ]
-        distribute_tx_hash = self.swarm.distribute(trainer_scores)
+        distribute_tx_hash = _safe_swarm_distribute(
+            self.swarm,
+            trainer_scores=trainer_scores,
+        )
 
         loss, metrics = self.evaluate_coalitions()
         safe_loss = self._finite_or_default(loss, 1.0)
@@ -352,15 +776,28 @@ class StableDecentralShapleyValueStrategy(BaseDecentralShapleyValueStrategy):
         )
         total_contributions = sum(score for _address, score in trainer_scores)
 
-        next_round_tx_hash = self.swarm.next_round(
-            round_id,
-            len(player_scores),
-            model_score,
-            total_contributions,
+        swarm_round_id = (
+            int(self.last_swarm_round)
+            if self.last_swarm_round is not None
+            else int(round_id)
+        )
+        if swarm_round_id != int(round_id):
+            print(
+                "WARNING: aggregate_evaluate: swarm round drift detected; "
+                f"using chain round {swarm_round_id} for Flower round {round_id}."
+            )
+
+        next_round_tx_hash = _safe_swarm_next_round(
+            self.swarm,
+            round_id=swarm_round_id,
+            n_trainers=len(player_scores),
+            model_score=model_score,
+            total_contributions=total_contributions,
         )
         if hasattr(self.strategy, "record_contribution_round"):
             self.strategy.record_contribution_round(
                 round_id=round_id,
+                swarm_round_id=swarm_round_id,
                 trainer_scores=trainer_scores,
                 model_score=model_score,
                 total_contributions=total_contributions,
@@ -531,8 +968,9 @@ def server_fn(context: Context):
         agency_data_mode=agency_data_mode,
     )
 
-    toml_config = load_runtime_toml_config()
+    toml_config = load_runtime_toml_config(run_config=context.run_config)
     num_supernodes = int(context.run_config["num-supernodes"])
+    network_name = selected_rizemind_network(toml_config)
 
     _auth_config, account, members = build_server_account_bundle(
         toml_config,
@@ -542,7 +980,13 @@ def server_fn(context: Context):
     web3_config = Web3Config(**toml_config.get("tool.web3"))
     w3 = web3_config.get_web3()
     swarm_config = SwarmConfig(**toml_config.get("tool.web3.swarm"))
-    swarm = swarm_config.get_or_deploy(deployer=account, trainers=members, w3=w3)
+    swarm = _get_or_deploy_swarm(
+        swarm_config=swarm_config,
+        account=account,
+        members=members,
+        w3=w3,
+    )
+    print(f"INFO: Rizemind network profile: {network_name}")
     print(f"INFO: aggregator address: {account.address}")
     print(f"INFO: swarm contract address: {swarm.address}")
 
@@ -584,11 +1028,13 @@ def server_fn(context: Context):
     )
     strategy.set_rizemind_audit_metadata(
         {
+            "network_name": network_name,
             "account_source": describe_account_source(toml_config),
             "aggregator_address": account.address,
             "trainer_addresses": members,
             "swarm_address": swarm.address,
             "web3_url": str(web3_config.url) if web3_config.url is not None else None,
+            "chain_id": int(w3.eth.chain_id),
             "num_supernodes": int(num_supernodes),
         }
     )
@@ -598,7 +1044,7 @@ def server_fn(context: Context):
         swarm,
         aggregate_coalition_metrics_fn=weighted_aggregated_coalition_metrics,
     )
-    auth_strategy = EthAccountStrategy(shapley_strategy, swarm, account)
+    auth_strategy = StableEthAccountStrategy(shapley_strategy, swarm, account)
 
     mlflow_metrics_storage = MLFLowMetricStorage(
         experiment_name=mlflow_config.experiment_name,

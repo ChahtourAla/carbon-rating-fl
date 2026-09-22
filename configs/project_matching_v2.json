@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "project_matching_v2",
+  "inputs": {
+    "calyx": "Full_process/calyx_step1_schema_recommended.csv",
+    "bezero": "Full_process/bezero_step1_schema_recommended.csv",
+    "sylvera": "Full_process/sylvera_step1_schema_recommended.csv"
+  },
+  "priorities": ["exact_normalized_registry_and_project_id", "approved_registry_alias_and_normalized_project_id", "constrained_name_country_fallback", "manual_review"],
+  "registry_alias_families": {
+    "verra": ["verra", "verified carbon standard", "vcs"],
+    "gold_standard": ["gold standard", "gs"],
+    "acr": ["american carbon registry", "acr"],
+    "car": ["climate action reserve", "car"],
+    "cdm": ["clean development mechanism", "cdm", "cdm registry"],
+    "puro": ["puro", "puro earth", "puro.earth"],
+    "biocarbon_standard": ["biocarbon standard"],
+    "cercarbono": ["cercarbono"],
+    "global_carbon_council": ["global carbon council"],
+    "cats": ["carbon assets tracking system cats"],
+    "thailand_carbon_credit_registry": ["thailand carbon credit registry"],
+    "asia_carbon_institute": ["asia carbon institute"]
+  },
+  "project_id_prefixes_removed_after_alias_resolution": {
+    "verra": ["VCS", "VERRA"],
+    "gold_standard": ["GS"],
+    "acr": ["ACR"],
+    "car": ["CAR"],
+    "puro": ["PURO"]
+  },
+  "invalid_project_id_patterns": ["^[+-]?[0-9]+(?:\\.[0-9]+)?E[+-]?[0-9]+$"],
+  "name_country_fallback": {
+    "minimum_rows": 2,
+    "maximum_rows": 3,
+    "require_distinct_agencies": true,
+    "require_exact_normalized_name": true,
+    "require_exact_normalized_country": true,
+    "require_at_least_one_missing_identifier": true,
+    "allow_conflicting_nonblank_canonical_ids": false,
+    "allow_rows_already_in_multirow_strong_component": false
+  },
+  "confidence": {"exact": "high", "approved_alias": "high", "name_country_fallback": "medium", "singleton": "not_applicable", "manual_review": "unresolved"},
+  "output_root": "derived_data/project_matching"
+}

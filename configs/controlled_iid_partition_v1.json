@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "controlled_iid_three_clients_v1",
+  "partition_type": "iid",
+  "client_count": 3,
+  "source_pool": "locked_human_only_training_pool_shared_with_controlled_dirichlet_experiments",
+  "record_id_column": "project_group_id",
+  "label_column": "y_encoded",
+  "label_mapping": {"0": "Tier 1", "1": "Tier 2", "2": "Tier 3"},
+  "required_split": "train",
+  "human_only_required": true,
+  "minimum_client_size": 10,
+  "assignment_algorithm": "seeded_within_tier_shuffle_then_lowest_tier_count_lowest_total_count_deterministic_tie_break",
+  "balance_limits": {
+    "maximum_total_count_difference": 1,
+    "maximum_per_tier_count_difference": 1
+  },
+  "seeds": [42, 123, 2026, 777, 1001],
+  "outputs": {
+    "assignment_registry": "partition_assignments.csv",
+    "client_summary_csv": "client_partition_summary.csv",
+    "summary_json": "partition_summary.json",
+    "configuration_snapshot": "partition_config_snapshot.json",
+    "clients_directory": "clients",
+    "overwrite_allowed": false
+  }
+}

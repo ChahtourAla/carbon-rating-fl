@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "result_schema_version": "experiment_result_v1",
+  "required_fields": [
+    "result_schema_version", "experiment_id", "timestamp_utc", "git", "dataset",
+    "protocol_version", "configuration", "seed", "scenario", "model", "client_count",
+    "partition", "dirichlet_alpha", "cadt_policy", "teacher_type", "hyperparameters",
+    "split_counts", "class_distributions", "validation_metrics", "final_test_metrics",
+    "final_test_authorization", "artifacts", "runtime", "software_versions", "status", "error"
+  ],
+  "statuses": ["completed", "failed"],
+  "required_splits": ["train", "validation", "test"],
+  "class_order": ["Tier 1", "Tier 2", "Tier 3"],
+  "partitions": ["none", "centralized", "local", "iid", "dirichlet", "agency"],
+  "result_filename": "experiment_result.json",
+  "overwrite_allowed": false
+}

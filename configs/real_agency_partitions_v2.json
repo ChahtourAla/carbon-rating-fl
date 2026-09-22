@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "real_agency_human_only_partitions_v2",
+  "partition_family": "real_agency",
+  "scientific_role": "observed_source_and_rating_system_heterogeneity_separate_from_artificial_iid_dirichlet_partitions",
+  "source_dataset_version": "human_only_project_dataset_v2",
+  "source_split_version": "project_group_splits_v2",
+  "clients": [
+    {"client_id": 0, "agency": "calyx"},
+    {"client_id": 1, "agency": "bezero"},
+    {"client_id": 2, "agency": "sylvera"}
+  ],
+  "client_count": 3,
+  "source_pool": "agency_local_human_rating_records_restricted_by_approved_global_project_group_training_assignment",
+  "split_unit": "canonical_project_group",
+  "multi_agency_representation": "one_observation_in_each_agency_that_rated_the_project_only_when_the_canonical_group_is_train",
+  "same_agency_same_tier_duplicates": "collapse_to_one_agency_project_observation_and_preserve_provenance",
+  "same_agency_conflicting_tiers": "fail_and_require_manual_resolution",
+  "unresolved_project_groups": "remain_outside_model_ready_global_registry_and_are_not_partitioned",
+  "exclude_rating_groups_absent_from_model_ready_registry": true,
+  "human_only": true,
+  "cadt_allowed": false,
+  "pseudo_labels_allowed": false,
+  "seeds": [42, 123, 2026, 777, 1001],
+  "outputs": {
+    "clients_directory": "clients",
+    "agency_observation_registry": "agency_observation_registry.csv",
+    "multi_agency_audit": "multi_agency_representation.csv",
+    "agency_summary_csv": "agency_partition_summary.csv",
+    "summary_json": "real_agency_partition_summary.json",
+    "locked_evaluation_reference": "locked_evaluation_reference.json",
+    "configuration_snapshot": "real_agency_partition_config_snapshot.json",
+    "hash_manifest": "output_hashes.json",
+    "overwrite_allowed": false
+  }
+}

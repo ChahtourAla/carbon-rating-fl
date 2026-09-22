@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "federated_xgboost_strategies_v1",
+  "verified_flower_version": "1.25.0",
+  "strategies": ["fedxgb_bagging", "fedxgb_cyclic"],
+  "default_strategy": "fedxgb_bagging",
+  "client_count": 3,
+  "comparison_cycles": 30,
+  "local_boosting_rounds_per_client_update": 3,
+  "budget_unit": "total_local_boosting_steps",
+  "strategy_plans": {
+    "fedxgb_bagging": {"clients_per_server_round": 3, "server_rounds_per_comparison_cycle": 1, "central_validation_interval_server_rounds": 1},
+    "fedxgb_cyclic": {"clients_per_server_round": 1, "server_rounds_per_comparison_cycle": 3, "central_validation_interval_server_rounds": 3}
+  },
+  "fairness_contract": {
+    "same_data": true,
+    "same_preprocessor": true,
+    "same_validation_and_locked_test": true,
+    "same_xgboost_parameters": true,
+    "same_evaluation_metrics": true,
+    "same_total_client_updates": 90,
+    "same_total_local_boosting_steps": 270,
+    "cyclic_client_order": "ascending_connected_flower_node_id_repeated_every_three_rounds",
+    "cyclic_selection_by_registration_order_allowed": false,
+    "final_test_during_comparison": false
+  }
+}

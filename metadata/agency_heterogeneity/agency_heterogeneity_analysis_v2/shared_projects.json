@@ -1,0 +1,5602 @@
+[
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00001",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00002",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00003",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00004",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00005",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00008",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00009",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00010",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00012",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00013",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00014",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00015",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00016",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00017",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00019",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00020",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00021",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00022",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00023",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00024",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00025",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00026",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00027",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00030",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00031",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00032",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00033",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00034",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00036",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00037",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00038",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00039",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00043",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00044",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00046",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00047",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00048",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00049",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00050",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00051",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00052",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00054",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00055",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00057",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00058",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00059",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00061",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00063",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00064",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00067",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00068",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00069",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00070",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00071",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00072",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00073",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00074",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00075",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00078",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00079",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00080",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00081",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00083",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00086",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00087",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00088",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00089",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00090",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00091",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00092",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00093",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00094",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00095",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00096",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00097",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00099",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00100",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00102",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00103",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00106",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00107",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00111",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00113",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00118",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00119",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00120",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00122",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00123",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00124",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00127",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00128",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00129",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00130",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00134",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00135",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00136",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00139",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00141",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00143",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00144",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00145",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00146",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00147",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00148",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00149",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00150",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00151",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00153",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00155",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00156",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00157",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00158",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\", \"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00159",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00160",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00161",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00162",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00166",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00167",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00170",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00171",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00173",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00174",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00175",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00177",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00178",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00179",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00181",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00182",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00183",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00184",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00185",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00187",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00188",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00189",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00191",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00193",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00194",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00195",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00196",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00198",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00201",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00204",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\", \"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00206",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00207",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00208",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00209",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00210",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00211",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00212",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00214",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00215",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00216",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00217",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00218",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00219",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00221",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00222",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00223",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00224",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00225",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00226",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00228",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00232",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00234",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00236",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00237",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00238",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00239",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00240",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00241",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00242",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00243",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00244",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00245",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00247",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00250",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00252",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00253",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00254",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00255",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00257",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00259",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00260",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00261",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00262",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00263",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00265",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00267",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00268",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00269",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00270",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00271",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00272",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00273",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00275",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00276",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00278",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00279",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00281",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00282",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00283",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00284",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00285",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00286",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00287",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00288",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00289",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00290",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00291",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00292",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00293",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00294",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00295",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00296",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00297",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00298",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00303",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00304",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00305",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00306",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00308",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00312",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00313",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00314",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00316",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00317",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00318",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00319",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00321",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00323",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00324",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00325",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00327",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00329",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00330",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00331",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00332",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00333",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00334",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00335",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00336",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00337",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00338",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00340",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00341",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00342",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00344",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00346",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00347",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00348",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00351",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00352",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00353",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00355",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00356",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00357",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00358",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00359",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00363",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00365",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00366",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00368",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00369",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00371",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00372",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00375",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00377",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00379",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00381",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00384",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00387",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00389",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00390",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00394",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00395",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00397",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00398",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00399",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00402",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00403",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00404",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00405",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00406",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00407",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00411",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00413",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00414",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00415",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00416",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00417",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00419",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00420",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00421",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00422",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00426",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00429",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00430",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00433",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00434",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00436",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00437",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00438",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00439",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00440",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00441",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00442",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00443",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00444",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00445",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00446",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00447",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00449",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00450",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00451",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00452",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00454",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00455",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00456",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00457",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00460",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00462",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00463",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00465",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00466",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00467",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00468",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00470",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00471",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00477",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00478",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00481",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00482",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00483",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00485",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00486",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00489",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00490",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00491",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00492",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00495",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00496",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00497",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00498",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00501",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00503",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00504",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00505",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00507",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00508",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00510",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00511",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00512",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00513",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00514",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00516",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00517",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00519",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00520",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00522",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00525",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00526",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00527",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00528",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00529",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00531",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00533",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00534",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00535",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00536",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00537",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00538",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00539",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00540",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00541",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00542",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00543",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00544",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\", \"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00545",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00548",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00550",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00554",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00556",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00560",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00561",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00562",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00563",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00564",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00565",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00566",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00567",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00568",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00569",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00571",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00572",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00573",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00574",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00577",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00578",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00581",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00582",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00586",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00587",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00588",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00589",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00591",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00592",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00593",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00594",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00595",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00596",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00597",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00599",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00600",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00602",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00604",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00605",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00606",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00607",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00608",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00609",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00610",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00611",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00613",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00616",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00617",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00620",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00621",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00622",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00623",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00624",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00625",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00626",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00627",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00628",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00629",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00631",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00632",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00633",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00634",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00635",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00636",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00637",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00638",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00640",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00641",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00644",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00645",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00646",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00649",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00650",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00651",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00652",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00653",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00655",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00656",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2;Tier 3",
+    "project_group_id": "pmv2::00657",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\", \"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00658",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00660",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00662",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00663",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00664",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00665",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00668",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00671",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00672",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00675",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00676",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00679",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00680",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00683",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00686",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00687",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00688",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00689",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00690",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00691",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00692",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00694",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00695",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00696",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00697",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00698",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00700",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00701",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00702",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00703",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00704",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00705",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00706",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00707",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00710",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00711",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00712",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00713",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00714",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00716",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00717",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00718",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00719",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00720",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00723",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00724",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00725",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00726",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00727",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00729",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00730",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00731",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00732",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00733",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00734",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00735",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00736",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00737",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00738",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00739",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00740",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00741",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00742",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00743",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00744",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00747",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00749",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00750",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00752",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00754",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00755",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00756",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00757",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00758",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00760",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00761",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00763",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00764",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00765",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00766",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00767",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00768",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00769",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00770",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00771",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00772",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00773",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00776",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00777",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00778",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00779",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00780",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00781",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00783",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00784",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00786",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00787",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00788",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00789",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00790",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00793",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00795",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00802",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00804",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00805",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00806",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00807",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00809",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00810",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00811",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00815",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00816",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00817",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00818",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00819",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00821",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00822",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00825",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00826",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00828",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00830",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00831",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00833",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00834",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00835",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00838",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00839",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00841",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00844",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00845",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00846",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00847",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00848",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"calyx\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00851",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00852",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00853",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00854",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00855",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00856",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::00858",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00860",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00861",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"calyx\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00862",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00864",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00869",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00870",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "calyx;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00872",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"calyx\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00874",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;calyx;sylvera",
+    "agency_count": 3,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00875",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"calyx\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00880",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1",
+    "project_group_id": "pmv2::00881",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00884",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00886",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00895",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00899",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00918",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 3",
+    "project_group_id": "pmv2::00919",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 1\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00921",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00926",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00929",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00931",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00934",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00936",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00937",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00938",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00947",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00950",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00955",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00958",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00964",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00965",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00966",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00967",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00969",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00971",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00972",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00973",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00976",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 1;Tier 2",
+    "project_group_id": "pmv2::00980",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 1\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00983",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00984",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00987",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::00989",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::00991",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01003",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01005",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01006",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01007",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01009",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01010",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01013",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01015",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01023",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01024",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01025",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01026",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01029",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01030",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01043",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01050",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01055",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01056",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01057",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01058",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01060",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01062",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01064",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01065",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01068",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01074",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01075",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01082",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01084",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2",
+    "project_group_id": "pmv2::01085",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01094",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01098",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01100",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01101",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01106",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01112",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01115",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01120",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01124",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01126",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01133",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01137",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01139",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 2\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01141",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01142",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01161",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01162",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01163",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01164",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01167",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01173",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01176",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01181",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01186",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01211",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01218",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01219",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 2;Tier 3",
+    "project_group_id": "pmv2::01220",
+    "rating_disagreement": true,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 2\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01226",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  },
+  {
+    "agencies": "bezero;sylvera",
+    "agency_count": 2,
+    "harmonized_tiers": "Tier 3",
+    "project_group_id": "pmv2::01228",
+    "rating_disagreement": false,
+    "ratings_by_agency_json": "{\"bezero\": [\"Tier 3\"], \"sylvera\": [\"Tier 3\"]}"
+  }
+]

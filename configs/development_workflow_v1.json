@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "development_workflow_v1",
+  "stages": ["prepare_data", "tune", "freeze", "final_test"],
+  "selection_metric": "best_val_f1_macro",
+  "selection_direction": "maximize",
+  "tie_breakers": ["best_val_accuracy", "trial_id"],
+  "forbidden_development_metric_patterns": ["final_test", "test_accuracy", "test_f1", "val_test_gap"],
+  "frozen_artifact_name": "frozen_configuration.json",
+  "final_test_access_log_name": "final_test_access_log.json",
+  "test_loader_policy": "A validated frozen configuration artifact is required before the underlying test frame may be read.",
+  "historical_outputs_policy": "Preserve legacy outputs but never use their final-test fields for new selection, recommendations, correlations, or development tables."
+}

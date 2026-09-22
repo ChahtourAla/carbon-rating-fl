@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "cadt_filtering_v1",
+  "columns": {
+    "record_id": "cadt_record_id",
+    "pseudo_label": "pseudo_label",
+    "teacher_confidence": "pseudo_label_confidence",
+    "prediction_margin": "pseudo_label_margin",
+    "domain_similarity": "domain_score",
+    "reliability": "cadt_reliability_score"
+  },
+  "thresholds": {
+    "minimum_teacher_confidence": null,
+    "minimum_prediction_margin": null,
+    "minimum_domain_similarity": null,
+    "minimum_reliability": null
+  },
+  "selection": {
+    "maximum_cadt_rows": null,
+    "participation_rate": 1.0,
+    "pseudo_label_class_balancing": false,
+    "seed": 42,
+    "threshold_boundary": "inclusive",
+    "operation_order": ["thresholds", "maximum_row_count_with_optional_class_balancing", "participation_rate"]
+  },
+  "outputs": {
+    "status_column": "cadt_filter_status",
+    "reason_column": "cadt_filter_rejection_reason",
+    "configuration_version_column": "cadt_filter_configuration_version",
+    "overwrite_allowed": false,
+    "retained_rows": "cadt_retained.csv",
+    "audit_rows": "cadt_filter_audit.csv",
+    "summary": "cadt_filter_summary.json"
+  }
+}

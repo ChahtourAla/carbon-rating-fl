@@ -13,7 +13,10 @@ import joblib
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from sklearn.metrics import accuracy_score, f1_score
+from .evaluation import evaluate_multiclass
+from .leakage_detector import assert_no_feature_leakage, assert_preprocessor_safe
+from .feature_schema import select_predictive_features
+from .sample_weighting import SampleWeightError, assert_training_weight_scope
 from sklearn.model_selection import train_test_split
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -69,6 +72,12 @@ STANDARD_DROP_COLS = {
     AGENCY_NAME_COL,
     AGENCY_RECORD_ID_COL,
     "owner_agency",
+    "final_source_agencies",
+    "num_agencies",
+    "num_ratings",
+    "num_agencies_missing",
+    "num_ratings_missing",
+    "ratings_per_agency",
 }
 AGENCY_DROP_COLS = set(STANDARD_DROP_COLS)
 
@@ -288,13 +297,19 @@ def transform_to_dmatrix(
         missing = sorted(set(checked.loc[y.isna(), TARGET_COL].astype(str).tolist()))
         raise ValueError(f"Found labels in data that are missing from the active label mapping: {missing}.")
     y = y.astype("int64").to_numpy()
-    X = checked.drop(columns=list(_feature_drop_cols(mode)), errors="ignore")
+    X = select_predictive_features(checked)
+    assert_no_feature_leakage(X.columns, stage="raw_dataframe_predictive_inputs")
+    assert_preprocessor_safe(preproc)
     for col in X.select_dtypes(include=["bool"]).columns:
         X[col] = X[col].astype("int64")
     X_trans = preproc.transform(X)
     sample_weight = None
     if use_row_weights and SAMPLE_WEIGHT_COL in checked.columns:
-        sample_weight = pd.to_numeric(checked[SAMPLE_WEIGHT_COL], errors="coerce").fillna(1.0).astype("float32").to_numpy()
+        assert_training_weight_scope(checked)
+        weights = pd.to_numeric(checked[SAMPLE_WEIGHT_COL], errors="coerce")
+        if weights.isna().any() or not np.isfinite(weights).all() or weights.le(0).any():
+            raise SampleWeightError("Training sample weights must be finite and positive")
+        sample_weight = weights.astype("float32").to_numpy()
     return xgb.DMatrix(X_trans, label=y, weight=sample_weight)
 
 
@@ -609,7 +624,22 @@ def load_global_test(
     active_agencies: str = "all",
     agency_test_scope: str = "selected",
     agency_data_mode: str = DEFAULT_AGENCY_DATA_MODE,
+    *,
+    frozen_config_path: Path | None = None,
 ) -> xgb.DMatrix:
+    from .development_workflow import WorkflowGateError, authorize_test_loader
+
+    if frozen_config_path is None:
+        raise WorkflowGateError("The final-test loader requires a frozen configuration artifact")
+    authorize_test_loader(
+        frozen_config_path,
+        {
+            "partition_type": partition_type,
+            "active_agencies": active_agencies,
+            "agency_test_scope": agency_test_scope,
+            "agency_data_mode": agency_data_mode,
+        },
+    )
     mode = _dataset_mode(partition_type)
     normalized_agency_data_mode = _normalize_agency_data_mode(agency_data_mode) if mode == "agency" else DEFAULT_AGENCY_DATA_MODE
     preproc, mapping = _load_artifacts(mode, agency_data_mode=normalized_agency_data_mode)
@@ -642,10 +672,11 @@ def evaluate_booster(bst: xgb.Booster, dmat: xgb.DMatrix, num_class: int) -> dic
     pred = bst.predict(dmat)
     y_true = dmat.get_label().astype(int)
     y_pred = _pred_to_labels(pred, num_class=num_class)
+    common = evaluate_multiclass(y_true, y_pred, label_format="encoded")
     return {
-        "accuracy": float(accuracy_score(y_true, y_pred)),
-        "f1_macro": float(f1_score(y_true, y_pred, average="macro")),
-        "f1_weighted": float(f1_score(y_true, y_pred, average="weighted")),
+        "accuracy": common["metrics"]["accuracy"],
+        "f1_macro": common["metrics"]["macro_f1"],
+        "f1_weighted": common["metrics"]["weighted_f1"],
     }
 
 
@@ -698,3 +729,10 @@ def local_boost_and_slice(bst_input: xgb.Booster, num_local_round: int, dtrain: 
     start = bst_input.num_boosted_rounds() - num_local_round
     end = bst_input.num_boosted_rounds()
     return bst_input[start:end]
+
+
+def local_boost_full_model(bst_input: xgb.Booster, num_local_round: int, dtrain: xgb.DMatrix) -> xgb.Booster:
+    """Continue a cyclic global model and return the complete updated model."""
+    for _ in range(num_local_round):
+        bst_input.update(dtrain, bst_input.num_boosted_rounds())
+    return bst_input

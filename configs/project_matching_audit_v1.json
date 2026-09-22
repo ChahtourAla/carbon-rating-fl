@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "audit_version": "project_matching_audit_v1",
+  "behavior": "mirror_current_matching_without_changes",
+  "inputs": {
+    "calyx": "Full_process/calyx_step1_schema_recommended.csv",
+    "bezero": "Full_process/bezero_step1_schema_recommended.csv",
+    "sylvera": "Full_process/sylvera_step1_schema_recommended.csv"
+  },
+  "current_matching_rules": {
+    "exact_project_key": "Union every nonblank identical project_key bucket.",
+    "canonical_registry_project_id": "Union every nonblank identical canonical registry-family/project-ID bucket.",
+    "name_country_fallback": "Union an identical normalized-name/country bucket only when it has 2 or 3 rows and at least 2 agencies.",
+    "grouping": "Apply all unions transitively using union-find."
+  },
+  "review_flags": {
+    "name_country_conflicting_canonical_ids": "A selected name-country pair has two different nonblank canonical registry/project keys.",
+    "large_name_country_bucket_not_matched": "A multi-agency normalized-name/country bucket has more than 3 rows and is therefore skipped by current behavior.",
+    "multiple_ids_same_registry_family": "A final component contains multiple project IDs in the same canonical registry family.",
+    "transitive_component": "At least one pair in a final component shares no direct exact, canonical, or selected name-country evidence."
+  },
+  "interpretation": "Review flags indicate possible ambiguity or false matching; they are not adjudicated ground truth."
+}

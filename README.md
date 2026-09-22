@@ -1,5 +1,76 @@
 # Carbon Credit Ratings – Data Pipeline & Modeling
 
+> Repository ownership and safe experiment-output rules are documented in
+> [docs/REPOSITORY_CONVENTION.md](docs/REPOSITORY_CONVENTION.md). New
+> experiment runs must use versioned, non-overwriting output directories.
+>
+> Dataset fingerprints are documented in
+> [docs/DATASET_MANIFEST.md](docs/DATASET_MANIFEST.md).
+>
+> The locked experimental contract is documented in
+> [docs/EXPERIMENTAL_PROTOCOL.md](docs/EXPERIMENTAL_PROTOCOL.md).
+>
+> Agency rating mappings are documented in
+> [docs/LABEL_HARMONIZATION.md](docs/LABEL_HARMONIZATION.md).
+>
+> The current project matcher is audited in
+> [docs/PROJECT_MATCHING_AUDIT.md](docs/PROJECT_MATCHING_AUDIT.md).
+>
+> The safer versioned matcher is documented in
+> [docs/PROJECT_MATCHING_V2.md](docs/PROJECT_MATCHING_V2.md).
+>
+> Conflicting agency-rating policies are compared in
+> [docs/CONFLICTING_RATING_RESOLUTION.md](docs/CONFLICTING_RATING_RESOLUTION.md).
+
+The clean, provenance-preserving human-only dataset build is documented in
+[docs/HUMAN_ONLY_PROJECT_DATASET.md](docs/HUMAN_ONLY_PROJECT_DATASET.md).
+
+The deterministic project-group split implementation and its currently blocked
+scientific dependency are documented in
+[docs/PROJECT_GROUP_SPLITS.md](docs/PROJECT_GROUP_SPLITS.md).
+
+Strict split overlap and contamination checks are documented in
+[docs/SPLIT_INTEGRITY.md](docs/SPLIT_INTEGRITY.md).
+
+The validation-only development workflow and frozen-configuration final-test gate
+are documented in [docs/FINAL_TEST_GATE.md](docs/FINAL_TEST_GATE.md).
+
+Predictive-feature leakage enforcement is documented in
+[docs/LEAKAGE_DETECTOR.md](docs/LEAKAGE_DETECTOR.md).
+
+The positive project-metadata feature allowlist is documented in
+[docs/FEATURE_SCHEMA.md](docs/FEATURE_SCHEMA.md).
+
+The single train-only preprocessing policy is documented in
+[docs/PREPROCESSING.md](docs/PREPROCESSING.md).
+
+The reproducible field-to-encoded-feature report is documented in
+[docs/FEATURE_REPORT.md](docs/FEATURE_REPORT.md).
+
+The common fixed-order multiclass evaluation function is documented in
+[docs/EVALUATION.md](docs/EVALUATION.md).
+
+The validated, non-overwriting experiment-result contract is documented in
+[docs/EXPERIMENT_RESULTS.md](docs/EXPERIMENT_RESULTS.md).
+
+The validation-only centralized baseline framework and smoke configuration are documented in
+[docs/CENTRALIZED_BASELINES.md](docs/CENTRALIZED_BASELINES.md).
+
+The three leakage-safe agency-local XGBoost baselines are documented in
+[docs/LOCAL_XGBOOST_BASELINES.md](docs/LOCAL_XGBOOST_BASELINES.md).
+
+Scenario A, the fully federated human-only three-agency experiment, is documented in
+[docs/SCENARIO_A_FEDERATED_HUMAN_ONLY.md](docs/SCENARIO_A_FEDERATED_HUMAN_ONLY.md).
+
+The custom multiclass XGBoost aggregation invariants and executable validation are documented in
+[docs/MULTICLASS_XGBOOST_AGGREGATION.md](docs/MULTICLASS_XGBOOST_AGGREGATION.md).
+
+Validation-only federated early stopping, best-round preservation, and freezing are documented in
+[docs/FEDERATED_MODEL_SELECTION.md](docs/FEDERATED_MODEL_SELECTION.md).
+
+The frozen Scenario A global model to CADT pseudo-label pipeline is documented in
+[docs/CADT_FEDERATED_TEACHER.md](docs/CADT_FEDERATED_TEACHER.md).
+
 This repository contains all the work for my **carbon credit rating** project:
 
 - scraping public data from several rating agencies and registries,

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "validation_smoke_seed42_v1",
+  "purpose": "pipeline_validation_only_not_scientific_comparison",
+  "seed": 42,
+  "dataset_version": "human_only_project_dataset_v2",
+  "human_projects": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_model_ready.csv",
+  "split_registry": "derived_data/project_group_splits/project_group_splits_v2/split_assignment_registry.csv",
+  "agency_training_root": "derived_data/real_agency_partitions/real_agency_human_only_partitions_v2/seed_42/clients",
+  "agency_training_files": {
+    "calyx": "0_calyx_human_train.csv",
+    "bezero": "1_bezero_human_train.csv",
+    "sylvera": "2_sylvera_human_train.csv"
+  },
+  "preprocessor": "metadata/preprocessing_artifacts/preprocessing_v2/seed_42/preprocessor.joblib",
+  "feature_schema": "configs/feature_schema_v1.json",
+  "evaluation": "configs/evaluation_v1.json",
+  "final_test_access": false,
+  "centralized_boosting_rounds": 3,
+  "local_boosting_rounds": 3,
+  "federated_comparison_cycles": 1,
+  "federated_local_boosting_rounds_per_update": 1,
+  "xgboost_parameters": {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss",
+    "max_depth": 2,
+    "eta": 0.1,
+    "tree_method": "hist",
+    "nthread": 1,
+    "seed": 42
+  },
+  "output_root": "carbon_fl_xgboost_app/artifacts/validation_smoke",
+  "overwrite_allowed": false
+}

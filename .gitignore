@@ -12,3 +12,6 @@ __pycache__/
 carbon_fl_xgboost_app.7z
 generate_synth_data/rtf_checkpoints/
 generate_synth_data/rtf_model/
+
+# Generated v5 experiment artifacts remain local
+carbon_fl_xgboost_app/artifacts/experiments_v5/

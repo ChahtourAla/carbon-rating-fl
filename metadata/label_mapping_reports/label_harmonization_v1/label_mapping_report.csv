@@ -1,0 +1,33 @@
+agency_id,source_agency,source_rating_field,original_rating,normalized_rating,harmonized_tier,mapping_rule_id,status,exclusion_reason,configured,raw_field_count,count
+bezero,BeZero Carbon,rating_headline,A,A,Tier 1,letter_scale_grouping_v1,retained,,True,55,55
+bezero,BeZero Carbon,rating_headline,AA,AA,Tier 1,letter_scale_grouping_v1,retained,,True,16,16
+bezero,BeZero Carbon,rating_headline,AAA,AAA,Tier 1,letter_scale_grouping_v1,retained,,True,2,2
+bezero,BeZero Carbon,rating_headline,B,B,Tier 2,letter_scale_grouping_v1,retained,,True,237,237
+bezero,BeZero Carbon,rating_headline,BB,BB,Tier 2,letter_scale_grouping_v1,retained,,True,99,99
+bezero,BeZero Carbon,rating_headline,BBB,BBB,Tier 2,letter_scale_grouping_v1,retained,,True,73,73
+bezero,BeZero Carbon,rating_headline,C,C,Tier 3,letter_scale_grouping_v1,retained,,True,125,125
+bezero,BeZero Carbon,rating_headline,D,D,Tier 3,letter_scale_grouping_v1,retained,,True,22,22
+bezero,BeZero Carbon,rating_headline,<MISSING>,__MISSING__,,missing_rating_exclusion_v1,excluded,Rating is missing.,True,0,0
+calyx,Calyx Global,ghg_rating,"Analyzed, not rated","ANALYZED, NOT RATED",,calyx_unrated_exclusion_v1,excluded,No agency rating tier is available.,True,20,20
+calyx,Calyx Global,ghg_rating,Tier 1,TIER 1,Tier 1,calyx_direct_tier_v1,retained,,True,119,119
+calyx,Calyx Global,ghg_rating,Tier 2,TIER 2,Tier 2,calyx_direct_tier_v1,retained,,True,386,386
+calyx,Calyx Global,ghg_rating,Tier 3,TIER 3,Tier 3,calyx_direct_tier_v1,retained,,True,502,502
+calyx,Calyx Global,ghg_rating,<MISSING>,__MISSING__,,missing_rating_exclusion_v1,excluded,Rating is missing.,True,0,0
+sylvera,Sylvera,latest_rating_range_min,A,A,Tier 1,sylvera_range_min_fallback_v1,retained,,True,0,0
+sylvera,Sylvera,latest_rating_range_min,AA,AA,Tier 1,sylvera_range_min_fallback_v1,retained,,True,0,0
+sylvera,Sylvera,latest_rating_range_min,AAA,AAA,Tier 1,sylvera_range_min_fallback_v1,retained,,True,0,0
+sylvera,Sylvera,latest_rating_range_min,B,B,Tier 2,sylvera_range_min_fallback_v1,retained,,True,823,823
+sylvera,Sylvera,latest_rating_range_min,BB,BB,Tier 2,sylvera_range_min_fallback_v1,retained,,True,787,787
+sylvera,Sylvera,latest_rating_range_min,BBB,BBB,Tier 2,sylvera_range_min_fallback_v1,retained,,True,69,69
+sylvera,Sylvera,latest_rating_range_min,C,C,Tier 3,sylvera_range_min_fallback_v1,retained,,True,417,417
+sylvera,Sylvera,latest_rating_range_min,D,D,Tier 3,sylvera_range_min_fallback_v1,retained,,True,398,398
+sylvera,Sylvera,latest_rating_range_min,<MISSING>,__MISSING__,,missing_rating_exclusion_v1,excluded,No direct score or range-minimum rating is available.,True,918,244
+sylvera,Sylvera,latest_rating_score,A,A,Tier 1,sylvera_score_letter_grouping_v1,retained,,True,46,46
+sylvera,Sylvera,latest_rating_score,AA,AA,Tier 1,sylvera_score_letter_grouping_v1,retained,,True,6,6
+sylvera,Sylvera,latest_rating_score,AAA,AAA,Tier 1,sylvera_score_letter_grouping_v1,retained,,True,0,0
+sylvera,Sylvera,latest_rating_score,B,B,Tier 2,sylvera_score_letter_grouping_v1,retained,,True,125,125
+sylvera,Sylvera,latest_rating_score,BB,BB,Tier 2,sylvera_score_letter_grouping_v1,retained,,True,90,90
+sylvera,Sylvera,latest_rating_score,BBB,BBB,Tier 2,sylvera_score_letter_grouping_v1,retained,,True,118,118
+sylvera,Sylvera,latest_rating_score,C,C,Tier 3,sylvera_score_letter_grouping_v1,retained,,True,167,167
+sylvera,Sylvera,latest_rating_score,D,D,Tier 3,sylvera_score_letter_grouping_v1,retained,,True,122,122
+sylvera,Sylvera,latest_rating_score,<MISSING>,__MISSING__,,sylvera_try_range_min_v1,excluded,Try the next configured field before excluding the record.,True,2738,0

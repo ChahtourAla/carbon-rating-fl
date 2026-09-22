@@ -1,0 +1,50 @@
+{
+  "catalog_version": "1",
+  "description": "Authoritative upstream tabular inputs read by the current Full_process dataset-preparation entry points.",
+  "datasets": [
+    {
+      "dataset_name": "calyx_projects",
+      "agency_source": "Calyx Global",
+      "relative_path": "Full_process/calyx_projects.csv",
+      "artifact_class": "raw",
+      "target_rating_fields": ["ghg_rating"],
+      "source_url": "https://platform.calyxglobal.com/project/search",
+      "collection_note": "URL is evidenced by SCRAPING/CALYX/scrape_calyx_projects.py. The repository does not record a reliable collection date.",
+      "collection_date": null,
+      "used_by": ["Full_process/step1_prepare_human_sources_v1.py"]
+    },
+    {
+      "dataset_name": "bezero_projects",
+      "agency_source": "BeZero Carbon",
+      "relative_path": "Full_process/bezero_projects.csv",
+      "artifact_class": "raw",
+      "target_rating_fields": ["rating_headline"],
+      "source_url": "https://bezerocarbonmarkets.com/api/query",
+      "collection_note": "URL is evidenced by the BeZero scraper under SCRAPING/BEZERO&SYLVERA/SCRAPE. The repository does not record a reliable collection date.",
+      "collection_date": null,
+      "used_by": ["Full_process/step1_prepare_human_sources_v1.py"]
+    },
+    {
+      "dataset_name": "sylvera_projects",
+      "agency_source": "Sylvera",
+      "relative_path": "Full_process/sylvera_projects.csv",
+      "artifact_class": "raw",
+      "target_rating_fields": ["latest_rating_score", "latest_rating_range_min", "latest_rating_range_max"],
+      "source_url": "https://api.sylvera.com/winston/projects",
+      "collection_note": "URL is evidenced by the Sylvera scraper under SCRAPING/BEZERO&SYLVERA/SCRAPE. The repository does not record a reliable collection date.",
+      "collection_date": null,
+      "used_by": ["Full_process/step1_prepare_human_sources_v1.py"]
+    },
+    {
+      "dataset_name": "cadt_project_predictions",
+      "agency_source": "Climate Action Data Trust (CADT)",
+      "relative_path": "Full_process/cadt_project_predictions.csv",
+      "artifact_class": "generated",
+      "target_rating_fields": ["model_predicted_tier"],
+      "source_url": null,
+      "collection_note": "Generated prediction input derived from CADT project data. No authoritative source URL or reliable collection date is recorded in the current pipeline.",
+      "collection_date": null,
+      "used_by": ["Full_process/step1_prepare_cadt_predicted_v1.py", "Full_process/step0_generate_agency_specific_cadt_labels_v1.py"]
+    }
+  ]
+}

@@ -55,16 +55,17 @@ agency-test-scope = "all"
 agency-data-mode = "default"
 agency-nodes-per-agency = 1
 agency-auto-min-nodes = true
-local-epochs = 8
+local-epochs = 1
 early-stop-enabled = true
 early-stop-metric = "val_f1_macro"
-early-stop-patience = 10
+early-stop-patience = 12
 early-stop-min-delta = 0.001
-early-stop-min-rounds = 18
+early-stop-min-rounds = 10
 min-train-nodes = 4
 min-evaluate-nodes = 4
 min-available-nodes = 4
 num-supernodes = 4
+rizemind-network = "localnet"
 
 params.objective = "multi:softprob"
 params.num_class = 3
@@ -125,8 +126,62 @@ mnemonic = "$RIZENET_MNEMONIC"
 url = "http://host.docker.internal:8545"
 
 [tool.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e8"
+run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e1"
 experiment_name = "rizemind_local_chain_stable"
+mlflow_uri = "file:./artifacts/mlruns"
+
+[tool.rizemind]
+default-network = "localnet"
+
+[tool.rizemind.networks.localnet.web3]
+url = "http://host.docker.internal:8545"
+
+[tool.rizemind.networks.localnet.web3.swarm.factory_v1]
+name = "test_model"
+local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/31337/run-latest.json"
+
+[tool.rizemind.networks.localnet.mlflow.config]
+run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e1"
+experiment_name = "rizemind_local_chain_stable"
+mlflow_uri = "file:./artifacts/mlruns"
+
+[tool.rizemind.networks.base-sepolia.web3]
+url = "https://sepolia.base.org"
+
+[tool.rizemind.networks.base-sepolia.web3.swarm.factory_v1]
+name = "test_model"
+local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json"
+
+[tool.rizemind.networks.base-sepolia.mlflow.config]
+run_name = "agency_all_human_cadt_lite_refine_base_sepolia_r50_e1"
+experiment_name = "rizemind_base_sepolia"
+mlflow_uri = "file:./artifacts/mlruns"
+
+[tool.rizemind.networks.arc-testnet.web3]
+url = "https://rpc.testnet.arc.network"
+
+[tool.rizemind.networks.arc-testnet.web3.swarm.factory_v1]
+name = "test_model"
+local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/5042002/run-latest.json"
+
+[tool.rizemind.networks.arc-testnet.mlflow.config]
+run_name = "agency_all_human_cadt_lite_refine_arc_testnet_r50_e1"
+experiment_name = "rizemind_arc_testnet"
+mlflow_uri = "file:./artifacts/mlruns"
+
+# Backward-compatible alias for older commands that still pass
+# --run-config "rizemind-network='testnet'". This safe-choice alias
+# continues to point to Base Sepolia until ARC is fully validated.
+[tool.rizemind.networks.testnet.web3]
+url = "https://sepolia.base.org"
+
+[tool.rizemind.networks.testnet.web3.swarm.factory_v1]
+name = "test_model"
+local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json"
+
+[tool.rizemind.networks.testnet.mlflow.config]
+run_name = "agency_all_human_cadt_lite_refine_base_sepolia_r50_e1"
+experiment_name = "rizemind_base_sepolia"
 mlflow_uri = "file:./artifacts/mlruns"
 
 [tool.flwr.federations.local-deployment]

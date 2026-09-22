@@ -1,0 +1,36 @@
+{
+  "fit_called_on_cadt": false,
+  "fit_called_on_test": false,
+  "fit_called_on_validation": false,
+  "fit_row_count": 1916,
+  "fit_split": "train",
+  "fitted_state_unchanged_after_evaluation_transforms": true,
+  "group_ids_sha256": {
+    "test": "f1dc86ba52cc8a66dcc843de83b083b6a772b1261d85337a8ef67cb655a38c8b",
+    "train": "59c3bab588ba8e796243e80691a432b8f3c58d53d4be788ffc94b09eecafa659",
+    "validation": "8747fe1672aeb141f6c81f565df62ce0e066005868c2461c44b81377c5f750db"
+  },
+  "output_feature_count": 621,
+  "seed": 777,
+  "test_row_count": 599,
+  "transformed_sha256": {
+    "test": "8e196363b04e43403550f124d6abd070f692442da4e30b00c1ae3b9aa1789750",
+    "train": "d770fc94f95d98d67f9d996981eee3797359c9ab0c6c396b284d488a09c0759a",
+    "validation": "fa79b21bf1d2e3a29ae0caa85e855651fae2e8976b6b5115c007f5a6058e27ef"
+  },
+  "transformed_shapes": {
+    "test": [
+      599,
+      621
+    ],
+    "train": [
+      1916,
+      621
+    ],
+    "validation": [
+      480,
+      621
+    ]
+  },
+  "validation_row_count": 480
+}

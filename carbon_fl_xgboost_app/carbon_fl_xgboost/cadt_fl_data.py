@@ -17,10 +17,17 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.utils.class_weight import compute_class_weight
 
+from .leakage_detector import assert_no_feature_leakage, assert_preprocessor_safe
+from .feature_schema import select_predictive_features
+from .preprocessing import build_preprocessor_from_config, fit_human_training_preprocessor
+from .sample_weighting import apply_explicit_sample_weights, legacy_compatible_weight_config
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_ROOT = REPO_ROOT.parent / "Full_process"
 DEFAULT_HUMAN_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final.csv"
 DEFAULT_AUGMENTED_PROJECT_CSV = DEFAULT_SOURCE_ROOT / "step2_project_level_final_with_cadt_v1.csv"
+DEFAULT_DOMAIN_SIMILARITY_CONFIG = REPO_ROOT.parent / "configs" / "cadt_domain_similarity_v1.json"
+DEFAULT_CADT_RELIABILITY_CONFIG = REPO_ROOT.parent / "configs" / "cadt_reliability_v1.json"
 DEFAULT_AGENCY_SPECIFIC_HOLDOUT_FILES = {
     "sylvera": {
         "human_train": DEFAULT_SOURCE_ROOT / "step2_project_level_sylvera_human_train_agency_specific_cadt_holdout_v1.csv",
@@ -274,6 +281,7 @@ def normalize_project_frame(
     if methodology_mapping is None:
         methodology_mapping = build_methodology_mapping(model_ready["methodology"])
     model_ready["methodology_ordinal"] = encode_methodology(model_ready["methodology"], methodology_mapping)
+    model_ready["credits_amount_hint"] = pd.to_numeric(frame["credits_amount_hint"], errors="coerce")
     return model_ready, methodology_mapping
 
 
@@ -304,6 +312,8 @@ def build_tree_features(model_ready: pd.DataFrame) -> pd.DataFrame:
     num_ratings_filled = num_ratings.fillna(0.0)
 
     tree["methodology_ordinal"] = model_ready["methodology_ordinal"].astype(int)
+    tree["methodology"] = model_ready["methodology"].fillna(MISSING_TOKEN)
+    tree["credits_amount_hint"] = model_ready["credits_amount_hint"]
     tree["methodology_missing"] = (model_ready["methodology"] == MISSING_TOKEN).astype(int)
     tree["start_year"] = start_year
     tree["start_month"] = start_month
@@ -366,48 +376,22 @@ def build_tree_dataset(
         )
     else:
         tree["domain_score"] = 1.0
+    # Audit-only diagnostics. The explicit feature schema excludes these from model inputs.
+    for column in sorted(name for name in project_df if name.startswith("domain_similarity_match_")):
+        tree[column] = pd.to_numeric(project_df[column], errors="coerce").to_numpy()
     tree[CADT_RELIABILITY_COL] = 1.0
     return tree, methodology_mapping
 
 
 def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
     X = X.copy()
-    for col in X.select_dtypes(include=["bool"]).columns:
-        X[col] = X[col].astype("int64")
-
-    num_cols = X.select_dtypes(include=["int64", "float64", "int32", "float32"]).columns.tolist()
-    cat_cols = X.select_dtypes(exclude=["int64", "float64", "int32", "float32"]).columns.tolist()
-
-    numeric_transformer = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-        ]
-    )
-    categorical_transformer = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            (
-                "onehot",
-                OneHotEncoder(
-                    handle_unknown="infrequent_if_exist",
-                    min_frequency=0.01,
-                    sparse_output=True,
-                ),
-            ),
-        ]
-    )
-    return ColumnTransformer(
-        transformers=[
-            ("num", numeric_transformer, num_cols),
-            ("cat", categorical_transformer, cat_cols),
-        ],
-        remainder="drop",
-        sparse_threshold=0.3,
-    )
+    assert_no_feature_leakage(X.columns, stage="raw_dataframe_predictive_inputs")
+    return build_preprocessor_from_config()
 
 
 def save_preprocessor(preprocessor: ColumnTransformer, output_path: Path) -> None:
+    if output_path.exists():
+        raise FileExistsError(f"Refusing to overwrite fitted preprocessor: {output_path}")
     joblib.dump(preprocessor, output_path)
 
 
@@ -472,18 +456,76 @@ def create_split_bundle(
     )
 
 
-def build_domain_overlap_scores(human_train_project: pd.DataFrame, cadt_only_project: pd.DataFrame) -> np.ndarray:
-    if cadt_only_project.empty:
-        return np.array([], dtype=float)
-    human_norm, _ = normalize_project_frame(human_train_project, methodology_mapping=None)
-    cadt_norm, _ = normalize_project_frame(cadt_only_project, methodology_mapping=None)
+def load_domain_similarity_config(path: Path = DEFAULT_DOMAIN_SIMILARITY_CONFIG) -> dict[str, Any]:
+    """Load and validate the explicit five-field overlap policy."""
+    config = json.loads(path.read_text(encoding="utf-8"))
+    expected = ["registry_name", "country", "project_type", "project_subtype", "status"]
+    fields = config.get("compared_fields", [])
+    if config.get("schema_version") != "1.0" or [item.get("name") for item in fields] != expected:
+        raise ValueError(f"Domain-similarity policy must define these ordered fields: {expected}")
+    weights = [item.get("weight") for item in fields]
+    if any(not isinstance(weight, (int, float)) or weight < 0 for weight in weights) or not np.isclose(sum(weights), 1.0):
+        raise ValueError("Domain-similarity field weights must be non-negative and sum to one")
+    if config.get("score_range") != [0.0, 1.0]:
+        raise ValueError("Domain-similarity score range must be [0, 1]")
+    for key in ("missing_value_score", "unseen_value_score", "empty_reference_score"):
+        if config.get(key) != 0.0:
+            raise ValueError(f"Domain-similarity policy requires {key}=0.0")
+    if not config.get("missing_tokens") or MISSING_TOKEN not in {str(value).lower() for value in config["missing_tokens"]}:
+        raise ValueError("Domain-similarity policy must identify the normalized missing token")
+    return config
 
-    overlap_cols = ["registry_name", "country", "project_type", "project_subtype", "status"]
-    human_sets = {col: set(human_norm[col].astype(str).tolist()) for col in overlap_cols}
-    score_parts = []
-    for col in overlap_cols:
-        score_parts.append(cadt_norm[col].astype(str).isin(human_sets[col]).astype(float).to_numpy())
-    return np.mean(np.vstack(score_parts), axis=0)
+
+def build_domain_reference_sets(human_normalized: pd.DataFrame, config: dict[str, Any]) -> dict[str, set[str]]:
+    """Build field-specific human-training vocabularies with all missing markers removed."""
+    missing = {str(value).strip().lower() for value in config["missing_tokens"]}
+    reference: dict[str, set[str]] = {}
+    for field in config["compared_fields"]:
+        name = field["name"]
+        if name not in human_normalized:
+            raise ValueError(f"Human reference data lacks domain-similarity field: {name}")
+        values = human_normalized[name].fillna("").astype(str).str.strip()
+        reference[name] = {value for value in values if value.lower() not in missing}
+    return reference
+
+
+def score_domain_similarity_field(values: pd.Series, reference_values: set[str], *, missing_tokens: set[str]) -> pd.Series:
+    """Return a binary exact-normalized overlap score; missing and unseen values always score zero."""
+    cleaned = values.fillna("").astype(str).str.strip()
+    present = ~cleaned.str.lower().isin(missing_tokens)
+    return (present & cleaned.isin(reference_values)).astype(float)
+
+
+def build_domain_similarity_audit(human_train_project: pd.DataFrame, cadt_only_project: pd.DataFrame,
+                                  config: dict[str, Any] | None = None) -> pd.DataFrame:
+    """Return per-field overlap decisions and their configured weighted score for each CADT row."""
+    policy = config or load_domain_similarity_config()
+    component_names = [f"{policy['component_column_prefix']}{item['name']}" for item in policy["compared_fields"]]
+    if cadt_only_project.empty:
+        return pd.DataFrame({name: pd.Series(dtype=float) for name in [*component_names, policy["score_column"]]})
+    # An empty reference has no eligible vocabulary, even if it has no declared columns.
+    if human_train_project.empty:
+        human_norm = pd.DataFrame({item["name"]: pd.Series(dtype="object") for item in policy["compared_fields"]})
+    else:
+        # normalize_project_frame also validates the established project-level input contract.
+        human_norm, _ = normalize_project_frame(human_train_project, methodology_mapping=None)
+    cadt_norm, _ = normalize_project_frame(cadt_only_project, methodology_mapping=None)
+    references = build_domain_reference_sets(human_norm, policy)
+    missing = {str(value).strip().lower() for value in policy["missing_tokens"]}
+    audit = pd.DataFrame(index=cadt_only_project.index)
+    weighted = np.zeros(len(cadt_only_project), dtype=float)
+    for field, component_name in zip(policy["compared_fields"], component_names, strict=True):
+        component = score_domain_similarity_field(cadt_norm[field["name"]], references[field["name"]], missing_tokens=missing)
+        audit[component_name] = component.to_numpy()
+        weighted += component.to_numpy() * float(field["weight"])
+    audit[policy["score_column"]] = np.clip(weighted, 0.0, 1.0)
+    return audit
+
+
+def build_domain_overlap_scores(human_train_project: pd.DataFrame, cadt_only_project: pd.DataFrame) -> np.ndarray:
+    """Backward-compatible final-score view of :func:`build_domain_similarity_audit`."""
+    audit = build_domain_similarity_audit(human_train_project, cadt_only_project)
+    return audit[load_domain_similarity_config()["score_column"]].to_numpy(dtype=float)
 
 
 def _present_score(series: pd.Series) -> pd.Series:
@@ -491,54 +533,88 @@ def _present_score(series: pd.Series) -> pd.Series:
     return (~values.isin({"", MISSING_TOKEN, "nan", "none"})).astype(float)
 
 
+def load_cadt_reliability_config(path: Path = DEFAULT_CADT_RELIABILITY_CONFIG) -> dict[str, Any]:
+    config = json.loads(path.read_text(encoding="utf-8"))
+    expected = ["domain_similarity", "metadata_completeness", "registry_recognition",
+        "methodology_availability_recognition", "date_availability_validity"]
+    if config.get("schema_version") != "1.0" or list(config.get("components", {})) != expected:
+        raise ValueError(f"CADT reliability policy must define ordered components: {expected}")
+    coefficients = [config["components"][name].get("coefficient") for name in expected]
+    if any(not isinstance(value, (int, float)) or value < 0 for value in coefficients) or not np.isclose(sum(coefficients), 1.0):
+        raise ValueError("CADT reliability coefficients must be non-negative and sum to one")
+    if config.get("raw_score_range") != [0.0, 1.0]:
+        raise ValueError("CADT reliability raw score range must be [0, 1]")
+    floor, ceiling = config.get("legacy_output_floor"), config.get("output_ceiling")
+    if not isinstance(floor, (int, float)) or not isinstance(ceiling, (int, float)) or not 0 <= floor <= ceiling <= 1:
+        raise ValueError("CADT reliability output bounds are invalid")
+    return config
+
+
+def _numeric_evidence(frame: pd.DataFrame, column: str, default: float) -> pd.Series:
+    raw = frame[column] if column in frame else pd.Series(default, index=frame.index, dtype=float)
+    return pd.to_numeric(raw, errors="coerce").fillna(default)
+
+
+def reliability_domain_similarity(frame: pd.DataFrame) -> pd.Series:
+    """Continuous domain overlap in [0,1]; absent/malformed values become zero."""
+    return _numeric_evidence(frame, "domain_score", 0.0).clip(0.0, 1.0).astype(float)
+
+
+def reliability_metadata_completeness(frame: pd.DataFrame) -> pd.Series:
+    """Fraction of seven established metadata fields with usable values."""
+    text_columns = ["registry_name", "country", "project_type", "project_subtype", "status"]
+    parts = [_present_score(frame[name]) if name in frame else pd.Series(0.0, index=frame.index) for name in text_columns]
+    parts.extend([(_numeric_evidence(frame, name, 0.0) > 0).astype(float) for name in ("methodology_ordinal", "start_year")])
+    if len(frame) == 0: return pd.Series(index=frame.index, dtype=float)
+    return pd.concat(parts, axis=1).mean(axis=1).reindex(frame.index).fillna(0.0).clip(0.0, 1.0).astype(float)
+
+
+def reliability_registry_recognition(frame: pd.DataFrame) -> pd.Series:
+    """Binary recognition of a normalized registry; this is not a registry-quality measure."""
+    values = frame["registry_name"] if "registry_name" in frame else pd.Series(MISSING_TOKEN, index=frame.index)
+    normalized = values.map(normalize_registry)
+    return normalized.isin(set(REGISTRY_ALIASES.values())).astype(float)
+
+
+def reliability_methodology_availability_recognition(frame: pd.DataFrame) -> pd.Series:
+    """Binary evidence that methodology is present and has a positive known ordinal."""
+    ordinal = _numeric_evidence(frame, "methodology_ordinal", 0.0)
+    missing = _numeric_evidence(frame, "methodology_missing", 1.0)
+    return ((ordinal > 0) & (missing == 0)).astype(float)
+
+
+def reliability_date_availability_validity(frame: pd.DataFrame) -> pd.Series:
+    """Binary evidence that parsing produced a positive year and did not flag the date missing."""
+    year = _numeric_evidence(frame, "start_year", 0.0)
+    missing = _numeric_evidence(frame, "start_date_missing", 1.0)
+    return ((year > 0) & (missing == 0)).astype(float)
+
+
+def compute_cadt_reliability_audit(cadt_tree: pd.DataFrame, config: dict[str, Any] | None = None) -> pd.DataFrame:
+    """Compute five separately auditable components and their configured weighted score."""
+    policy = config or load_cadt_reliability_config()
+    prefix = policy["audit_column_prefix"]
+    functions = {
+        "domain_similarity": reliability_domain_similarity,
+        "metadata_completeness": reliability_metadata_completeness,
+        "registry_recognition": reliability_registry_recognition,
+        "methodology_availability_recognition": reliability_methodology_availability_recognition,
+        "date_availability_validity": reliability_date_availability_validity,
+    }
+    audit = pd.DataFrame(index=cadt_tree.index)
+    raw = pd.Series(0.0, index=cadt_tree.index, dtype=float)
+    for name, function in functions.items():
+        component = function(cadt_tree).clip(0.0, 1.0).astype(float)
+        audit[f"{prefix}{name}"] = component
+        raw = raw.add(component * float(policy["components"][name]["coefficient"]), fill_value=0.0)
+    audit[f"{prefix}raw_weighted_sum"] = raw.clip(0.0, 1.0)
+    audit[policy["output_column"]] = raw.clip(float(policy["legacy_output_floor"]), float(policy["output_ceiling"]))
+    return audit
+
+
 def compute_cadt_reliability_scores(cadt_tree: pd.DataFrame) -> pd.Series:
-    """Score each CADT row by how trustworthy/useful it looks for training."""
-    if cadt_tree.empty:
-        return pd.Series(dtype=float)
-
-    def numeric_feature(column: str, default: float) -> pd.Series:
-        raw = cadt_tree[column] if column in cadt_tree.columns else pd.Series(default, index=cadt_tree.index)
-        return pd.to_numeric(raw, errors="coerce").fillna(default)
-
-    domain_score = numeric_feature("domain_score", 0.0).clip(0.0, 1.0)
-
-    completeness_columns = [
-        "registry_name",
-        "country",
-        "project_type",
-        "project_subtype",
-        "status",
-        "methodology_ordinal",
-        "start_year",
-    ]
-    completeness_parts: list[pd.Series] = []
-    for column in completeness_columns:
-        if column not in cadt_tree.columns:
-            completeness_parts.append(pd.Series(0.0, index=cadt_tree.index))
-        elif column in {"methodology_ordinal", "start_year"}:
-            completeness_parts.append((pd.to_numeric(cadt_tree[column], errors="coerce").fillna(0) > 0).astype(float))
-        else:
-            completeness_parts.append(_present_score(cadt_tree[column]))
-    completeness_score = pd.concat(completeness_parts, axis=1).mean(axis=1).clip(0.0, 1.0)
-
-    known_registries = set(REGISTRY_ALIASES.values())
-    registry_score = cadt_tree.get("registry_name", pd.Series(MISSING_TOKEN, index=cadt_tree.index)).astype(str).isin(
-        known_registries
-    ).astype(float)
-
-    methodology_score = ((numeric_feature("methodology_ordinal", 0) > 0) & (numeric_feature("methodology_missing", 1) == 0)).astype(
-        float
-    )
-    date_score = ((numeric_feature("start_year", 0) > 0) & (numeric_feature("start_date_missing", 1) == 0)).astype(float)
-
-    reliability = (
-        0.40 * domain_score
-        + 0.25 * completeness_score
-        + 0.15 * registry_score
-        + 0.10 * methodology_score
-        + 0.10 * date_score
-    )
-    return reliability.clip(0.05, 1.0).astype(float)
+    """Backward-compatible final-score view of the structured reliability audit."""
+    return compute_cadt_reliability_audit(cadt_tree)[CADT_RELIABILITY_COL]
 
 
 def summarize_numeric(values: pd.Series) -> dict[str, float | None]:
@@ -588,15 +664,17 @@ def prepare_standard_frames(
 ) -> dict[str, pd.DataFrame | dict[str, Any]]:
     human_train_project = split_bundle.human_train_augmented.copy()
     cadt_only = split_bundle.cadt_only.copy().reset_index(drop=True)
-    cadt_domain_scores_full = build_domain_overlap_scores(human_train_project, cadt_only)
+    domain_audit = build_domain_similarity_audit(human_train_project, cadt_only).reset_index(drop=True)
+    cadt_domain_scores_full = domain_audit["domain_score"].to_numpy(dtype=float)
     keep_mask = cadt_domain_scores_full >= float(min_domain_score)
     cadt_only = cadt_only.loc[keep_mask].copy().reset_index(drop=True)
-    cadt_domain_scores = cadt_domain_scores_full[keep_mask]
+    retained_domain_audit = domain_audit.loc[keep_mask].reset_index(drop=True)
     cadt_rows_after_domain_filter = 0
     cadt_rows_after_max_rows = 0
     cadt_rows_after_participation = 0
     if len(cadt_only) > 0:
-        cadt_only["domain_score"] = cadt_domain_scores
+        for column in retained_domain_audit:
+            cadt_only[column] = retained_domain_audit[column].to_numpy()
         cadt_rows_after_domain_filter = int(len(cadt_only))
         max_rows = int(max_cadt_rows or 0)
         if max_rows > 0 and len(cadt_only) > max_rows:
@@ -621,38 +699,16 @@ def prepare_standard_frames(
     val_tree, _ = build_tree_dataset(split_bundle.human_val_base, methodology_mapping=methodology_mapping)
     test_tree, _ = build_tree_dataset(split_bundle.human_test_base, methodology_mapping=methodology_mapping)
 
-    human_y = human_train_tree[TARGET_COL].astype(int)
-    class_weight_map = build_class_weight_map(human_y)
-    human_props = get_class_proportions(human_y)
-
-    train_tree["sample_weight"] = train_tree[TARGET_COL].astype(int).map(class_weight_map).astype(float)
     train_tree[CADT_RELIABILITY_COL] = 1.0
 
     cadt_mask = (train_tree["has_human_rating"] == 0) & (train_tree["has_cadt_predicted"] == 1)
     if cadt_mask.any():
-        cadt_y = train_tree.loc[cadt_mask, TARGET_COL].astype(int)
-        reliability_scores = compute_cadt_reliability_scores(train_tree.loc[cadt_mask])
-        train_tree.loc[cadt_mask, CADT_RELIABILITY_COL] = reliability_scores
-        cadt_props = get_class_proportions(cadt_y)
-        class_adjust: dict[int, float] = {}
-        for cls in range(3):
-            if cadt_props[cls] <= 0:
-                class_adjust[cls] = 1.0
-            else:
-                ratio = human_props[cls] / cadt_props[cls]
-                class_adjust[cls] = float(np.clip(ratio, 0.6, 1.5))
-        domain_scores = train_tree.loc[cadt_mask, "domain_score"].astype(float).to_numpy()
-        if len(domain_scores) == 0:
-            domain_scores = np.ones(int(cadt_mask.sum()), dtype=float)
-        domain_weights = float(domain_weight_floor) + (1.0 - float(domain_weight_floor)) * domain_scores
-        cadt_weights = (
-            cadt_y.map(class_weight_map).astype(float).to_numpy()
-            * cadt_y.map(class_adjust).astype(float).to_numpy()
-            * domain_weights
-            * reliability_scores.to_numpy()
-            * float(cadt_weight)
-        )
-        train_tree.loc[cadt_mask, "sample_weight"] = cadt_weights
+        reliability_audit = compute_cadt_reliability_audit(train_tree.loc[cadt_mask])
+        for column in reliability_audit:
+            train_tree.loc[cadt_mask, column] = reliability_audit[column].to_numpy()
+    human_mask = train_tree["has_human_rating"].eq(1)
+    train_tree, class_weight_map = apply_explicit_sample_weights(train_tree, human_mask=human_mask, cadt_mask=cadt_mask,
+        config=legacy_compatible_weight_config(global_cadt_influence=cadt_weight, domain_factor_floor=domain_weight_floor))
 
     val_tree["sample_weight"] = 1.0
     test_tree["sample_weight"] = 1.0
@@ -795,16 +851,18 @@ def _prepare_agency_specific_branch_projects(
         & (augmented_train_project["has_cadt_predicted"] == 1)
     ].copy()
     cadt_only = cadt_only.reset_index(drop=True)
-    cadt_domain_scores_full = build_domain_overlap_scores(human_train_project, cadt_only)
+    domain_audit = build_domain_similarity_audit(human_train_project, cadt_only).reset_index(drop=True)
+    cadt_domain_scores_full = domain_audit["domain_score"].to_numpy(dtype=float)
     keep_mask = cadt_domain_scores_full >= float(min_domain_score)
     cadt_only = cadt_only.loc[keep_mask].copy().reset_index(drop=True)
-    cadt_domain_scores = cadt_domain_scores_full[keep_mask]
+    retained_domain_audit = domain_audit.loc[keep_mask].reset_index(drop=True)
 
     cadt_rows_after_domain_filter = 0
     cadt_rows_after_max_rows = 0
     cadt_rows_after_participation = 0
     if len(cadt_only) > 0:
-        cadt_only["domain_score"] = cadt_domain_scores
+        for column in retained_domain_audit:
+            cadt_only[column] = retained_domain_audit[column].to_numpy()
         cadt_rows_after_domain_filter = int(len(cadt_only))
         max_rows = int(max_cadt_rows or 0)
         if max_rows > 0 and len(cadt_only) > max_rows:
@@ -849,7 +907,6 @@ def _apply_agency_specific_weights(
     cadt_weight: float,
     domain_weight_floor: float,
 ) -> dict[str, dict[str, float | None]]:
-    train_tree["sample_weight"] = 1.0
     train_tree[CADT_RELIABILITY_COL] = 1.0
     reliability_summary: dict[str, dict[str, float | None]] = {}
 
@@ -862,39 +919,26 @@ def _apply_agency_specific_weights(
         if human_y.empty:
             raise ValueError(f"Agency-specific CADT branch {agency!r} has no human training rows.")
 
-        class_weight_map = build_class_weight_map(human_y)
-        human_props = get_class_proportions(human_y)
-        train_tree.loc[human_mask, "sample_weight"] = human_y.map(class_weight_map).astype(float).to_numpy()
-
         if not cadt_mask.any():
+            weighted, _ = apply_explicit_sample_weights(train_tree.loc[branch_mask].copy(),
+                human_mask=pd.Series(True, index=train_tree.index[branch_mask]),
+                cadt_mask=pd.Series(False, index=train_tree.index[branch_mask]),
+                config=legacy_compatible_weight_config(global_cadt_influence=cadt_weight, domain_factor_floor=domain_weight_floor))
+            for column in weighted: train_tree.loc[branch_mask, column] = weighted[column].to_numpy()
             reliability_summary[agency] = {"min": None, "mean": None, "max": None}
             continue
 
-        cadt_y = train_tree.loc[cadt_mask, TARGET_COL].astype(int)
-        reliability_scores = compute_cadt_reliability_scores(train_tree.loc[cadt_mask])
-        train_tree.loc[cadt_mask, CADT_RELIABILITY_COL] = reliability_scores.to_numpy()
+        reliability_audit = compute_cadt_reliability_audit(train_tree.loc[cadt_mask])
+        for column in reliability_audit:
+            train_tree.loc[cadt_mask, column] = reliability_audit[column].to_numpy()
+        reliability_scores = reliability_audit[CADT_RELIABILITY_COL]
 
-        cadt_props = get_class_proportions(cadt_y)
-        class_adjust: dict[int, float] = {}
-        for cls in range(3):
-            if cadt_props[cls] <= 0:
-                class_adjust[cls] = 1.0
-            else:
-                ratio = human_props[cls] / cadt_props[cls]
-                class_adjust[cls] = float(np.clip(ratio, 0.6, 1.5))
-
-        domain_scores = train_tree.loc[cadt_mask, "domain_score"].astype(float).to_numpy()
-        if len(domain_scores) == 0:
-            domain_scores = np.ones(int(cadt_mask.sum()), dtype=float)
-        domain_weights = float(domain_weight_floor) + (1.0 - float(domain_weight_floor)) * domain_scores
-        cadt_weights = (
-            cadt_y.map(class_weight_map).astype(float).to_numpy()
-            * cadt_y.map(class_adjust).astype(float).to_numpy()
-            * domain_weights
-            * reliability_scores.to_numpy()
-            * float(cadt_weight)
-        )
-        train_tree.loc[cadt_mask, "sample_weight"] = cadt_weights
+        branch = train_tree.loc[branch_mask].copy()
+        weighted, _ = apply_explicit_sample_weights(branch,
+            human_mask=branch["has_human_rating"].eq(1),
+            cadt_mask=branch["has_human_rating"].eq(0) & branch["has_cadt_predicted"].eq(1),
+            config=legacy_compatible_weight_config(global_cadt_influence=cadt_weight, domain_factor_floor=domain_weight_floor))
+        for column in weighted: train_tree.loc[branch_mask, column] = weighted[column].to_numpy()
         reliability_summary[agency] = summarize_numeric(reliability_scores)
 
     return reliability_summary
@@ -1064,6 +1108,12 @@ def feature_drop_columns(extra: list[str] | None = None) -> list[str]:
         "agency_name",
         "agency_record_id",
         OWNER_AGENCY_COL,
+        "final_source_agencies",
+        "num_agencies",
+        "num_ratings",
+        "num_agencies_missing",
+        "num_ratings_missing",
+        "ratings_per_agency",
     ]
     if extra:
         cols.extend(extra)
@@ -1071,9 +1121,8 @@ def feature_drop_columns(extra: list[str] | None = None) -> list[str]:
 
 
 def fit_and_save_artifacts(train_df: pd.DataFrame, data_dir: Path, preproc_name: str, mapping_name: str) -> None:
-    X_train = train_df.drop(columns=feature_drop_columns(), errors="ignore")
-    preproc = build_preprocessor(X_train)
-    preproc.fit(X_train)
+    preproc = fit_human_training_preprocessor(train_df, split_role="human_training")
+    assert_preprocessor_safe(preproc)
     save_preprocessor(preproc, data_dir / preproc_name)
     save_label_mapping(data_dir / mapping_name)
 

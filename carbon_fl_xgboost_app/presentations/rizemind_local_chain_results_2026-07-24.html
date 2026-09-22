@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rizemind Local-Chain Results Summary</title>
+  <style>
+    :root {
+      --bg: #081015;
+      --panel: #111c22;
+      --panel-alt: #16252d;
+      --ink: #edf4f6;
+      --muted: #a8bac1;
+      --line: #294049;
+      --accent: #6fd0de;
+      --accent-soft: #143640;
+      --good: #6ecf98;
+      --warn: #f0be72;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(111, 208, 222, 0.15) 0, transparent 28%),
+        radial-gradient(circle at bottom right, rgba(70, 140, 156, 0.16) 0, transparent 26%),
+        linear-gradient(160deg, #071015 0%, #0b1419 45%, #0d1b22 100%);
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 32px auto 48px;
+    }
+
+    .hero,
+    .section,
+    .footer {
+      background: rgba(14, 24, 30, 0.88);
+      border: 1px solid rgba(41, 64, 73, 0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 34px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -100px auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(111, 208, 222, 0.24), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      margin: 0;
+      color: #f1f8fa;
+    }
+
+    h1 {
+      margin-top: 16px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.06;
+      max-width: 860px;
+    }
+
+    .hero p {
+      margin: 14px 0 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .meta-grid,
+    .card-grid,
+    .two-col {
+      display: grid;
+      gap: 18px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 26px;
+    }
+
+    .meta-card,
+    .insight-card,
+    .mini-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .meta-card .label,
+    .mini-card .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .meta-card .value,
+    .mini-card .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 28px 30px 30px;
+    }
+
+    .section h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .section-intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 920px;
+    }
+
+    .card-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .insight-card {
+      background: linear-gradient(180deg, #122027 0%, #101a20 100%);
+    }
+
+    .insight-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .insight-card strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .insight-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .two-col {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: start;
+    }
+
+    .mini-card {
+      background: var(--panel-alt);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #182730;
+      font-size: 0.86rem;
+      color: #a9d7de;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-good {
+      background: rgba(110, 207, 152, 0.16);
+      color: var(--good);
+    }
+
+    .tag-warn {
+      background: rgba(240, 190, 114, 0.16);
+      color: var(--warn);
+    }
+
+    .note,
+    .callout {
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .note {
+      border: 1px dashed #35515b;
+      background: #132128;
+      color: var(--muted);
+    }
+
+    .callout {
+      background: linear-gradient(135deg, rgba(32, 73, 82, 0.95), rgba(22, 43, 48, 0.95));
+      border: 1px solid #33535d;
+    }
+
+    .callout strong {
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    code {
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 0.92em;
+      background: #1b2a32;
+      padding: 2px 6px;
+      border-radius: 8px;
+      color: #c8edf3;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding: 20px 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 920px) {
+      .meta-grid,
+      .card-grid,
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 20px, 100%);
+        margin: 16px auto 32px;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .meta-grid,
+      .card-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Rizemind Local-Chain Results for Federated XGBoost</h1>
+      <p>
+        This document summarizes the current project stage, the local-chain Rizemind
+        experiment results for <code>local-epochs = 1</code> to <code>8</code>, the main
+        effect of changing local epochs, and the comparison with the baseline FL run
+        without Rizemind.
+      </p>
+
+      <div class="meta-grid">
+        <article class="meta-card">
+          <div class="label">Current Stage</div>
+          <div class="value">Rizemind integration completed</div>
+        </article>
+        <article class="meta-card">
+          <div class="label">Experiment Scope</div>
+          <div class="value">4 agencies, local chain, same XGBoost setup</div>
+        </article>
+        <article class="meta-card">
+          <div class="label">Best Rizemind Setting</div>
+          <div class="value">Local epochs = 3</div>
+        </article>
+        <article class="meta-card">
+          <div class="label">Next Step</div>
+          <div class="value">Move from local chain to testnet</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1. Current Project Stage</h2>
+      <p class="section-intro">
+        Before this result analysis, the project had already reached a stable technical stage.
+        The Rizemind framework was integrated into the Flower-based federated XGBoost project,
+        the local blockchain network was running correctly, and the main runtime issues were fixed.
+      </p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="label">Completed technical work</div>
+          <ul>
+            <li>Rizemind authentication, contribution scoring, and audit outputs were integrated.</li>
+            <li>Central validation and early stopping were fixed so the model selection works correctly.</li>
+            <li>Skipped-round and blockchain round-drift issues were fixed for the local-chain runs.</li>
+            <li>The full local-chain training workflow now produces usable result artifacts.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="label">Goal of the new experiment</div>
+          <ul>
+            <li>Keep the same selected XGBoost hyperparameters.</li>
+            <li>Change only the number of local epochs from 1 to 8.</li>
+            <li>Measure how this affects stability, best round, and final test quality under Rizemind.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. How to Read the Metrics</h2>
+      <p class="section-intro">
+        Two metrics are the most important in this comparison. Accuracy shows overall correct predictions.
+        Macro-F1 shows balanced performance across all classes, so it is the main quality metric here.
+      </p>
+
+      <div class="card-grid">
+        <article class="insight-card">
+          <h3>Accuracy</h3>
+          <strong>Overall correctness</strong>
+          <p>Higher accuracy means more predictions were correct in total.</p>
+        </article>
+        <article class="insight-card">
+          <h3>Macro-F1</h3>
+          <strong>Balanced class score</strong>
+          <p>Higher macro-F1 means the model is working better across all classes, not only the majority class.</p>
+        </article>
+        <article class="insight-card">
+          <h3>Best Round</h3>
+          <strong>Where the model peaks</strong>
+          <p>If the best round is very early, the model is learning too aggressively and starts degrading quickly.</p>
+        </article>
+        <article class="insight-card">
+          <h3>Early Stop</h3>
+          <strong>Training stability signal</strong>
+          <p>Early stop means the model stopped improving and the system selected the best round automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. Main Result Summary</h2>
+      <p class="section-intro">
+        The best Rizemind result is not at local epoch 8. Under the Rizemind local-chain setup,
+        the best overall balance appears around local epochs 2 to 4, with epoch 3 giving the best
+        final macro-F1 on the test set.
+      </p>
+
+      <div class="card-grid">
+        <article class="insight-card">
+          <h3>Best Overall Rizemind Run</h3>
+          <strong>Epoch 3</strong>
+          <p>Final test macro-F1 = <strong>0.6559</strong><br>Final test accuracy = <strong>0.7453</strong></p>
+        </article>
+        <article class="insight-card">
+          <h3>Best Rizemind Accuracy</h3>
+          <strong>Epoch 4</strong>
+          <p>Final test accuracy = <strong>0.7707</strong><br>But macro-F1 = <strong>0.6410</strong>, lower than epoch 3.</p>
+        </article>
+        <article class="insight-card">
+          <h3>Baseline FL Without Rizemind</h3>
+          <strong>Epoch 8</strong>
+          <p>Final test macro-F1 = <strong>0.6699</strong><br>Final test accuracy = <strong>0.7427</strong></p>
+        </article>
+        <article class="insight-card">
+          <h3>Gap to Baseline</h3>
+          <strong>0.0140 macro-F1</strong>
+          <p>The best Rizemind run is now very close to the baseline FL run without Rizemind.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <strong>Main conclusion:</strong>
+        in the baseline FL setup, <code>local-epochs = 8</code> was the best choice,
+        but after moving to Rizemind local-chain, the best choice moved down to
+        <code>local-epochs = 3</code>.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. Rizemind Results by Local Epoch</h2>
+      <p class="section-intro">
+        The table below uses the comparable Rizemind runs with the same early-stop settings
+        (<code>patience = 12</code>, <code>min rounds = 10</code>). The older July 21 epoch-8
+        run used older stop settings and is treated as a historical note only.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Local Epochs</th>
+            <th>Best Round</th>
+            <th>Stopped Early</th>
+            <th>Best Val Macro-F1</th>
+            <th>Final Test Macro-F1</th>
+            <th>Final Test Accuracy</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>47</td>
+            <td>No</td>
+            <td>0.6998</td>
+            <td>0.6227</td>
+            <td>0.7027</td>
+            <td>Very stable, but slow. Good validation, weaker final test macro-F1.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>30</td>
+            <td>Yes</td>
+            <td>0.6949</td>
+            <td>0.6441</td>
+            <td>0.7253</td>
+            <td>Good balance. Strong and safer than high-epoch runs.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>21</td>
+            <td>Yes</td>
+            <td>0.6937</td>
+            <td>0.6559</td>
+            <td>0.7453</td>
+            <td><span class="tag tag-good">Best overall</span> Best final macro-F1 and strong accuracy.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>10</td>
+            <td>Yes</td>
+            <td>0.6911</td>
+            <td>0.6410</td>
+            <td>0.7707</td>
+            <td><span class="tag tag-good">Best accuracy</span> Highest accuracy, but weaker class balance than epoch 3.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>1</td>
+            <td>Yes</td>
+            <td>0.6851</td>
+            <td>0.6252</td>
+            <td>0.7093</td>
+            <td>Model peaks too early. Training is already too aggressive.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>1</td>
+            <td>Yes</td>
+            <td>0.6097</td>
+            <td>0.5879</td>
+            <td>0.6453</td>
+            <td>Clear degradation. Local updates are too strong.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>1</td>
+            <td>Yes</td>
+            <td>0.5937</td>
+            <td>0.5763</td>
+            <td>0.6347</td>
+            <td>More degradation. The model becomes unstable very early.</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>1</td>
+            <td>Yes</td>
+            <td>0.6100</td>
+            <td>0.5890</td>
+            <td>0.6427</td>
+            <td>Still too aggressive under Rizemind. Much weaker than baseline epoch 8.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Historical note:</strong> there is an older epoch-8 run on July 21, 2026 with
+        older early-stop settings (<code>patience = 10</code>, <code>min rounds = 18</code>).
+        It ended with final test macro-F1 = <code>0.5365</code>. It is useful as a history point,
+        but it is not used for the fair epoch-to-epoch comparison.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5. What Changes When Local Epochs Increase?</h2>
+      <p class="section-intro">
+        The main pattern is very clear: when local epochs increase, the model reaches its best round earlier.
+        This means the clients are learning too much alone before they synchronize with the server.
+      </p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="label">Observed pattern</div>
+          <ul>
+            <li>Epoch 1 peaks at round 47.</li>
+            <li>Epoch 2 peaks at round 30.</li>
+            <li>Epoch 3 peaks at round 21.</li>
+            <li>Epoch 4 peaks at round 10.</li>
+            <li>Epoch 5 to 8 peak at round 1.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="label">Meaning</div>
+          <ul>
+            <li>Small local epochs: slower, safer, more stable.</li>
+            <li>Medium local epochs: best trade-off between learning and stability.</li>
+            <li>Large local epochs: too aggressive, too much local drift, weaker global model.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Simple interpretation:</strong>
+        the peak moves earlier and earlier when local epochs increase. This is a sign that the
+        model is becoming too strong locally and less stable globally.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>6. Why Is Rizemind Different from the Baseline FL Run?</h2>
+      <p class="section-intro">
+        The baseline FL run without Rizemind preferred <code>local-epochs = 8</code>.
+        Under Rizemind local-chain, the best result moved to <code>local-epochs = 3</code>.
+        The model hyperparameters were still the same, so the main difference comes from the training environment.
+      </p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="label">Baseline FL without Rizemind</div>
+          <ul>
+            <li>Best local epochs: <strong>8</strong></li>
+            <li>Final test macro-F1: <strong>0.6699</strong></li>
+            <li>Final test accuracy: <strong>0.7427</strong></li>
+            <li>The central aggregation setup tolerated larger local updates better.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="label">Rizemind local-chain</div>
+          <ul>
+            <li>Best local epochs: <strong>3</strong></li>
+            <li>Final test macro-F1: <strong>0.6559</strong></li>
+            <li>Final test accuracy: <strong>0.7453</strong></li>
+            <li>Smaller local updates gave better global stability.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Why this happens in simple English:</strong>
+        with Rizemind, each round is heavier because it includes decentralized evaluation,
+        contribution scoring, and blockchain bookkeeping. If each client trains for too many local
+        epochs before synchronization, the client models drift apart more. When the server combines
+        these larger and more different updates, the global model becomes less stable.
+      </div>
+
+      <div class="mini-card" style="margin-top: 16px;">
+        <div class="label">Practical meaning</div>
+        <ul>
+          <li>High local epochs worked in the baseline FL setup because the standard aggregation loop could absorb them better.</li>
+          <li>In Rizemind local-chain, smaller local epochs are safer because they keep the client updates closer to each other.</li>
+          <li>This is why the best epoch moved from <strong>8</strong> to <strong>3</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. Why Epoch 3 Is the Best Overall Result</h2>
+      <p class="section-intro">
+        Epoch 4 gives the best accuracy, but epoch 3 gives the best overall result because
+        macro-F1 is the main metric for balanced multiclass quality.
+      </p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="label">Epoch 3 strengths</div>
+          <ul>
+            <li>Best final test macro-F1: <strong>0.6559</strong></li>
+            <li>Strong final test accuracy: <strong>0.7453</strong></li>
+            <li>Better test balance across classes than epoch 4</li>
+            <li>Closer to the baseline FL quality than all other Rizemind settings</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="label">Why not choose epoch 4?</div>
+          <ul>
+            <li>Epoch 4 has the highest accuracy: <strong>0.7707</strong></li>
+            <li>But its macro-F1 drops to <strong>0.6410</strong></li>
+            <li>This means some classes are predicted less evenly</li>
+            <li>So epoch 4 is best for accuracy, but epoch 3 is better for balanced quality</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>8. Final Takeaways and Next Step</h2>
+      <p class="section-intro">
+        The most important result is that the Rizemind local-chain model is now producing strong
+        and credible results that are close to the baseline FL run without Rizemind.
+      </p>
+
+      <div class="mini-card">
+        <div class="label">Final takeaways</div>
+        <ul>
+          <li>The Rizemind integration is operational and stable on the local network.</li>
+          <li>The best Rizemind local-epoch value is <strong>3</strong>.</li>
+          <li>The best Rizemind result is now close to the baseline FL result.</li>
+          <li>The main change after moving to Rizemind is that smaller local epochs are better.</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>Next step:</strong>
+        move from the local network to the Rizemind testnet, run the same FL model there,
+        and then generate visual plots to present the final result behavior more clearly.
+      </div>
+    </section>
+
+    <section class="footer">
+      <strong>Key source files used for this summary:</strong>
+      <br><code>artifacts/rizemind_local_chain/exports/rizemind-local-chain-stable/*/run_summary.json</code>
+      <br><code>artifacts/rizemind_local_chain/exports/rizemind-local-chain-stable/*/training_config.json</code>
+      <br><code>artifacts/trial_plan_runs/agency_all_human_cadt_lite_reliability_participation_refine_v1_4_nodes_seed123_r50/best_run.json</code>
+    </section>
+  </main>
+</body>
+</html>

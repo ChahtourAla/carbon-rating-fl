@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "evaluation_version": "evaluation_v1",
+  "class_order": ["Tier 1", "Tier 2", "Tier 3"],
+  "label_formats": {
+    "encoded": {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2},
+    "tier_name": {"Tier 1": "Tier 1", "Tier 2": "Tier 2", "Tier 3": "Tier 3"},
+    "tier_number": {"Tier 1": 1, "Tier 2": 2, "Tier 3": 3}
+  },
+  "zero_division": 0,
+  "balanced_accuracy_policy": "mean recall over classes present in y_true, matching sklearn balanced_accuracy_score",
+  "fixed_label_metrics_policy": "macro and per-tier metrics always use Tier 1, Tier 2, Tier 3; absent classes receive zero under zero_division=0"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "agency": "calyx",
+    "date_invalid_rows": 0,
+    "date_missing_rows": 0,
+    "date_present_rows": 1007,
+    "date_valid_rows": 1007,
+    "total_rows": 1007,
+    "valid_date_coverage": 1.0
+  },
+  {
+    "agency": "bezero",
+    "date_invalid_rows": 0,
+    "date_missing_rows": 0,
+    "date_present_rows": 629,
+    "date_valid_rows": 629,
+    "total_rows": 629,
+    "valid_date_coverage": 1.0
+  },
+  {
+    "agency": "sylvera",
+    "date_invalid_rows": 0,
+    "date_missing_rows": 0,
+    "date_present_rows": 3168,
+    "date_valid_rows": 3168,
+    "total_rows": 3168,
+    "valid_date_coverage": 1.0
+  }
+]

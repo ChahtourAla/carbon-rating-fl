@@ -1,0 +1,4 @@
+agency,raw_rows,mapped_rows,unique_projects,training_rows,training_rows_status
+calyx,1027,1007,876,,available_in_training_by_seed_table
+bezero,629,629,629,,available_in_training_by_seed_table
+sylvera,3412,3168,2655,,available_in_training_by_seed_table

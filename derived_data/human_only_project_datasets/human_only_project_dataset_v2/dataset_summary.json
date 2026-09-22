@@ -1,0 +1,38 @@
+{
+  "agencies": [
+    "bezero",
+    "calyx",
+    "sylvera"
+  ],
+  "agreement_groups": 2869,
+  "counts_by_agency": {
+    "bezero": 629,
+    "calyx": 1007,
+    "sylvera": 3168
+  },
+  "dataset_kind": "human_only",
+  "dataset_version": "human_only_project_dataset_v2",
+  "disagreement_groups": 386,
+  "excluded_ratings": 264,
+  "manual_review_unmerged_rows": 21,
+  "mapped_rows": 4804,
+  "primary_conflict_resolution_policy": "majority_vote",
+  "project_groups": 3255,
+  "raw_rows": 5068,
+  "resolution_status_counts": {
+    "resolved": 2995,
+    "same_agency_conflict_unresolved": 24,
+    "tie_unresolved": 236
+  },
+  "resolved_projects": 2995,
+  "resolved_tier_counts": {
+    "Tier 1": 142,
+    "Tier 2": 1832,
+    "Tier 3": 1021
+  },
+  "retained_human_rating_rows": 4804,
+  "same_tier_duplicate_records_collapsed_for_voting": 616,
+  "selection_status": "approved",
+  "unique_canonical_projects": 3255,
+  "unresolved_projects": 260
+}

@@ -1,0 +1,87 @@
+{
+  "audit_column_prefix": "cadt_reliability_component_",
+  "combination": "weighted_sum",
+  "components": {
+    "date_availability_validity": {
+      "coefficient": 0.08,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "required_columns": [
+        "start_year",
+        "start_date_missing"
+      ]
+    },
+    "domain_similarity": {
+      "coefficient": 0.32,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "required_columns": [
+        "domain_score"
+      ]
+    },
+    "metadata_completeness": {
+      "coefficient": 0.4,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "required_columns": [
+        "registry_name",
+        "country",
+        "project_type",
+        "project_subtype",
+        "status",
+        "methodology_ordinal",
+        "start_year"
+      ]
+    },
+    "methodology_availability_recognition": {
+      "coefficient": 0.08,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "required_columns": [
+        "methodology_ordinal",
+        "methodology_missing"
+      ]
+    },
+    "registry_recognition": {
+      "coefficient": 0.11999999999999998,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "required_columns": [
+        "registry_name"
+      ]
+    }
+  },
+  "legacy_output_floor": 0.05,
+  "missing_column_behavior": "component_evidence_is_absent_and_scores_zero",
+  "missing_value_behavior": "missing_or_malformed_values_score_zero",
+  "output_ceiling": 1.0,
+  "output_column": "cadt_reliability_score",
+  "policy_id": "cadt_reliability_coefficient_sensitivity_v1::higher_completeness_emphasis",
+  "raw_score_range": [
+    0.0,
+    1.0
+  ],
+  "schema_version": "1.0",
+  "sensitivity_candidate": {
+    "candidate_id": "higher_completeness_emphasis",
+    "operation": "emphasize",
+    "rationale": "Increase the current completeness coefficient by 0.15 and proportionally shrink all other coefficients.",
+    "resolved_coefficients": {
+      "date_availability_validity": 0.08,
+      "domain_similarity": 0.32,
+      "metadata_completeness": 0.4,
+      "methodology_availability_recognition": 0.08,
+      "registry_recognition": 0.11999999999999998
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "experimental_protocol_v1",
+  "teacher_types": {
+    "centralized_human_only": {"model_family": "centralized_baseline", "required_model": "xgboost"},
+    "agency_local_human_only": {"model_family_suffix": "_local_xgboost", "agencies": ["calyx", "bezero", "sylvera"]},
+    "federated_human_only": {"model_family": "federated_xgboost", "required_scenario": "fully_federated_human_only", "primary": true}
+  },
+  "data_policy": {
+    "allowed_split": "train",
+    "human_only": true,
+    "validation_allowed": false,
+    "test_allowed": false,
+    "cadt_allowed": false,
+    "preprocessor_refit_allowed": false
+  },
+  "prediction_policy": {
+    "label_order": ["Tier 1", "Tier 2", "Tier 3"],
+    "probability_sum_tolerance": 0.000001,
+    "one_teacher_per_prediction_file": true
+  },
+  "ensemble_policy": {
+    "implicit_mixing_allowed": false,
+    "named_ensembles": {}
+  },
+  "outputs": {
+    "overwrite_allowed": false,
+    "predictions": "cadt_pseudo_labels.csv",
+    "lineage": "teacher_lineage.json",
+    "training_ids": "teacher_training_ids.csv"
+  }
+}

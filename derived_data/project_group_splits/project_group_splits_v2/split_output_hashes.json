@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "outputs": {
+    "config_snapshot": {
+      "path": "split_config_snapshot.json",
+      "sha256": "f5cff7947a602c314122c173eaf7d9b0fae7c7744aba86d0552aaf990721f2df"
+    },
+    "distribution": {
+      "path": "split_tier_distributions.csv",
+      "sha256": "6c9ad2acb8fec30d68be54ff6756bd25eb19b3dc63bbe3ff55565fab72e8af3d"
+    },
+    "registry": {
+      "path": "split_assignment_registry.csv",
+      "sha256": "b82b16abe189fa63fb2ca596bd28da631e4a1a03cd91fe96c266067451f3bd66"
+    },
+    "summary": {
+      "path": "split_summary.json",
+      "sha256": "76db52d4335c9cffe25f5a7bd991f5cd984538234df9d427085297c68fec463e"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "centralized_baselines_smoke_v1",
+  "mode": "smoke_test",
+  "scientific_results_allowed": false,
+  "seeds": [42],
+  "data_policy": {
+    "train": "human_training_only",
+    "selection": "human_validation_only",
+    "final_test_access": false,
+    "preprocessor_refit": false,
+    "max_train_rows": 120,
+    "max_validation_rows": 60
+  },
+  "selection": {
+    "primary_metric": "macro_f1",
+    "direction": "maximize",
+    "tie_breakers": ["accuracy", "candidate_id"]
+  },
+  "matrix_policy": {
+    "default": "sparse",
+    "catboost": "dense_float32",
+    "max_dense_elements": 1000000
+  },
+  "models": {
+    "logistic_regression": [{"candidate_id": "smoke_lr", "C": 1.0, "max_iter": 100, "solver": "lbfgs", "class_weight": "balanced"}],
+    "random_forest": [{"candidate_id": "smoke_rf", "n_estimators": 20, "max_depth": 4, "class_weight": "balanced", "n_jobs": 1}],
+    "lightgbm": [{"candidate_id": "smoke_lgbm", "n_estimators": 20, "learning_rate": 0.1, "max_depth": 4, "num_leaves": 15, "n_jobs": 1}],
+    "catboost": [{"candidate_id": "smoke_cat", "iterations": 20, "learning_rate": 0.1, "depth": 4, "thread_count": 1, "verbose": false, "allow_writing_files": false}],
+    "xgboost": [{"candidate_id": "smoke_xgb", "n_estimators": 20, "learning_rate": 0.1, "max_depth": 4, "n_jobs": 1, "tree_method": "hist"}]
+  },
+  "feature_schema_reference": "configs/feature_schema_v1.json",
+  "preprocessing_reference": "configs/preprocessing_v1.json",
+  "evaluation_reference": "configs/evaluation_v1.json",
+  "result_schema_reference": "configs/experiment_result_schema_v1.json"
+}

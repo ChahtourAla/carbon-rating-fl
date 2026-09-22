@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "five_field_human_training_overlap_v1",
+  "reference_data": "human_training_split_only",
+  "compared_fields": [
+    {"name": "registry_name", "normalization": "normalize_registry", "weight": 0.2},
+    {"name": "country", "normalization": "normalize_country", "weight": 0.2},
+    {"name": "project_type", "normalization": "normalize_project_label", "weight": 0.2},
+    {"name": "project_subtype", "normalization": "normalize_project_label", "weight": 0.2},
+    {"name": "status", "normalization": "normalize_status", "weight": 0.2}
+  ],
+  "match_rule": "one_if_non_missing_normalized_value_occurs_in_same_human_training_field_else_zero",
+  "combination_formula": "weighted_sum_of_five_binary_field_matches",
+  "score_range": [0.0, 1.0],
+  "missing_tokens": ["", "missing", "nan", "none", "null", "unknown", "n/a", "na"],
+  "missing_value_score": 0.0,
+  "unseen_value_score": 0.0,
+  "empty_reference_score": 0.0,
+  "component_column_prefix": "domain_similarity_match_",
+  "score_column": "domain_score"
+}

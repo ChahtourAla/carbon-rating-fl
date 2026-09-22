@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "cadt_reliability_component_ablations_v1",
+  "base_reliability_policy": "configs/cadt_reliability_v1.json",
+  "renormalization_rule": "Set the removed component coefficient to zero, then divide every remaining existing coefficient by the sum of the remaining existing coefficients so the new coefficients sum to one.",
+  "common_experiment": {
+    "scenario": "cadt_augmented_federated",
+    "base_cadt_policy": "frozen_validation_selected_final_confidence_reliability_aware",
+    "clients": ["calyx", "bezero", "sylvera"],
+    "selection_source": "shared_human_only_validation",
+    "selection_metric": "macro_f1",
+    "final_test_access": false
+  },
+  "variants": [
+    {"variant_id": "remove_domain_similarity", "operation": "remove", "component": "domain_similarity"},
+    {"variant_id": "remove_metadata_completeness", "operation": "remove", "component": "metadata_completeness"},
+    {"variant_id": "remove_registry_recognition", "operation": "remove", "component": "registry_recognition"},
+    {"variant_id": "remove_methodology_availability_recognition", "operation": "remove", "component": "methodology_availability_recognition"},
+    {"variant_id": "remove_date_availability_validity", "operation": "remove", "component": "date_availability_validity"},
+    {"variant_id": "equal_coefficients", "operation": "equal", "component": null},
+    {"variant_id": "existing_coefficients", "operation": "existing", "component": null}
+  ],
+  "outputs": {
+    "directory_root": "carbon_fl_xgboost_app/artifacts/reliability_component_ablations",
+    "json": "reliability_component_ablation_table.json",
+    "csv": "reliability_component_ablation_table.csv",
+    "markdown": "reliability_component_ablation_table.md",
+    "overwrite_allowed": false
+  }
+}

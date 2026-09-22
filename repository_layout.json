@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "authoritative_sources": {
+    "offline_pipeline": "Full_process",
+    "federated_package": "carbon_fl_xgboost_app/carbon_fl_xgboost",
+    "federated_scripts": "carbon_fl_xgboost_app/scripts",
+    "collection_pipeline": "SCRAPING"
+  },
+  "data_locations": {
+    "raw_and_source_snapshots": [
+      "SCRAPING",
+      "Full_process/calyx_projects.csv",
+      "Full_process/bezero_projects.csv",
+      "Full_process/sylvera_projects.csv",
+      "Full_process/cadt_project_predictions.csv"
+    ],
+    "processed_offline_data": "Full_process",
+    "federated_ready_data": "carbon_fl_xgboost_app/data"
+  },
+  "generated_outputs": {
+    "legacy_root": "carbon_fl_xgboost_app/artifacts",
+    "new_run_root": "carbon_fl_xgboost_app/artifacts/runs",
+    "directory_pattern": "YYYYMMDDTHHMMSSZ__experiment-id__git-short-sha__unique-suffix",
+    "overwrite_policy": "forbid"
+  },
+  "historical_snapshots": [
+    "carbon_fl_xgboost_app/artifacts/_smoke_local_run",
+    "carbon_fl_xgboost_app/artifacts/local_dry_runs",
+    "carbon_fl_xgboost_app/artifacts/trial_plan_runs"
+  ],
+  "separate_subprojects": [
+    "carbon_fl_xgboost_app/rizemind-carbon-blueprint"
+  ]
+}

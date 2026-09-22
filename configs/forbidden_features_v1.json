@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "forbidden_features_v1",
+  "categories": {
+    "target": ["target", "target_tier", "target_tier_num", "final_tier", "final_rating", "y", "y_encoded", "label"],
+    "rating_fields": ["original_rating", "normalized_rating", "harmonized_tier", "source_tier_raw", "rating", "rating_score", "rating_range_min", "rating_range_max"],
+    "target_derived": ["tier_breakdown", "weighted_score", "final_resolution", "ratings_per_agency", "num_agencies_missing", "num_ratings_missing"],
+    "identifiers": ["id", "project_id", "registry_project_id", "project_key", "project_key_primary", "agency_record_id", "row_id"],
+    "match_identifiers": ["project_group_id", "match_group_id", "canonical_match_key", "exact_match_key", "matched_project_group_id"],
+    "rating_source": ["agency", "agency_name", "source_agency", "source_rating_field", "rating_source", "final_source_agencies", "human_agencies", "owner_agency", "source_file"],
+    "rating_counts": ["num_agencies", "num_ratings"],
+    "label_source": ["label_source", "label_source_type", "source_group", "has_human_rating", "has_cadt_predicted"],
+    "evaluation_control": ["split", "split_seed", "fold", "is_train", "is_validation", "is_test", "evaluation_control"],
+    "weights": ["sample_weight", "class_weight", "row_weight"],
+    "domain": ["domain_score", "domain_similarity", "domain_weight"],
+    "cadt_reliability": ["cadt_confidence", "pseudo_label_confidence", "cadt_reliability_score", "reliability_score"],
+    "pseudo_label_metadata": ["pseudo_label", "pseudo_label_probability", "pseudo_label_source", "teacher_prediction", "teacher_probability"]
+  },
+  "transformer_prefixes": ["num", "cat", "remainder", "onehot", "ordinal", "scaler", "imputer"],
+  "fail_on_unknown_stage": true
+}

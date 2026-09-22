@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "controlled_dirichlet_three_clients_v1",
+  "partition_type": "dirichlet",
+  "client_count": 3,
+  "supported_alphas": [1.0, 0.5, 0.1],
+  "source_pool": "locked_human_only_training_pool_shared_with_controlled_iid_experiments",
+  "record_id_column": "project_group_id",
+  "label_column": "y_encoded",
+  "label_mapping": {"0": "Tier 1", "1": "Tier 2", "2": "Tier 3"},
+  "required_split": "train",
+  "human_only_required": true,
+  "minimum_client_size": 10,
+  "maximum_allocation_attempts": 128,
+  "selection_rule": "first_seeded_allocation_attempt_satisfying_minimum_client_size_only",
+  "heterogeneity_metric": "mean_client_total_variation_distance_from_global_tier_distribution",
+  "controlled_constants": ["source_training_pool", "total_sample_count", "client_count", "validation_set", "test_set", "seed", "model_family", "feature_pipeline", "training_policy"],
+  "required_control_context": ["validation_ids_sha256", "locked_test_ids_sha256", "model_family", "feature_pipeline_sha256", "training_policy_sha256"],
+  "seeds": [42, 123, 2026, 777, 1001],
+  "outputs": {
+    "assignment_registry": "partition_assignments.csv",
+    "allocation_attempts": "allocation_attempts.csv",
+    "client_summary_csv": "client_partition_summary.csv",
+    "summary_json": "partition_summary.json",
+    "configuration_snapshot": "partition_config_snapshot.json",
+    "clients_directory": "clients",
+    "failure_json": "partition_failure.json",
+    "overwrite_allowed": false
+  }
+}

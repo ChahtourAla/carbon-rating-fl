@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "explicit_human_cadt_weights_v1",
+  "label_column": "y_encoded",
+  "human": {
+    "class_weight_formula": "n_human_training_divided_by_number_of_present_classes_times_class_count",
+    "reference_rows": "human_training_only"
+  },
+  "cadt": {
+    "global_influence_factor": 0.3614381770563153,
+    "teacher_confidence": {"enabled": false, "column": "pseudo_label_confidence"},
+    "domain_similarity": {"enabled": true, "column": "domain_score", "floor": 0.53128522691469},
+    "reliability": {"enabled": true, "column": "cadt_reliability_score"},
+    "class_distribution_adjustment": {"enabled": true, "minimum": 0.6, "maximum": 1.5},
+    "maximum_relative_to_human_class_weight": 1.5
+  },
+  "audit_columns": {
+    "human_class_weight": "weight_human_class",
+    "global_cadt_influence": "weight_global_cadt_influence",
+    "teacher_confidence": "weight_teacher_confidence",
+    "domain_similarity_factor": "weight_domain_similarity_factor",
+    "reliability": "weight_reliability",
+    "class_distribution_adjustment": "weight_class_distribution_adjustment",
+    "relative_cadt_factor": "weight_relative_cadt_factor",
+    "final_weight": "sample_weight",
+    "configuration_version": "sample_weight_configuration_version"
+  }
+}
