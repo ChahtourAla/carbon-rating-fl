@@ -24,7 +24,8 @@ def load_execution_config(path: Path) -> dict[str, Any]:
     config = json.loads(path.read_text(encoding="utf-8"))
     if config.get("execution_version") not in {
         "experiment_execution_v2", "experiment_execution_v3", "experiment_execution_v4",
-        "experiment_execution_v5"
+        "experiment_execution_v5", "experiment_execution_v6_75_10_15",
+        "experiment_execution_v7_70_13_17"
     }:
         raise ExecutionV2Error("Unsupported execution configuration")
     if config.get("dataset_version") != "human_only_project_dataset_v2":

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "preprocessing_version": "preprocessing_v4_70_13_17",
+  "feature_schema_reference": "configs/feature_schema_v1.json",
+  "dataset_version": "human_only_project_dataset_v2",
+  "projects_file": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_model_ready.csv",
+  "split_version": "project_group_splits_v4_70_13_17",
+  "split_registry": "derived_data/project_group_splits/project_group_splits_v4_70_13_17/split_assignment_registry.csv",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "fit_scope": "human_training_only",
+  "numeric": {
+    "imputation": "median",
+    "scaling": "standard"
+  },
+  "categorical": {
+    "imputation": "most_frequent",
+    "encoding": "one_hot",
+    "handle_unknown": "ignore",
+    "sparse_output": true
+  },
+  "column_transformer": {
+    "remainder": "drop",
+    "sparse_threshold": 0.3
+  },
+  "allowed_split_roles_for_fit": [
+    "human_training"
+  ],
+  "transform_without_refit": [
+    "human_validation",
+    "human_test"
+  ],
+  "cadt_fit_allowed": false,
+  "output_root": "metadata/preprocessing_artifacts",
+  "artifact_version": "preprocessing_v4_70_13_17"
+}

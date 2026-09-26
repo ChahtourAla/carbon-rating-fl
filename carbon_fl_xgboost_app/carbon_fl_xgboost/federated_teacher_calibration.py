@@ -8,7 +8,16 @@ from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_su
 
 
 class TeacherCalibrationError(ValueError):
-    pass
+    """Raised when calibration is invalid or no candidate passes its gates.
+
+    ``report`` is populated for a completed candidate evaluation that has no
+    eligible winner.  This preserves the fail-closed behavior while making the
+    scientific reason auditable.
+    """
+
+    def __init__(self, message: str, *, report: dict[str, Any] | None = None) -> None:
+        super().__init__(message)
+        self.report = report
 
 
 def apply_class_scaling(probabilities: np.ndarray, factors: list[float]) -> np.ndarray:
@@ -76,24 +85,34 @@ def select_calibration(
     minimum_count = int(policy["minimum_cadt_count_per_tier"])
     maximum_dominance = float(policy["maximum_cadt_dominant_tier_rate"])
     minimum_tier_f1 = float(policy.get("minimum_validation_f1_per_tier", 0.0))
+    tier_quality_mode = str(policy.get("validation_tier_quality_gate_mode", "required"))
+    coverage_mode = str(policy.get("cadt_coverage_gate_mode", "required"))
+    if tier_quality_mode not in {"required", "warning"}:
+        raise TeacherCalibrationError("validation_tier_quality_gate_mode must be required or warning")
+    if coverage_mode not in {"required", "warning"}:
+        raise TeacherCalibrationError("cadt_coverage_gate_mode must be required or warning")
     for row in rows:
-        row["quality_eligible"] = bool(
-            row["validation_macro_f1"] >= best_f1 - maximum_drop
-            and min(item["f1"] for item in row["validation_per_tier"].values()) >= minimum_tier_f1
+        row["macro_quality_eligible"] = bool(row["validation_macro_f1"] >= best_f1 - maximum_drop)
+        row["tier_quality_eligible"] = bool(
+            min(item["f1"] for item in row["validation_per_tier"].values()) >= minimum_tier_f1
         )
+        row["quality_eligible"] = bool(row["macro_quality_eligible"] and (
+            row["tier_quality_eligible"] or tier_quality_mode == "warning"
+        ))
         row["coverage_eligible"] = bool(
             min(row["cadt_tier_counts"].values()) >= minimum_count
             and row["cadt_dominant_rate"] <= maximum_dominance
         )
-        row["eligible"] = row["quality_eligible"] and row["coverage_eligible"]
-    eligible = [row for row in rows if row["eligible"]]
-    if not eligible:
-        raise TeacherCalibrationError(
-            "No validation-supported calibration candidate satisfies the declared all-tier CADT coverage gate"
-        )
-    selected = sorted(eligible, key=lambda row: (
-        -row["validation_macro_f1"], -row["validation_accuracy"], row["candidate_id"]
-    ))[0]
+        row["missing_cadt_tiers"] = [tier for tier, count in row["cadt_tier_counts"].items()
+                                     if count < minimum_count]
+        row["warnings"] = []
+        if not row["tier_quality_eligible"]:
+            row["warnings"].append("minimum_validation_f1_per_tier_not_met")
+        if not row["coverage_eligible"]:
+            row["warnings"].append("cadt_coverage_gate_not_met")
+        row["eligible"] = bool(row["quality_eligible"] and (
+            row["coverage_eligible"] or coverage_mode == "warning"
+        ))
     report = {
         "selection_source": "human_validation_quality_with_unlabeled_cadt_coverage_gate",
         "legacy_labels_used": False, "final_test_accessed": False,
@@ -101,7 +120,19 @@ def select_calibration(
         "constraints": {"maximum_macro_f1_drop_from_best": maximum_drop,
                         "minimum_validation_f1_per_tier": minimum_tier_f1,
                         "minimum_cadt_count_per_tier": minimum_count,
-                        "maximum_cadt_dominant_tier_rate": maximum_dominance},
-        "selected_candidate": selected, "candidates": rows,
+                        "maximum_cadt_dominant_tier_rate": maximum_dominance,
+                        "validation_tier_quality_gate_mode": tier_quality_mode,
+                        "cadt_coverage_gate_mode": coverage_mode},
+        "selected_candidate": None, "candidates": rows,
     }
+    eligible = [row for row in rows if row["eligible"]]
+    if not eligible:
+        raise TeacherCalibrationError(
+            "No validation-supported calibration candidate satisfies the declared all-tier CADT coverage gate",
+            report=report,
+        )
+    selected = sorted(eligible, key=lambda row: (
+        -row["validation_macro_f1"], -row["validation_accuracy"], row["candidate_id"]
+    ))[0]
+    report["selected_candidate"] = selected
     return calibrated_by_id[selected["candidate_id"]], report

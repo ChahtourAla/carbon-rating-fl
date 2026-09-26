@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "input_features.json": "9ff2e939460ef63dd2a78c5250d337d9841af8278d30f31956ec0f612db39179",
+    "leakage_audit.json": "683dac232948ec1b76bb6b08bd950538e59eae99bbaaaababdcc9bc0ade638e6",
+    "output_features.json": "44d0c0e0f8a50113caf589a2aa8b5bba5f149a661a8a3ec352f267bc6f98365e",
+    "preprocessor.joblib": "cfc1a179c18f84f1358d0423861f617a96bfd3c683b568e5592e1234e8b541e4",
+    "preprocessor_metadata.json": "252200ebe5130847a02873c8c74b00617b333512556ee5f9b96f9a993d19041f",
+    "transformation_audit.json": "4e19d48e21031322c4f375fae823c52c6e0e8a816e2b71992180b2f4de3d625e"
+  }
+}

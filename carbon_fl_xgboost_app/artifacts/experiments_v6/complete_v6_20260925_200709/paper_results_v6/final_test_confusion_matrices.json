@@ -1,0 +1,3362 @@
+[
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_bagging",
+    "partition": "agency",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        15,
+        3
+      ],
+      [
+        0,
+        252,
+        23
+      ],
+      [
+        0,
+        108,
+        46
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_bagging",
+    "partition": "agency",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        13,
+        2
+      ],
+      [
+        1,
+        261,
+        13
+      ],
+      [
+        1,
+        96,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_bagging",
+    "partition": "agency",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        0,
+        259,
+        16
+      ],
+      [
+        0,
+        106,
+        48
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_bagging",
+    "partition": "agency",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        17,
+        1
+      ],
+      [
+        1,
+        255,
+        19
+      ],
+      [
+        1,
+        107,
+        46
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_bagging",
+    "partition": "agency",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        16,
+        1
+      ],
+      [
+        1,
+        260,
+        14
+      ],
+      [
+        0,
+        93,
+        61
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "agency",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        15,
+        2
+      ],
+      [
+        1,
+        252,
+        22
+      ],
+      [
+        2,
+        107,
+        45
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "agency",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        13,
+        2
+      ],
+      [
+        1,
+        260,
+        14
+      ],
+      [
+        1,
+        99,
+        54
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "agency",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        0,
+        259,
+        16
+      ],
+      [
+        0,
+        106,
+        48
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "agency",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        17,
+        1
+      ],
+      [
+        0,
+        256,
+        19
+      ],
+      [
+        1,
+        107,
+        46
+      ]
+    ]
+  },
+  {
+    "experiment_family": "agency_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "agency",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        16,
+        1
+      ],
+      [
+        1,
+        256,
+        18
+      ],
+      [
+        1,
+        90,
+        63
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "final_confidence_reliability_aware",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        15,
+        6,
+        0
+      ],
+      [
+        22,
+        221,
+        32
+      ],
+      [
+        19,
+        78,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "final_confidence_reliability_aware",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        9,
+        2
+      ],
+      [
+        18,
+        237,
+        20
+      ],
+      [
+        4,
+        71,
+        79
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "final_confidence_reliability_aware",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        12,
+        9,
+        0
+      ],
+      [
+        12,
+        216,
+        47
+      ],
+      [
+        11,
+        65,
+        78
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "final_confidence_reliability_aware",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        5,
+        5
+      ],
+      [
+        21,
+        163,
+        91
+      ],
+      [
+        7,
+        37,
+        110
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "final_confidence_reliability_aware",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        10,
+        0
+      ],
+      [
+        20,
+        244,
+        11
+      ],
+      [
+        17,
+        94,
+        43
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        14,
+        6,
+        1
+      ],
+      [
+        22,
+        228,
+        25
+      ],
+      [
+        7,
+        103,
+        44
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        13,
+        2
+      ],
+      [
+        2,
+        223,
+        50
+      ],
+      [
+        0,
+        107,
+        47
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        7,
+        4
+      ],
+      [
+        4,
+        244,
+        27
+      ],
+      [
+        1,
+        105,
+        48
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        2,
+        12,
+        7
+      ],
+      [
+        3,
+        200,
+        72
+      ],
+      [
+        4,
+        78,
+        72
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        12,
+        1
+      ],
+      [
+        2,
+        242,
+        31
+      ],
+      [
+        4,
+        100,
+        50
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        16,
+        2,
+        3
+      ],
+      [
+        30,
+        191,
+        54
+      ],
+      [
+        13,
+        53,
+        88
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        3,
+        242,
+        30
+      ],
+      [
+        1,
+        98,
+        55
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        6,
+        4
+      ],
+      [
+        6,
+        239,
+        30
+      ],
+      [
+        2,
+        106,
+        46
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        1,
+        12,
+        8
+      ],
+      [
+        6,
+        161,
+        108
+      ],
+      [
+        4,
+        44,
+        106
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_filtered_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        9,
+        1
+      ],
+      [
+        7,
+        227,
+        41
+      ],
+      [
+        6,
+        85,
+        63
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_only",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        15,
+        6,
+        0
+      ],
+      [
+        22,
+        221,
+        32
+      ],
+      [
+        19,
+        78,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_only",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        9,
+        2
+      ],
+      [
+        23,
+        232,
+        20
+      ],
+      [
+        4,
+        66,
+        84
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_only",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        12,
+        9,
+        0
+      ],
+      [
+        12,
+        208,
+        55
+      ],
+      [
+        4,
+        49,
+        101
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_only",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        5,
+        5
+      ],
+      [
+        21,
+        163,
+        91
+      ],
+      [
+        7,
+        37,
+        110
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_only",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        13,
+        7,
+        1
+      ],
+      [
+        22,
+        186,
+        67
+      ],
+      [
+        5,
+        38,
+        111
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_raw_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        14,
+        5,
+        2
+      ],
+      [
+        29,
+        230,
+        16
+      ],
+      [
+        5,
+        118,
+        31
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_raw_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        9,
+        9,
+        3
+      ],
+      [
+        6,
+        210,
+        59
+      ],
+      [
+        3,
+        94,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_raw_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        9,
+        8,
+        4
+      ],
+      [
+        4,
+        238,
+        33
+      ],
+      [
+        2,
+        110,
+        42
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_raw_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        10,
+        4
+      ],
+      [
+        10,
+        186,
+        79
+      ],
+      [
+        10,
+        50,
+        94
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_raw_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        14,
+        2
+      ],
+      [
+        2,
+        240,
+        33
+      ],
+      [
+        2,
+        109,
+        43
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        14,
+        5,
+        2
+      ],
+      [
+        26,
+        237,
+        12
+      ],
+      [
+        4,
+        115,
+        35
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        12,
+        1
+      ],
+      [
+        6,
+        239,
+        30
+      ],
+      [
+        1,
+        96,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        6,
+        5
+      ],
+      [
+        4,
+        239,
+        32
+      ],
+      [
+        2,
+        103,
+        49
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        1,
+        13,
+        7
+      ],
+      [
+        2,
+        165,
+        108
+      ],
+      [
+        0,
+        44,
+        110
+      ]
+    ]
+  },
+  {
+    "experiment_family": "cadt",
+    "method": "human_weighted_cadt",
+    "partition": "agency_with_cadt",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        8,
+        2
+      ],
+      [
+        6,
+        230,
+        39
+      ],
+      [
+        6,
+        84,
+        64
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "catboost",
+    "partition": "centralized",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        15,
+        1
+      ],
+      [
+        0,
+        245,
+        30
+      ],
+      [
+        0,
+        71,
+        83
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "catboost",
+    "partition": "centralized",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        9,
+        11,
+        1
+      ],
+      [
+        1,
+        253,
+        21
+      ],
+      [
+        0,
+        65,
+        89
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "catboost",
+    "partition": "centralized",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        11,
+        0
+      ],
+      [
+        0,
+        252,
+        23
+      ],
+      [
+        0,
+        63,
+        91
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "catboost",
+    "partition": "centralized",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        16,
+        0
+      ],
+      [
+        0,
+        255,
+        20
+      ],
+      [
+        1,
+        76,
+        77
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "catboost",
+    "partition": "centralized",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        13,
+        0
+      ],
+      [
+        1,
+        248,
+        26
+      ],
+      [
+        2,
+        61,
+        91
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "lightgbm",
+    "partition": "centralized",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        10,
+        1
+      ],
+      [
+        1,
+        241,
+        33
+      ],
+      [
+        2,
+        61,
+        91
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "lightgbm",
+    "partition": "centralized",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        9,
+        1
+      ],
+      [
+        5,
+        247,
+        23
+      ],
+      [
+        2,
+        62,
+        90
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "lightgbm",
+    "partition": "centralized",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        12,
+        7,
+        2
+      ],
+      [
+        1,
+        245,
+        29
+      ],
+      [
+        1,
+        66,
+        87
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "lightgbm",
+    "partition": "centralized",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        0,
+        249,
+        26
+      ],
+      [
+        2,
+        72,
+        80
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "lightgbm",
+    "partition": "centralized",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        10,
+        0
+      ],
+      [
+        3,
+        239,
+        33
+      ],
+      [
+        4,
+        53,
+        97
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "logistic_regression",
+    "partition": "centralized",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        9,
+        10,
+        2
+      ],
+      [
+        2,
+        241,
+        32
+      ],
+      [
+        1,
+        61,
+        92
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "logistic_regression",
+    "partition": "centralized",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        9,
+        1
+      ],
+      [
+        3,
+        238,
+        34
+      ],
+      [
+        2,
+        48,
+        104
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "logistic_regression",
+    "partition": "centralized",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        14,
+        6,
+        1
+      ],
+      [
+        2,
+        244,
+        29
+      ],
+      [
+        1,
+        48,
+        105
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "logistic_regression",
+    "partition": "centralized",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        13,
+        0
+      ],
+      [
+        0,
+        247,
+        28
+      ],
+      [
+        3,
+        63,
+        88
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "logistic_regression",
+    "partition": "centralized",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        8,
+        2
+      ],
+      [
+        3,
+        239,
+        33
+      ],
+      [
+        2,
+        59,
+        93
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "random_forest",
+    "partition": "centralized",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        13,
+        8,
+        0
+      ],
+      [
+        8,
+        224,
+        43
+      ],
+      [
+        3,
+        40,
+        111
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "random_forest",
+    "partition": "centralized",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        12,
+        9,
+        0
+      ],
+      [
+        10,
+        227,
+        38
+      ],
+      [
+        9,
+        38,
+        107
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "random_forest",
+    "partition": "centralized",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        16,
+        5,
+        0
+      ],
+      [
+        3,
+        222,
+        50
+      ],
+      [
+        6,
+        38,
+        110
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "random_forest",
+    "partition": "centralized",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        15,
+        6,
+        0
+      ],
+      [
+        3,
+        234,
+        38
+      ],
+      [
+        8,
+        50,
+        96
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "random_forest",
+    "partition": "centralized",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        13,
+        7,
+        1
+      ],
+      [
+        10,
+        214,
+        51
+      ],
+      [
+        10,
+        39,
+        105
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "xgboost",
+    "partition": "centralized",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        14,
+        7,
+        0
+      ],
+      [
+        4,
+        228,
+        43
+      ],
+      [
+        4,
+        46,
+        104
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "xgboost",
+    "partition": "centralized",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        9,
+        11,
+        1
+      ],
+      [
+        3,
+        254,
+        18
+      ],
+      [
+        1,
+        52,
+        101
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "xgboost",
+    "partition": "centralized",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        15,
+        5,
+        1
+      ],
+      [
+        3,
+        235,
+        37
+      ],
+      [
+        3,
+        48,
+        103
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "xgboost",
+    "partition": "centralized",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        13,
+        8,
+        0
+      ],
+      [
+        0,
+        242,
+        33
+      ],
+      [
+        2,
+        56,
+        96
+      ]
+    ]
+  },
+  {
+    "experiment_family": "centralized",
+    "method": "xgboost",
+    "partition": "centralized",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        9,
+        1
+      ],
+      [
+        2,
+        244,
+        29
+      ],
+      [
+        2,
+        53,
+        99
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        11,
+        10
+      ],
+      [
+        0,
+        177,
+        98
+      ],
+      [
+        0,
+        51,
+        103
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        21
+      ],
+      [
+        0,
+        0,
+        275
+      ],
+      [
+        0,
+        0,
+        154
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        0,
+        268,
+        7
+      ],
+      [
+        0,
+        115,
+        39
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        21
+      ],
+      [
+        0,
+        0,
+        275
+      ],
+      [
+        0,
+        0,
+        154
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        8,
+        8
+      ],
+      [
+        0,
+        221,
+        54
+      ],
+      [
+        1,
+        62,
+        91
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        10,
+        7
+      ],
+      [
+        0,
+        176,
+        99
+      ],
+      [
+        0,
+        36,
+        118
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        12,
+        2
+      ],
+      [
+        3,
+        248,
+        24
+      ],
+      [
+        1,
+        76,
+        77
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        7,
+        14
+      ],
+      [
+        0,
+        238,
+        37
+      ],
+      [
+        0,
+        75,
+        79
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        16,
+        2
+      ],
+      [
+        0,
+        224,
+        51
+      ],
+      [
+        1,
+        67,
+        86
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        10,
+        5
+      ],
+      [
+        1,
+        234,
+        40
+      ],
+      [
+        1,
+        71,
+        82
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        14,
+        4
+      ],
+      [
+        0,
+        219,
+        56
+      ],
+      [
+        0,
+        69,
+        85
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        11,
+        0
+      ],
+      [
+        9,
+        245,
+        21
+      ],
+      [
+        4,
+        81,
+        69
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        0,
+        252,
+        23
+      ],
+      [
+        0,
+        74,
+        80
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        0,
+        261,
+        14
+      ],
+      [
+        3,
+        116,
+        35
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        0,
+        256,
+        19
+      ],
+      [
+        3,
+        92,
+        59
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "iid",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        12,
+        1
+      ],
+      [
+        0,
+        239,
+        36
+      ],
+      [
+        2,
+        70,
+        82
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "iid",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        15,
+        0
+      ],
+      [
+        3,
+        251,
+        21
+      ],
+      [
+        0,
+        79,
+        75
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "iid",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        11,
+        3
+      ],
+      [
+        1,
+        248,
+        26
+      ],
+      [
+        1,
+        67,
+        86
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "iid",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        17,
+        0
+      ],
+      [
+        1,
+        246,
+        28
+      ],
+      [
+        1,
+        76,
+        77
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_bagging",
+    "partition": "iid",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        1,
+        243,
+        31
+      ],
+      [
+        2,
+        69,
+        83
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        2,
+        19
+      ],
+      [
+        0,
+        91,
+        184
+      ],
+      [
+        0,
+        15,
+        139
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        21
+      ],
+      [
+        0,
+        0,
+        275
+      ],
+      [
+        0,
+        0,
+        154
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        0,
+        274,
+        1
+      ],
+      [
+        0,
+        133,
+        21
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        0,
+        21
+      ],
+      [
+        0,
+        0,
+        275
+      ],
+      [
+        0,
+        0,
+        154
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_1",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        8,
+        8
+      ],
+      [
+        0,
+        220,
+        55
+      ],
+      [
+        1,
+        68,
+        85
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        4,
+        8,
+        9
+      ],
+      [
+        0,
+        175,
+        100
+      ],
+      [
+        0,
+        33,
+        121
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        12,
+        2
+      ],
+      [
+        2,
+        251,
+        22
+      ],
+      [
+        1,
+        79,
+        74
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        3,
+        11
+      ],
+      [
+        0,
+        205,
+        70
+      ],
+      [
+        1,
+        35,
+        118
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        16,
+        2
+      ],
+      [
+        0,
+        224,
+        51
+      ],
+      [
+        1,
+        68,
+        85
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_0_5",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        9,
+        4
+      ],
+      [
+        2,
+        231,
+        42
+      ],
+      [
+        1,
+        69,
+        84
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        13,
+        1
+      ],
+      [
+        0,
+        229,
+        46
+      ],
+      [
+        3,
+        72,
+        79
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        10,
+        0
+      ],
+      [
+        8,
+        244,
+        23
+      ],
+      [
+        4,
+        80,
+        70
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        0,
+        253,
+        22
+      ],
+      [
+        0,
+        74,
+        80
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        0,
+        261,
+        14
+      ],
+      [
+        2,
+        116,
+        36
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "dirichlet_alpha_1_0",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        15,
+        1
+      ],
+      [
+        0,
+        257,
+        18
+      ],
+      [
+        3,
+        94,
+        57
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "iid",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        12,
+        1
+      ],
+      [
+        0,
+        240,
+        35
+      ],
+      [
+        2,
+        70,
+        82
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "iid",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        14,
+        1
+      ],
+      [
+        3,
+        251,
+        21
+      ],
+      [
+        0,
+        78,
+        76
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "iid",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        11,
+        3
+      ],
+      [
+        1,
+        250,
+        24
+      ],
+      [
+        1,
+        67,
+        86
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "iid",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        18,
+        0
+      ],
+      [
+        1,
+        247,
+        27
+      ],
+      [
+        1,
+        79,
+        74
+      ]
+    ]
+  },
+  {
+    "experiment_family": "controlled_federation",
+    "method": "fedxgb_cyclic",
+    "partition": "iid",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        8,
+        10,
+        3
+      ],
+      [
+        1,
+        241,
+        33
+      ],
+      [
+        2,
+        67,
+        85
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "bezero_local_xgboost",
+    "partition": "agency_local",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        16,
+        0
+      ],
+      [
+        3,
+        262,
+        10
+      ],
+      [
+        2,
+        144,
+        8
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "bezero_local_xgboost",
+    "partition": "agency_local",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        16,
+        0
+      ],
+      [
+        2,
+        272,
+        1
+      ],
+      [
+        0,
+        146,
+        8
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "bezero_local_xgboost",
+    "partition": "agency_local",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        3,
+        18,
+        0
+      ],
+      [
+        1,
+        270,
+        4
+      ],
+      [
+        3,
+        143,
+        8
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "bezero_local_xgboost",
+    "partition": "agency_local",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        15,
+        0
+      ],
+      [
+        0,
+        275,
+        0
+      ],
+      [
+        1,
+        144,
+        9
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "bezero_local_xgboost",
+    "partition": "agency_local",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        2,
+        18,
+        1
+      ],
+      [
+        2,
+        266,
+        7
+      ],
+      [
+        1,
+        141,
+        12
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "calyx_local_xgboost",
+    "partition": "agency_local",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        5,
+        9,
+        7
+      ],
+      [
+        0,
+        219,
+        56
+      ],
+      [
+        0,
+        104,
+        50
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "calyx_local_xgboost",
+    "partition": "agency_local",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        7,
+        11,
+        3
+      ],
+      [
+        6,
+        226,
+        43
+      ],
+      [
+        0,
+        91,
+        63
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "calyx_local_xgboost",
+    "partition": "agency_local",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        11,
+        8,
+        2
+      ],
+      [
+        2,
+        233,
+        40
+      ],
+      [
+        0,
+        104,
+        50
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "calyx_local_xgboost",
+    "partition": "agency_local",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        6,
+        12,
+        3
+      ],
+      [
+        0,
+        232,
+        43
+      ],
+      [
+        3,
+        93,
+        58
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "calyx_local_xgboost",
+    "partition": "agency_local",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        10,
+        9,
+        2
+      ],
+      [
+        5,
+        216,
+        54
+      ],
+      [
+        9,
+        91,
+        54
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "sylvera_local_xgboost",
+    "partition": "agency_local",
+    "seed": 1001,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        19,
+        2
+      ],
+      [
+        4,
+        236,
+        35
+      ],
+      [
+        0,
+        67,
+        87
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "sylvera_local_xgboost",
+    "partition": "agency_local",
+    "seed": 123,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        19,
+        2
+      ],
+      [
+        1,
+        249,
+        25
+      ],
+      [
+        0,
+        61,
+        93
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "sylvera_local_xgboost",
+    "partition": "agency_local",
+    "seed": 2026,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        19,
+        2
+      ],
+      [
+        5,
+        234,
+        36
+      ],
+      [
+        1,
+        60,
+        93
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "sylvera_local_xgboost",
+    "partition": "agency_local",
+    "seed": 42,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        18,
+        3
+      ],
+      [
+        4,
+        241,
+        30
+      ],
+      [
+        0,
+        74,
+        80
+      ]
+    ]
+  },
+  {
+    "experiment_family": "local",
+    "method": "sylvera_local_xgboost",
+    "partition": "agency_local",
+    "seed": 777,
+    "labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "matrix": [
+      [
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        256,
+        19
+      ],
+      [
+        0,
+        88,
+        66
+      ]
+    ]
+  }
+]

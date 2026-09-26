@@ -1,0 +1,15 @@
+{
+  "all_tiers_present": false,
+  "calibration_candidate": "scale_t1_100_t3_150",
+  "calibration_enabled": true,
+  "lineage_sha256": "7924caac43cf76b5adda14cd76614a800f2f696bcbfb042bfe9649c352f8d5ec",
+  "mean_confidence": 0.5988700159650756,
+  "mean_margin": 0.2655398810483251,
+  "prediction_timestamp_utc": "2026-09-26T00:50:32.719322Z",
+  "rows": 16462,
+  "tier_counts": {
+    "Tier 1": 0,
+    "Tier 2": 14482,
+    "Tier 3": 1980
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "audit_version": "project_group_split_audit_v4_70_13_17",
+  "split_version": "project_group_splits_v4_70_13_17",
+  "assignment_registry": "derived_data/project_group_splits/project_group_splits_v4_70_13_17/split_assignment_registry.csv",
+  "model_ready_projects": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_model_ready.csv",
+  "human_rating_records": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_rating_records.csv",
+  "project_matching_config": "configs/project_matching_v2.json",
+  "allowed_agencies": [
+    "calyx",
+    "bezero",
+    "sylvera"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "valid_tiers": [
+    1,
+    2,
+    3
+  ],
+  "human_splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "source_columns": [
+    "agency",
+    "source_agency",
+    "source_file"
+  ],
+  "cadt_patterns": [
+    "cadt",
+    "cadt_predicted",
+    "cadt predicted"
+  ],
+  "pseudo_patterns": [
+    "pseudo",
+    "predicted"
+  ],
+  "output_root": "metadata/split_integrity_reports"
+}

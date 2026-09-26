@@ -38,7 +38,7 @@ for seed in execution["seeds"]:
         teacher = Path(json.loads(policy_path.read_text(encoding="utf-8"))["selected_candidate"]["frozen_artifact"])
     else:
         teacher = run_root / "selection" / "federated" / "agency" / "fedxgb_bagging" / f"seed_{seed}" / "frozen" / "frozen_configuration.json"
-    preprocessor = REPO_ROOT / "metadata" / "preprocessing_artifacts" / "preprocessing_v2" / f"seed_{seed}" / "preprocessor.joblib"
+    preprocessor = REPO_ROOT / execution["preprocessing_root"] / f"seed_{seed}" / "preprocessor.joblib"
     bundle = run_root / "bundles" / "cadt" / "final_confidence_reliability_aware" / f"seed_{seed}"
     training = run_root / "selection" / "cadt" / "final_confidence_reliability_aware" / f"seed_{seed}"
     frozen = training / "frozen" / "frozen_configuration.json"

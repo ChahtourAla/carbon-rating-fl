@@ -1,0 +1,584 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "balanced_strict",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7,
+          "validation_macro_f1": 0.6695598741632157
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.7166666666666667,
+          "validation_macro_f1": 0.6259000259000259
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.74,
+          "validation_macro_f1": 0.6369784637876743
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6566666666666666,
+          "validation_macro_f1": 0.5247620050230851
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.71,
+          "validation_macro_f1": 0.6178192178192178
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.3,
+        "minimum_reliability": 0.7,
+        "minimum_teacher_confidence": 0.6
+      },
+      "validation_accuracy_mean": 0.7046666666666666,
+      "validation_macro_f1_mean": 0.6150039173386437,
+      "validation_macro_f1_std": 0.054151377991772935
+    },
+    {
+      "candidate_id": "balanced_medium",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7033333333333334,
+          "validation_macro_f1": 0.6760239786095831
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.7266666666666667,
+          "validation_macro_f1": 0.6438696236348332
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6966666666666667,
+          "validation_macro_f1": 0.5835846617837139
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.49438339438339435
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.73,
+          "validation_macro_f1": 0.6463665544229608
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.15,
+        "minimum_reliability": 0.55,
+        "minimum_teacher_confidence": 0.5
+      },
+      "validation_accuracy_mean": 0.7020000000000001,
+      "validation_macro_f1_mean": 0.6088456425668971,
+      "validation_macro_f1_std": 0.07226193728231312
+    },
+    {
+      "candidate_id": "margin_high",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_high\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7,
+          "validation_macro_f1": 0.6695598741632157
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_high\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6766666666666666,
+          "validation_macro_f1": 0.5843927529556273
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_high\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6966666666666667,
+          "validation_macro_f1": 0.5775669970293288
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_high\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6633333333333333,
+          "validation_macro_f1": 0.5378215506386042
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_high\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.7166666666666667,
+          "validation_macro_f1": 0.6244186046511628
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.3,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6906666666666667,
+      "validation_macro_f1_mean": 0.5987519558875878,
+      "validation_macro_f1_std": 0.050100004051280914
+    },
+    {
+      "candidate_id": "confidence_high",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_high\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7,
+          "validation_macro_f1": 0.6695598741632157
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_high\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6733333333333333,
+          "validation_macro_f1": 0.5777615696856713
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_high\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6933333333333334,
+          "validation_macro_f1": 0.5516327049507828
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_high\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6633333333333333,
+          "validation_macro_f1": 0.5165795889933821
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_high\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.7133333333333334,
+          "validation_macro_f1": 0.6226959517657192
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.6
+      },
+      "validation_accuracy_mean": 0.6886666666666665,
+      "validation_macro_f1_mean": 0.5876459379117542,
+      "validation_macro_f1_std": 0.05996556523432729
+    },
+    {
+      "candidate_id": "reliability_high",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_high\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.74,
+          "validation_macro_f1": 0.7224561161006048
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_high\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6733333333333333,
+          "validation_macro_f1": 0.5293268682205192
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_high\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.67,
+          "validation_macro_f1": 0.5458685598138274
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_high\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6733333333333333,
+          "validation_macro_f1": 0.5410231625201221
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_high\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.68,
+          "validation_macro_f1": 0.5923897932588508
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.7,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6873333333333334,
+      "validation_macro_f1_mean": 0.5862128999827848,
+      "validation_macro_f1_std": 0.0798532508949093
+    },
+    {
+      "candidate_id": "reference_no_thresholds",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.74,
+          "validation_macro_f1": 0.6740054203466864
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.5799604031534833
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6466666666666666,
+          "validation_macro_f1": 0.529668859585685
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.581828336757798
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.5356626705952043
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6746666666666666,
+      "validation_macro_f1_mean": 0.5802251380877713,
+      "validation_macro_f1_std": 0.05774758106650312
+    },
+    {
+      "candidate_id": "reliability_low",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_low\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.74,
+          "validation_macro_f1": 0.6740054203466864
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_low\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.5799604031534833
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_low\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6466666666666666,
+          "validation_macro_f1": 0.529668859585685
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_low\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.581828336757798
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_low\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.5356626705952043
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.4,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6746666666666666,
+      "validation_macro_f1_mean": 0.5802251380877713,
+      "validation_macro_f1_std": 0.05774758106650312
+    },
+    {
+      "candidate_id": "confidence_medium",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.6366666666666667,
+          "validation_macro_f1": 0.5918828050314561
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.7033333333333334,
+          "validation_macro_f1": 0.5840909750599071
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.69,
+          "validation_macro_f1": 0.5745751577157542
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.65,
+          "validation_macro_f1": 0.5623645360487465
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6733333333333333,
+          "validation_macro_f1": 0.5754837563335397
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.5
+      },
+      "validation_accuracy_mean": 0.6706666666666667,
+      "validation_macro_f1_mean": 0.5776794460378807,
+      "validation_macro_f1_std": 0.011088814615870685
+    },
+    {
+      "candidate_id": "confidence_low",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_low\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7066666666666667,
+          "validation_macro_f1": 0.638418510043224
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_low\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6966666666666667,
+          "validation_macro_f1": 0.5815526893611916
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_low\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.5307092433425954
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_low\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.581828336757798
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\confidence_low\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6633333333333333,
+          "validation_macro_f1": 0.5544896280190398
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.4
+      },
+      "validation_accuracy_mean": 0.6746666666666666,
+      "validation_macro_f1_mean": 0.5773996815047697,
+      "validation_macro_f1_std": 0.04020269103028364
+    },
+    {
+      "candidate_id": "reliability_medium",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.7466666666666667,
+          "validation_macro_f1": 0.7073451602863368
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.71,
+          "validation_macro_f1": 0.5824786324786325
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6833333333333333,
+          "validation_macro_f1": 0.5741015653085997
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6366666666666667,
+          "validation_macro_f1": 0.47770643197773466
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6733333333333333,
+          "validation_macro_f1": 0.5446916146916146
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.55,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.69,
+      "validation_macro_f1_mean": 0.5772646809485837,
+      "validation_macro_f1_std": 0.08356280763499344
+    },
+    {
+      "candidate_id": "margin_medium",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_medium\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.64,
+          "validation_macro_f1": 0.5840356988184531
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_medium\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.6366666666666667,
+          "validation_macro_f1": 0.5520139668287817
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_medium\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.6833333333333333,
+          "validation_macro_f1": 0.5773091919508806
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_medium\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.65,
+          "validation_macro_f1": 0.5249995167222875
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_medium\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6666666666666666,
+          "validation_macro_f1": 0.5612840736128407
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.15,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6553333333333333,
+      "validation_macro_f1_mean": 0.5599284895866488,
+      "validation_macro_f1_std": 0.023279587493747353
+    },
+    {
+      "candidate_id": "margin_low",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_low\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.58,
+          "validation_macro_f1": 0.5879960803527683
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_low\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.7066666666666667,
+          "validation_macro_f1": 0.5973988422943504
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_low\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.67,
+          "validation_macro_f1": 0.5518770448376559
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_low\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6433333333333333,
+          "validation_macro_f1": 0.5448717948717948
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\margin_low\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.65,
+          "validation_macro_f1": 0.5148723901117882
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.05,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      },
+      "validation_accuracy_mean": 0.6499999999999999,
+      "validation_macro_f1_mean": 0.5594032304936716,
+      "validation_macro_f1_std": 0.03358578351047906
+    },
+    {
+      "candidate_id": "balanced_low",
+      "seed_results": [
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_low\\seed_42\\frozen\\frozen_configuration.json",
+          "seed": 42,
+          "validation_accuracy": 0.5766666666666667,
+          "validation_macro_f1": 0.5572976389914074
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_low\\seed_123\\frozen\\frozen_configuration.json",
+          "seed": 123,
+          "validation_accuracy": 0.69,
+          "validation_macro_f1": 0.5964016751442386
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_low\\seed_2026\\frozen\\frozen_configuration.json",
+          "seed": 2026,
+          "validation_accuracy": 0.67,
+          "validation_macro_f1": 0.5518770448376559
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_low\\seed_777\\frozen\\frozen_configuration.json",
+          "seed": 777,
+          "validation_accuracy": 0.6433333333333333,
+          "validation_macro_f1": 0.5448717948717948
+        },
+        {
+          "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_threshold_candidates\\balanced_low\\seed_1001\\frozen\\frozen_configuration.json",
+          "seed": 1001,
+          "validation_accuracy": 0.6533333333333333,
+          "validation_macro_f1": 0.5395804249480688
+        }
+      ],
+      "thresholds": {
+        "minimum_prediction_margin": 0.05,
+        "minimum_reliability": 0.4,
+        "minimum_teacher_confidence": 0.4
+      },
+      "validation_accuracy_mean": 0.6466666666666667,
+      "validation_macro_f1_mean": 0.5580057157586331,
+      "validation_macro_f1_std": 0.022496126868988886
+    }
+  ],
+  "final_test_accessed": false,
+  "schema_version": "cadt_threshold_selection_v2",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "selected_candidate_id": "balanced_strict",
+  "selected_thresholds": {
+    "minimum_prediction_margin": 0.3,
+    "minimum_reliability": 0.7,
+    "minimum_teacher_confidence": 0.6
+  },
+  "selection_metric": "mean_validation_macro_f1_across_five_seeds",
+  "selection_source": "human_validation_only",
+  "tie_breakers": [
+    "mean_validation_accuracy",
+    "candidate_id"
+  ]
+}

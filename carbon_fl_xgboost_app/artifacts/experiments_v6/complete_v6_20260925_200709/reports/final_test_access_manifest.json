@@ -1,0 +1,1205 @@
+{
+  "access_count": 120,
+  "accesses": [
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_bagging",
+      "partition": "agency",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_bagging\\seed_1001\\fedr_03\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:42.982798+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_bagging",
+      "partition": "agency",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_bagging\\seed_123\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:28.148403+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_bagging",
+      "partition": "agency",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_bagging\\seed_2026\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:15.658819+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_bagging",
+      "partition": "agency",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_bagging\\seed_42\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:49.535883+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_bagging",
+      "partition": "agency",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_bagging\\seed_777\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:04.926964+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "agency",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_cyclic\\seed_1001\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:51.118964+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "agency",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_cyclic\\seed_123\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:36.813167+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "agency",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_cyclic\\seed_2026\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:26.700389+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "agency",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_cyclic\\seed_42\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:57.750306+00:00"
+    },
+    {
+      "experiment_family": "agency_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "agency",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_search\\agency\\fedxgb_cyclic\\seed_777\\fedr_02\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:12.626543+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "final_confidence_reliability_aware",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt\\final_confidence_reliability_aware\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:42:08.910196+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "final_confidence_reliability_aware",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt\\final_confidence_reliability_aware\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:55.775713+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "final_confidence_reliability_aware",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt\\final_confidence_reliability_aware\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:48.878647+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "final_confidence_reliability_aware",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt\\final_confidence_reliability_aware\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:13.732744+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "final_confidence_reliability_aware",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt\\final_confidence_reliability_aware\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:28.574487+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_cadt\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:42:03.163506+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_cadt\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:49.544187+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_cadt\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:42.489195+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_cadt\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:08.876695+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_cadt\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:23.740560+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_weighted_cadt\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:42:06.787915+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_weighted_cadt\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:53.828122+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_weighted_cadt\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:46.882733+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_weighted_cadt\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:11.967043+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_filtered_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_filtered_weighted_cadt\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:27.055219+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_only",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_only\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:59.455588+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_only",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_only\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:45.694150+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_only",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_only\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:37.705258+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_only",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_only\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:05.660742+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_only",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_only\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:20.731342+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_raw_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_raw_cadt\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:42:01.118033+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_raw_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_raw_cadt\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:47.747928+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_raw_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_raw_cadt\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:40.075173+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_raw_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_raw_cadt\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:07.182547+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_raw_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_raw_cadt\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:22.254274+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_weighted_cadt\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:42:04.946792+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_weighted_cadt\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:51.857789+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_weighted_cadt\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:44.474088+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_weighted_cadt\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:10.431680+00:00"
+    },
+    {
+      "experiment_family": "cadt",
+      "method": "human_weighted_cadt",
+      "partition": "agency_with_cadt",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\cadt_ablations\\human_weighted_cadt\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:25.506502+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "catboost",
+      "partition": "centralized",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\catboost\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:34.882967+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "catboost",
+      "partition": "centralized",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\catboost\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:20.214878+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "catboost",
+      "partition": "centralized",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\catboost\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:04.608408+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "catboost",
+      "partition": "centralized",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\catboost\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:40.753936+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "catboost",
+      "partition": "centralized",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\catboost\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:56.500850+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "lightgbm",
+      "partition": "centralized",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\lightgbm\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:33.394163+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "lightgbm",
+      "partition": "centralized",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\lightgbm\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:18.542213+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "lightgbm",
+      "partition": "centralized",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\lightgbm\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:02.590104+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "lightgbm",
+      "partition": "centralized",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\lightgbm\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:38.924225+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "lightgbm",
+      "partition": "centralized",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\lightgbm\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:54.865230+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "logistic_regression",
+      "partition": "centralized",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\logistic_regression\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:30.252133+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "logistic_regression",
+      "partition": "centralized",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\logistic_regression\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:15.321231+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "logistic_regression",
+      "partition": "centralized",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\logistic_regression\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:39:58.192461+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "logistic_regression",
+      "partition": "centralized",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\logistic_regression\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:35.445137+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "logistic_regression",
+      "partition": "centralized",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\logistic_regression\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:50.781330+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "random_forest",
+      "partition": "centralized",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\random_forest\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:31.868770+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "random_forest",
+      "partition": "centralized",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\random_forest\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:16.932769+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "random_forest",
+      "partition": "centralized",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\random_forest\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:00.368044+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "random_forest",
+      "partition": "centralized",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\random_forest\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:37.325676+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "random_forest",
+      "partition": "centralized",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\random_forest\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:53.126715+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "xgboost",
+      "partition": "centralized",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\xgboost\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:36.606950+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "xgboost",
+      "partition": "centralized",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\xgboost\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:21.689960+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "xgboost",
+      "partition": "centralized",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\xgboost\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:06.687032+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "xgboost",
+      "partition": "centralized",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\xgboost\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:42.862432+00:00"
+    },
+    {
+      "experiment_family": "centralized",
+      "method": "xgboost",
+      "partition": "centralized",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\centralized\\xgboost\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:58.308100+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_bagging\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:49.410334+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_bagging\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:35.018680+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_bagging\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:24.237421+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_bagging\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:55.884517+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_bagging\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:11.125164+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_bagging\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:47.827311+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_bagging\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:33.224549+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_bagging\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:22.147905+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_bagging\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:54.393449+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_bagging\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:09.646881+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_bagging\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:46.256321+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_bagging\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:31.606982+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_bagging\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:20.117866+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_bagging\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:52.893533+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_bagging\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:07.985446+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "iid",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_bagging\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:44.551019+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "iid",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_bagging\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:29.938157+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "iid",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_bagging\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:17.793663+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "iid",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_bagging\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:51.216247+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_bagging",
+      "partition": "iid",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_bagging\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:06.436891+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_cyclic\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:57.844914+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_cyclic\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:43.760181+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_cyclic\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:35.444135+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_cyclic\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:04.147929+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_1",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_1\\fedxgb_cyclic\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:19.198803+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_cyclic\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:55.984308+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_cyclic\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:42.046026+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_cyclic\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:33.257825+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_cyclic\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:02.498525+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_0_5",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_0_5\\fedxgb_cyclic\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:17.549101+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_cyclic\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:54.395353+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_cyclic\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:40.302936+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_cyclic\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:31.285998+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_cyclic\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:39:00.767796+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "dirichlet_alpha_1_0",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\dirichlet_alpha_1_0\\fedxgb_cyclic\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:15.871176+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "iid",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_cyclic\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:52.835331+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "iid",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_cyclic\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:38.499375+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "iid",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_cyclic\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:28.870518+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "iid",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_cyclic\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:59.269588+00:00"
+    },
+    {
+      "experiment_family": "controlled_federation",
+      "method": "fedxgb_cyclic",
+      "partition": "iid",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\federated_controlled\\iid\\fedxgb_cyclic\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:14.373368+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "bezero_local_xgboost",
+      "partition": "agency_local",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\bezero\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:39.693401+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "bezero_local_xgboost",
+      "partition": "agency_local",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\bezero\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:25.036439+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "bezero_local_xgboost",
+      "partition": "agency_local",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\bezero\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:11.058448+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "bezero_local_xgboost",
+      "partition": "agency_local",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\bezero\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:46.417278+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "bezero_local_xgboost",
+      "partition": "agency_local",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\bezero\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:01.542796+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "calyx_local_xgboost",
+      "partition": "agency_local",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\calyx\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:38.162097+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "calyx_local_xgboost",
+      "partition": "agency_local",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\calyx\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:23.170678+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "calyx_local_xgboost",
+      "partition": "agency_local",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\calyx\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:08.992133+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "calyx_local_xgboost",
+      "partition": "agency_local",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\calyx\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:44.603489+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "calyx_local_xgboost",
+      "partition": "agency_local",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\calyx\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:40:59.932123+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "sylvera_local_xgboost",
+      "partition": "agency_local",
+      "seed": 1001,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\sylvera\\seed_1001\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "67877bbb2a390db4d2f6faf103b2b4530d33908838c9520275f7a252d109f5e5",
+      "timestamp_utc": "2026-09-26T01:41:41.429054+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "sylvera_local_xgboost",
+      "partition": "agency_local",
+      "seed": 123,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\sylvera\\seed_123\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "051623af36596e72a24bf972fb3a4b8d8019f5c2a60661780927f7f70b1e384d",
+      "timestamp_utc": "2026-09-26T01:39:26.577253+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "sylvera_local_xgboost",
+      "partition": "agency_local",
+      "seed": 2026,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\sylvera\\seed_2026\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+      "timestamp_utc": "2026-09-26T01:40:13.264129+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "sylvera_local_xgboost",
+      "partition": "agency_local",
+      "seed": 42,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\sylvera\\seed_42\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "6be0e9f5305c8e55f661f1502632a476e462849f8ceae65ad3a9fe9520182f99",
+      "timestamp_utc": "2026-09-26T01:38:47.986925+00:00"
+    },
+    {
+      "experiment_family": "local",
+      "method": "sylvera_local_xgboost",
+      "partition": "agency_local",
+      "seed": 777,
+      "authorized": true,
+      "frozen_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\selection\\local\\sylvera\\seed_777\\frozen\\frozen_configuration.json",
+      "test_ids_sha256": "593adaba0692f6967b012479436c5d56488cc59d13f14c9cae234e48f11a665d",
+      "timestamp_utc": "2026-09-26T01:41:03.364757+00:00"
+    }
+  ]
+}

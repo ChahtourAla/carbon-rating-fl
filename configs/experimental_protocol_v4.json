@@ -1,0 +1,240 @@
+{
+  "protocol_id": "federated_carbon_rating_protocol_v4_split_70_13_17_v7",
+  "protocol_schema_version": "1.0",
+  "status": "proposed_until_v7_split_and_integrity_checks_pass",
+  "study_definition": {
+    "task": "Predict harmonized agency-derived Tier 1, Tier 2, or Tier 3 ratings from carbon-project metadata.",
+    "interpretation_limit": "Predictions are rating-tier estimates, not direct measurements of environmental integrity."
+  },
+  "dataset": {
+    "manifest_version": "dataset_inputs_v1",
+    "manifest_path": "metadata/dataset_manifests/dataset_inputs_v1/manifest.json",
+    "manifest_schema_version": "1",
+    "sources": [
+      {
+        "id": "calyx",
+        "dataset_name": "calyx_projects",
+        "kind": "human_rating_agency"
+      },
+      {
+        "id": "bezero",
+        "dataset_name": "bezero_projects",
+        "kind": "human_rating_agency"
+      },
+      {
+        "id": "sylvera",
+        "dataset_name": "sylvera_projects",
+        "kind": "human_rating_agency"
+      },
+      {
+        "id": "cadt",
+        "dataset_name": "cadt_project_predictions",
+        "kind": "auxiliary_unrated_projects_with_generated_legacy_labels"
+      }
+    ],
+    "change_policy": "Inputs and model-selection policies unchanged from v6; v7 changes the split fractions."
+  },
+  "duplicate_resolution": {
+    "configuration_reference": "configs/project_matching_v2.json",
+    "conflict_policy": "majority_vote",
+    "ambiguity_policy": "manual_review_no_automatic_merge"
+  },
+  "label_harmonization": {
+    "configuration_reference": "configs/label_harmonization_v1.json",
+    "common_labels": [
+      "Tier 1",
+      "Tier 2",
+      "Tier 3"
+    ],
+    "unmapped_policy": "fail"
+  },
+  "feature_schema": {
+    "configuration_reference": "configs/feature_schema_v1.json",
+    "leakage_configuration_reference": "configs/forbidden_features_v1.json",
+    "input_scope": "project_metadata_only",
+    "fail_on_forbidden_feature": true
+  },
+  "preprocessing": {
+    "configuration_reference": "configs/preprocessing_v4.json",
+    "fit_scope": "human_training_only",
+    "fit_once_per_locked_split": true,
+    "validation_and_test_fit_allowed": false,
+    "cadt_transform_policy": "use_human_training_fitted_preprocessor_without_refit"
+  },
+  "splits": {
+    "unit": "consolidated_project_group_id",
+    "stratification_target": "harmonized_tier",
+    "configuration_reference": "configs/project_group_splits_v4.json",
+    "integrity_configuration_reference": "configs/project_group_split_audit_v4.json",
+    "split_seeds": [
+      42,
+      123,
+      2026,
+      777,
+      1001
+    ],
+    "human_training": {
+      "fraction": 0.7,
+      "allowed_uses": [
+        "fit_preprocessing",
+        "train_models",
+        "train_teacher",
+        "fit_class_weights"
+      ]
+    },
+    "human_validation": {
+      "fraction": 0.13,
+      "human_only": true,
+      "allowed_uses": [
+        "hyperparameter_selection",
+        "early_stopping",
+        "method_selection"
+      ],
+      "training_allowed": false,
+      "teacher_training_allowed": false,
+      "preprocessing_fit_allowed": false
+    },
+    "human_test": {
+      "fraction": 0.17,
+      "human_only": true,
+      "locked": true,
+      "allowed_uses": [
+        "final_evaluation_only"
+      ],
+      "training_allowed": false,
+      "teacher_training_allowed": false,
+      "preprocessing_fit_allowed": false,
+      "tuning_allowed": false
+    },
+    "overlap_policy": "no_project_or_resolved_group_crosses_splits",
+    "shared_across_all_models_and_partitions_within_seed": true,
+    "shared_across_split_seeds": false
+  },
+  "cadt": {
+    "allowed_in_human_validation": false,
+    "allowed_in_human_test": false,
+    "primary_teacher": "federated_human_training_only",
+    "validation_or_test_in_teacher_or_pseudo_labeling": false,
+    "reliability_formula": {
+      "domain_similarity": 0.4,
+      "metadata_completeness": 0.25,
+      "registry_recognition": 0.15,
+      "methodology_availability_recognition": 0.1,
+      "date_availability_validity": 0.1
+    },
+    "filtering_and_weighting": "select_using_human_validation_only"
+  },
+  "randomness": {
+    "experiment_seeds": [
+      42,
+      123,
+      2026,
+      777,
+      1001
+    ],
+    "split_seeds": [
+      42,
+      123,
+      2026,
+      777,
+      1001
+    ],
+    "split_seed_is_fixed_across_experiment_seeds": false
+  },
+  "evaluation": {
+    "primary_metric": "macro_f1",
+    "metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "macro_precision",
+      "macro_recall",
+      "macro_f1",
+      "weighted_f1",
+      "tier_1_precision",
+      "tier_1_recall",
+      "tier_1_f1",
+      "tier_1_support",
+      "tier_2_precision",
+      "tier_2_recall",
+      "tier_2_f1",
+      "tier_2_support",
+      "tier_3_precision",
+      "tier_3_recall",
+      "tier_3_f1",
+      "tier_3_support",
+      "confusion_matrix"
+    ],
+    "manual_metric_copying_allowed": false
+  },
+  "federation": {
+    "controlled_client_count": 3,
+    "agency_clients": [
+      "calyx",
+      "bezero",
+      "sylvera"
+    ],
+    "controlled_partitions": [
+      {
+        "name": "iid",
+        "type": "iid",
+        "client_count": 3,
+        "alpha": null
+      },
+      {
+        "name": "dirichlet_alpha_1_0",
+        "type": "dirichlet",
+        "client_count": 3,
+        "alpha": 1.0
+      },
+      {
+        "name": "dirichlet_alpha_0_5",
+        "type": "dirichlet",
+        "client_count": 3,
+        "alpha": 0.5
+      },
+      {
+        "name": "dirichlet_alpha_0_1",
+        "type": "dirichlet",
+        "client_count": 3,
+        "alpha": 0.1
+      }
+    ],
+    "partition_source": "same_locked_human_training_set",
+    "deterministic_for_seed": true
+  },
+  "hyperparameter_selection": {
+    "selection_data": "human_validation_only",
+    "primary_objective": "macro_f1",
+    "final_test_allowed": false,
+    "record_all_trials": true,
+    "search_spaces": "unchanged_from_v5"
+  },
+  "final_test_access": {
+    "frozen_configuration_required": true,
+    "allowed_stage": "final_evaluation",
+    "development_access_allowed": false,
+    "selection_from_test_metrics_allowed": false,
+    "access_must_be_logged": true,
+    "v5_test_results_reuse_allowed": false,
+    "v7_policy": "new_locked_17_percent_test_set_accessed_once_only_after_all_v7_choices_are_frozen"
+  },
+  "outputs": {
+    "root": "carbon_fl_xgboost_app/artifacts/experiments_v7",
+    "run_directory_pattern": "YYYYMMDDTHHMMSSZ__v7__experiment-id__git-commit__unique-suffix",
+    "reuse_nonempty_directory_allowed": false,
+    "required_provenance": [
+      "experiment_id",
+      "timestamp_utc",
+      "dataset_version",
+      "protocol_version",
+      "configuration",
+      "seed",
+      "scenario",
+      "model",
+      "partition",
+      "metrics",
+      "artifacts",
+      "status"
+    ]
+  }
+}

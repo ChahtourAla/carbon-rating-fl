@@ -1,0 +1,121 @@
+{
+  "cadt_enabled": true,
+  "cadt_policy": {
+    "cadt_enabled": true,
+    "filtering": "validation_selected_confidence_margin_domain_reliability",
+    "final_method": true,
+    "status": "validation_selection_required",
+    "unresolved_thresholds": [
+      "minimum_teacher_confidence",
+      "minimum_prediction_margin",
+      "minimum_reliability"
+    ],
+    "weighting": "configured_confidence_and_reliability_weighting"
+  },
+  "catalog_id": "cadt_ablation_variants_v1",
+  "common_experiment": {
+    "base_scenario": "fully_federated_human_only",
+    "client_count": 3,
+    "clients": [
+      "calyx",
+      "bezero",
+      "sylvera"
+    ],
+    "development_evaluation": "shared_human_only_validation",
+    "final_evaluation": "locked_human_only_test_after_freezing_only",
+    "final_test_access_during_comparison": false,
+    "model_name": "federated_xgboost_cadt_ablation",
+    "preprocessor": "scenario_a_training_fitted_preprocessor",
+    "scenario_b": "cadt_augmented_federated",
+    "selection_metric": "macro_f1",
+    "teacher_type": "scenario_a_federated_global"
+  },
+  "display_name": "Final confidence- and reliability-aware CADT",
+  "filtering_config": {
+    "columns": {
+      "domain_similarity": "domain_score",
+      "prediction_margin": "pseudo_label_margin",
+      "pseudo_label": "pseudo_label",
+      "record_id": "cadt_record_id",
+      "reliability": "cadt_reliability_score",
+      "teacher_confidence": "pseudo_label_confidence"
+    },
+    "outputs": {
+      "audit_rows": "cadt_filter_audit.csv",
+      "configuration_version_column": "cadt_filter_configuration_version",
+      "overwrite_allowed": false,
+      "reason_column": "cadt_filter_rejection_reason",
+      "retained_rows": "cadt_retained.csv",
+      "status_column": "cadt_filter_status",
+      "summary": "cadt_filter_summary.json"
+    },
+    "policy_id": "cadt_ablation_variants_v1::final_confidence_reliability_aware",
+    "schema_version": "1.0",
+    "selection": {
+      "maximum_cadt_rows": null,
+      "operation_order": [
+        "thresholds",
+        "maximum_row_count_with_optional_class_balancing",
+        "participation_rate"
+      ],
+      "participation_rate": 1.0,
+      "pseudo_label_class_balancing": false,
+      "seed": 42,
+      "threshold_boundary": "inclusive"
+    },
+    "thresholds": {
+      "minimum_domain_similarity": 0.25,
+      "minimum_prediction_margin": 0.3,
+      "minimum_reliability": 0.7,
+      "minimum_teacher_confidence": 0.6
+    }
+  },
+  "final_test_accessed": false,
+  "schema_version": "frozen_cadt_policy_v5",
+  "selected_candidate_id": "balanced_strict",
+  "selection_source": "human_validation_only",
+  "threshold_selection_artifact": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v6\\complete_v6_20260925_200709\\frozen_policies\\cadt_threshold_selection.json",
+  "variant_id": "final_confidence_reliability_aware",
+  "weighting_config": {
+    "audit_columns": {
+      "class_distribution_adjustment": "weight_class_distribution_adjustment",
+      "configuration_version": "sample_weight_configuration_version",
+      "domain_similarity_factor": "weight_domain_similarity_factor",
+      "final_weight": "sample_weight",
+      "global_cadt_influence": "weight_global_cadt_influence",
+      "human_class_weight": "weight_human_class",
+      "relative_cadt_factor": "weight_relative_cadt_factor",
+      "reliability": "weight_reliability",
+      "teacher_confidence": "weight_teacher_confidence"
+    },
+    "cadt": {
+      "class_distribution_adjustment": {
+        "enabled": true,
+        "maximum": 1.5,
+        "minimum": 0.6
+      },
+      "domain_similarity": {
+        "column": "domain_score",
+        "enabled": true,
+        "floor": 0.53128522691469
+      },
+      "global_influence_factor": 0.3614381770563153,
+      "maximum_relative_to_human_class_weight": 1.5,
+      "reliability": {
+        "column": "cadt_reliability_score",
+        "enabled": true
+      },
+      "teacher_confidence": {
+        "column": "pseudo_label_confidence",
+        "enabled": true
+      }
+    },
+    "human": {
+      "class_weight_formula": "n_human_training_divided_by_number_of_present_classes_times_class_count",
+      "reference_rows": "human_training_only"
+    },
+    "label_column": "y_encoded",
+    "policy_id": "cadt_ablation_variants_v1::final_confidence_reliability_aware",
+    "schema_version": "1.0"
+  }
+}

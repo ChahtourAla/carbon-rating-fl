@@ -1,0 +1,79 @@
+{
+  "configured_feature_findings": [],
+  "encoded_feature_findings": [],
+  "preprocessor_input_findings": [],
+  "raw_predictive_findings": [],
+  "raw_source_findings": [
+    {
+      "category": "evaluation_control",
+      "feature": "split_seed",
+      "matched_alias": "split",
+      "normalized": "split_seed",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "match_identifiers",
+      "feature": "project_group_id",
+      "matched_alias": "project_group_id",
+      "normalized": "project_group_id",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "evaluation_control",
+      "feature": "split",
+      "matched_alias": "split",
+      "normalized": "split",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "identifiers",
+      "feature": "project_key_primary",
+      "matched_alias": "project_key",
+      "normalized": "project_key_primary",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "identifiers",
+      "feature": "registry_project_id",
+      "matched_alias": "registry_project_id",
+      "normalized": "registry_project_id",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "rating_fields",
+      "feature": "source_tier_raw",
+      "matched_alias": "source_tier_raw",
+      "normalized": "source_tier_raw",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "rating_counts",
+      "feature": "num_agencies",
+      "matched_alias": "num_agencies",
+      "normalized": "num_agencies",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "rating_counts",
+      "feature": "num_ratings",
+      "matched_alias": "num_ratings",
+      "normalized": "num_ratings",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "rating_source",
+      "feature": "final_source_agencies",
+      "matched_alias": "final_source_agencies",
+      "normalized": "final_source_agencies",
+      "stage": "raw_source_columns"
+    },
+    {
+      "category": "rating_fields",
+      "feature": "rating_records_json",
+      "matched_alias": "rating",
+      "normalized": "rating_records_json",
+      "stage": "raw_source_columns"
+    }
+  ],
+  "status": "pass"
+}

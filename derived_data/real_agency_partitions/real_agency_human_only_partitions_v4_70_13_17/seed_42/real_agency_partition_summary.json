@@ -1,0 +1,61 @@
+{
+  "agencies": [
+    {
+      "agency": "calyx",
+      "client_id": 0,
+      "same_tier_duplicate_records_collapsed": 49,
+      "source_rating_records": 530,
+      "tier_1_count": 60,
+      "tier_1_proportion": 0.12474012474012475,
+      "tier_2_count": 220,
+      "tier_2_proportion": 0.4573804573804574,
+      "tier_3_count": 201,
+      "tier_3_proportion": 0.4178794178794179,
+      "total_rows": 481
+    },
+    {
+      "agency": "bezero",
+      "client_id": 1,
+      "same_tier_duplicate_records_collapsed": 0,
+      "source_rating_records": 386,
+      "tier_1_count": 43,
+      "tier_1_proportion": 0.11139896373056994,
+      "tier_2_count": 245,
+      "tier_2_proportion": 0.6347150259067358,
+      "tier_3_count": 98,
+      "tier_3_proportion": 0.2538860103626943,
+      "total_rows": 386
+    },
+    {
+      "agency": "sylvera",
+      "client_id": 2,
+      "same_tier_duplicate_records_collapsed": 322,
+      "source_rating_records": 2016,
+      "tier_1_count": 25,
+      "tier_1_proportion": 0.01475796930342385,
+      "tier_2_count": 1076,
+      "tier_2_proportion": 0.6351829988193625,
+      "tier_3_count": 593,
+      "tier_3_proportion": 0.3500590318772137,
+      "total_rows": 1694
+    }
+  ],
+  "agency_training_observations": 2561,
+  "cadt_rows": 0,
+  "client_count": 3,
+  "human_only": true,
+  "locked_test_group_ids_sha256": "d33ddcd7a8bc191de6401696c4d87a728b48e89f47485cc49cc242c78ceeb922",
+  "multi_agency_training_groups": 330,
+  "out_of_scope_unresolved_rating_groups": 260,
+  "out_of_scope_unresolved_rating_records": 632,
+  "partition_family": "real_agency",
+  "policy_id": "real_agency_human_only_partitions_v4_70_13_17",
+  "seed": 42,
+  "source_dataset_version": "human_only_project_dataset_v2",
+  "source_split_version": "project_group_splits_v4_70_13_17",
+  "test_group_count": 510,
+  "training_group_ids_sha256": "b3b0ac16fb89aa572bd4f08c180da6d71646e3ddfdeaf17c3c05d81230365920",
+  "unique_training_project_groups": 2095,
+  "validation_group_count": 390,
+  "validation_group_ids_sha256": "59404ea4408673145fdf6e6959afbffbbf7fd926aff4ea5b3cabc765c994a0fa"
+}

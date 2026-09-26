@@ -1,0 +1,1307 @@
+{
+  "best_validation_macro_f1_across_candidates": 0.6583650894135366,
+  "candidates": [
+    {
+      "cadt_dominant_rate": 0.7642449277123071,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 12581,
+        "Tier 3": 3881
+      },
+      "candidate_id": "scale_t1_100_t3_080",
+      "class_factors": [
+        1.0,
+        1.0,
+        0.8
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6794871794871795,
+      "validation_macro_f1": 0.5712416366011137,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5384615384615384,
+          "precision": 0.875,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7795414462081128,
+          "precision": 0.6737804878048781,
+          "recall": 0.9246861924686193,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.39572192513368987,
+          "precision": 0.6851851851851852,
+          "recall": 0.2781954887218045,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5032802818612562,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 8177,
+        "Tier 3": 8285
+      },
+      "candidate_id": "scale_t1_100_t3_100",
+      "class_factors": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7076923076923077,
+      "validation_macro_f1": 0.6268178351720982,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.56,
+          "precision": 1.0,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7865168539325843,
+          "precision": 0.711864406779661,
+          "recall": 0.8786610878661087,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5339366515837104,
+          "precision": 0.6704545454545454,
+          "recall": 0.44360902255639095,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5240554003158789,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 7835,
+        "Tier 3": 8627
+      },
+      "candidate_id": "scale_t1_100_t3_120",
+      "class_factors": [
+        1.0,
+        1.0,
+        1.2
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6948717948717948,
+      "validation_macro_f1": 0.6080490079428884,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7704280155642024,
+          "precision": 0.72,
+          "recall": 0.8284518828451883,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5537190082644629,
+          "precision": 0.6146788990825688,
+          "recall": 0.5037593984962406,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5803061596403839,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 6909,
+        "Tier 3": 9553
+      },
+      "candidate_id": "scale_t1_100_t3_150",
+      "class_factors": [
+        1.0,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": false,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7205128205128205,
+      "validation_macro_f1": 0.6415142445405165,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7784946236559139,
+          "precision": 0.8008849557522124,
+          "recall": 0.7573221757322176,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6460481099656358,
+          "precision": 0.5949367088607594,
+          "recall": 0.706766917293233,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.6968776576357673,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 4990,
+        "Tier 3": 11472
+      },
+      "candidate_id": "scale_t1_100_t3_200",
+      "class_factors": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6384615384615384,
+      "validation_macro_f1": 0.5738536690686314,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.43478260869565216,
+          "precision": 1.0,
+          "recall": 0.2777777777777778,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.6666666666666666,
+          "precision": 0.83125,
+          "recall": 0.5564853556485355,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6201117318435754,
+          "precision": 0.49333333333333335,
+          "recall": 0.8345864661654135,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.7642449277123071,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 12581,
+        "Tier 3": 3881
+      },
+      "candidate_id": "scale_t1_125_t3_080",
+      "class_factors": [
+        1.25,
+        1.0,
+        0.8
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6794871794871795,
+      "validation_macro_f1": 0.5758626356787852,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5517241379310345,
+          "precision": 0.7272727272727273,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7801418439716312,
+          "precision": 0.676923076923077,
+          "recall": 0.9205020920502092,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.39572192513368987,
+          "precision": 0.6851851851851852,
+          "recall": 0.2781954887218045,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5032802818612562,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 8177,
+        "Tier 3": 8285
+      },
+      "candidate_id": "scale_t1_125_t3_100",
+      "class_factors": [
+        1.25,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7076923076923077,
+      "validation_macro_f1": 0.6250939159764408,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5517241379310345,
+          "precision": 0.7272727272727273,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7871939736346516,
+          "precision": 0.7157534246575342,
+          "recall": 0.8744769874476988,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5363636363636364,
+          "precision": 0.6781609195402298,
+          "recall": 0.44360902255639095,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5240554003158789,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 7835,
+        "Tier 3": 8627
+      },
+      "candidate_id": "scale_t1_125_t3_120",
+      "class_factors": [
+        1.25,
+        1.0,
+        1.2
+      ],
+      "coverage_eligible": false,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6974358974358974,
+      "validation_macro_f1": 0.632827450311677,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5714285714285714,
+          "precision": 0.8,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7710371819960861,
+          "precision": 0.7242647058823529,
+          "recall": 0.8242677824267782,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5560165975103735,
+          "precision": 0.6203703703703703,
+          "recall": 0.5037593984962406,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.5803061596403839,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 6909,
+        "Tier 3": 9553
+      },
+      "candidate_id": "scale_t1_125_t3_150",
+      "class_factors": [
+        1.25,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": false,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7205128205128205,
+      "validation_macro_f1": 0.6541998231653404,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5384615384615384,
+          "precision": 0.875,
+          "recall": 0.3888888888888889,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7758620689655172,
+          "precision": 0.8,
+          "recall": 0.7531380753138075,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6482758620689655,
+          "precision": 0.5987261146496815,
+          "recall": 0.706766917293233,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.6968776576357673,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 4990,
+        "Tier 3": 11472
+      },
+      "candidate_id": "scale_t1_125_t3_200",
+      "class_factors": [
+        1.25,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6384615384615384,
+      "validation_macro_f1": 0.5883884408034571,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.48,
+          "precision": 0.8571428571428571,
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.6633165829145728,
+          "precision": 0.8301886792452831,
+          "recall": 0.5523012552301255,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6218487394957983,
+          "precision": 0.4955357142857143,
+          "recall": 0.8345864661654135,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.7544648280889321,
+      "cadt_tier_counts": {
+        "Tier 1": 1279,
+        "Tier 2": 12420,
+        "Tier 3": 2763
+      },
+      "candidate_id": "scale_t1_150_t3_080",
+      "class_factors": [
+        1.5,
+        1.0,
+        0.8
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6743589743589744,
+      "validation_macro_f1": 0.5519661416479159,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7843137254901961,
+          "precision": 0.6832298136645962,
+          "recall": 0.9205020920502092,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.37158469945355194,
+          "precision": 0.68,
+          "recall": 0.2556390977443609,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5032802818612562,
+      "cadt_tier_counts": {
+        "Tier 1": 67,
+        "Tier 2": 8110,
+        "Tier 3": 8285
+      },
+      "candidate_id": "scale_t1_150_t3_100",
+      "class_factors": [
+        1.5,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7076923076923077,
+      "validation_macro_f1": 0.6274501658739818,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5625,
+          "precision": 0.6428571428571429,
+          "recall": 0.5,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7901701323251418,
+          "precision": 0.7206896551724138,
+          "recall": 0.8744769874476988,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5296803652968036,
+          "precision": 0.6744186046511628,
+          "recall": 0.43609022556390975,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5240554003158789,
+      "cadt_tier_counts": {
+        "Tier 1": 67,
+        "Tier 2": 7768,
+        "Tier 3": 8627
+      },
+      "candidate_id": "scale_t1_150_t3_120",
+      "class_factors": [
+        1.5,
+        1.0,
+        1.2
+      ],
+      "coverage_eligible": true,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7,
+      "validation_macro_f1": 0.6376817640886974,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5806451612903226,
+          "precision": 0.6923076923076923,
+          "recall": 0.5,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7740667976424361,
+          "precision": 0.7296296296296296,
+          "recall": 0.8242677824267782,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5583333333333333,
+          "precision": 0.6261682242990654,
+          "recall": 0.5037593984962406,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5803061596403839,
+      "cadt_tier_counts": {
+        "Tier 1": 67,
+        "Tier 2": 6842,
+        "Tier 3": 9553
+      },
+      "candidate_id": "scale_t1_150_t3_150",
+      "class_factors": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": true,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7205128205128205,
+      "validation_macro_f1": 0.6583650894135366,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5517241379310345,
+          "precision": 0.7272727272727273,
+          "recall": 0.4444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7775377969762419,
+          "precision": 0.8035714285714286,
+          "recall": 0.7531380753138075,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6458333333333334,
+          "precision": 0.6,
+          "recall": 0.6992481203007519,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.6968776576357673,
+      "cadt_tier_counts": {
+        "Tier 1": 0,
+        "Tier 2": 4990,
+        "Tier 3": 11472
+      },
+      "candidate_id": "scale_t1_150_t3_200",
+      "class_factors": [
+        1.5,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": false,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [
+        "Tier 1"
+      ],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6384615384615384,
+      "validation_macro_f1": 0.5827915355252739,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.46153846153846156,
+          "precision": 0.75,
+          "recall": 0.3333333333333333,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.6649874055415617,
+          "precision": 0.8354430379746836,
+          "recall": 0.5523012552301255,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6218487394957983,
+          "precision": 0.4955357142857143,
+          "recall": 0.8345864661654135,
+          "support": 133
+        }
+      },
+      "warnings": [
+        "cadt_coverage_gate_not_met"
+      ]
+    },
+    {
+      "cadt_dominant_rate": 0.7417689223666626,
+      "cadt_tier_counts": {
+        "Tier 1": 1489,
+        "Tier 2": 12211,
+        "Tier 3": 2762
+      },
+      "candidate_id": "scale_t1_200_t3_080",
+      "class_factors": [
+        2.0,
+        1.0,
+        0.8
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6333333333333333,
+      "validation_macro_f1": 0.48310642061654424,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.3373493975903614,
+          "precision": 0.2153846153846154,
+          "recall": 0.7777777777777778,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7861271676300579,
+          "precision": 0.7285714285714285,
+          "recall": 0.8535564853556485,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.3258426966292135,
+          "precision": 0.6444444444444445,
+          "recall": 0.21804511278195488,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.4863321589114324,
+      "cadt_tier_counts": {
+        "Tier 1": 1481,
+        "Tier 2": 8006,
+        "Tier 3": 6975
+      },
+      "candidate_id": "scale_t1_200_t3_100",
+      "class_factors": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6410256410256411,
+      "validation_macro_f1": 0.5171119681799814,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.358974358974359,
+          "precision": 0.23333333333333334,
+          "recall": 0.7777777777777778,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7744510978043913,
+          "precision": 0.7404580152671756,
+          "recall": 0.8117154811715481,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.417910447761194,
+          "precision": 0.6176470588235294,
+          "recall": 0.3157894736842105,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5198031830883246,
+      "cadt_tier_counts": {
+        "Tier 1": 241,
+        "Tier 2": 7664,
+        "Tier 3": 8557
+      },
+      "candidate_id": "scale_t1_200_t3_120",
+      "class_factors": [
+        2.0,
+        1.0,
+        1.2
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6564102564102564,
+      "validation_macro_f1": 0.5549452252704195,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.4057971014492754,
+          "precision": 0.27450980392156865,
+          "recall": 0.7777777777777778,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7679671457905544,
+          "precision": 0.7540322580645161,
+          "recall": 0.7824267782426778,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.49107142857142855,
+          "precision": 0.6043956043956044,
+          "recall": 0.41353383458646614,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5803061596403839,
+      "cadt_tier_counts": {
+        "Tier 1": 170,
+        "Tier 2": 6739,
+        "Tier 3": 9553
+      },
+      "candidate_id": "scale_t1_200_t3_150",
+      "class_factors": [
+        2.0,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": true,
+      "eligible": true,
+      "macro_quality_eligible": true,
+      "missing_cadt_tiers": [],
+      "quality_eligible": true,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.7076923076923077,
+      "validation_macro_f1": 0.6473831030461435,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.5306122448979592,
+          "precision": 0.41935483870967744,
+          "recall": 0.7222222222222222,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7661469933184856,
+          "precision": 0.819047619047619,
+          "recall": 0.7196652719665272,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6453900709219859,
+          "precision": 0.610738255033557,
+          "recall": 0.6842105263157895,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.6872190499331794,
+      "cadt_tier_counts": {
+        "Tier 1": 159,
+        "Tier 2": 4990,
+        "Tier 3": 11313
+      },
+      "candidate_id": "scale_t1_200_t3_200",
+      "class_factors": [
+        2.0,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6333333333333333,
+      "validation_macro_f1": 0.6081307508180162,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.55,
+          "precision": 0.5,
+          "recall": 0.6111111111111112,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.6511627906976745,
+          "precision": 0.8513513513513513,
+          "recall": 0.5271966527196653,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.623229461756374,
+          "precision": 0.5,
+          "recall": 0.8270676691729323,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.52156481593974,
+      "cadt_tier_counts": {
+        "Tier 1": 8586,
+        "Tier 2": 5262,
+        "Tier 3": 2614
+      },
+      "candidate_id": "scale_t1_250_t3_080",
+      "class_factors": [
+        2.5,
+        1.0,
+        0.8
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5358974358974359,
+      "validation_macro_f1": 0.42041986687147975,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.21935483870967742,
+          "precision": 0.12408759124087591,
+          "recall": 0.9444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7333333333333333,
+          "precision": 0.7819905213270142,
+          "recall": 0.6903765690376569,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.30857142857142855,
+          "precision": 0.6428571428571429,
+          "recall": 0.20300751879699247,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.4936216741586684,
+      "cadt_tier_counts": {
+        "Tier 1": 8126,
+        "Tier 2": 2159,
+        "Tier 3": 6177
+      },
+      "candidate_id": "scale_t1_250_t3_100",
+      "class_factors": [
+        2.5,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5358974358974359,
+      "validation_macro_f1": 0.4396092745090239,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.2236842105263158,
+          "precision": 0.12686567164179105,
+          "recall": 0.9444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7175925925925926,
+          "precision": 0.8031088082901554,
+          "recall": 0.6485355648535565,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.37755102040816324,
+          "precision": 0.5873015873015873,
+          "recall": 0.2781954887218045,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.44569311140809137,
+      "cadt_tier_counts": {
+        "Tier 1": 7337,
+        "Tier 2": 1817,
+        "Tier 3": 7308
+      },
+      "candidate_id": "scale_t1_250_t3_120",
+      "class_factors": [
+        2.5,
+        1.0,
+        1.2
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5461538461538461,
+      "validation_macro_f1": 0.4621115206430233,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.23129251700680273,
+          "precision": 0.13178294573643412,
+          "recall": 0.9444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7064439140811456,
+          "precision": 0.8222222222222222,
+          "recall": 0.6192468619246861,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.4485981308411215,
+          "precision": 0.5925925925925926,
+          "recall": 0.3609022556390977,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5420969505527883,
+      "cadt_tier_counts": {
+        "Tier 1": 5820,
+        "Tier 2": 1718,
+        "Tier 3": 8924
+      },
+      "candidate_id": "scale_t1_250_t3_150",
+      "class_factors": [
+        2.5,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5666666666666667,
+      "validation_macro_f1": 0.48927567924227583,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.24817518248175183,
+          "precision": 0.14285714285714285,
+          "recall": 0.9444444444444444,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7027027027027027,
+          "precision": 0.8511904761904762,
+          "recall": 0.5983263598326359,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.5169491525423728,
+          "precision": 0.5922330097087378,
+          "recall": 0.45864661654135336,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.6853966711213705,
+      "cadt_tier_counts": {
+        "Tier 1": 5176,
+        "Tier 2": 3,
+        "Tier 3": 11283
+      },
+      "candidate_id": "scale_t1_250_t3_200",
+      "class_factors": [
+        2.5,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.6102564102564103,
+      "validation_macro_f1": 0.5572687009626074,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.410958904109589,
+          "precision": 0.2727272727272727,
+          "recall": 0.8333333333333334,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.636604774535809,
+          "precision": 0.8695652173913043,
+          "recall": 0.502092050209205,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6242424242424243,
+          "precision": 0.5228426395939086,
+          "recall": 0.7744360902255639,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.5823107763333738,
+      "cadt_tier_counts": {
+        "Tier 1": 9586,
+        "Tier 2": 1407,
+        "Tier 3": 5469
+      },
+      "candidate_id": "scale_t1_300_t3_100",
+      "class_factors": [
+        3.0,
+        1.0,
+        1.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5205128205128206,
+      "validation_macro_f1": 0.4339226253801894,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.22085889570552147,
+          "precision": 0.12413793103448276,
+          "recall": 1.0,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.7014218009478673,
+          "precision": 0.8087431693989071,
+          "recall": 0.6192468619246861,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.37948717948717947,
+          "precision": 0.5967741935483871,
+          "recall": 0.2781954887218045,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.48930871097072043,
+      "cadt_tier_counts": {
+        "Tier 1": 8055,
+        "Tier 2": 993,
+        "Tier 3": 7414
+      },
+      "candidate_id": "scale_t1_300_t3_150",
+      "class_factors": [
+        3.0,
+        1.0,
+        1.5
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5358974358974359,
+      "validation_macro_f1": 0.4657526881720431,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.23225806451612904,
+          "precision": 0.13138686131386862,
+          "recall": 1.0,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.685,
+          "precision": 0.8509316770186336,
+          "recall": 0.5732217573221757,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.48,
+          "precision": 0.5869565217391305,
+          "recall": 0.40601503759398494,
+          "support": 133
+        }
+      },
+      "warnings": []
+    },
+    {
+      "cadt_dominant_rate": 0.684303243834285,
+      "cadt_tier_counts": {
+        "Tier 1": 5194,
+        "Tier 2": 3,
+        "Tier 3": 11265
+      },
+      "candidate_id": "scale_t1_300_t3_200",
+      "class_factors": [
+        3.0,
+        1.0,
+        2.0
+      ],
+      "coverage_eligible": true,
+      "eligible": false,
+      "macro_quality_eligible": false,
+      "missing_cadt_tiers": [],
+      "quality_eligible": false,
+      "tier_quality_eligible": true,
+      "validation_accuracy": 0.5692307692307692,
+      "validation_macro_f1": 0.5053246206942448,
+      "validation_per_tier": {
+        "Tier 1": {
+          "f1": 0.2831858407079646,
+          "precision": 0.16842105263157894,
+          "recall": 0.8888888888888888,
+          "support": 18
+        },
+        "Tier 2": {
+          "f1": 0.6273458445040214,
+          "precision": 0.8731343283582089,
+          "recall": 0.4895397489539749,
+          "support": 239
+        },
+        "Tier 3": {
+          "f1": 0.6054421768707483,
+          "precision": 0.5527950310559007,
+          "recall": 0.6691729323308271,
+          "support": 133
+        }
+      },
+      "warnings": []
+    }
+  ],
+  "constraints": {
+    "cadt_coverage_gate_mode": "warning",
+    "maximum_cadt_dominant_tier_rate": 0.98,
+    "maximum_macro_f1_drop_from_best": 0.03,
+    "minimum_cadt_count_per_tier": 1,
+    "minimum_validation_f1_per_tier": 0.2,
+    "validation_tier_quality_gate_mode": "warning"
+  },
+  "final_test_accessed": false,
+  "legacy_labels_used": false,
+  "selected_candidate": {
+    "cadt_dominant_rate": 0.5803061596403839,
+    "cadt_tier_counts": {
+      "Tier 1": 67,
+      "Tier 2": 6842,
+      "Tier 3": 9553
+    },
+    "candidate_id": "scale_t1_150_t3_150",
+    "class_factors": [
+      1.5,
+      1.0,
+      1.5
+    ],
+    "coverage_eligible": true,
+    "eligible": true,
+    "macro_quality_eligible": true,
+    "missing_cadt_tiers": [],
+    "quality_eligible": true,
+    "tier_quality_eligible": true,
+    "validation_accuracy": 0.7205128205128205,
+    "validation_macro_f1": 0.6583650894135366,
+    "validation_per_tier": {
+      "Tier 1": {
+        "f1": 0.5517241379310345,
+        "precision": 0.7272727272727273,
+        "recall": 0.4444444444444444,
+        "support": 18
+      },
+      "Tier 2": {
+        "f1": 0.7775377969762419,
+        "precision": 0.8035714285714286,
+        "recall": 0.7531380753138075,
+        "support": 239
+      },
+      "Tier 3": {
+        "f1": 0.6458333333333334,
+        "precision": 0.6,
+        "recall": 0.6992481203007519,
+        "support": 133
+      }
+    },
+    "warnings": []
+  },
+  "selection_source": "human_validation_quality_with_unlabeled_cadt_coverage_gate"
+}

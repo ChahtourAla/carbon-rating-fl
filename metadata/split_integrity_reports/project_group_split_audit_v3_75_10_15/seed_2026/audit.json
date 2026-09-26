@@ -1,0 +1,132 @@
+{
+  "audit_version": "project_group_split_audit_v3_75_10_15",
+  "counts": {
+    "assigned_human_rating_records": 4172,
+    "assignments": 2995,
+    "expected_projects": 2995,
+    "split_rows": {
+      "test": 450,
+      "train": 2245,
+      "validation": 300
+    }
+  },
+  "findings": [
+    {
+      "check": "invalid_split_name",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "canonical_project_groups_crossing_splits",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "model_ready_projects_absent_from_assignment_registry",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "unexpected_projects_in_assignment_registry",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "missing_target_labels",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "invalid_tiers",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_overlap__train__validation",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_key_overlap__train__validation",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "registry_project_id_overlap__train__validation",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_overlap__train__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_key_overlap__train__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "registry_project_id_overlap__train__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_overlap__validation__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "project_key_overlap__validation__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "registry_project_id_overlap__validation__test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "human_records_absent_from_assignment_registry",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "unknown_agencies",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "cadt_in_human_splits",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    },
+    {
+      "check": "pseudo_labeled_rows_in_validation_or_test",
+      "count": 0,
+      "examples": "",
+      "status": "pass"
+    }
+  ],
+  "seed": 2026,
+  "split_version": "project_group_splits_v3_75_10_15",
+  "status": "pass"
+}

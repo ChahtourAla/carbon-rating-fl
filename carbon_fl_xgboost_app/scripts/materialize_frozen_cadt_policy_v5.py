@@ -40,7 +40,7 @@ def main() -> None:
             "final_test_accessed": False,
         }
     )
-    args.output.parent.mkdir(parents=True, exist_ok=False)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(resolved, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",

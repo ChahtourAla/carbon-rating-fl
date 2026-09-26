@@ -58,6 +58,9 @@ def load_teacher_config(path: Path = DEFAULT_CONFIG) -> dict[str, Any]:
             raise FederatedTeacherError("Teacher calibration must use Scenario A human validation only")
         if calibration.get("legacy_labels_allowed") is not False or calibration.get("final_test_allowed") is not False:
             raise FederatedTeacherError("Teacher calibration cannot use legacy labels or final test")
+        for field in ("validation_tier_quality_gate_mode", "cadt_coverage_gate_mode"):
+            if calibration.get(field, "required") not in {"required", "warning"}:
+                raise FederatedTeacherError(f"{field} must be required or warning")
     return config
 
 

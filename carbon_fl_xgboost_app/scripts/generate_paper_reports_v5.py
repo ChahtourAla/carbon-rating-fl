@@ -65,7 +65,7 @@ def collect(run: Path) -> pd.DataFrame:
         evaluation = best_federated_evaluation(path.parent, int(data["best_round"]))
         rows.append(evaluation_row(evaluation, family="controlled_federated",
                     method=config["federated-strategy"], partition=partition,
-                    seed=int(config["seed"]), candidate="fixed_v5"))
+                    seed=int(config["seed"]), candidate="fixed_policy"))
     patterns = [("selection/cadt_ablations/*/seed_*/selected_configuration.json", "cadt_ablation"),
                 ("selection/cadt_threshold_candidates/*/seed_*/selected_configuration.json", "cadt_threshold"),
                 ("selection/cadt/final_confidence_reliability_aware/seed_*/selected_configuration.json", "cadt_final")]
@@ -181,7 +181,7 @@ def calibration_tables(run: Path, tables: Path, plots: Path) -> None:
     rows=[]
     for path in run.glob("cadt_predictions/seed_*/prediction_summary.json"):
         data=js(path); rows.append({"seed":int(path.parent.name.split("_")[-1]),"calibration":data.get("calibration_candidate"),
-            "tier_1":data["tier_counts"]["Tier 1"],"tier_2":data["tier_counts"]["Tier 2"],"tier_3":data["tier_counts"]["Tier 3"],
+            "tier_1":data["tier_counts"].get("Tier 1", 0),"tier_2":data["tier_counts"].get("Tier 2", 0),"tier_3":data["tier_counts"].get("Tier 3", 0),
             "mean_confidence":data["mean_confidence"],"mean_margin":data["mean_margin"]})
     if not rows:return
     frame=pd.DataFrame(rows).sort_values("seed"); save_table(frame,tables/"cadt_calibration_and_distribution")
@@ -194,6 +194,7 @@ def calibration_tables(run: Path, tables: Path, plots: Path) -> None:
 
 def main() -> None:
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--run-root",type=Path,required=True);p.add_argument("--output-dir",type=Path,required=True)
+    p.add_argument("--report-label", default="V5", choices=["V5", "V6", "V7"])
     a=p.parse_args();run=a.run_root.resolve();out=a.output_dir.resolve()
     if out.exists():raise FileExistsError(f"Refusing to overwrite report directory: {out}")
     tables=out/"tables";plots=out/"plots";tables.mkdir(parents=True);plots.mkdir()
@@ -225,7 +226,7 @@ def main() -> None:
     manifest={"scope":"human_validation_only","final_test_accessed":False,"run_root":str(run),"rows":len(raw),
               "tables":sorted(x.name for x in tables.iterdir()),"plots":sorted(x.name for x in plots.iterdir())}
     (out/"report_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
-    (out/"README.md").write_text("# V5 paper report\n\nValidation-only results. Final test was not accessed.\n\n"+"\n".join(f"- `{x}`" for x in manifest["plots"])+"\n",encoding="utf-8")
+    (out/"README.md").write_text(f"# {a.report_label} paper report\n\nValidation-only results. This report reads no final-test data.\n\n"+"\n".join(f"- `{x}`" for x in manifest["plots"])+"\n",encoding="utf-8")
     print(json.dumps(manifest,indent=2))
 
 

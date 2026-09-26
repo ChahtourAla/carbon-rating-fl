@@ -1,0 +1,16 @@
+{
+  "final_test_accessed": false,
+  "frozen_artifacts": {
+    "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt\\final_confidence_reliability_aware\\seed_1001\\frozen\\frozen_configuration.json",
+    "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt\\final_confidence_reliability_aware\\seed_123\\frozen\\frozen_configuration.json",
+    "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt\\final_confidence_reliability_aware\\seed_2026\\frozen\\frozen_configuration.json",
+    "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt\\final_confidence_reliability_aware\\seed_42\\frozen\\frozen_configuration.json",
+    "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt\\final_confidence_reliability_aware\\seed_777\\frozen\\frozen_configuration.json"
+  },
+  "selected_thresholds": {
+    "minimum_prediction_margin": 0.0,
+    "minimum_reliability": 0.0,
+    "minimum_teacher_confidence": 0.6
+  },
+  "selection": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\frozen_policies\\cadt_threshold_selection.json"
+}

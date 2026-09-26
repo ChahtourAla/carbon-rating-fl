@@ -1,0 +1,223 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "reference_no_thresholds",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reference_no_thresholds\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Reference retaining all CADT rows; isolates reliability-aware weighting without threshold rejection.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "confidence_low",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_low\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_low\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_low\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_low\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_low\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Low confidence-only gate that remains reachable for the least confident teacher seed.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.4
+      }
+    },
+    {
+      "candidate_id": "confidence_medium",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_medium\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Moderate confidence-only gate testing whether clearly preferred pseudo-labels improve validation performance.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.5
+      }
+    },
+    {
+      "candidate_id": "confidence_high",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_high\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_high\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_high\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_high\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\confidence_high\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Strict confidence-only gate testing the high-certainty subset and permitting an empty auxiliary subset for weakly calibrated seeds.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.6
+      }
+    },
+    {
+      "candidate_id": "margin_low",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_low\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_low\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_low\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_low\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_low\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Low top-two margin gate designed to remove only nearly tied pseudo-labels.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.05,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "margin_medium",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_medium\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_medium\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_medium\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_medium\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_medium\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Moderate margin-only gate testing clearer separation between the two most likely tiers.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.15,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "margin_high",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_high\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_high\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_high\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_high\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\margin_high\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Strict margin-only gate retaining only strongly separated pseudo-label predictions.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.3,
+        "minimum_reliability": 0.0,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "reliability_low",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_low\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_low\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_low\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_low\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_low\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Low reliability-only gate removing the weakest metadata and domain-support records.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.4,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "reliability_medium",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_medium\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Moderate reliability-only gate near the upper-middle observed reliability levels.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.55,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "reliability_high",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_high\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_high\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_high\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_high\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\reliability_high\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Strict reliability-only gate retaining CADT records with strong metadata and domain support.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.0,
+        "minimum_reliability": 0.7,
+        "minimum_teacher_confidence": 0.0
+      }
+    },
+    {
+      "candidate_id": "balanced_low",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_low\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_low\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_low\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_low\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_low\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Joint permissive gate requiring minimally useful teacher certainty, separation, and reliability.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.05,
+        "minimum_reliability": 0.4,
+        "minimum_teacher_confidence": 0.4
+      }
+    },
+    {
+      "candidate_id": "balanced_medium",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_medium\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Joint moderate gate testing a balanced trade-off between auxiliary quantity and pseudo-label reliability.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.15,
+        "minimum_reliability": 0.55,
+        "minimum_teacher_confidence": 0.5
+      }
+    },
+    {
+      "candidate_id": "balanced_strict",
+      "frozen_artifacts": {
+        "1001": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_1001\\frozen\\frozen_configuration.json",
+        "123": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_123\\frozen\\frozen_configuration.json",
+        "2026": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_2026\\frozen\\frozen_configuration.json",
+        "42": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_42\\frozen\\frozen_configuration.json",
+        "777": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\experiments_v7\\complete_v7_20260925_215345\\selection\\cadt_threshold_candidates\\balanced_strict\\seed_777\\frozen\\frozen_configuration.json"
+      },
+      "rationale": "Joint strict gate retaining only high-confidence, well-separated, high-reliability CADT records.",
+      "thresholds": {
+        "minimum_prediction_margin": 0.3,
+        "minimum_reliability": 0.7,
+        "minimum_teacher_confidence": 0.6
+      }
+    }
+  ],
+  "catalog": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\configs\\cadt_threshold_candidates_v1.json",
+  "final_test_accessed": false,
+  "schema_version": "cadt_threshold_candidate_manifest_v2",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "selection_source": "human_validation_only"
+}

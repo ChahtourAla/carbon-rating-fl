@@ -15,3 +15,11 @@ generate_synth_data/rtf_model/
 
 # Generated v5 experiment artifacts remain local
 carbon_fl_xgboost_app/artifacts/experiments_v5/
+
+# Full v6/v7 training artifacts remain local; curated reports are force-added.
+carbon_fl_xgboost_app/artifacts/experiments_v6/
+carbon_fl_xgboost_app/artifacts/experiments_v7/
+carbon_fl_xgboost_app/artifacts/v6_current_run.txt
+carbon_fl_xgboost_app/artifacts/v7_current_run.txt
+carbon_fl_xgboost_app/artifacts/v6_run_logs/
+carbon_fl_xgboost_app/artifacts/v7_run_logs/

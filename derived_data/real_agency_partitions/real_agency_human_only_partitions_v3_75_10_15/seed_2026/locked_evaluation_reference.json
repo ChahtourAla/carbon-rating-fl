@@ -1,0 +1,8 @@
+{
+  "locked_test_group_ids_sha256": "652ab17f2bfa68fdc82696ab9c9167021f203c7e81bdd3baf55ce95cc39b146b",
+  "test_group_count": 450,
+  "test_loaded_as_training": false,
+  "validation_group_count": 300,
+  "validation_group_ids_sha256": "be3383bb57573463c32c6c097bf39dbfcd44f0b0e1bde1befc0f8065a1dab4dd",
+  "validation_loaded_as_training": false
+}

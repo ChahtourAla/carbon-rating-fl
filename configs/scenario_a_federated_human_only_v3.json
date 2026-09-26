@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "configuration_id": "scenario_a_federated_human_only_v3_75_10_15",
+  "scenario": "fully_federated_human_only",
+  "clients": [{"partition_id": 0, "agency": "calyx"}, {"partition_id": 1, "agency": "bezero"}, {"partition_id": 2, "agency": "sylvera"}],
+  "client_count": 3,
+  "seeds": [42, 123, 2026, 777, 1001],
+  "training_policy": {"allowed_source": "agency_local_human_training_records_only", "cadt_allowed": false, "pseudo_labels_allowed": false, "client_local_validation_allowed": false, "multi_agency_project": "one_observation_in_each_rating_agency_client_only_when_canonical_group_is_train", "same_agency_same_tier_duplicates": "collapse", "same_agency_conflicting_tiers": "fail_and_require_manual_resolution"},
+  "evaluation_policy": {"development": "shared_human_only_validation", "final": "shared_locked_human_only_test_after_frozen_configuration_only", "common_evaluation_reference": "configs/evaluation_v1.json"},
+  "data_references": {"human_ratings": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_rating_records.csv", "human_projects": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_projects_model_ready.csv", "split_registry": "derived_data/project_group_splits/project_group_splits_v3_75_10_15/split_assignment_registry.csv", "feature_schema": "configs/feature_schema_v1.json", "preprocessing": "configs/preprocessing_v3.json"},
+  "federated": {"strategy": "configurable_fedxgb_bagging_or_cyclic", "communication_rounds": 30, "local_boosting_rounds": 3, "fraction_train": 1.0, "fraction_evaluate": 1.0, "deterministic_partition_order": true},
+  "output_root": "carbon_fl_xgboost_app/artifacts/experiments_v6/scenario_a",
+  "overwrite_allowed": false
+}

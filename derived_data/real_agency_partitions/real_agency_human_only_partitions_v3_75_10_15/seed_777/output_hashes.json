@@ -1,0 +1,41 @@
+{
+  "algorithm": "sha256",
+  "outputs": {
+    "agency_summary": {
+      "path": "agency_partition_summary.csv",
+      "sha256": "a6b91ca63f6917b2981a5ee48161eaf0cadd8e474cf335c47624a4d34f4a9892"
+    },
+    "client_0": {
+      "path": "clients/0_calyx_human_train.csv",
+      "sha256": "a0cf859a523153703f1712d67165a0c2586e53246b90e6b0e11496fccad2c579"
+    },
+    "client_1": {
+      "path": "clients/1_bezero_human_train.csv",
+      "sha256": "614c0d3d2c2d7b6eb7303e0f1cfb9838c17cf99651be9b2c227de37cc70da557"
+    },
+    "client_2": {
+      "path": "clients/2_sylvera_human_train.csv",
+      "sha256": "7c74dd3431b698aa7350e671fec8668edd628da25c2c903fbb4aa0665e4d2d38"
+    },
+    "config": {
+      "path": "real_agency_partition_config_snapshot.json",
+      "sha256": "e0b88c90a92faac2a19ddce7abc28a7cfec7ce0baf390997eb8a29c131fb19dd"
+    },
+    "locked_evaluation": {
+      "path": "locked_evaluation_reference.json",
+      "sha256": "7b23aeca2677e2b5054227bf81d98443879afa78adb17f5513de4de14103ee1e"
+    },
+    "multi_agency_audit": {
+      "path": "multi_agency_representation.csv",
+      "sha256": "b0c4f7ac39088a2800208f67e68e64edb17774805b05501bc8a65a0995ef2421"
+    },
+    "observations": {
+      "path": "agency_observation_registry.csv",
+      "sha256": "989a17997ddb867585f68b60f527332457fd2a794b0d242280a135b8b015403a"
+    },
+    "summary": {
+      "path": "real_agency_partition_summary.json",
+      "sha256": "04cc71450852a3d658d92ae4aff9c627fad4ef218accb50814aa58e631e5d8ac"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "approved_conflict_resolution_policy": "majority_vote",
+  "audit_projects_file": "human_projects_audit.csv",
+  "common_within_seed_across": [
+    "centralized",
+    "local",
+    "federated",
+    "cadt"
+  ],
+  "fractions": {
+    "test": 0.17,
+    "train": 0.7,
+    "validation": 0.13
+  },
+  "group_column": "project_group_id",
+  "human_dataset_root": "derived_data/human_only_project_datasets/human_only_project_dataset_v2",
+  "human_dataset_version": "human_only_project_dataset_v2",
+  "human_only_required": true,
+  "output_root": "derived_data/project_group_splits",
+  "projects_file": "human_projects_model_ready.csv",
+  "schema_version": "1.0",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "source_manifest": "metadata/dataset_manifests/human_only_dataset_manifest_v2_1/manifest.json",
+  "source_mode": "approved_model_ready_projects",
+  "split_order": "locked_test_first_then_validation_from_remaining_train_pool",
+  "split_version": "project_group_splits_v4_70_13_17",
+  "stratification": "project_level_harmonized_tier",
+  "target_column": "resolved_target_tier",
+  "unresolved_target_action": "exclude"
+}
