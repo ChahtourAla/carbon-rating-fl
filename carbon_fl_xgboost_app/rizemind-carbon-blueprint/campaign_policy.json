@@ -1,0 +1,8 @@
+{
+  "minimum_n": 10,
+  "maximum_cv": 0.20,
+  "maximum_relative_ci_halfwidth": 0.10,
+  "minimum_success_lower_bound": 0.90,
+  "maximum_pair_start_gap_seconds": 21600,
+  "interpretation": "Practical descriptive thresholds, not universal stability definitions. Reliability is assessed separately. Freeze before the campaign. No automatic extension."
+}

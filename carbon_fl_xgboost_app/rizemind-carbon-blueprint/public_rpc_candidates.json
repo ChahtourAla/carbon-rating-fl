@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "id": "base-sepolia-official",
+      "network": "base-sepolia",
+      "provider": "official",
+      "url": "https://sepolia.base.org",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-preconf",
+      "network": "base-sepolia",
+      "provider": "preconf",
+      "url": "https://sepolia-preconf.base.org",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": true
+    },
+    {
+      "id": "base-sepolia-publicnode",
+      "network": "base-sepolia",
+      "provider": "publicnode",
+      "url": "https://base-sepolia-rpc.publicnode.com",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-blockreq",
+      "network": "base-sepolia",
+      "provider": "blockreq",
+      "url": "https://base-sepolia-rpc.blockreq.com/v1/rpc/public",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-onfinality",
+      "network": "base-sepolia",
+      "provider": "onfinality",
+      "url": "https://base-sepolia.api.onfinality.io/public",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-tenderly",
+      "network": "base-sepolia",
+      "provider": "tenderly",
+      "url": "https://base-sepolia.gateway.tenderly.co",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-drpc",
+      "network": "base-sepolia",
+      "provider": "drpc",
+      "url": "https://base-sepolia.drpc.org",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-tatum",
+      "network": "base-sepolia",
+      "provider": "tatum",
+      "url": "https://base-sepolia.gateway.tatum.io",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-thirdweb",
+      "network": "base-sepolia",
+      "provider": "thirdweb",
+      "url": "https://84532.rpc.thirdweb.com",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-blockpi",
+      "network": "base-sepolia",
+      "provider": "blockpi",
+      "url": "https://base-sepolia.blockpi.network/v1/rpc/public",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "base-sepolia-envio",
+      "network": "base-sepolia",
+      "provider": "envio",
+      "url": "https://base-sepolia.rpc.hypersync.xyz",
+      "chain_id": 84532,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "arc-testnet-circle",
+      "network": "arc-testnet",
+      "provider": "circle",
+      "url": "https://rpc.testnet.arc.io",
+      "chain_id": 5042002,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "arc-testnet-blockdaemon",
+      "network": "arc-testnet",
+      "provider": "blockdaemon",
+      "url": "https://rpc.blockdaemon.testnet.arc.io",
+      "chain_id": 5042002,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "arc-testnet-drpc",
+      "network": "arc-testnet",
+      "provider": "drpc",
+      "url": "https://rpc.drpc.testnet.arc.io",
+      "chain_id": 5042002,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "arc-testnet-quicknode",
+      "network": "arc-testnet",
+      "provider": "quicknode",
+      "url": "https://rpc.quicknode.testnet.arc.io",
+      "chain_id": 5042002,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "hedera-testnet-hashio",
+      "network": "hedera-testnet",
+      "provider": "hashio",
+      "url": "https://testnet.hashio.io/api",
+      "chain_id": 296,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    },
+    {
+      "id": "hedera-testnet-thirdweb",
+      "network": "hedera-testnet",
+      "provider": "thirdweb",
+      "url": "https://296.rpc.thirdweb.com",
+      "chain_id": 296,
+      "documentation_status": "user_supplied_candidate",
+      "experimental_variant": false
+    }
+  ]
+}

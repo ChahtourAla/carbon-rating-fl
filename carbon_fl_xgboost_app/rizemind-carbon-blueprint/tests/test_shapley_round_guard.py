@@ -24,7 +24,9 @@ class FakeSwarm:
 
 
 class ShapleyRoundGuardTests(unittest.TestCase):
-    def test_evaluate_delegates_to_wrapped_strategy_for_central_validation(self) -> None:
+    def test_evaluate_delegates_to_wrapped_strategy_for_central_validation(
+        self,
+    ) -> None:
         expected = (0.42, {"val_f1_macro": 0.73})
         base_strategy = MagicMock()
         base_strategy.evaluate.return_value = expected
@@ -103,7 +105,9 @@ class ShapleyRoundGuardTests(unittest.TestCase):
         )
         strategy.select_aggregate = MagicMock(return_value=None)
 
-        with patch("src.server._safe_swarm_next_round", return_value="0x1") as mock_next_round:
+        with patch(
+            "src.server._safe_swarm_next_round", return_value="0x1"
+        ) as mock_next_round:
             loss, metrics = strategy.close_round(6)
 
         self.assertEqual(loss, 0.4)

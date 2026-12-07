@@ -6,7 +6,6 @@
 .dockerignore
 Dockerfile
 docker/*
-!docker/patch_flower_runtime.py
 
 # Python virtual environment
 .venv
@@ -23,6 +22,11 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .uv_cache/
+.uv-cache/
+artifacts/
+data/
+tests/
+scripts/
 
 # Build artifacts
 dist/

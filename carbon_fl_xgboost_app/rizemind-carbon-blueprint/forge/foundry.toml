@@ -15,12 +15,8 @@ fs_permissions = [
 local = "http://127.0.0.1:8545"
 base-sepolia = "https://sepolia.base.org"
 base-sepolia-preconf = "https://sepolia-preconf.base.org"
-arc-testnet = "https://rpc.testnet.arc.network"
-testnet = "https://sepolia.base.org"
-# Compatibility aliases kept so older deployment commands still target the
-# current public testnet profile without further edits.
-rizenet-testnet = "https://sepolia.base.org"
-rise-testnet = "https://sepolia.base.org"
+hedera-testnet = "https://testnet.hashio.io/api"
+rizenet-testnet = "https://testnet.rizenet.io"
 
 [dependencies]
 forge-std = "1.9.6"

@@ -57,6 +57,13 @@ automatically. A trial-plan run assigns one protected directory per trial.
 
 ## Git and working-tree policy
 
+The diagnostic follow-up runner has an explicit staged resume protocol and a
+dedicated root: `carbon_fl_xgboost_app/artifacts/diagnostics/diag_<run>/`.
+Its immutable manifest records source/configuration hashes, package versions,
+and Git provenance. Completed tasks are reused only after hash verification;
+failed attempts remain in separate attempt directories. This scoped protocol
+does not relax overwrite protection for the original experiment runners.
+
 Every run records the current commit when Git is available. A dirty worktree is
 recorded, not cleaned automatically. Existing user modifications always remain
 the user's work. Experiment provenance must therefore be interpreted together

@@ -12,7 +12,7 @@ contract DeploySwarmV1Factory is Script {
         DeploySelectorFactory deploySelectorFactory = new DeploySelectorFactory();
         address selectorFactoryAddress = deploySelectorFactory.getDeployedAddress();
 
-        vm.startBroadcast();
+        vm.startBroadcast(vm.envUint("PRIVATE_KEY"));
 
         // Deploy the implementation contract.
         SwarmV1 swarmImpl = new SwarmV1();

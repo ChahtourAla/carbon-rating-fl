@@ -1,0 +1,452 @@
+{
+  "canonical_sha256": "2305903c04cfd93e0be1358c81bf2c46c4918ae7a498ec75c5dc0aa14ae8444f",
+  "payload": {
+    "budget": {
+      "actual_budget_rule": "verified_executed_round_count * approved_rate",
+      "live_authorizations_created": 0,
+      "maximum_capacity_units_per_seed": 1000000,
+      "precision": "0.01",
+      "rate_units": 10000
+    },
+    "capacity_limitations": "Full-100 capacity uses a declared exact-game test adapter; it is not a real V7 baseline or capture. Generated V7 validates actual capture/prediction/stopping parity at max100 with unchanged 15/15/1e-12.",
+    "demonstration": {
+      "capacity": {
+        "adaptive_games": 99,
+        "allocated_units": 1000000,
+        "budget_units": 1000000,
+        "coalition_scores": 792,
+        "completion_status": "verified_offline",
+        "evidence_kind": "exact_game_fixture_not_real_V7",
+        "nonpayable": true,
+        "participant_lines": 300,
+        "payable": false,
+        "retained_units": 0,
+        "rounds": 100,
+        "schema_version": "synthetic_100_round_capacity_v1",
+        "selected_round": 90,
+        "settlement_status": "draft_nonpayable"
+      },
+      "copied_capacity_identity": {
+        "experiment_id": "generic",
+        "policy_version": "adaptive_v1",
+        "run_id": "attempt_1",
+        "scope": "simulation",
+        "seed": 10
+      },
+      "early_v7_rounds": 16,
+      "early_v7_selected_round": 1,
+      "early_v7_status": "success_early_stop",
+      "generated_inputs_only": true,
+      "independently_reopened_capacity": true,
+      "limitations": "Full-100 capacity uses a declared exact-game test adapter; it is not a real V7 baseline or capture. Generated V7 validates actual capture/prediction/stopping parity at max100 with unchanged 15/15/1e-12.",
+      "live_catalogs_unchanged": true,
+      "nonpayable": true,
+      "real_data_training_attempts": 0,
+      "schema_version": "v7_100_round_synthetic_demonstration_v1"
+    },
+    "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+    "historical_preservation_reference": {
+      "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\historical_preservation.json",
+      "sha256": "a0be61d8fba91daf0391f78d6f177bd35637b04fe0acc7af5e6be078a25dc6d7"
+    },
+    "maximum_rounds": 100,
+    "original_60_round_study": "preserved_verified_nonpayable_complete",
+    "preparation_tool_reference": {
+      "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\scripts\\v7_experiment_v2.py",
+      "sha256": "df4ec70afeeeca1b8cda6ff25d777f30ec04c0a6381d969001ebd412862dee87"
+    },
+    "protected_source_snapshot_reference": {
+      "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\preservation_before.json",
+      "sha256": "2791fbf097c0f37ebb800c2e913e04aa7c70f500b240087059f358fbcc5d37bd"
+    },
+    "provenance": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.13",
+      "source_sha256": {
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/authentication.py": "548099ff85dcc81a993c034584880a0764214cb26320cbb0a70de4dfa2ec32dd",
+        "src/campaign.py": "81494e33da31901bee3686b65e1504bb202c0fdc3c6f88d06422ecd83a59472e",
+        "src/client.py": "0957b786f4c3b755a7d8a2add285656292779d1a9071602ef8887b4d164de8ad",
+        "src/comparison.py": "638bd9f467d7df4d922e301064dcad69a1029508a631b175619ed6a8cc04f381",
+        "src/comparison_report.py": "bc158d076a1fed2831686a0ac79a4f6fccd1f6072e3a2dcccef0661f20563650",
+        "src/dashboard.py": "518bfd3e45c4738c60ea4b47ee0211b93c318ca22fb0a6264e82388ea1eb2ef8",
+        "src/execution_lock.py": "b36740bc6d4c20e44bf4a6f1051cf0c8ae8fded50ceb15ba6f5276ef1cd96667",
+        "src/failures.py": "3dd3f130963c2b68f468e24d3ba793013c09760b15e3bbdb2becb5b65dde6b6d",
+        "src/finality.py": "e4a21cf6234ba19d41950239a7ee21c544786060c29e4b4687f788774fdf8879",
+        "src/flower_superlink.py": "8e8291f49f278ade9bf711252169a45a60088f304bfa6aa28960cf3195cc7327",
+        "src/hedera.py": "5debbb514b227e5a179d4c9bf5cf232da9e020db5ea44bed829ed45980d1c0c9",
+        "src/mlp.py": "2239b73af71398c06e01354a97c50538abe6300ed4baf4b71529a24c93a55a7c",
+        "src/multiclass_fedxgb_bagging.py": "97a95343f253260d5702ce91bc82994b205974c77ca27f268f1d7d82269e4487",
+        "src/networks.py": "c773727d4fd37c411852b0dbff4b0d18b7dc5a49800e4d57330f1a24b6b78017",
+        "src/nonce_recovery.py": "e5e704e44f91cee82df1e6fb225ce6dbe6db059d86adfe8a2ce38612f20ccdea",
+        "src/observability.py": "094ba275ba2cfa5c323c13294dc92fbc6735d1a8d5b65aadd15c70036bf60dd4",
+        "src/partial_results.py": "c43fd9ec40d8bcf994ea153c3c1fdee708e735acf805f88e410cc4feb71435b2",
+        "src/progress.py": "365b31b745433c042585cb3bf6df786363b808e43df631b1a8e47b02a10f7f60",
+        "src/providers.py": "7f6647c184e28a7f2d6f79c659c1704d72f010dc2b1eaffea211f02ee7e2b745",
+        "src/recovery_route.py": "5060b149159d5786c1d8febd6829f98f570c01e27d2af23aeface5cf7f8fd577",
+        "src/rewards/__init__.py": "7cc82c1e7e324028534d49a6ad45a88c966983c4c4be6a2aede2fb9223110f31",
+        "src/rewards/__main__.py": "73dbb351a0bef1f87b2d804a72edbcbf4e19dfb2973f721aca34cad7133aebaa",
+        "src/rewards/accumulation.py": "379013a0b5e67e2c75397e7799588b742733eab2b39b9cde5ca44643fe3ac4c6",
+        "src/rewards/adapters/__init__.py": "156415f824880edef271c86fa8fcd3c3468d0767edd4558650300bd4aaaba004",
+        "src/rewards/adapters/configuration.py": "6807e684cfd2df84b063496e664605fc2815ae89eb97d1f797a83c664f47ecac",
+        "src/rewards/adapters/v7.py": "1698b4f8b51e2a19e90deb41edfc4a213a05cfa8b32fde28fb7a7c3d918f160f",
+        "src/rewards/allocation.py": "3065b16acfc02d8395a01e1d4122d3f18105e4c94cd80c1474f715cc7cd450da",
+        "src/rewards/approval.py": "03aea235fb12a7414d5de75b8cb61912ff8d55958b52b9bab0cb7ef22be95a38",
+        "src/rewards/budget.py": "0c66c60125cfd7fd4a1e42164a0ee7630cbeb53405bfd981e0c54e77a23555a1",
+        "src/rewards/capture_diagnostics.py": "5c5021305f7b9cbdf769e9c28ce6b041a5cbbb80bb658ab27a7cf1f6f6b5ab51",
+        "src/rewards/cli.py": "70a89bc061fba79572e03b74dc6966981f1ed484d10d36c240905b6a39bce2e3",
+        "src/rewards/cli_scenarios.py": "e48b84acb14a62cd1e0a6b65a1643a5b456ab5993e4aadeddf94499a8658d443",
+        "src/rewards/coalitions.py": "a1aec8de2594390a99f1c05696d4d6b9c913f6154682fcbc2b7b4ee8461c4a2c",
+        "src/rewards/comparison.py": "deda943dd83fbd41ace98cf8d1ea1b476204a8d1c7920dacc967671bb9ecb49d",
+        "src/rewards/comparison_policies.py": "ab0e6ac4e7b49fcab4d3114accbca3789baaa780943f6783323d8de34c7cbb18",
+        "src/rewards/completion.py": "29ed36c65bfd0fcf3af1a117443ca44968e2f59d2f087e7f0f71c7f107f25048",
+        "src/rewards/demo.py": "118a649a4627edef2900020e436f11ac662ac8ea6894386345f5bd04c11abc1b",
+        "src/rewards/evaluation.py": "ab6be1e70ef9218719dbbff9b4e9c332178c595a98863b526151d9c27101c6c5",
+        "src/rewards/evidence.py": "d63c5e6db1e15145cdc7392e3f7d6a8d2877014bf9cdefa5fd08fa1a9f529dd5",
+        "src/rewards/fairness.py": "caacabd3c07a5d1cc548c0a6aec43f688085f6f6e3d15cf68cd1a497350e6735",
+        "src/rewards/fairness_metrics.py": "deaa43c968076faa278035ac3dfb4d46a35c20904b76f6bcf3e95cdd0cf6bde9",
+        "src/rewards/framework.py": "be5ce5d8a3702f392ea962b6c9322e52932bb9c1d753ccd01d4687a2ad7e7786",
+        "src/rewards/gini.py": "181cd779b0ac70e6e391515cb7f35a627152284fe5f3a25a23ab00b114db6039",
+        "src/rewards/local_filesystem.py": "735ce45896da60b45af29082b884af9d4d166b886461606b5bd3c4c7a638128a",
+        "src/rewards/manipulation.py": "2e379f9a7dede29562d7721470fb95a1db82876bb85fff893b2f6bc4c647a1f7",
+        "src/rewards/manipulation_scenarios.py": "9f6484da5e021cb17de2f8570b4dcbbaae35ea0ceb9372eaef4d7f6535658a3c",
+        "src/rewards/metrics.py": "b577b53ec4f2409366c3f85e3329325982986118b05b3f684ec5ab91dca05354",
+        "src/rewards/policy.py": "b5e005b2cdca5a100aa5158395ea4e272bba2d2ccbdc48e9ed2ef12e662a1837",
+        "src/rewards/prospective.py": "122f16ad66d7489fd4e5823f8ecde4913c517368757cd7e5757af214bb6f89d0",
+        "src/rewards/registry.py": "ae8d48fbd9023156441854aa7263dac24bdee9a41ce43a5e0020cd3ef2f6e7b4",
+        "src/rewards/registry_representation.py": "bb6379a20e507ab38cc074ae4062c928c916ac5d990e08f28193c14f81e3375b",
+        "src/rewards/replay.py": "9417650c47f10d88682fbafdc503227f7686a1845934487eb45e7d067532ddf2",
+        "src/rewards/reporting.py": "f4db24c7468265aa27ed7693ccf87dc078699434103bd2dbee3d5c296488c0cd",
+        "src/rewards/reproducibility.py": "42445ba540270a52fb73e0149dde79607475bdc9cba4909a3b2dff31f5dec97c",
+        "src/rewards/review_storage.py": "d1f810d5ae4cd7bc9ee879b34229b1847d5706844f427ad92ca7f0bb2dc4dd5d",
+        "src/rewards/rounding.py": "3cfd1a8e3e89dbe92eadd189e61446bc3dc71d907e4120839e6b800db896ccd5",
+        "src/rewards/runner.py": "3ee09110eb3b95ec65457c75bab88ef7e8880f2d953d9bb749172962914ba44d",
+        "src/rewards/schema.py": "3490f57e3923c31345c18dd17a2c0fa7311aa8e3228223b137f822109cdb5895",
+        "src/rewards/settlement.py": "8f112dc6754afb624704b99aa6a444d8d8d91cec7d0432817b30cda9c985f616",
+        "src/rewards/shapley.py": "46fb6b425e0928a85d4f9c5eba2b9478995b7f4b9bac38b9bc4556dd23885b9e",
+        "src/rewards/storage.py": "e6418990de3af9e8748b769c0c187ffd0d1093bd2851e0642cf667a208b09ceb",
+        "src/rewards/validation.py": "e0031f64e18ec6c5f9d425deb1add066a7ac6db9f276ea0fdba0760f8d4e1de5",
+        "src/rpc_audit.py": "23f91b448e6a064907a2bd2a7351374a9870b6302e427fc0c66af234548cdab2",
+        "src/rpc_transport.py": "2266c1423fef07ee0cd27ed5e8be455dddd97b858ec189fe411b3dec0cb7ad45",
+        "src/runtime_config.py": "1cb37b2dce7aa910dac31ca9bfaa7325aafc86f68f26fa155f80942c4777e52a",
+        "src/server.py": "52cf14b066d2ac5dc39c1e2bc91ce9fc00fde9c7b25407bb33b0e37932fe01c5",
+        "src/stability.py": "ead0f6ad8349448a3358589e652cc60d38b6c0c8d099b17ee34ed5124ec3e332",
+        "src/task.py": "b6b5e6aaaf79651f973bffec1caafb1dad6ddb98b1a5c6da05f75c0b0811c8ee",
+        "src/v7_bundle.py": "f9a600e44561779623e0fff71cf69db27b6291abf89d9c68ea5d0cf6b9249ecc",
+        "src/v7_runtime.py": "b6fd7542ad75b95bf3eac1a30da3a11e2a959d7433e2a63f5b5cb23f17dc829b"
+      },
+      "versions": {
+        "flwr": "1.25.0",
+        "joblib": "1.5.2",
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "rizemind": "0.0.3",
+        "scikit-learn": "1.7.2",
+        "xgboost": "3.1.3"
+      }
+    },
+    "ruff": {
+      "files": 116,
+      "passed": true
+    },
+    "safety": {
+      "blockchain_operations": false,
+      "budget_authorizations_registered": 0,
+      "final_test_access": false,
+      "live_permissions_activated": 0,
+      "new_real_reward_analyses": 0,
+      "payment_operations": false,
+      "real_data_training_attempts": 0
+    },
+    "schema_version": "v7_100_round_readiness_v1",
+    "seeds": [
+      {
+        "baseline_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\baseline.disabled.json",
+          "sha256": "fad01416e9cee6554dd88d9bc5e759cfe33be055209746305c4ee27af291a4c3"
+        },
+        "baseline_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed42_baseline_attempt_01",
+          "scope": "simulation",
+          "seed": 42
+        },
+        "baseline_ready": false,
+        "blockers": [
+          "new_100_round_matched_baseline_requires_separate_execution_approval",
+          "new_seed_specific_prospective_authorization_and_registry_proof_required",
+          "exact_capture_permission_requires_separate_approval",
+          "reward_analysis_permission_requires_verified_new_capture"
+        ],
+        "capture_configuration_status": "disabled_intent_only_missing_future_baseline_and_authorization",
+        "capture_execution_ready": false,
+        "capture_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed42_capture_attempt_01",
+          "scope": "simulation",
+          "seed": 42
+        },
+        "execution_enabled": false,
+        "experiment_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\experiment.disabled.json",
+          "sha256": "153ecd099b02dac6dd7bd753891af9b9bac9bee4cf9db875734991a8e3443972"
+        },
+        "frozen_inputs_verified": true,
+        "fully_validated": false,
+        "implementation_ready": true,
+        "live_budget_registered": false,
+        "manifest_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\inputs\\manifest.json",
+          "sha256": "16ca142b2bdfafe0efd0ad93b332ee26520c2f22a9a8a7a3163c41804d1dd352"
+        },
+        "output_paths": {
+          "analysis": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\future_runs\\analysis",
+          "baseline": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\future_runs\\baseline",
+          "capture": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\future_runs\\capture"
+        },
+        "prospective_inputs_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_42\\prospective_inputs.NOT_APPROVED.json",
+          "sha256": "4e77c4c60a9f00c9ed126462ebaf5277c4b34d1f84d8aa2eda69c91c28675e8b"
+        },
+        "reward_analysis_ready": false,
+        "seed": 42
+      },
+      {
+        "baseline_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\baseline.disabled.json",
+          "sha256": "c1fdfe3bb915987aaafd5445395cac163197d6a81545894e6474bda52658a085"
+        },
+        "baseline_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed123_baseline_attempt_01",
+          "scope": "simulation",
+          "seed": 123
+        },
+        "baseline_ready": false,
+        "blockers": [
+          "new_100_round_matched_baseline_requires_separate_execution_approval",
+          "new_seed_specific_prospective_authorization_and_registry_proof_required",
+          "exact_capture_permission_requires_separate_approval",
+          "reward_analysis_permission_requires_verified_new_capture"
+        ],
+        "capture_configuration_status": "disabled_intent_only_missing_future_baseline_and_authorization",
+        "capture_execution_ready": false,
+        "capture_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed123_capture_attempt_01",
+          "scope": "simulation",
+          "seed": 123
+        },
+        "execution_enabled": false,
+        "experiment_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\experiment.disabled.json",
+          "sha256": "9e583f3645108965847dd128bf8ed1c5007260c6b9ebb88b7cbf8cb63c3a1714"
+        },
+        "frozen_inputs_verified": true,
+        "fully_validated": false,
+        "implementation_ready": true,
+        "live_budget_registered": false,
+        "manifest_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\inputs\\manifest.json",
+          "sha256": "719f7043b231bf18178c63c1b07ac2b56d877d1a957dfd27c01fac885abf2783"
+        },
+        "output_paths": {
+          "analysis": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\future_runs\\analysis",
+          "baseline": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\future_runs\\baseline",
+          "capture": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\future_runs\\capture"
+        },
+        "prospective_inputs_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_123\\prospective_inputs.NOT_APPROVED.json",
+          "sha256": "5f676d38ebf39c8ceea02cf833058b00169ae40faf790120baacbbd610b770c2"
+        },
+        "reward_analysis_ready": false,
+        "seed": 123
+      },
+      {
+        "baseline_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\baseline.disabled.json",
+          "sha256": "084a5afdef2b1f27c77950bc3cc6413f8e66ae5e6a2cb6d4a2241b4cc69dae48"
+        },
+        "baseline_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed2026_baseline_attempt_01",
+          "scope": "simulation",
+          "seed": 2026
+        },
+        "baseline_ready": false,
+        "blockers": [
+          "new_100_round_matched_baseline_requires_separate_execution_approval",
+          "new_seed_specific_prospective_authorization_and_registry_proof_required",
+          "exact_capture_permission_requires_separate_approval",
+          "reward_analysis_permission_requires_verified_new_capture"
+        ],
+        "capture_configuration_status": "disabled_intent_only_missing_future_baseline_and_authorization",
+        "capture_execution_ready": false,
+        "capture_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed2026_capture_attempt_01",
+          "scope": "simulation",
+          "seed": 2026
+        },
+        "execution_enabled": false,
+        "experiment_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\experiment.disabled.json",
+          "sha256": "abaf0370a37cdfecf52001958490582ee91be7662e9ee7057988bd2f3b06a1a1"
+        },
+        "frozen_inputs_verified": true,
+        "fully_validated": false,
+        "implementation_ready": true,
+        "live_budget_registered": false,
+        "manifest_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\inputs\\manifest.json",
+          "sha256": "7bc51cf6194836db3e2e507224b57c5521043de5bf8d7a3182ffec43b558624a"
+        },
+        "output_paths": {
+          "analysis": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\future_runs\\analysis",
+          "baseline": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\future_runs\\baseline",
+          "capture": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\future_runs\\capture"
+        },
+        "prospective_inputs_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_2026\\prospective_inputs.NOT_APPROVED.json",
+          "sha256": "ae6fa26e3abbf678e0a2db7b372b79ab3f75b7e6b2ef2b39c059a3fbaf0dbe26"
+        },
+        "reward_analysis_ready": false,
+        "seed": 2026
+      },
+      {
+        "baseline_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\baseline.disabled.json",
+          "sha256": "01fb26454aae84686e0501179f259adc9971a24dd8a7653ebf6c26a958ce1a1e"
+        },
+        "baseline_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed777_baseline_attempt_01",
+          "scope": "simulation",
+          "seed": 777
+        },
+        "baseline_ready": false,
+        "blockers": [
+          "new_100_round_matched_baseline_requires_separate_execution_approval",
+          "new_seed_specific_prospective_authorization_and_registry_proof_required",
+          "exact_capture_permission_requires_separate_approval",
+          "reward_analysis_permission_requires_verified_new_capture"
+        ],
+        "capture_configuration_status": "disabled_intent_only_missing_future_baseline_and_authorization",
+        "capture_execution_ready": false,
+        "capture_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed777_capture_attempt_01",
+          "scope": "simulation",
+          "seed": 777
+        },
+        "execution_enabled": false,
+        "experiment_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\experiment.disabled.json",
+          "sha256": "e46a6068f273d570d61403f339a330078ebab6c01feaac3233d4a4d968835753"
+        },
+        "frozen_inputs_verified": true,
+        "fully_validated": false,
+        "implementation_ready": true,
+        "live_budget_registered": false,
+        "manifest_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\inputs\\manifest.json",
+          "sha256": "2a296faa7dc0cfa4646b6732ed35fef621e787afea0c3b11cdd93428929350e1"
+        },
+        "output_paths": {
+          "analysis": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\future_runs\\analysis",
+          "baseline": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\future_runs\\baseline",
+          "capture": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\future_runs\\capture"
+        },
+        "prospective_inputs_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_777\\prospective_inputs.NOT_APPROVED.json",
+          "sha256": "5c9e8f150103b210ec5a907921a24435492122a8ed4c46dcc3a6e36fb7d69898"
+        },
+        "reward_analysis_ready": false,
+        "seed": 777
+      },
+      {
+        "baseline_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\baseline.disabled.json",
+          "sha256": "9a0134d976a305975cea811212fe5713a54a0af1fc59ee4932a00812516b1416"
+        },
+        "baseline_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed1001_baseline_attempt_01",
+          "scope": "simulation",
+          "seed": 1001
+        },
+        "baseline_ready": false,
+        "blockers": [
+          "new_100_round_matched_baseline_requires_separate_execution_approval",
+          "new_seed_specific_prospective_authorization_and_registry_proof_required",
+          "exact_capture_permission_requires_separate_approval",
+          "reward_analysis_permission_requires_verified_new_capture"
+        ],
+        "capture_configuration_status": "disabled_intent_only_missing_future_baseline_and_authorization",
+        "capture_execution_ready": false,
+        "capture_identity": {
+          "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+          "policy_version": "adaptive_v1",
+          "run_id": "v7_100_seed1001_capture_attempt_01",
+          "scope": "simulation",
+          "seed": 1001
+        },
+        "execution_enabled": false,
+        "experiment_configuration": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\experiment.disabled.json",
+          "sha256": "4a5b3a414cdcc12a39809659a46bd42e6ce48b1c2fa319b208861a29871727cf"
+        },
+        "frozen_inputs_verified": true,
+        "fully_validated": false,
+        "implementation_ready": true,
+        "live_budget_registered": false,
+        "manifest_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\inputs\\manifest.json",
+          "sha256": "63eed1c57bb20ef1599faee248105caf6865da52e1930f0ea079c01383744282"
+        },
+        "output_paths": {
+          "analysis": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\future_runs\\analysis",
+          "baseline": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\future_runs\\baseline",
+          "capture": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\future_runs\\capture"
+        },
+        "prospective_inputs_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\plans_v2\\seed_1001\\prospective_inputs.NOT_APPROVED.json",
+          "sha256": "3d6b0f39df31b78d8b5c5c310cc5392e006b871b1b48b4aa9351d3e4f2df9d51"
+        },
+        "reward_analysis_ready": false,
+        "seed": 1001
+      }
+    ],
+    "status": "ENGINEERING_READY_EXECUTION_DISABLED",
+    "stopping": {
+      "comparison": "strict score > best + 1e-12",
+      "min_delta": "1e-12",
+      "minimum_cycles": 15,
+      "patience": 15
+    },
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "focused_tests_not_double_counted": true,
+      "new_unique": 28,
+      "prior_1786_retained": true,
+      "reward": 1803,
+      "shard_release_reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_round_upgrade_20261117_01\\regression_tests_final\\full_reward_shards_release.json",
+        "sha256": "89fb5402947b68ef4be036d397155699ba3f8a91bdc25799806e2f946039d23d"
+      },
+      "skips": 0,
+      "unique_total": 1814,
+      "v7": 11
+    }
+  }
+}

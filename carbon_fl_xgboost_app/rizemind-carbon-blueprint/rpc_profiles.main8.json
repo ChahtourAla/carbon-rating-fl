@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "selection": {
+    "basis": "Eight services with completed seed-42 full pilot runs. Selection on observed success; future reliability is not guaranteed. New campaign excludes all previous observations from its repetitions.",
+    "pilot_evidence": {
+      "path": "artifacts/comparison/pilot_review_261031/attempt_audit.csv",
+      "sha256": "45b39c8a0e3174c64141b66c33db7b6adcb8c07641e4bc6f4f3a7efd1b3a4549"
+    },
+    "excluded_from_main12": [
+      "arc-testnet-blockdaemon",
+      "base-sepolia-tenderly",
+      "base-sepolia-thirdweb",
+      "hedera-testnet-thirdweb"
+    ]
+  },
+  "profiles": {
+    "hedera-testnet-hashio": {
+      "network": "hedera-testnet",
+      "provider": "Hashio",
+      "endpoint_id": "hedera-testnet-hashio-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://testnet.hashio.io/api",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    },
+    "base-sepolia-blockreq": {
+      "network": "base-sepolia",
+      "provider": "BlockReq",
+      "endpoint_id": "base-sepolia-blockreq-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://base-sepolia-rpc.blockreq.com/v1/rpc/public",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    },
+    "base-sepolia-publicnode": {
+      "network": "base-sepolia",
+      "provider": "PublicNode",
+      "endpoint_id": "base-sepolia-publicnode-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://base-sepolia-rpc.publicnode.com",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    },
+    "base-sepolia-drpc": {
+      "network": "base-sepolia",
+      "provider": "dRPC",
+      "endpoint_id": "base-sepolia-drpc-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://base-sepolia.drpc.org",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed",
+      "aggregator": true
+    },
+    "base-sepolia-official": {
+      "network": "base-sepolia",
+      "provider": "Base",
+      "endpoint_id": "base-sepolia-official-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://sepolia.base.org",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    },
+    "arc-testnet-quicknode": {
+      "network": "arc-testnet",
+      "provider": "QuickNode",
+      "endpoint_id": "arc-testnet-quicknode-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://rpc.quicknode.testnet.arc.io",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    },
+    "arc-testnet-drpc": {
+      "network": "arc-testnet",
+      "provider": "dRPC",
+      "endpoint_id": "arc-testnet-drpc-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://rpc.drpc.testnet.arc.io",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed",
+      "aggregator": true
+    },
+    "arc-testnet-circle": {
+      "network": "arc-testnet",
+      "provider": "Circle",
+      "endpoint_id": "arc-testnet-circle-v1",
+      "version": 1,
+      "tier": "anonymous-public-candidate",
+      "url": "https://rpc.testnet.arc.io",
+      "endpoint_variant": "standard",
+      "documentation_status": "user-supplied; basic-read probes only; access and quota not guaranteed"
+    }
+  }
+}

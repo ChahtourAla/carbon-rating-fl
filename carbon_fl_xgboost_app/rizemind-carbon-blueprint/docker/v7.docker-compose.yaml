@@ -1,0 +1,53 @@
+name: rizemind-v7
+
+x-exec: &exec
+  build:
+    context: ..
+    dockerfile: docker/superexec.Dockerfile
+  image: rizemind-v7-superexec:1.25.0
+  env_file: ../.env
+  environment:
+    RIZENET_MNEMONIC: ${RIZENET_MNEMONIC:?Set RIZENET_MNEMONIC in .env or the shell}
+    V7_RESOURCE_ROOT: /app
+    PYTHONUNBUFFERED: "1"
+  volumes:
+    - ../artifacts/v7_inputs:/app/v7-inputs:ro
+    - ../artifacts/comparison:/app/comparison-output
+    - ../forge:/app/forge:ro
+    - ../networks.json:/app/networks.json:ro
+  extra_hosts:
+    - host.docker.internal:host-gateway
+
+services:
+  superlink:
+    image: flwr/superlink:1.25.0
+    ports: ["9093:9093"]
+    command: ["--insecure", "--isolation", "process"]
+  serverapp:
+    <<: *exec
+    depends_on: [superlink]
+    command: ["--insecure", "--plugin-type", "serverapp", "--appio-api-address", "superlink:9091"]
+  node0:
+    image: flwr/supernode:1.25.0
+    depends_on: [superlink]
+    command: ["--insecure", "--superlink", "superlink:9092", "--node-config", "partition-id=0 num-partitions=3", "--clientappio-api-address", "0.0.0.0:9094", "--isolation", "process"]
+  node1:
+    image: flwr/supernode:1.25.0
+    depends_on: [superlink]
+    command: ["--insecure", "--superlink", "superlink:9092", "--node-config", "partition-id=1 num-partitions=3", "--clientappio-api-address", "0.0.0.0:9094", "--isolation", "process"]
+  node2:
+    image: flwr/supernode:1.25.0
+    depends_on: [superlink]
+    command: ["--insecure", "--superlink", "superlink:9092", "--node-config", "partition-id=2 num-partitions=3", "--clientappio-api-address", "0.0.0.0:9094", "--isolation", "process"]
+  client0:
+    <<: *exec
+    depends_on: [node0]
+    command: ["--insecure", "--plugin-type", "clientapp", "--appio-api-address", "node0:9094"]
+  client1:
+    <<: *exec
+    depends_on: [node1]
+    command: ["--insecure", "--plugin-type", "clientapp", "--appio-api-address", "node1:9094"]
+  client2:
+    <<: *exec
+    depends_on: [node2]
+    command: ["--insecure", "--plugin-type", "clientapp", "--appio-api-address", "node2:9094"]

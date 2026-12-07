@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "receipt_timeout_seconds": 180,
+  "confirmation_depth": 1,
+  "finality_observation_timeout_seconds": 30,
+  "networks": {
+    "localnet": {
+      "chain_id": 31337,
+      "rpc_env": "LOCALNET_RPC_URL",
+      "rpc_url": "http://127.0.0.1:8545",
+      "currency": "ETH",
+      "decimals": 18,
+      "fee_adapter": "evm",
+      "explorer": null,
+      "faucet": null
+    },
+    "base-sepolia": {
+      "chain_id": 84532,
+      "rpc_env": "BASE_SEPOLIA_RPC_URL",
+      "rpc_url": "https://sepolia.base.org",
+      "currency": "ETH",
+      "decimals": 18,
+      "fee_adapter": "op_stack",
+      "explorer": "https://sepolia.basescan.org",
+      "faucet": "https://docs.base.org/base-chain/tools/network-faucets"
+    },
+    "arc-testnet": {
+      "chain_id": 5042002,
+      "rpc_env": "ARC_TESTNET_RPC_URL",
+      "rpc_url": "https://rpc.testnet.arc.io",
+      "currency": "USDC",
+      "decimals": 18,
+      "fee_adapter": "evm",
+      "explorer": "https://explorer.testnet.arc.io",
+      "faucet": "https://faucet.circle.com"
+    },
+    "rizenet-testnet": {
+      "chain_id": 79123,
+      "rpc_env": "RIZENET_TESTNET_RPC_URL",
+      "rpc_url": "https://testnet.rizenet.io",
+      "currency": "RIZE",
+      "decimals": 18,
+      "fee_adapter": "evm",
+      "explorer": "https://testnet-explorer.rizenet.io",
+      "faucet": "https://rizenet.io/faucets",
+      "deployer_allowlist": "https://docs.t-rize.io/docs/rizenet/Getting%20Started/deployer-allowlist",
+      "archived": true
+    },
+    "hedera-testnet": {
+      "chain_id": 296,
+      "rpc_env": "HEDERA_TESTNET_RPC_URL",
+      "rpc_url": "https://testnet.hashio.io/api",
+      "currency": "HBAR",
+      "decimals": 18,
+      "fee_adapter": "hedera",
+      "mirror_env": "HEDERA_TESTNET_MIRROR_URL",
+      "mirror_url": "https://testnet.mirrornode.hedera.com/api/v1",
+      "explorer": "https://hashscan.io/testnet",
+      "faucet": "https://portal.hedera.com/faucet",
+      "finality_semantics": "hashgraph_consensus_mirror_observation",
+      "native_ledger_decimals": 8
+    }
+  },
+  "recommendation": {
+    "minimum_completed_repeats_per_seed": 2,
+    "minimum_success_rate": 0.99,
+    "priorities": [
+      "reliability",
+      "confirmation_latency",
+      "runtime"
+    ],
+    "cross_currency_cost_ranking": false
+  },
+  "comparison_networks": [
+    "base-sepolia",
+    "arc-testnet",
+    "hedera-testnet"
+  ]
+}

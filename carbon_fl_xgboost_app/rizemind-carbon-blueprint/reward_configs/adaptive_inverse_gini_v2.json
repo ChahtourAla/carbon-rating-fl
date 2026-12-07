@@ -1,0 +1,16 @@
+{
+  "schema_version": "offline_reward_policy_v2",
+  "policy_version": "adaptive_inverse_gini_v2",
+  "precision": "0.01",
+  "positive_basic_formula": "2/5-normalized_contribution_gini/5",
+  "basic_min_fraction": "1/5",
+  "basic_max_fraction": "2/5",
+  "round1": "equal_basic_100_percent_no_attribution",
+  "no_positive": "one_fifth_basic_four_fifths_retained_gini_unavailable",
+  "no_basic_eligible": "retain_full_budget",
+  "scores": "positive_signed_only_if_basic_and_bonus_eligible",
+  "gini_population": "basic_eligible_including_zero_scores",
+  "rounding": "largest_remainder_basic_first_bonus_rotation_v1",
+  "scope": "offline_nonpayable_policy_reallocation",
+  "payment_authority": false
+}

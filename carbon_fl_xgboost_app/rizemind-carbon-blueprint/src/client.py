@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     import xgboost as xgb
 
 
+from src.observability import phase
+
+
 class FlowerClient(NumPyClient):
     """NumPyClient wrapper around the carbon XGBoost local training logic."""
 
@@ -43,6 +46,7 @@ class FlowerClient(NumPyClient):
         self.num_local_round = 0
         self.num_class = 0
 
+    @phase("input_loading")
     def _ensure_loaded(self) -> None:
         if self._loaded:
             return
@@ -50,63 +54,35 @@ class FlowerClient(NumPyClient):
         import numpy as np
         import xgboost as xgb
 
-        from src.task import (
-            compress_model_bytes,
-            decompress_model_bytes,
-            ensure_num_class,
-            load_data,
-            model_payload_to_ndarray,
-            ndarray_to_model_payload,
-            replace_keys,
-            unflatten_dict,
+        if self.run_config.get("v7-bundle-root"):
+            from src.task import (
+                compress_model_bytes,
+                decompress_model_bytes,
+                model_payload_to_ndarray,
+                ndarray_to_model_payload,
+            )
+            from src.v7_bundle import from_run_config
+
+            bundle = from_run_config(self.run_config)
+            if self.num_partitions != 3:
+                raise ValueError("V7 requires three nodes")
+            self.dtrain, self.dvalid, _, _ = bundle.client(self.partition_id)
+            self.params = dict(bundle.params)
+            self.num_local_round = bundle.config["local-boosting-rounds"]
+            self.num_class = 3
+            self._np, self._xgb = np, xgb
+            self._compress_model_bytes = compress_model_bytes
+            self._decompress_model_bytes = decompress_model_bytes
+            self._model_payload_to_ndarray = model_payload_to_ndarray
+            self._ndarray_to_model_payload = ndarray_to_model_payload
+            self._loaded = True
+            return
+
+        raise ValueError(
+            "Legacy data loading is disabled; prepare and select V7 inputs"
         )
 
-        partition_type = str(self.run_config.get("partition-type", "iid"))
-        partition_label_column = str(
-            self.run_config.get("partition-label-column", "label")
-        )
-        partition_alpha = float(self.run_config.get("partition-alpha", 0.5))
-        partition_min_size = int(self.run_config.get("partition-min-size", 10))
-        partition_seed = int(self.run_config.get("partition-seed", 42))
-        active_agencies = str(self.run_config.get("active-agencies", "all"))
-        agency_data_mode = str(self.run_config.get("agency-data-mode", "default"))
-        agency_nodes_per_agency = int(
-            self.run_config.get("agency-nodes-per-agency", 1)
-        )
-        client_valid_fraction = float(
-            self.run_config.get("client-valid-fraction", 0.0)
-        )
-        self.num_local_round = int(self.run_config["local-epochs"])
-
-        self.dtrain, self.dvalid, _num_train, _num_val = load_data(
-            partition_id=self.partition_id,
-            num_partitions=self.num_partitions,
-            valid_fraction=client_valid_fraction,
-            seed=partition_seed,
-            partition_type=partition_type,
-            partition_label_column=partition_label_column,
-            partition_alpha=partition_alpha,
-            partition_min_size=partition_min_size,
-            active_agencies=active_agencies,
-            agency_data_mode=agency_data_mode,
-            agency_nodes_per_agency=agency_nodes_per_agency,
-        )
-
-        cfg = replace_keys(unflatten_dict(dict(self.run_config)))
-        self.params = dict(cfg["params"])
-        self.num_class = ensure_num_class(
-            self.params,
-            partition_type=partition_type,
-            agency_data_mode=agency_data_mode,
-        )
-        self._np = np
-        self._xgb = xgb
-        self._compress_model_bytes = compress_model_bytes
-        self._decompress_model_bytes = decompress_model_bytes
-        self._model_payload_to_ndarray = model_payload_to_ndarray
-        self._ndarray_to_model_payload = ndarray_to_model_payload
-        self._loaded = True
-
+    @phase("client_fit")
     def fit(
         self,
         parameters: NDArrays,
@@ -118,7 +94,11 @@ class FlowerClient(NumPyClient):
         assert self._np is not None
         assert self._xgb is not None
 
+        import time
+
         from src.task import local_boost_and_slice
+
+        fit_started = time.perf_counter()
 
         if not parameters or len(parameters[0]) == 0:
             bst = self._xgb.train(
@@ -140,8 +120,16 @@ class FlowerClient(NumPyClient):
         local_model = bst.save_raw("json")
         model_payload = self._compress_model_bytes(local_model)
         model_np = self._model_payload_to_ndarray(model_payload)
-        return [model_np], int(self.dtrain.num_row()), {}
+        return (
+            [model_np],
+            int(self.dtrain.num_row()),
+            {
+                "partition_id": self.partition_id,
+                "fit_compute_seconds": time.perf_counter() - fit_started,
+            },
+        )
 
+    @phase("client_evaluate")
     def evaluate(
         self,
         parameters: NDArrays,
@@ -155,11 +143,15 @@ class FlowerClient(NumPyClient):
         from src.task import evaluate_booster
 
         if not parameters or len(parameters[0]) == 0:
-            return 1.0, int(self.dvalid.num_row()), {
-                "accuracy": 0.0,
-                "f1_macro": 0.0,
-                "f1_weighted": 0.0,
-            }
+            return (
+                1.0,
+                int(self.dvalid.num_row()),
+                {
+                    "accuracy": 0.0,
+                    "f1_macro": 0.0,
+                    "f1_weighted": 0.0,
+                },
+            )
 
         bst = self._xgb.Booster(params=self.params)
         model_payload = self._ndarray_to_model_payload(parameters[0])

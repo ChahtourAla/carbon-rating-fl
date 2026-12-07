@@ -23,3 +23,17 @@ carbon_fl_xgboost_app/artifacts/v6_current_run.txt
 carbon_fl_xgboost_app/artifacts/v7_current_run.txt
 carbon_fl_xgboost_app/artifacts/v6_run_logs/
 carbon_fl_xgboost_app/artifacts/v7_run_logs/
+
+# Diagnostic model/prediction outputs stay local; share curated reports explicitly.
+carbon_fl_xgboost_app/artifacts/diagnostics/
+carbon_fl_xgboost_app/artifacts/diagnostic_logs/
+carbon_fl_xgboost_app/artifacts/diagnostic_current_run.txt
+
+# Local research history and manuscript working copies; curated summaries may be force-added.
+/carbon_fl_xgboost_app/rizemind-carbon-blueprint/reward_validation/
+/carbon_fl_xgboost_app/rizemind-carbon-blueprint/research_reports/
+/carbon_fl_xgboost_app/rizemind-carbon-blueprint/validation/
+/carbon_fl_xgboost_app/rizemind-carbon-blueprint/.flwr/
+/carbon_fl_xgboost_app/rizemind-carbon-blueprint/forge/broadcast/*/296/
+/paper_edit_work/
+/paper_update_notes/

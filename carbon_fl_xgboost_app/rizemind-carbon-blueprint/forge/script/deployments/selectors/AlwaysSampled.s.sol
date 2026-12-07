@@ -28,7 +28,7 @@ contract DeployAlwaysSampled is Script {
             return;
         }
         
-        vm.startBroadcast();
+        vm.startBroadcast(vm.envUint("PRIVATE_KEY"));
         console.log("Deploying AlwaysSampled...");
         // Deploy AlwaysSampled implementation
         AlwaysSampled deployment = new AlwaysSampled();

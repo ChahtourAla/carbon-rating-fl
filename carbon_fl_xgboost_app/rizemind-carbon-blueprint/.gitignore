@@ -13,5 +13,15 @@ wheels/
 .env
 .env.*
 !.env.example
+!.env.rpc.example
 
 mlruns/
+.uv-cache/
+artifacts/v7_inputs/
+artifacts/v7_equivalence*/
+artifacts/comparison/
+artifacts/
+/None/
+
+# Isolated short-path native Flower package caches
+.f/

@@ -163,7 +163,9 @@ class RuntimeConfigTests(unittest.TestCase):
                 "base_sepolia_model",
             )
             self.assertEqual(
-                toml_config.get("tool.web3.swarm.factory_v1.local_factory_deployment_path"),
+                toml_config.get(
+                    "tool.web3.swarm.factory_v1.local_factory_deployment_path"
+                ),
                 "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json",
             )
             self.assertEqual(
@@ -256,7 +258,9 @@ class RuntimeConfigTests(unittest.TestCase):
                 "arc_testnet_model",
             )
             self.assertEqual(
-                toml_config.get("tool.web3.swarm.factory_v1.local_factory_deployment_path"),
+                toml_config.get(
+                    "tool.web3.swarm.factory_v1.local_factory_deployment_path"
+                ),
                 "forge/broadcast/SwarmV1Factory.s.sol/5042002/run-latest.json",
             )
             self.assertEqual(
@@ -333,7 +337,9 @@ class RuntimeConfigTests(unittest.TestCase):
                 "https://sepolia.base.org",
             )
             self.assertEqual(
-                toml_config.get("tool.web3.swarm.factory_v1.local_factory_deployment_path"),
+                toml_config.get(
+                    "tool.web3.swarm.factory_v1.local_factory_deployment_path"
+                ),
                 "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json",
             )
 
@@ -406,7 +412,9 @@ class RuntimeConfigTests(unittest.TestCase):
                 "http://localhost:8545",
             )
             self.assertEqual(
-                toml_config.get("tool.web3.swarm.factory_v1.local_factory_deployment_path"),
+                toml_config.get(
+                    "tool.web3.swarm.factory_v1.local_factory_deployment_path"
+                ),
                 "forge/broadcast/SwarmV1Factory.s.sol/31337/run-latest.json",
             )
 

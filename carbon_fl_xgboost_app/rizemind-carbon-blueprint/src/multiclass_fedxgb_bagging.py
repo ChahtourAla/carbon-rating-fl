@@ -10,11 +10,16 @@ from pathlib import Path
 from typing import Any
 
 import xgboost as xgb
-from flwr.common import Metrics, Parameters, Scalar, ndarrays_to_parameters, parameters_to_ndarrays
+from flwr.common import (
+    EvaluateRes,
+    Parameters,
+    Scalar,
+    ndarrays_to_parameters,
+    parameters_to_ndarrays,
+)
 from flwr.server.client_proxy import ClientProxy
 from flwr.server.strategy import FedXgbBagging
 from flwr.server.strategy.aggregate import weighted_loss_avg
-from flwr.common import EvaluateRes
 
 from src.task import (
     compress_model_bytes,
@@ -65,9 +70,7 @@ def _aggregate_multiclass_bagging(
     for curr_ptr in curr_indptr[1:]:
         prev_model["iteration_indptr"].append(prev_last + int(curr_ptr))
 
-    prev_model["gbtree_model_param"]["num_trees"] = str(
-        prev_num_trees + curr_num_trees
-    )
+    prev_model["gbtree_model_param"]["num_trees"] = str(prev_num_trees + curr_num_trees)
     return bytes(json.dumps(bst_prev), "utf-8")
 
 
@@ -165,9 +168,7 @@ class CarbonFedXgbBagging(FedXgbBagging):
             {
                 "round": int(round_id),
                 "swarm_round": (
-                    int(swarm_round_id)
-                    if swarm_round_id is not None
-                    else int(round_id)
+                    int(swarm_round_id) if swarm_round_id is not None else int(round_id)
                 ),
                 "trainer_scores": [
                     {
@@ -526,9 +527,7 @@ class CarbonFedXgbBagging(FedXgbBagging):
                         "loss": float(round_entry["loss"]),
                         "val_accuracy": float(round_metrics.get("accuracy", 0.0)),
                         "val_f1_macro": float(round_metrics.get("f1_macro", 0.0)),
-                        "val_f1_weighted": float(
-                            round_metrics.get("f1_weighted", 0.0)
-                        ),
+                        "val_f1_weighted": float(round_metrics.get("f1_weighted", 0.0)),
                         "distribute_tx_hash": str(round_entry["distribute_tx_hash"]),
                         "next_round_tx_hash": str(round_entry["next_round_tx_hash"]),
                     }

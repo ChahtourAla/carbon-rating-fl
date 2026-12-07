@@ -72,9 +72,7 @@ class CentralValidationSelectionTests(unittest.TestCase):
             min_evaluate_clients=1,
             min_available_clients=1,
             evaluate_metrics_aggregation_fn=lambda _: {},
-            initial_parameters=ndarrays_to_parameters(
-                [np.array([], dtype=np.uint8)]
-            ),
+            initial_parameters=ndarrays_to_parameters([np.array([], dtype=np.uint8)]),
         )
 
     def test_distributed_metrics_do_not_overwrite_central_history(self) -> None:
@@ -114,9 +112,7 @@ class CentralValidationSelectionTests(unittest.TestCase):
 
             result = strategy._evaluate_global_model(
                 server_round=0,
-                parameters=ndarrays_to_parameters(
-                    [np.array([], dtype=np.uint8)]
-                ),
+                parameters=ndarrays_to_parameters([np.array([], dtype=np.uint8)]),
                 config={},
             )
 

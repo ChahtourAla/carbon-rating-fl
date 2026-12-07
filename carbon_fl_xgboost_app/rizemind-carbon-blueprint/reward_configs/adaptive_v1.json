@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "adaptive_v1",
+  "precision": "0.01",
+  "registered_agencies": ["calyx", "bezero", "sylvera"],
+  "round1": {
+    "method": "equal_basic",
+    "basic_fraction": "1.00",
+    "use_shapley": false,
+    "use_contribution_gini": false,
+    "use_adaptive_split": false,
+    "require_successful_round": true
+  },
+  "adaptive": {
+    "starts_at_round": 2,
+    "contribution_metric": "macro_f1",
+    "classes": [0, 1, 2],
+    "zero_division": 0,
+    "utility": "coalition_macro_f1_minus_starting_macro_f1",
+    "shapley_method": "exact",
+    "preserve_signed_contributions": true,
+    "bonus_score_rule": "positive_eligible_only",
+    "gini_input": "nonnegative_bonus_scores",
+    "gini_population": "basic_eligible_including_zeros",
+    "normalized_gini": true,
+    "basic_min_fraction": "0.20",
+    "basic_max_fraction": "0.40",
+    "contribution_gini_weight": "0.20",
+    "minimum_contribution_threshold": null,
+    "require_all_coalitions": true,
+    "verify_all_agency_predictions": true,
+    "missing_evidence_action": "hold"
+  },
+  "participation": {
+    "basic_for_zero_contribution": true,
+    "basic_for_negative_contribution": true,
+    "bonus_requires_positive_contribution": true,
+    "rejected_or_ineligible_reward": "none",
+    "record_zero_negative_history": true,
+    "automatic_penalties": false,
+    "automatic_bans": false,
+    "consecutive_warning_threshold": null
+  },
+  "fallback": {
+    "no_positive_basic_fraction": "0.20",
+    "no_positive_retained_fraction": "0.80",
+    "no_positive_bonus_fraction": "0",
+    "contribution_gini_status": "unavailable",
+    "no_eligible_action": "retain_full_budget",
+    "missing_evidence_action": "hold",
+    "applies_from_round": 2
+  },
+  "accounting": {
+    "round_allocation_status": "finalized_unpaid",
+    "accumulation_source": "sum_finalized_round_records",
+    "duplicate_round_action": "reject_conflicts_reuse_identical",
+    "rounding_method": "largest_remainder",
+    "tie_break_rule": "predeclared_round_dependent_order",
+    "tie_order_saved_before_results": true,
+    "transfers_per_round": false,
+    "settlement_requires_run_success": true,
+    "settlement_requires_all_round_rewards": true,
+    "settlement_requires_explicit_approval": true,
+    "verified_v7_early_stop_is_success": true,
+    "failed_run_action": "preserve_records_hold_totals",
+    "merge_failed_run_rewards": false,
+    "retained_budget_auto_carry_forward": false
+  },
+  "operations": {
+    "blockchain_execution": false,
+    "real_settlement_authority": null,
+    "wallet_ownership_verification": null,
+    "blockchain_network": null,
+    "token_identifier": null,
+    "token_precision": null,
+    "virtual_unit_conversion": null,
+    "entitlement_run_authorization": null,
+    "transaction_signing": false,
+    "transaction_submission": false
+  }
+}

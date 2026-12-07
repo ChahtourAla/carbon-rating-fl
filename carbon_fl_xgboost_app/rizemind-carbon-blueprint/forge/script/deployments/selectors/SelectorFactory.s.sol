@@ -17,7 +17,7 @@ contract DeploySelectorFactory is Script {
             return;
         }
         
-        vm.startBroadcast();
+        vm.startBroadcast(vm.envUint("PRIVATE_KEY"));
 
         SelectorFactory selectorFactory = new SelectorFactory(owner);
 
@@ -29,10 +29,11 @@ contract DeploySelectorFactory is Script {
     
     function isDeployed() public view returns (bool) {
         try vm.envAddress("SELECTOR_FACTORY") returns (address envAddress) {
-            return true;
+            return envAddress.code.length > 0;
         } catch {
             try DevOpsTools.get_most_recent_deployment("SelectorFactory", block.chainid) returns (address factoryAddress) {
-                return true;
+                // Broadcast files survive an Anvil restart; contract state does not.
+                return factoryAddress.code.length > 0;
             } catch {
                 return false;
             }

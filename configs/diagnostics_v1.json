@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "reference_run": "carbon_fl_xgboost_app/artifacts/experiments_v7/complete_v7_20260925_215345",
+  "execution_config": "configs/experiment_execution_v7.json",
+  "ratings": "derived_data/human_only_project_datasets/human_only_project_dataset_v2/human_rating_records.csv",
+  "seeds": [
+    42,
+    123,
+    2026,
+    777,
+    1001
+  ],
+  "bootstrap_repetitions": 1000,
+  "bootstrap_seed": 619,
+  "hash_bins": 128,
+  "volume_fractions": [
+    0.25,
+    0.5
+  ],
+  "training": {
+    "cycles": 60,
+    "local_rounds": 1,
+    "patience": 15,
+    "minimum_cycles": 15,
+    "parameters": {
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "eval_metric": "mlogloss",
+      "eta": 0.03,
+      "max_depth": 5,
+      "min_child_weight": 1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0.0,
+      "reg_lambda": 2.0,
+      "gamma": 0.0,
+      "tree_method": "hist",
+      "nthread": 1,
+      "base_score": 0.5
+    }
+  },
+  "smoke": {
+    "seeds": [
+      42
+    ],
+    "cycles": 2,
+    "bootstrap_repetitions": 30,
+    "cadt_rows": 180
+  },
+  "experiments": [
+    {
+      "id": "agency_all",
+      "group": "clients",
+      "baseline": null,
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "agency_all_cyclic",
+      "group": "clients",
+      "baseline": "agency_all",
+      "strategy": "cyclic",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "without_calyx",
+      "group": "clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "exclude": "calyx",
+      "scope": "fit_only"
+    },
+    {
+      "id": "without_calyx_refit",
+      "group": "clients",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [],
+      "exclude": "calyx",
+      "scope": "included_training_refit",
+      "comparators": [
+        "without_calyx"
+      ]
+    },
+    {
+      "id": "size_control_calyx",
+      "group": "extended_clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "match_removed": "calyx"
+    },
+    {
+      "id": "without_bezero",
+      "group": "clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "exclude": "bezero",
+      "scope": "fit_only"
+    },
+    {
+      "id": "without_bezero_refit",
+      "group": "clients",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [],
+      "exclude": "bezero",
+      "scope": "included_training_refit",
+      "comparators": [
+        "without_bezero"
+      ]
+    },
+    {
+      "id": "size_control_bezero",
+      "group": "extended_clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "match_removed": "bezero"
+    },
+    {
+      "id": "without_sylvera",
+      "group": "clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "exclude": "sylvera",
+      "scope": "fit_only"
+    },
+    {
+      "id": "without_sylvera_refit",
+      "group": "clients",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [],
+      "exclude": "sylvera",
+      "scope": "included_training_refit",
+      "comparators": [
+        "without_sylvera"
+      ]
+    },
+    {
+      "id": "size_control_sylvera",
+      "group": "extended_clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "match_removed": "sylvera"
+    },
+    {
+      "id": "agency_all_refit",
+      "group": "clients",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "central_union",
+      "group": "matched",
+      "baseline": "agency_all",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "resolved_central",
+      "group": "matched",
+      "baseline": "resolved_bagging",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "resolved": true
+    },
+    {
+      "id": "resolved_bagging",
+      "group": "matched",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "resolved": true
+    },
+    {
+      "id": "hash_pooled_central",
+      "group": "preprocessing",
+      "baseline": "central_union",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "hash_pooled",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "hash_pooled_bagging",
+      "group": "preprocessing",
+      "baseline": "agency_all",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "hash_pooled",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "hash_local_central",
+      "group": "preprocessing",
+      "baseline": "hash_pooled_central",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "hash_local",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "hash_local_bagging",
+      "group": "preprocessing",
+      "baseline": "hash_pooled_bagging",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "hash_local",
+      "target": "three",
+      "drop": []
+    },
+    {
+      "id": "cadt_human",
+      "group": "cadt",
+      "baseline": null,
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "human"
+    },
+    {
+      "id": "cadt_raw",
+      "group": "cadt",
+      "baseline": "cadt_human",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "raw"
+    },
+    {
+      "id": "cadt_confidence",
+      "group": "cadt",
+      "baseline": "cadt_human",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "confidence"
+    },
+    {
+      "id": "cadt_equal",
+      "group": "cadt",
+      "baseline": "cadt_human",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "equal",
+      "comparators": [
+        "cadt_configured"
+      ]
+    },
+    {
+      "id": "cadt_configured",
+      "group": "cadt",
+      "baseline": "cadt_human",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "configured",
+      "comparators": [
+        "cadt_raw"
+      ]
+    },
+    {
+      "id": "cadt_central_teacher",
+      "group": "cadt",
+      "baseline": "cadt_human",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "central_teacher",
+      "comparators": [
+        "cadt_configured"
+      ]
+    },
+    {
+      "id": "volume_0_25_natural",
+      "group": "volume",
+      "baseline": "cadt_configured",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "configured",
+      "fraction": 0.25,
+      "mass": "natural"
+    },
+    {
+      "id": "volume_0_25_fixed_mass",
+      "group": "volume",
+      "baseline": "cadt_configured",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "configured",
+      "fraction": 0.25,
+      "mass": "fixed_mass"
+    },
+    {
+      "id": "volume_0_5_natural",
+      "group": "volume",
+      "baseline": "cadt_configured",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "configured",
+      "fraction": 0.5,
+      "mass": "natural"
+    },
+    {
+      "id": "volume_0_5_fixed_mass",
+      "group": "volume",
+      "baseline": "cadt_configured",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "three",
+      "drop": [],
+      "cadt": "configured",
+      "fraction": 0.5,
+      "mass": "fixed_mass"
+    },
+    {
+      "id": "binary_central",
+      "group": "mapping",
+      "baseline": "binary_bagging",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "upper_vs_rest",
+      "drop": []
+    },
+    {
+      "id": "binary_bagging",
+      "group": "mapping",
+      "baseline": null,
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "reference",
+      "target": "upper_vs_rest",
+      "drop": []
+    },
+    {
+      "id": "drop_dates_central",
+      "group": "features",
+      "baseline": "central_union_refit",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "start_year",
+        "start_month",
+        "start_quarter",
+        "start_dayofyear",
+        "start_date_missing"
+      ]
+    },
+    {
+      "id": "drop_dates_bagging",
+      "group": "features",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "start_year",
+        "start_month",
+        "start_quarter",
+        "start_dayofyear",
+        "start_date_missing"
+      ]
+    },
+    {
+      "id": "drop_status_central",
+      "group": "features",
+      "baseline": "central_union_refit",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "status"
+      ]
+    },
+    {
+      "id": "drop_status_bagging",
+      "group": "features",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "status"
+      ]
+    },
+    {
+      "id": "drop_credits_central",
+      "group": "features",
+      "baseline": "central_union_refit",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "credits_amount_hint"
+      ]
+    },
+    {
+      "id": "drop_credits_bagging",
+      "group": "features",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "credits_amount_hint"
+      ]
+    },
+    {
+      "id": "drop_combined_central",
+      "group": "features",
+      "baseline": "central_union_refit",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "start_year",
+        "start_month",
+        "start_quarter",
+        "start_dayofyear",
+        "start_date_missing",
+        "status",
+        "credits_amount_hint"
+      ]
+    },
+    {
+      "id": "drop_combined_bagging",
+      "group": "features",
+      "baseline": "agency_all_refit",
+      "strategy": "bagging",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": [
+        "start_year",
+        "start_month",
+        "start_quarter",
+        "start_dayofyear",
+        "start_date_missing",
+        "status",
+        "credits_amount_hint"
+      ]
+    },
+    {
+      "id": "central_union_refit",
+      "group": "matched",
+      "baseline": "agency_all_refit",
+      "strategy": "central",
+      "agencies": [
+        "calyx",
+        "bezero",
+        "sylvera"
+      ],
+      "preprocessing": "onehot",
+      "target": "three",
+      "drop": []
+    }
+  ],
+  "central_rounds_per_cycle": 3
+}

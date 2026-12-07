@@ -25,6 +25,10 @@
 The clean, provenance-preserving human-only dataset build is documented in
 [docs/HUMAN_ONLY_PROJECT_DATASET.md](docs/HUMAN_ONLY_PROJECT_DATASET.md).
 
+The exploratory diagnostic suite for the saved five-seed study is documented in
+[docs/DIAGNOSTICS_RUN_GUIDE.md](docs/DIAGNOSTICS_RUN_GUIDE.md), with an implementation
+and verification checklist in [docs/DIAGNOSTIC_IMPLEMENTATION.md](docs/DIAGNOSTIC_IMPLEMENTATION.md).
+
 The deterministic project-group split implementation and its currently blocked
 scientific dependency are documented in
 [docs/PROJECT_GROUP_SPLITS.md](docs/PROJECT_GROUP_SPLITS.md).
@@ -315,3 +319,7 @@ Inside `ANALYSIS/Carbon_Ratings_Analysis.ipynb` you will find:
      - train and evaluate all models,
      - run Optuna,
      - and show the summary plots.
+
+## Conference-paper evidence
+
+See [Paper evidence verification and packaging](docs/PAPER_EVIDENCE_GUIDE.md) for the feature dictionary, label mappings, per-seed evidence, tree-update details, model settings, and reproduction access requirements. Summary verification does not require retraining or access to provider records.

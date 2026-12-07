@@ -10,25 +10,22 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "flwr>=1.19.0",
+    "flwr==1.25.0",
     "joblib>=1.3.0",
     "mlflow>=3.2.0",
+    "matplotlib>=3.7.0",
+    "tabulate>=0.9.0",
     "numpy>=2.3.2",
     "pandas>=2.0.0",
     "python-dotenv>=1.1.1",
     "rizemind>=0.0.3",
     "scikit-learn>=1.7.1",
     "scipy>=1.10.0",
-    "xgboost>=1.7.0",
+    "xgboost==3.1.3",
 ]
 
 [dependency-groups]
-dev = [
-    "altair[all]>=5.5.0",
-    "flwr[simulation]>=1.19.0",
-    "ruff>=0.12.5",
-    "marimo[lsp]>=0.14.13",
-]
+dev = ["ruff>=0.12.5"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["."]
@@ -41,60 +38,19 @@ serverapp = "src.server:app"
 clientapp = "src.client:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 50
-fraction-train = 1.0
-fraction-evaluate = 1.0
-partition-type = "agency"
-partition-label-column = "label"
-partition-alpha = 1.0
-partition-min-size = 10
-partition-seed = 42
-client-valid-fraction = 0.0
-active-agencies = "calyx,bezero,sylvera,cadt"
-agency-test-scope = "all"
-agency-data-mode = "default"
-agency-nodes-per-agency = 1
-agency-auto-min-nodes = true
-local-epochs = 1
-early-stop-enabled = true
-early-stop-metric = "val_f1_macro"
-early-stop-patience = 12
-early-stop-min-delta = 0.001
-early-stop-min-rounds = 10
-min-train-nodes = 4
-min-evaluate-nodes = 4
-min-available-nodes = 4
-num-supernodes = 4
+v7-bundle-root = ""
+v7-manifest-sha256 = ""
+v7-output-root = ""
+v7-run-id = ""
+v7-rpc-url = ""
+v7-smoke-rounds = 0
+v7-round-timeout = 300.0
+v7-observability = false
+num-supernodes = 3
 rizemind-network = "localnet"
 
-params.objective = "multi:softprob"
-params.num_class = 3
-params.eval_metric = "mlogloss"
-params.eta = 0.036960145938
-params.max_depth = 8
-params.subsample = 0.552967060276
-params.colsample_bytree = 0.888871685232
-params.min_child_weight = 4
-params.reg_alpha = 0.018553400991
-params.reg_lambda = 2.016814137192
-params.gamma = 0.71305290459
-params.max_delta_step = 2
-params.nthread = 1
-params.tree_method = "hist"
-params.seed = 42
-
 [tool.flwr.federations]
-default = "local-simulation"
-
-[tool.flwr.federations.local-simulation]
-options.num-supernodes = 4
-options.backend.client-resources.num-cpus = 1
-options.backend.client-resources.num-gpus = 0
-
-[tool.flwr.federations.local-simulation-smoke]
-options.num-supernodes = 2
-options.backend.client-resources.num-cpus = 1
-options.backend.client-resources.num-gpus = 0
+default = "local-deployment"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "RUF001", "RUF002", "RUF003"]
@@ -116,7 +72,7 @@ docstring-code-line-length = "dynamic"
 exclude = ["*.marimo.py"]
 
 [tool.web3.swarm.factory_v1]
-name = "test_model"
+name = "v7_cadt"
 local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/31337/run-latest.json"
 
 [tool.eth.account]
@@ -126,68 +82,14 @@ mnemonic = "$RIZENET_MNEMONIC"
 url = "http://host.docker.internal:8545"
 
 [tool.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e1"
-experiment_name = "rizemind_local_chain_stable"
+run_name = "v7_cadt"
+experiment_name = "v7_blockchain_comparison"
 mlflow_uri = "file:./artifacts/mlruns"
 
 [tool.rizemind]
 default-network = "localnet"
 
-[tool.rizemind.networks.localnet.web3]
-url = "http://host.docker.internal:8545"
-
-[tool.rizemind.networks.localnet.web3.swarm.factory_v1]
-name = "test_model"
-local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/31337/run-latest.json"
-
-[tool.rizemind.networks.localnet.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_local_chain_r50_e1"
-experiment_name = "rizemind_local_chain_stable"
-mlflow_uri = "file:./artifacts/mlruns"
-
-[tool.rizemind.networks.base-sepolia.web3]
-url = "https://sepolia.base.org"
-
-[tool.rizemind.networks.base-sepolia.web3.swarm.factory_v1]
-name = "test_model"
-local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json"
-
-[tool.rizemind.networks.base-sepolia.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_base_sepolia_r50_e1"
-experiment_name = "rizemind_base_sepolia"
-mlflow_uri = "file:./artifacts/mlruns"
-
-[tool.rizemind.networks.arc-testnet.web3]
-url = "https://rpc.testnet.arc.network"
-
-[tool.rizemind.networks.arc-testnet.web3.swarm.factory_v1]
-name = "test_model"
-local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/5042002/run-latest.json"
-
-[tool.rizemind.networks.arc-testnet.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_arc_testnet_r50_e1"
-experiment_name = "rizemind_arc_testnet"
-mlflow_uri = "file:./artifacts/mlruns"
-
-# Backward-compatible alias for older commands that still pass
-# --run-config "rizemind-network='testnet'". This safe-choice alias
-# continues to point to Base Sepolia until ARC is fully validated.
-[tool.rizemind.networks.testnet.web3]
-url = "https://sepolia.base.org"
-
-[tool.rizemind.networks.testnet.web3.swarm.factory_v1]
-name = "test_model"
-local_factory_deployment_path = "forge/broadcast/SwarmV1Factory.s.sol/84532/run-latest.json"
-
-[tool.rizemind.networks.testnet.mlflow.config]
-run_name = "agency_all_human_cadt_lite_refine_base_sepolia_r50_e1"
-experiment_name = "rizemind_base_sepolia"
-mlflow_uri = "file:./artifacts/mlruns"
-
 [tool.flwr.federations.local-deployment]
 address = "127.0.0.1:9093"
 insecure = true
 
-[tool.flwr.federations.local-deployment-smoke]
-address = "127.0.0.1:9093"
-insecure = true

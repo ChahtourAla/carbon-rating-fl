@@ -28,7 +28,7 @@ contract DeployRandomSampling is Script {
             return;
         }
         
-        vm.startBroadcast();
+        vm.startBroadcast(vm.envUint("PRIVATE_KEY"));
         console.log("Deploying RandomSampling...");
         // Deploy RandomSampling implementation
         RandomSampling deployment = new RandomSampling();

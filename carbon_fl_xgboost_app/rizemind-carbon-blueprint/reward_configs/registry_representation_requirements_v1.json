@@ -1,0 +1,759 @@
+{
+  "requirements": [
+    {
+      "identity": {
+        "experiment_id": "reward_validation_step18_guarded",
+        "policy_version": "adaptive_v1",
+        "run_id": "seed2026_guarded_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 2026
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\working_version_20261116_01\\plans_v1\\seed2026_registry_representation_v1.json",
+        "sha256": "aca1f93e1ce860e1c174625a14f1de419a58853187f693e900b6ffd3689c5adc"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "reward_validation_step18_guarded",
+        "policy_version": "adaptive_v1",
+        "run_id": "seed777_guarded_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\seed777_capture_checkpoint_20261117_01\\registry_proof_v1.json",
+        "sha256": "ed20eb7371a014153d6093b4720dad4bcee93095611f14e3d05f7c57e334f2d7"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "reward_validation_step18_guarded",
+        "policy_version": "adaptive_v1",
+        "run_id": "seed1001_guarded_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\seed1001_capture_checkpoint_20261117_01\\registry_proof_v1.json",
+        "sha256": "95fe789059d4f1ba7c7df03975fa426c20a18d8137a204dd316fd4131301ddc6"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "v7_100_seed42_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_reward_units_20261117_01\\seed42_registry_proof_locator_v2.json",
+        "sha256": "882f069f4380c81a6e689804066ac372f94f1aceabf3892baae7a8cc43dd1045"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "v7_100_seed123_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_reward_units_20261117_01\\seed123_registry_proof_locator_v2.json",
+        "sha256": "f7fc3f112eeae973f79248f1fa99716f7865916df7d879beb45bf2ec3ef76cd5"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "v7_100_seed2026_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 2026
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_reward_units_20261117_01\\seed2026_registry_proof_v3.json",
+        "sha256": "4d3f54d645d4287ddfe759cc896172c10c38b9ba316b6c29451eeaf6cf1b4815"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "v7_100_seed777_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_reward_units_20261117_01\\seed777_registry_proof_locator_v2.json",
+        "sha256": "d8db1ce83de73d466be3351c39d08d7f13415d43399c58a62ae23d2e613d7d88"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "v7_100_seed1001_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\v7_100_reward_units_20261117_01\\seed1001_registry_proof_locator_v2.json",
+        "sha256": "da7fb709a68dc495a830a54a2d71f4c4dd3bbdf242538cae77b602b31c4d1ecf"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_moderate_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed42_moderate_registry_proof_v3.json",
+        "sha256": "e15c951bc15a33428106618ca198d425e6344d5b62dbb1d2bce940d655794ace"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_strong_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed42_strong_registry_proof_v3.json",
+        "sha256": "d8f52e65213ef01b3ec6e06aa1fc21ebc7230b0aa375ecbc0319b9857887c611"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_moderate_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed123_moderate_registry_proof_v3.json",
+        "sha256": "6c72401f871aacc7ba10f61c7b5eaaf21a76a55c0c3014993c0724d53242c9e1"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_strong_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed123_strong_registry_proof_v3.json",
+        "sha256": "ef48708b9505413f1068c11b19d780842db9d3922f30ac407dd922f622416944"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_moderate_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed777_moderate_registry_proof_v3.json",
+        "sha256": "ec0cd15e9435d4b6a965b53e9ea556f883e50ec65c031adc07e14fabb737da54"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_strong_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed777_strong_registry_proof_v3.json",
+        "sha256": "61416e96122e67f4132b86730c0123f3268702555083832c5efcea1343b5f605"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_moderate_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed1001_moderate_registry_proof_v3.json",
+        "sha256": "9bf2cf9a146eb2027876fcbca62cf76912cbb47e77065d43ffca8d0649f731d3"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_strong_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_restriction_results_20261123_01\\seed1001_strong_registry_proof_v3.json",
+        "sha256": "fab9893f55f47a4477fc1f3c5616d7e59d6d165ab49c200fbd90b17b22320a9c"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_ten_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed42_ten_percent_registry_proof_v3.json",
+        "sha256": "363a40eed2471a3eb87576b0c9b343a7042b067f45b6672c742cedcf8183a159"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_five_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed42_five_percent_registry_proof_v3.json",
+        "sha256": "a574b4096191c7c9c95dd73862908784bf2000372441fe5c9f555f7a85e46c6d"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_ten_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed123_ten_percent_registry_proof_v3.json",
+        "sha256": "dfab2c6ebfa7f7403dd7f00c1c316057efd9ff4a0e47918358cbc592957a167f"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_five_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed123_five_percent_registry_proof_v3.json",
+        "sha256": "67c7fac51d5717fd5befe3c5861cc3f14d06bd6532b49d984c4c468ca5ff9165"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_ten_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed777_ten_percent_registry_proof_v3.json",
+        "sha256": "108c23e2fd0e105f2bc2c1911302c3a5c0f0eb706725d95934d4f1d6ada3d4c0"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_five_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed777_five_percent_registry_proof_v3.json",
+        "sha256": "5b4c2790dba313196770ce68ad587f96e3b9738bb7c1bb9746d55fe094dcf654"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_ten_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed1001_ten_percent_registry_proof_v3.json",
+        "sha256": "6ea75b978f636d36fa27228af6efb26fb36b6ee718296db6e9943704471af96a"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_five_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\sylvera_low_data_results_20261128_01\\seed1001_five_percent_registry_proof_v3.json",
+        "sha256": "caca941d49a564941061563916009d8a61eed4acba3400a1b23bb605dc19b294"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "sylvera_five_percent_seed42_capture_02",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\s42_5pct_replacement_20261128_01\\seed42_five_percent_registry_proof_v3.json",
+        "sha256": "fc2ab4eedf02ed0257b8401699a8b4a1eb7aef6f707d7d0bd3bb8d9275c0aa89"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_moderate_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c42_50\\seed42_moderate_registry_proof_v3.json",
+        "sha256": "1468210dff16132651069e9aa335231bf86806ef37ef277230740aadacd48a99"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_strong_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c42_25\\seed42_strong_registry_proof_v3.json",
+        "sha256": "699c159d5c5b6216bf90b48b6b02bf94b60ea8d9c44c4f26f7b0a11bf9b17322"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_ten_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c42_10\\seed42_ten_percent_registry_proof_v3.json",
+        "sha256": "9e3a14d3585927b2494680a963fd595783d1f4523773386548d53cbb1ea2a271"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_five_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c42_5\\seed42_five_percent_registry_proof_v3.json",
+        "sha256": "903bdb8d69e84c949f0017b4848489d398d0c33bf17333d6665b67f594838679"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_moderate_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c123_50\\seed123_moderate_registry_proof_v3.json",
+        "sha256": "9623effc02f59652e30b836b970a7a648bd293bc2c5a77a18776d7c462c9e878"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_strong_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c123_25\\seed123_strong_registry_proof_v3.json",
+        "sha256": "5f9c20a4029687bc753c3fc2fa82a9796bad8b49e6b2e50d8cd560c382630688"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_ten_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c123_10\\seed123_ten_percent_registry_proof_v3.json",
+        "sha256": "2173ff40a93a489eb40a1eee934663ba41b24c850048a9a14335a71b1fc063b0"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_five_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c123_5\\seed123_five_percent_registry_proof_v3.json",
+        "sha256": "be0402eff1c53cfd62b34735f1227aab9f0c36d22af474345ee857000864109e"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_moderate_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c777_50\\seed777_moderate_registry_proof_v3.json",
+        "sha256": "ba52c12e47ecc855fe90fdc397be2aec2e71de7f94fedfb79e1403e1d7fd81b7"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_strong_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c777_25\\seed777_strong_registry_proof_v3.json",
+        "sha256": "4b574cbb7ed773bb375a449cc758008436574bc5be642830d2d8c94ea1a7a7db"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_ten_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c777_10\\seed777_ten_percent_registry_proof_v3.json",
+        "sha256": "aeefd08debd9be5ad5064c68c5d280505164939875dfb66cff64224fe51f2bed"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_five_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c777_5\\seed777_five_percent_registry_proof_v3.json",
+        "sha256": "dac32a09180ddbbfb63ee3b538b7b5f7084ec834e5638329f2114295e212ab54"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_moderate_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c1001_50\\seed1001_moderate_registry_proof_v3.json",
+        "sha256": "17aa59bd0aef5d079c64bbfcd4568087c69c2449f8e547365c4823d69e4f0923"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_strong_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c1001_25\\seed1001_strong_registry_proof_v3.json",
+        "sha256": "860928b9e09baed7a6d6284a906f007cf6663769dc6b1c9ff773e7d685f6c1e7"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_ten_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c1001_10\\seed1001_ten_percent_registry_proof_v3.json",
+        "sha256": "ec1e0f44fb74c7739ebf636af15cdbdab132e49012f6483344e12d458baf0a83"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_five_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c1001_5\\seed1001_five_percent_registry_proof_v3.json",
+        "sha256": "e4091aae69ae4210fc86a08b1ac6886f1835dd6251fe039690ae3fdc87e5557c"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_moderate_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b42_50\\seed42_moderate_registry_proof_v3.json",
+        "sha256": "6ffe19264009115d5e37308be660812ca3bd7c247a4d21f4769c2e3da06bd2f6"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_strong_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b42_25\\seed42_strong_registry_proof_v3.json",
+        "sha256": "27066a7b443ac199f4040867c0361bd942d85c2b54c073981a54f1fb838e4e47"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_ten_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b42_10\\seed42_ten_percent_registry_proof_v3.json",
+        "sha256": "96727d3278147e76eea7817a869ef1113e7d35d50eb9a6e11721aebe4425ed89"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_five_percent_seed42_capture_01",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b42_5\\seed42_five_percent_registry_proof_v3.json",
+        "sha256": "60af17a85bcdf9eac4e03278508a3c58e5664b9880338a691884202b0b68f39e"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_moderate_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b123_50\\seed123_moderate_registry_proof_v3.json",
+        "sha256": "094d6e33f13be1bfd9307a06d9db4eed031cd6b9f68f564e737c3b3cd3323a07"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_strong_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b123_25\\seed123_strong_registry_proof_v3.json",
+        "sha256": "31ee090c1c5dc00f46da47fddadf0e8edd0c9e69230e08213a41af351b11baad"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_ten_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b123_10\\seed123_ten_percent_registry_proof_v3.json",
+        "sha256": "35554a0b6fd9230af7c582897568848cb3e3fc97131b7edf980a19471fabad66"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_five_percent_seed123_capture_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b123_5\\seed123_five_percent_registry_proof_v3.json",
+        "sha256": "fdaab2e1c4b99c233f5c58f7be40783a354663d135a3b923af0a477fd6ca209a"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_moderate_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b777_50\\seed777_moderate_registry_proof_v3.json",
+        "sha256": "7e41a948a74832d0591771e89aeb298e852306e4ccfb9f64177cf3d19198051e"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_strong_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b777_25\\seed777_strong_registry_proof_v3.json",
+        "sha256": "6a6079d63326a73dfd2e2e33277c0cb0f5e46a0cfeba48c08d1e67ea2a825021"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_ten_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b777_10\\seed777_ten_percent_registry_proof_v3.json",
+        "sha256": "0d42c51dd2d98ef28cf4c9b540295d581c8dd1d972c8dd555b9038e2d8618901"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_five_percent_seed777_capture_01",
+        "scope": "simulation",
+        "seed": 777
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b777_5\\seed777_five_percent_registry_proof_v3.json",
+        "sha256": "4061bf57991fb306d5e49637465023da1a5a2743dfe1cc832e74dbd2475428c4"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_moderate_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b1001_50\\seed1001_moderate_registry_proof_v3.json",
+        "sha256": "301a9d789c260ada06f23c7f2ad6fc4e66e1f83d849e8be06673094999828504"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_strong_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b1001_25\\seed1001_strong_registry_proof_v3.json",
+        "sha256": "876eb27875ea86e98598529b37735aa0e2c11643e8101461dffe6bb4b1f94fb9"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_ten_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b1001_10\\seed1001_ten_percent_registry_proof_v3.json",
+        "sha256": "bb104678a7ac9bbeb568eb371c7a1f797aac0511f52e38000e8d3d6cdab902ed"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "bezero_five_percent_seed1001_capture_01",
+        "scope": "simulation",
+        "seed": 1001
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\b1001_5\\seed1001_five_percent_registry_proof_v3.json",
+        "sha256": "c6158705f054365af5533498957b046d766ca292e4ddaa3bc714e37572a66433"
+      }
+    },
+    {
+      "identity": {
+        "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+        "policy_version": "adaptive_v1",
+        "run_id": "calyx_moderate_seed42_capture_02",
+        "scope": "simulation",
+        "seed": 42
+      },
+      "reference": {
+        "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\agency_v2_20261129_01\\runs\\c42_50_recovery\\seed42_moderate_registry_proof_v3.json",
+        "sha256": "05b8ebd2ae45bcdc3169c60ad1d78b941ed8b1b9617f271914f2787e2f09004d"
+      }
+    }
+  ],
+  "schema_version": "registry_representation_requirements_v1"
+}

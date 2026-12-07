@@ -1,0 +1,418 @@
+{
+  "requirements": [
+    {
+      "canonical_sha256": "7ecc223e99fc7dfccbc3b85f09545a0ae32f4dc704d90c074e67c6a227d2da3c",
+      "experiment_id": "reward_validation_step18_guarded",
+      "run_id": "seed123_guarded_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "bb8c6c499bee9c280add226fee6876eb4ec6732ff18a778e7002b927fd82246a",
+      "experiment_id": "reward_validation_step18_guarded",
+      "run_id": "seed2026_guarded_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 2026
+    },
+    {
+      "canonical_sha256": "08bf5df9804e7d2392bb27fd16298dfb917ea9dd0298b5998c8bec60aba97e0e",
+      "experiment_id": "reward_validation_step18_guarded",
+      "run_id": "seed777_guarded_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "f09067e6367184b48f8fa691b4104c2f2d154ce82a533fc03cdb1798a61d966c",
+      "experiment_id": "reward_validation_step18_guarded",
+      "run_id": "seed1001_guarded_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "d5eef1a1c3e628691b719ec19b7aa48ac47f3772ad108011e0921e767d316bd0",
+      "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+      "run_id": "v7_100_seed42_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "591f942056d135dfa2bd0c0d5e1456ab0f25767c847381c939fae3cd44872da9",
+      "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+      "run_id": "v7_100_seed123_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "a63e4273e25c14ed3e25cc62534cbcab30b0e855eb4ff8d4d5a45e381dfa7204",
+      "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+      "run_id": "v7_100_seed2026_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 2026
+    },
+    {
+      "canonical_sha256": "1fed66fae2dfa39d69a2fa938a79036f47f62d05c5a22cfeca72d88d4281d5bc",
+      "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+      "run_id": "v7_100_seed777_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "fb19cf86be77a19eb7f4fcab40f141dfc813ab10085b1b03c1f56636bb9c27cd",
+      "experiment_id": "V7_100_ROUND_EXPERIMENT_V1",
+      "run_id": "v7_100_seed1001_capture_attempt_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "99ffae3cd51b635eaf68736e2d694fc57bac0ef00d5a98d5fe93977b08eb98f1",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_moderate_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "4240a5ae8c2478727d83e4e27c346f4f28220600bd9fa8084749da9626322ed4",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_strong_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "b9b6695c30af1d07e57079ee3d8cbf3c6fd7d1b372c0aab8d40c3ead741e77f6",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_moderate_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "db2ad928414a554990a41b0563b2adab7573e67f8615a522501f5a20705de7b0",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_strong_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "a56bb7beafdbd5fa01e43f0e77c1ae033c24f776042b2b9438962a31f153aa36",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_moderate_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "5b8c94e6fe3012fb85ad494b5cf6b5d5a795807dac3adbcd616b819740e0b026",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_strong_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "d5eddbdc8c58d99ef23498bd02486a23d78b783a2e66faa1298c96d2f35b0bd2",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_moderate_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "3bad061ae7ff24e7282275b15d1bb6296ca025ce9c7762548e53719a3b6d4ff0",
+      "experiment_id": "V7_100_SYLVERA_DATA_RESTRICTION_V1",
+      "run_id": "sylvera_strong_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "6da1d53d874b3ad46de822281a2388ea872a8d5e4bda36d62de6244392795e3c",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_ten_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "15be2eefc11c0c684fd0e4017abe4d50685751086225ceeebc593eec73fe82a2",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_five_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "4b89cf1a41ce0280c84524f979c6d37523bf37c10cf902764f1e13779aa58c60",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_ten_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "d9c7640a4d08f2213b0cb63eac5008df8aa1b769aa5ecec0206c5cb863ab5cf4",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_five_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "bd9e7062025dda95eb24c1f8c5d8df4bec13a4dee33b7176510c7dc083b892b1",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_ten_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "be3aa323b451f1b811aebac7df8e7a7d33e8c5b7c35b66d88161ed96592943a2",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_five_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "39260faec55914485c428fafa4690ba4c0fc7c25ee82fca6afb2e7d178db5a74",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_ten_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "637ffec2ba06af56027ca2a3bfc8e21f77a5f9932280cdd3e09297165647aaae",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_five_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "fc241aa94d47322eaf71fa62babb34be1580d533a270c0317b4194439af548d1",
+      "experiment_id": "V7_100_SYLVERA_LOW_DATA_RESTRICTION_V2",
+      "run_id": "sylvera_five_percent_seed42_capture_02",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "65c0962bf7f6673ff2aa924f7d07609d7ae87b3378176c96eaa7097ae340cef1",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_moderate_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "dc2726c6f179876ae18713173ffd5f4805e77fd610602c11040a13a32ae9b248",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_strong_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "5551aa1f8ae83f42f6e5cb7c80ce9c4a7f2cddd62c1ecf9440747f5904c82de1",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_ten_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "0b64176740631cde8589a924790231999e2ff09425bc6adf647f778fefd2d106",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_five_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "ea95fba7087c8d02a6284f95ff22064e5dbaf4e229b18bbafdf78f5c28a662fa",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_moderate_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "b2cf2fecc23a461186b31e302aa9f368347b16c183174d1e91046258b05f2d88",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_strong_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "286806ace1e324545c3f056ce1038ae1171768f9f5a28f6e69597cdd20f89ef2",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_ten_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "229c0f9c047d98dca8a13d34b8fe6eab181016f675e290cd22eb8a7da68ec973",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_five_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "3ad65284772b77e3c2663ee9a5aa6184002396ceee6ac84e2a7f9ca6bd590c9c",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_moderate_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "bfebb938a5c744cb4f32987314cb3173698b022258be5fed938841a2522a0b7d",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_strong_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "aba9f5008e5b75721850b056313cca711a1ff6a5bca1d8af89d1f624f6dd5c55",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_ten_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "fec6807ea6380588cb87f988715ab0738590ed42daa137bea54a7af902a345db",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_five_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "5b8f14c9831fdc69ff6be7b9177ce87e2a17e6ce7396acdf7456173090d98dae",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_moderate_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "d08cd7909f3beb08c30e6a450825d795cf1aed8d326b3432f19218f922863aa2",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_strong_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "37784c6b17e11452e6423bf6dd0fa1ca85d18093283c8255f77972a2e52a40df",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_ten_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "01b1bcb23ef6a0f397a6a34a725cc690835d076d1c6dceb064be954b8b67633d",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_five_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "8e7058be629c5f72c861541355ec1e3e5464b61e75bcc844e79320bede3b7888",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_moderate_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "dd7e6e8c98c30773b7d57bc5ff7bb423bb551011eb61fa095fd511c2c9929cb8",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_strong_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "084fd233e3f6b3b863d221a1bd6d821dad9563a359040e8c00e5979b4108702e",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_ten_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "30d439de473549c82dd8fc4a7a248129cf4e19b2dab75a5fc15dc84d0edaf9d3",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_five_percent_seed42_capture_01",
+      "scope": "simulation",
+      "seed": 42
+    },
+    {
+      "canonical_sha256": "5fbdb5bca5dc2a614fe0579c60c91a25306215d074c5bba83b59d483f8490f09",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_moderate_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "4b34ad9db6196f014a020dcedc35f9d3655725f6e41ee75cd978413228e01d90",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_strong_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "cd0c4dbc2dafd47b37848a3fa09d95f66f0b658d741e127d30e2266aaca9e031",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_ten_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "a45b7fd21c9f27c1cf068eb04159f82d781f0f687cf56925b7be63105a3b8d05",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_five_percent_seed123_capture_01",
+      "scope": "simulation",
+      "seed": 123
+    },
+    {
+      "canonical_sha256": "9ccf2e69c3f5cf8aebcbcbe5b99a7bd6d9904b427dbc547be83755fa30e75574",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_moderate_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "b31398bf7c648d576fbdd927e916cc9a595d1824fe954b1aed491d1384bbf814",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_strong_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "1d5be27d3fadfc954e82e448f985e1fc9910554de11879accdfb7597df599164",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_ten_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "816fd8dfef3c3033fefd5cf52781051618b30bf1e51c4c3f39fcc177bc3f9cee",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_five_percent_seed777_capture_01",
+      "scope": "simulation",
+      "seed": 777
+    },
+    {
+      "canonical_sha256": "c350021dad46d79b1443d41934aea4b5c1567708c05f9908cb840dd5514e0916",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_moderate_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "68fe13dc7dde42fdfa45b0024a00dc22cff8b4c1e4beb78a850431b4d5054eb3",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_strong_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "1421071e377f43d263602d97393a953009dd892b622f6e53c57b7508fbb10bbc",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_ten_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "c3859ed92bea38bc25a66fb20cf0cad790581894e96047c74dfa50373930af60",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "bezero_five_percent_seed1001_capture_01",
+      "scope": "simulation",
+      "seed": 1001
+    },
+    {
+      "canonical_sha256": "66c166cc5a3d8cf410e5b09672a3f271a66a144fcd3cdb8abaa4f34f8c84cd16",
+      "experiment_id": "V7_100_AGENCY_DATA_RESTRICTION_V2",
+      "run_id": "calyx_moderate_seed42_capture_02",
+      "scope": "simulation",
+      "seed": 42
+    }
+  ],
+  "schema_version": "prospective_budget_requirements_v1"
+}

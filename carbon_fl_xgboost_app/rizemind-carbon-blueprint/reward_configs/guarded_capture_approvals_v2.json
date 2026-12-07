@@ -1,0 +1,17 @@
+{
+  "approvals": [
+    {
+      "configuration_sha256": "4bb701973286471e2f346274e47f77eb58160da3dca58694c8635520bf3abf15",
+      "execution_enabled": true,
+      "identity": {
+        "experiment_id": "reward_validation_step18_guarded",
+        "policy_version": "adaptive_v1",
+        "run_id": "seed123_guarded_capture_attempt_01",
+        "scope": "simulation",
+        "seed": 123
+      },
+      "prospective_sha256": "7ecc223e99fc7dfccbc3b85f09545a0ae32f4dc704d90c074e67c6a227d2da3c"
+    }
+  ],
+  "schema_version": "guarded_capture_approvals_v2"
+}

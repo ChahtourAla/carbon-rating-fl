@@ -1,0 +1,556 @@
+{
+  "canonical_sha256": "b227cd4836baff36827a5ecffec0f65f829e84b39979d3dd0d62f20c733ef91e",
+  "payload": {
+    "audit_date": "2026-11-16",
+    "code_fully_generalized": false,
+    "completed_read_only_verification": {
+      "123": {
+        "adaptive_saved_report_parity": true,
+        "allocated_fraction": "71/75",
+        "completion_sha256": "e76d1d69b4c7e5f2cde1a2762954c35cd1222ec1be5a2291ad17415e066b0fc2",
+        "cumulative_gini": {
+          "amounts": [
+            [
+              "bezero",
+              {
+                "denominator": 1,
+                "numerator": 170752
+              }
+            ],
+            [
+              "calyx",
+              {
+                "denominator": 1,
+                "numerator": 187815
+              }
+            ],
+            [
+              "sylvera",
+              {
+                "denominator": 1,
+                "numerator": 209433
+              }
+            ]
+          ],
+          "availability": "available",
+          "definition": "sum(abs(ri-rj))/(2*N*sum(r)); normalized=N/(N-1)*standard",
+          "limitation": "Inequality alone does not establish fairness; retained funds are excluded.",
+          "normalized": {
+            "denominator": 568000,
+            "numerator": 38681
+          },
+          "participant_count": 3,
+          "population": "all_registered",
+          "standard": {
+            "denominator": 852000,
+            "numerator": 38681
+          }
+        },
+        "draft_sha256": "edde24674d76a4e946d3bd77833382bb7aa5f7b98b03725d4fc825356c2b919b",
+        "executed_rounds": 60,
+        "no_payment_authorization": true,
+        "participants": {
+          "bezero": {
+            "allocated_share": "2668/8875",
+            "approved_budget_share": "2668/9375",
+            "average_per_round_units": "42688/15",
+            "total_units": 170752
+          },
+          "calyx": {
+            "allocated_share": "37563/113600",
+            "approved_budget_share": "12521/40000",
+            "average_per_round_units": "12521/4",
+            "total_units": 187815
+          },
+          "sylvera": {
+            "allocated_share": "209433/568000",
+            "approved_budget_share": "69811/200000",
+            "average_per_round_units": "69811/20",
+            "total_units": 209433
+          }
+        },
+        "retained_fraction": "4/75"
+      },
+      "42": {
+        "adaptive_saved_report_parity": true,
+        "allocated_fraction": "87/95",
+        "completion_sha256": "7065b8eb359769683bea8dd18a53acce3481b58162c9866366277df018dd0c72",
+        "cumulative_gini": {
+          "amounts": [
+            [
+              "bezero",
+              {
+                "denominator": 1,
+                "numerator": 41719
+              }
+            ],
+            [
+              "calyx",
+              {
+                "denominator": 1,
+                "numerator": 29446
+              }
+            ],
+            [
+              "sylvera",
+              {
+                "denominator": 1,
+                "numerator": 102835
+              }
+            ]
+          ],
+          "availability": "available",
+          "definition": "sum(abs(ri-rj))/(2*N*sum(r)); normalized=N/(N-1)*standard",
+          "limitation": "Inequality alone does not establish fairness; retained funds are excluded.",
+          "normalized": {
+            "denominator": 58000,
+            "numerator": 24463
+          },
+          "participant_count": 3,
+          "population": "all_registered",
+          "standard": {
+            "denominator": 87000,
+            "numerator": 24463
+          }
+        },
+        "draft_sha256": "17a3743fce757d2f45576f727e408a5333018a155ad0b4808a6499770c8631a2",
+        "executed_rounds": 19,
+        "no_payment_authorization": true,
+        "participants": {
+          "bezero": {
+            "allocated_share": "41719/174000",
+            "approved_budget_share": "41719/190000",
+            "average_per_round_units": "41719/19",
+            "total_units": 41719
+          },
+          "calyx": {
+            "allocated_share": "14723/87000",
+            "approved_budget_share": "14723/95000",
+            "average_per_round_units": "29446/19",
+            "total_units": 29446
+          },
+          "sylvera": {
+            "allocated_share": "20567/34800",
+            "approved_budget_share": "20567/38000",
+            "average_per_round_units": "102835/19",
+            "total_units": 102835
+          }
+        },
+        "retained_fraction": "8/95"
+      }
+    },
+    "environment": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.13",
+      "source_sha256": {
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/authentication.py": "548099ff85dcc81a993c034584880a0764214cb26320cbb0a70de4dfa2ec32dd",
+        "src/campaign.py": "81494e33da31901bee3686b65e1504bb202c0fdc3c6f88d06422ecd83a59472e",
+        "src/client.py": "0957b786f4c3b755a7d8a2add285656292779d1a9071602ef8887b4d164de8ad",
+        "src/comparison.py": "638bd9f467d7df4d922e301064dcad69a1029508a631b175619ed6a8cc04f381",
+        "src/comparison_report.py": "bc158d076a1fed2831686a0ac79a4f6fccd1f6072e3a2dcccef0661f20563650",
+        "src/dashboard.py": "518bfd3e45c4738c60ea4b47ee0211b93c318ca22fb0a6264e82388ea1eb2ef8",
+        "src/execution_lock.py": "b36740bc6d4c20e44bf4a6f1051cf0c8ae8fded50ceb15ba6f5276ef1cd96667",
+        "src/failures.py": "3dd3f130963c2b68f468e24d3ba793013c09760b15e3bbdb2becb5b65dde6b6d",
+        "src/finality.py": "e4a21cf6234ba19d41950239a7ee21c544786060c29e4b4687f788774fdf8879",
+        "src/flower_superlink.py": "8e8291f49f278ade9bf711252169a45a60088f304bfa6aa28960cf3195cc7327",
+        "src/hedera.py": "5debbb514b227e5a179d4c9bf5cf232da9e020db5ea44bed829ed45980d1c0c9",
+        "src/mlp.py": "2239b73af71398c06e01354a97c50538abe6300ed4baf4b71529a24c93a55a7c",
+        "src/multiclass_fedxgb_bagging.py": "97a95343f253260d5702ce91bc82994b205974c77ca27f268f1d7d82269e4487",
+        "src/networks.py": "c773727d4fd37c411852b0dbff4b0d18b7dc5a49800e4d57330f1a24b6b78017",
+        "src/nonce_recovery.py": "e5e704e44f91cee82df1e6fb225ce6dbe6db059d86adfe8a2ce38612f20ccdea",
+        "src/observability.py": "094ba275ba2cfa5c323c13294dc92fbc6735d1a8d5b65aadd15c70036bf60dd4",
+        "src/partial_results.py": "c43fd9ec40d8bcf994ea153c3c1fdee708e735acf805f88e410cc4feb71435b2",
+        "src/progress.py": "365b31b745433c042585cb3bf6df786363b808e43df631b1a8e47b02a10f7f60",
+        "src/providers.py": "7f6647c184e28a7f2d6f79c659c1704d72f010dc2b1eaffea211f02ee7e2b745",
+        "src/recovery_route.py": "5060b149159d5786c1d8febd6829f98f570c01e27d2af23aeface5cf7f8fd577",
+        "src/rewards/__init__.py": "7cc82c1e7e324028534d49a6ad45a88c966983c4c4be6a2aede2fb9223110f31",
+        "src/rewards/__main__.py": "14c9b4e08e6f95aa9a64004d319ca908e18361e713fddeb7b354f0d02cb4dcd4",
+        "src/rewards/accumulation.py": "379013a0b5e67e2c75397e7799588b742733eab2b39b9cde5ca44643fe3ac4c6",
+        "src/rewards/adapters/__init__.py": "156415f824880edef271c86fa8fcd3c3468d0767edd4558650300bd4aaaba004",
+        "src/rewards/adapters/configuration.py": "6807e684cfd2df84b063496e664605fc2815ae89eb97d1f797a83c664f47ecac",
+        "src/rewards/adapters/v7.py": "1698b4f8b51e2a19e90deb41edfc4a213a05cfa8b32fde28fb7a7c3d918f160f",
+        "src/rewards/allocation.py": "3065b16acfc02d8395a01e1d4122d3f18105e4c94cd80c1474f715cc7cd450da",
+        "src/rewards/approval.py": "03aea235fb12a7414d5de75b8cb61912ff8d55958b52b9bab0cb7ef22be95a38",
+        "src/rewards/budget.py": "0c66c60125cfd7fd4a1e42164a0ee7630cbeb53405bfd981e0c54e77a23555a1",
+        "src/rewards/capture_diagnostics.py": "463c6481dbfc93c91d52d49784140b2e745f4f4d95afe700cc20a44cfc2fd377",
+        "src/rewards/cli.py": "70a89bc061fba79572e03b74dc6966981f1ed484d10d36c240905b6a39bce2e3",
+        "src/rewards/cli_scenarios.py": "e48b84acb14a62cd1e0a6b65a1643a5b456ab5993e4aadeddf94499a8658d443",
+        "src/rewards/coalitions.py": "a1aec8de2594390a99f1c05696d4d6b9c913f6154682fcbc2b7b4ee8461c4a2c",
+        "src/rewards/comparison.py": "deda943dd83fbd41ace98cf8d1ea1b476204a8d1c7920dacc967671bb9ecb49d",
+        "src/rewards/comparison_policies.py": "ab0e6ac4e7b49fcab4d3114accbca3789baaa780943f6783323d8de34c7cbb18",
+        "src/rewards/completion.py": "29ed36c65bfd0fcf3af1a117443ca44968e2f59d2f087e7f0f71c7f107f25048",
+        "src/rewards/demo.py": "118a649a4627edef2900020e436f11ac662ac8ea6894386345f5bd04c11abc1b",
+        "src/rewards/evaluation.py": "ab6be1e70ef9218719dbbff9b4e9c332178c595a98863b526151d9c27101c6c5",
+        "src/rewards/evidence.py": "32128873c2ad6088ff76dade75d27c7fea7240e2a132ab33b7758b216650f4f7",
+        "src/rewards/fairness.py": "caacabd3c07a5d1cc548c0a6aec43f688085f6f6e3d15cf68cd1a497350e6735",
+        "src/rewards/fairness_metrics.py": "deaa43c968076faa278035ac3dfb4d46a35c20904b76f6bcf3e95cdd0cf6bde9",
+        "src/rewards/framework.py": "be5ce5d8a3702f392ea962b6c9322e52932bb9c1d753ccd01d4687a2ad7e7786",
+        "src/rewards/gini.py": "181cd779b0ac70e6e391515cb7f35a627152284fe5f3a25a23ab00b114db6039",
+        "src/rewards/manipulation.py": "2e379f9a7dede29562d7721470fb95a1db82876bb85fff893b2f6bc4c647a1f7",
+        "src/rewards/manipulation_scenarios.py": "9f6484da5e021cb17de2f8570b4dcbbaae35ea0ceb9372eaef4d7f6535658a3c",
+        "src/rewards/metrics.py": "b577b53ec4f2409366c3f85e3329325982986118b05b3f684ec5ab91dca05354",
+        "src/rewards/policy.py": "b5e005b2cdca5a100aa5158395ea4e272bba2d2ccbdc48e9ed2ef12e662a1837",
+        "src/rewards/prospective.py": "57aa0e0b198cb5d893ad39a2136b06a23e1fb25b59d6e2c46e4225317687517a",
+        "src/rewards/registry.py": "ae8d48fbd9023156441854aa7263dac24bdee9a41ce43a5e0020cd3ef2f6e7b4",
+        "src/rewards/replay.py": "9417650c47f10d88682fbafdc503227f7686a1845934487eb45e7d067532ddf2",
+        "src/rewards/reporting.py": "f4db24c7468265aa27ed7693ccf87dc078699434103bd2dbee3d5c296488c0cd",
+        "src/rewards/reproducibility.py": "42445ba540270a52fb73e0149dde79607475bdc9cba4909a3b2dff31f5dec97c",
+        "src/rewards/review_storage.py": "d1f810d5ae4cd7bc9ee879b34229b1847d5706844f427ad92ca7f0bb2dc4dd5d",
+        "src/rewards/rounding.py": "3cfd1a8e3e89dbe92eadd189e61446bc3dc71d907e4120839e6b800db896ccd5",
+        "src/rewards/runner.py": "3ee09110eb3b95ec65457c75bab88ef7e8880f2d953d9bb749172962914ba44d",
+        "src/rewards/schema.py": "3490f57e3923c31345c18dd17a2c0fa7311aa8e3228223b137f822109cdb5895",
+        "src/rewards/settlement.py": "8f112dc6754afb624704b99aa6a444d8d8d91cec7d0432817b30cda9c985f616",
+        "src/rewards/shapley.py": "46fb6b425e0928a85d4f9c5eba2b9478995b7f4b9bac38b9bc4556dd23885b9e",
+        "src/rewards/storage.py": "e6418990de3af9e8748b769c0c187ffd0d1093bd2851e0642cf667a208b09ceb",
+        "src/rewards/validation.py": "e0031f64e18ec6c5f9d425deb1add066a7ac6db9f276ea0fdba0760f8d4e1de5",
+        "src/rpc_audit.py": "23f91b448e6a064907a2bd2a7351374a9870b6302e427fc0c66af234548cdab2",
+        "src/rpc_transport.py": "2266c1423fef07ee0cd27ed5e8be455dddd97b858ec189fe411b3dec0cb7ad45",
+        "src/runtime_config.py": "1cb37b2dce7aa910dac31ca9bfaa7325aafc86f68f26fa155f80942c4777e52a",
+        "src/server.py": "52cf14b066d2ac5dc39c1e2bc91ce9fc00fde9c7b25407bb33b0e37932fe01c5",
+        "src/stability.py": "ead0f6ad8349448a3358589e652cc60d38b6c0c8d099b17ee34ed5124ec3e332",
+        "src/task.py": "b6b5e6aaaf79651f973bffec1caafb1dad6ddb98b1a5c6da05f75c0b0811c8ee",
+        "src/v7_bundle.py": "f9a600e44561779623e0fff71cf69db27b6291abf89d9c68ea5d0cf6b9249ecc",
+        "src/v7_runtime.py": "b6fd7542ad75b95bf3eac1a30da3a11e2a959d7433e2a63f5b5cb23f17dc829b"
+      },
+      "versions": {
+        "flwr": "1.25.0",
+        "joblib": "1.5.2",
+        "numpy": "2.3.3",
+        "pandas": "2.3.2",
+        "rizemind": "0.0.3",
+        "scikit-learn": "1.7.2",
+        "xgboost": "3.1.3"
+      }
+    },
+    "evidence_directory": "reward_validation/five_seed_audit_20261116_01",
+    "frozen_input_manifest_sha256": {
+      "1001": "6d08c0b64242e99bc913549ca50922b00b1a6da4702043f947fb4ca5a5ee2def",
+      "123": "dbbad0afa0e33ce8de94e87e916325dc9079f9e1ad73ee51de6c8c3d5f2285b1",
+      "2026": "102b5ececc96588e3ae736409e67a73150ae97f7549a461077c42b0aacd7b502",
+      "42": "fe6b6281f1a0db480d9d4ba06f524fe87b62e32082afc2962eea93ec7291ee84",
+      "777": "5b4c44ebc80d583ffb51b5fde91b0dbc645dd468e560e274e53824a793790413"
+    },
+    "generalization_gaps": [
+      "Only Macro-F1/MAXIMIZE is implemented; labels are configurable, arbitrary metrics are not.",
+      "Production CLI and prospective resolution accept only V7; synthetic adapters demonstrate generic math, not production support.",
+      "Exact Shapley defaults to at most 12 participants/4096 coalitions; approximation is reserved and disabled.",
+      "Real analysis orchestration is seed-specific; reproducibility.py describes a seed plan, not a complete five-seed aggregate/export implementation."
+    ],
+    "git_head_observed": "23902f1fe983082a794aacb961f4373111695c57",
+    "live_preflight_rejection": "configuration/run/seed not explicitly allowlisted",
+    "no_live_activation": true,
+    "no_new_real_ledger": true,
+    "no_payment_authority": true,
+    "no_real_attribution": true,
+    "no_real_data_training": true,
+    "overall_status": "BLOCKED_FOR_FULL_FIVE_SEED_EXECUTION",
+    "prepared_configuration_sha256": "8f962c067a865a53468a315198f4717edc63bb2253ae4d9c41334d311d097cf0",
+    "preserved": {
+      "failed_execution_log_sha256": "fa8bb02b58879e0a02d2c2b649044128a02271aa02a5b762b6c846eb49ce572e",
+      "historical_files": 256310,
+      "historical_metadata_sha256": "db6822c151ea8af4bde61efaf65bd9911d11905a461579e2101731b59c4dfb39",
+      "limitation": "Historical all-file metadata inventory; pinned evidence and reports checked by content hash",
+      "pinned_files": {
+        "failed_attempt": 108,
+        "final_readiness_audit": 20,
+        "seed123_capture": 1097,
+        "seed123_capture_audit": 48,
+        "seed2026_verification_checkpoint": 21,
+        "seed2026_verified_baseline": 141,
+        "seed42_capture": 360,
+        "step18_seed123_baseline_attempt_01": 141,
+        "step18_seed123_compatibility_01": 57,
+        "step18_seed123_matched_baseline_01": 46,
+        "step18_seed123_reward_analysis_01": 741,
+        "step18_seed2026_preflight_01": 42,
+        "step18_seed42_reward_analysis_01": 238,
+        "step18_seed42_reward_analysis_01/completion_resume_v1": 51,
+        "step20_preparation": 33
+      },
+      "source_environment_unchanged": true,
+      "status": "verified"
+    },
+    "ruff": {
+      "format_exit": 0,
+      "lint_exit": 0
+    },
+    "schema_version": "five_seed_readiness_audit_v1",
+    "scope": "offline inspection, temporary synthetic tests and disabled preparation only",
+    "seeds": {
+      "1001": {
+        "actual_verified_capture_rounds": null,
+        "all_regressions_passed": true,
+        "baseline_all_round_model_files_available": false,
+        "baseline_all_round_prediction_arrays_available": false,
+        "baseline_classification": "partially_comparable",
+        "baseline_scope": "Historical exports only",
+        "blockers": [
+          {
+            "cause": "No live approval row for this proposed configuration; no execution authorized by this audit.",
+            "change": "Separate user capture approval, then audited exact-hash activation; do not activate now.",
+            "code": "blocked_runner_allowlist"
+          },
+          {
+            "cause": "Real reward-analysis entry points remain seed/19-or-60-round-specific, not configured for this run.",
+            "change": "Separately reviewed versioned analysis configuration/source-pin contract, reusing existing math and ledger APIs; then synthetic tests before reward attribution approval.",
+            "code": "blocked_implementation"
+          },
+          {
+            "cause": "Historical selection/metric exports lack a verified same-source per-round model/prediction/terminal inventory.",
+            "change": "Prepare a pinned capture-disabled baseline wrapper/configuration and obtain separate approval for one baseline; do not train now.",
+            "code": "requires_matched_baseline"
+          },
+          {
+            "cause": "Historical training revision/dependency and complete per-round provenance are not authenticated.",
+            "change": "New contemporaneous matched baseline; matching historical metrics cannot repair historical provenance.",
+            "code": "blocked_source_provenance"
+          },
+          {
+            "cause": "Prospective manifest/rate prepared, but trusted prospective requirement catalog has no row for this intended run.",
+            "change": "Explicitly reviewed registration preserving old entries before any future reward records; no registration in this audit.",
+            "code": "blocked_budget_authorization"
+          },
+          {
+            "cause": "Supported matched-baseline CLI wrappers currently cover only seeds 123 and 2026.",
+            "change": "Prepare a versioned non-training orchestration extension with synthetic tests and pinned observer output; no fake executable baseline command supplied.",
+            "code": "blocked_implementation"
+          }
+        ],
+        "budget_authorization_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\step20_three_seed_preparation_01\\seed1001_prospective_authorization_v1.json",
+          "sha256": "f09067e6367184b48f8fa691b4104c2f2d154ce82a533fc03cdb1798a61d966c"
+        },
+        "budget_rate_smallest_units": 10000,
+        "budget_type": "prospective_unresolved",
+        "configuration": "reward_validation/step20_three_seed_preparation_01/seed1001_capture_plan_v1.held.json",
+        "configuration_sha256": "148dbb1ff2d04a6a53989627d42ebb64f99af1bdee955ecb2f0aedf0a199c24c",
+        "execution_authorization": "not_authorized",
+        "existing_results_preserved": true,
+        "frozen_configuration_verified": true,
+        "future_command": null,
+        "future_reward_analysis_entrypoint_ready": false,
+        "guarded_runner_supported": true,
+        "historical_best_round": 34,
+        "historical_rounds": 49,
+        "maximum_rounds": 60,
+        "new_execution_allowlist_active": false,
+        "nonpayable": true,
+        "output_isolated": true,
+        "precision": "0.01",
+        "prospective_requirement_registered": false,
+        "source_hashes_verified": true,
+        "status": "requires_matched_baseline",
+        "technical_readiness": "blocked"
+      },
+      "123": {
+        "actual_verified_capture_rounds": 60,
+        "all_regressions_passed": true,
+        "baseline_all_round_model_files_available": true,
+        "baseline_all_round_prediction_arrays_available": true,
+        "baseline_classification": "verified_exact_comparable",
+        "baseline_scope": "Contemporaneous full matched baseline",
+        "blockers": [],
+        "budget_authorization_reference": {
+          "path": "reward_validation/step18_seed123_compatibility_01/seed123_prospective_authorization_v1.json",
+          "sha256": "7ecc223e99fc7dfccbc3b85f09545a0ae32f4dc704d90c074e67c6a227d2da3c"
+        },
+        "budget_rate_smallest_units": 10000,
+        "budget_type": "prospective_plus_resolved",
+        "configuration": "reward_validation/step18_seed123_matched_baseline_01/guarded_seed123_capture_v2.json",
+        "configuration_sha256": "4bb701973286471e2f346274e47f77eb58160da3dca58694c8635520bf3abf15",
+        "execution_authorization": "completed_prior_authorization_not_reusable",
+        "existing_results_preserved": true,
+        "frozen_configuration_verified": true,
+        "future_command": null,
+        "future_reward_analysis_entrypoint_ready": true,
+        "guarded_runner_supported": true,
+        "historical_best_round": 60,
+        "historical_rounds": 60,
+        "maximum_rounds": 60,
+        "new_execution_allowlist_active": false,
+        "nonpayable": true,
+        "output_isolated": true,
+        "precision": "0.01",
+        "prospective_requirement_registered": true,
+        "source_hashes_verified": true,
+        "status": "completed_verified",
+        "technical_readiness": "completed_verified"
+      },
+      "2026": {
+        "actual_verified_capture_rounds": null,
+        "all_regressions_passed": true,
+        "baseline_all_round_model_files_available": true,
+        "baseline_all_round_prediction_arrays_available": true,
+        "baseline_classification": "verified_exact_comparable",
+        "baseline_scope": "Contemporaneous full matched baseline",
+        "blockers": [
+          {
+            "cause": "No live approval row for this proposed configuration; no execution authorized by this audit.",
+            "change": "Separate user capture approval, then audited exact-hash activation; do not activate now.",
+            "code": "blocked_runner_allowlist"
+          },
+          {
+            "cause": "Real reward-analysis entry points remain seed/19-or-60-round-specific, not configured for this run.",
+            "change": "Separately reviewed versioned analysis configuration/source-pin contract, reusing existing math and ledger APIs; then synthetic tests before reward attribution approval.",
+            "code": "blocked_implementation"
+          }
+        ],
+        "budget_authorization_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\step18_seed2026_preflight_01\\seed2026_prospective_authorization_v1.json",
+          "sha256": "bb8c6c499bee9c280add226fee6876eb4ec6732ff18a778e7002b927fd82246a"
+        },
+        "budget_rate_smallest_units": 10000,
+        "budget_type": "prospective_unresolved",
+        "configuration": "reward_validation/five_seed_audit_20261116_01/guarded_seed2026_capture_v4.disabled.json",
+        "configuration_sha256": "8f962c067a865a53468a315198f4717edc63bb2253ae4d9c41334d311d097cf0",
+        "execution_authorization": "not_authorized",
+        "existing_results_preserved": true,
+        "frozen_configuration_verified": true,
+        "future_command": ".\\.venv\\Scripts\\python.exe -m scripts.guarded_reward_capture_v4 --config reward_validation/five_seed_audit_20261116_01/guarded_seed2026_capture_v4.disabled.json --execute-approved-capture",
+        "future_reward_analysis_entrypoint_ready": false,
+        "guarded_runner_supported": true,
+        "historical_best_round": 60,
+        "historical_rounds": 60,
+        "maximum_rounds": 60,
+        "new_execution_allowlist_active": false,
+        "nonpayable": true,
+        "output_isolated": true,
+        "precision": "0.01",
+        "prospective_requirement_registered": true,
+        "source_hashes_verified": true,
+        "status": "ready_for_capture_approval",
+        "technical_readiness": "ready_for_capture_approval_only"
+      },
+      "42": {
+        "actual_verified_capture_rounds": 19,
+        "all_regressions_passed": true,
+        "baseline_all_round_model_files_available": false,
+        "baseline_all_round_prediction_arrays_available": false,
+        "baseline_classification": "partially_comparable",
+        "baseline_scope": "Seed 42 preserves exact 19-round hash parity under its original contract; standalone baseline predictions/per-round model files incomplete.",
+        "blockers": [],
+        "budget_authorization_reference": {
+          "path": "reward_validation/step18_seed42_reward_analysis_01/budget_approval_v1.json",
+          "sha256": "8af8a8b0adebd348545b84e15227aeea68d400ab8ae9bd71a9044dea68a932ef"
+        },
+        "budget_rate_smallest_units": 10000,
+        "budget_type": "exact_schedule",
+        "configuration": "reward_validation/step18_lifecycle_20261113/guarded_seed42.json",
+        "configuration_sha256": "779c57f33fb168ba241dd634411bb041312d33c502838a95625afe82ed89853c",
+        "execution_authorization": "completed_prior_authorization_not_reusable",
+        "existing_results_preserved": true,
+        "frozen_configuration_verified": true,
+        "future_command": null,
+        "future_reward_analysis_entrypoint_ready": true,
+        "guarded_runner_supported": true,
+        "historical_best_round": 4,
+        "historical_rounds": 19,
+        "maximum_rounds": 60,
+        "new_execution_allowlist_active": false,
+        "nonpayable": true,
+        "output_isolated": true,
+        "precision": "0.01",
+        "prospective_requirement_registered": false,
+        "source_hashes_verified": true,
+        "status": "completed_verified",
+        "technical_readiness": "completed_verified"
+      },
+      "777": {
+        "actual_verified_capture_rounds": null,
+        "all_regressions_passed": true,
+        "baseline_all_round_model_files_available": false,
+        "baseline_all_round_prediction_arrays_available": false,
+        "baseline_classification": "partially_comparable",
+        "baseline_scope": "Historical exports only",
+        "blockers": [
+          {
+            "cause": "No live approval row for this proposed configuration; no execution authorized by this audit.",
+            "change": "Separate user capture approval, then audited exact-hash activation; do not activate now.",
+            "code": "blocked_runner_allowlist"
+          },
+          {
+            "cause": "Real reward-analysis entry points remain seed/19-or-60-round-specific, not configured for this run.",
+            "change": "Separately reviewed versioned analysis configuration/source-pin contract, reusing existing math and ledger APIs; then synthetic tests before reward attribution approval.",
+            "code": "blocked_implementation"
+          },
+          {
+            "cause": "Historical selection/metric exports lack a verified same-source per-round model/prediction/terminal inventory.",
+            "change": "Prepare a pinned capture-disabled baseline wrapper/configuration and obtain separate approval for one baseline; do not train now.",
+            "code": "requires_matched_baseline"
+          },
+          {
+            "cause": "Historical training revision/dependency and complete per-round provenance are not authenticated.",
+            "change": "New contemporaneous matched baseline; matching historical metrics cannot repair historical provenance.",
+            "code": "blocked_source_provenance"
+          },
+          {
+            "cause": "Prospective manifest/rate prepared, but trusted prospective requirement catalog has no row for this intended run.",
+            "change": "Explicitly reviewed registration preserving old entries before any future reward records; no registration in this audit.",
+            "code": "blocked_budget_authorization"
+          },
+          {
+            "cause": "Supported matched-baseline CLI wrappers currently cover only seeds 123 and 2026.",
+            "change": "Prepare a versioned non-training orchestration extension with synthetic tests and pinned observer output; no fake executable baseline command supplied.",
+            "code": "blocked_implementation"
+          }
+        ],
+        "budget_authorization_reference": {
+          "path": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\rizemind-carbon-blueprint\\reward_validation\\step20_three_seed_preparation_01\\seed777_prospective_authorization_v1.json",
+          "sha256": "08bf5df9804e7d2392bb27fd16298dfb917ea9dd0298b5998c8bec60aba97e0e"
+        },
+        "budget_rate_smallest_units": 10000,
+        "budget_type": "prospective_unresolved",
+        "configuration": "reward_validation/step20_three_seed_preparation_01/seed777_capture_plan_v1.held.json",
+        "configuration_sha256": "d9fcfc1453e48bee760b5e08695202e73ed1a3a578a56f7d13bc18cda070b017",
+        "execution_authorization": "not_authorized",
+        "existing_results_preserved": true,
+        "frozen_configuration_verified": true,
+        "future_command": null,
+        "future_reward_analysis_entrypoint_ready": false,
+        "guarded_runner_supported": true,
+        "historical_best_round": 23,
+        "historical_rounds": 38,
+        "maximum_rounds": 60,
+        "new_execution_allowlist_active": false,
+        "nonpayable": true,
+        "output_isolated": true,
+        "precision": "0.01",
+        "prospective_requirement_registered": false,
+        "source_hashes_verified": true,
+        "status": "requires_matched_baseline",
+        "technical_readiness": "blocked"
+      }
+    },
+    "source_revision_limitation": "Git HEAD alone does not authenticate uncommitted files; actual source SHA-256 inventory is authoritative for this audit.",
+    "tests": {
+      "errors": 0,
+      "failed": 0,
+      "focused_overlapping": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 94,
+        "seconds": "87.432",
+        "skipped": 0
+      },
+      "reward": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 1574,
+        "seconds": "1020.997",
+        "skipped": 0
+      },
+      "skipped": 0,
+      "unique_passed": 1585,
+      "v7": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 11,
+        "seconds": "0.074",
+        "skipped": 0
+      }
+    },
+    "turnkey_all_five_ready": false,
+    "v7_core_pipeline_tested": true
+  }
+}

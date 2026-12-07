@@ -1,0 +1,11 @@
+{
+  "schema_version": "budget_requirements_v1",
+  "requirements": [
+    {
+      "experiment_id": "reward_validation_step18_guarded",
+      "run_id": "seed42_guarded_capture_attempt_02",
+      "scope": "simulation",
+      "canonical_sha256": "8af8a8b0adebd348545b84e15227aeea68d400ab8ae9bd71a9044dea68a932ef"
+    }
+  ]
+}

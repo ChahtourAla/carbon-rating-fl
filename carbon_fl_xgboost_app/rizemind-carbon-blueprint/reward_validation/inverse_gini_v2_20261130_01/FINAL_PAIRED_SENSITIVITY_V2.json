@@ -1,0 +1,146 @@
+[
+  {
+    "bonus_decreased": 3,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 3,
+    "setting": "50%",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 0,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 0,
+    "setting": "25%",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "10%",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 3,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 3,
+    "setting": "5%",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "50%",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 3,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 3,
+    "setting": "25%",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 3,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 3,
+    "setting": "10%",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 1,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 1,
+    "setting": "5%",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "50%",
+    "target": "sylvera"
+  },
+  {
+    "bonus_decreased": 3,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 3,
+    "setting": "25%",
+    "target": "sylvera"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "10%",
+    "target": "sylvera"
+  },
+  {
+    "bonus_decreased": 0,
+    "category": "data",
+    "n": 4,
+    "reward_decreased": 0,
+    "setting": "5%",
+    "target": "sylvera"
+  },
+  {
+    "bonus_decreased": 1,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 1,
+    "setting": "2",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "1",
+    "target": "calyx"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "2",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "1",
+    "target": "bezero"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "2",
+    "target": "sylvera"
+  },
+  {
+    "bonus_decreased": 2,
+    "category": "local_training",
+    "n": 4,
+    "reward_decreased": 2,
+    "setting": "1",
+    "target": "sylvera"
+  }
+]

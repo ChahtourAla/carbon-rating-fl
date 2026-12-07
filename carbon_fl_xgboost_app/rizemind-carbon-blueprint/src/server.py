@@ -5,26 +5,21 @@ from __future__ import annotations
 import math
 import os
 import time
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
 from logging import INFO
-from pathlib import Path
 from typing import cast
 
 from eth_account.signers.base import BaseAccount
 from eth_account.types import TransactionDictType
-from flwr.common import Context, Metrics, Scalar, ndarrays_to_parameters
+from flwr.common import Context, Metrics, Scalar
 from flwr.common.logger import log
-from hexbytes import HexBytes
-import numpy as np
-from flwr.server import ServerApp, ServerAppComponents, ServerConfig
-from flwr.server.client_manager import SimpleClientManager
-from flwr.server.client_proxy import ClientProxy
+from flwr.server import ServerApp, ServerConfig
 from flwr.server.history import History
 from flwr.server.server import Server
+from hexbytes import HexBytes
 from rizemind.authentication.authenticated_client_manager import (
     AuthenticatedClientManager,
 )
-from rizemind.authentication.can_train_criterion import CanTrainCriterion
 from rizemind.authentication.eth_account_strategy import EthAccountStrategy
 from rizemind.authentication.notary.model.config import prepare_model_notary_config
 from rizemind.authentication.notary.model.model_signature import (
@@ -35,15 +30,14 @@ from rizemind.contracts.swarm.constants import (
     CONTRIBUTION_DECIMALS,
     MODEL_SCORE_DECIMALS,
 )
-from rizemind.logging.metrics_storage_strategy import (
-    MetricPhases,
-    MetricsStorageStrategy,
-)
-from rizemind.logging.mlflow.config import MLFlowConfig
-from rizemind.logging.mlflow.metrics_storage import MLFLowMetricStorage
 from rizemind.contracts.swarm.swarm_v1.swarm_v1_factory import (
     SwarmV1Factory,
+)
+from rizemind.contracts.swarm.swarm_v1.swarm_v1_factory import (
     abi as swarm_v1_factory_abi,
+)
+from rizemind.logging.metrics_storage_strategy import (
+    MetricsStorageStrategy,
 )
 from rizemind.strategies.contribution.calculators.calculator import PlayerScore
 from rizemind.strategies.contribution.shapley.decentralized.shapley_value_strategy import (
@@ -54,24 +48,11 @@ from rizemind.strategies.contribution.shapley.shapley_value_strategy import (
 )
 from rizemind.swarm.config import SwarmConfig
 from rizemind.swarm.swarm import Swarm
-from rizemind.web3.config import Web3Config
 from web3 import Web3
 from web3.exceptions import BadFunctionCallOutput, Web3RPCError
-from src.multiclass_fedxgb_bagging import CarbonFedXgbBagging
-from src.runtime_config import (
-    build_server_account_bundle,
-    describe_account_source,
-    load_runtime_toml_config,
-    selected_rizemind_network,
-)
-from src.task import (
-    ensure_num_class,
-    load_global_test,
-    load_global_validation,
-    replace_keys,
-    resolve_active_agencies,
-    unflatten_dict,
-)
+
+from src.authentication import AuditedCanTrainCriterion as CanTrainCriterion
+from src.observability import phase
 
 SWARM_READY_ATTEMPTS = 20
 SWARM_READY_DELAY_SECONDS = 3.0
@@ -163,7 +144,9 @@ def _wait_for_swarm_readiness(
     ) from last_error
 
 
-def _get_or_deploy_swarm(*, swarm_config: SwarmConfig, account, members, w3: Web3) -> Swarm:
+def _get_or_deploy_swarm(
+    *, swarm_config: SwarmConfig, account, members, w3: Web3
+) -> Swarm:
     if swarm_config.factory_v1 is None:
         return swarm_config.get(account=account, w3=w3)
 
@@ -212,6 +195,17 @@ def _apply_network_fee_overrides(
     w3: Web3,
 ) -> dict[str, object]:
     adjusted = dict(tx)
+    if int(w3.eth.chain_id) == 296:
+        # Web3's inferred EIP-1559 defaults can use a tiny relay block base fee
+        # (observed maxFeePerGas=196) instead of Hedera's actual gas quote.
+        # Use the relay's fresh legacy quote for each newly signed transaction.
+        price = int(w3.eth.gas_price)
+        if price <= 0:
+            raise ValueError("Hedera RPC returned an invalid gas price")
+        for key in ("maxFeePerGas", "maxPriorityFeePerGas", "type", "accessList"):
+            adjusted.pop(key, None)
+        adjusted["gasPrice"] = price
+        return adjusted
     if not _is_arc_testnet_chain(w3):
         return adjusted
 
@@ -235,6 +229,7 @@ def _apply_network_fee_overrides(
     return adjusted
 
 
+@phase("transaction_submission")
 def _submit_contract_transaction_receipt(
     *,
     contract_fn,
@@ -247,17 +242,7 @@ def _submit_contract_transaction_receipt(
     last_error: BaseException | None = None
 
     for attempt in range(1, max_attempts + 1):
-        nonce = w3.eth.get_transaction_count(account.address, "pending")
-        tx = contract_fn.build_transaction({"from": account.address, "nonce": nonce})
-        tx = _apply_network_fee_overrides(tx, w3=w3)
-        if attempt > 1:
-            tx = _bump_transaction_fees(
-                tx,
-                multiplier=1.0 + (0.15 * attempt),
-            )
-            tx = _apply_network_fee_overrides(tx, w3=w3)
-
-        signed_tx = account.sign_transaction(cast(TransactionDictType, tx))
+        signed_tx = _prepare_signed_transaction(contract_fn, account, w3, attempt)
         try:
             tx_hash = w3.eth.send_raw_transaction(signed_tx.raw_transaction)
             tx_receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
@@ -275,6 +260,17 @@ def _submit_contract_transaction_receipt(
             time.sleep(retry_delay_seconds)
 
     raise RuntimeError(f"{label} failed after {max_attempts} attempts.") from last_error
+
+
+@phase("transaction_preparation")
+def _prepare_signed_transaction(contract_fn, account, w3, attempt):
+    nonce = w3.eth.get_transaction_count(account.address, "pending")
+    tx = contract_fn.build_transaction({"from": account.address, "nonce": nonce})
+    tx = _apply_network_fee_overrides(tx, w3=w3)
+    if attempt > 1:
+        tx = _bump_transaction_fees(tx, multiplier=1.0 + (0.15 * attempt))
+        tx = _apply_network_fee_overrides(tx, w3=w3)
+    return account.sign_transaction(cast(TransactionDictType, tx))
 
 
 def _submit_contract_transaction(
@@ -394,18 +390,59 @@ def _safe_swarm_next_round(
 
 
 class FilteredAuthenticatedClientManager(AuthenticatedClientManager):
-    """Count only Rizemind-authorized clients for Flower sampling decisions."""
+    """Authenticate once per proxy per phase, never across rounds or phases.
+
+    Flower calls num_available repeatedly while sampling. Each signed challenge
+    is a remote ClientApp invocation, so repeating it here is very expensive.
+    Fit and evaluation construct separate managers and fresh challenges.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._decisions = {}
+        self.observations = {}
+
+    @phase("authentication")
+    def _authorized(self):
+        clients = sorted(self._base.all().values(), key=lambda client: client.cid)
+        pending = [
+            c for c in clients if self._decisions.get(c.cid, (None,))[0] is not c
+        ]
+        if pending:
+            criterion = CanTrainCriterion(self.round_id, self.swarm)
+
+            def check(client):
+                try:
+                    return bool(criterion.select(client))
+                except Exception:
+                    # Authentication failures must never admit a client.
+                    return False
+
+            with ThreadPoolExecutor(max_workers=min(3, len(pending))) as pool:
+                for client, allowed in zip(pending, pool.map(check, pending)):
+                    self._decisions[client.cid] = (client, allowed)
+            observations = getattr(criterion, "observations", {})
+            if isinstance(observations, dict):
+                self.observations.update(observations)
+        return [c for c in clients if self._decisions[c.cid] == (c, True)]
 
     def num_available(self) -> int:
-        criterion = CanTrainCriterion(self.round_id, self.swarm)
-        count = 0
-        for client in self._base.all().values():
-            try:
-                if criterion.select(client):
-                    count += 1
-            except Exception:  # pragma: no cover - defensive auth integration
-                continue
-        return count
+        return len(self._authorized())
+
+    def sample(self, num_clients, min_num_clients=None, criterion=None):
+        clients = self._authorized()
+        minimum = num_clients if min_num_clients is None else min_num_clients
+        if len(clients) < minimum:
+            raise RuntimeError(
+                f"Only {len(clients)} authenticated clients; need {minimum}"
+            )
+        if criterion is not None:
+            clients = [client for client in clients if criterion.select(client)]
+        if len(clients) < num_clients:
+            raise RuntimeError(
+                "Insufficient authenticated clients matching sampling criterion"
+            )
+        return clients[:num_clients]
 
 
 class StableEthAccountStrategy(EthAccountStrategy):
@@ -415,14 +452,19 @@ class StableEthAccountStrategy(EthAccountStrategy):
     strat: object
 
     def configure_fit(self, server_round, parameters, client_manager):
+        started = time.perf_counter()
+        print(f"INFO: round {server_round}: authenticating fit clients", flush=True)
         auth_cm = FilteredAuthenticatedClientManager(
             client_manager, server_round, self.swarm
         )
         authenticated_clients = auth_cm.num_available()
+        self._write_authentication_audit(server_round, "fit", auth_cm)
         raw_clients = client_manager.num_available()
         print(
             "INFO: authenticated fit clients: "
-            f"{authenticated_clients} / raw connected clients: {raw_clients}"
+            f"{authenticated_clients} / raw connected clients: {raw_clients}; "
+            f"authentication seconds: {time.perf_counter() - started:.3f}",
+            flush=True,
         )
         client_instructions = self.strat.configure_fit(
             server_round, parameters, auth_cm
@@ -445,16 +487,36 @@ class StableEthAccountStrategy(EthAccountStrategy):
         return client_instructions
 
     def configure_evaluate(self, server_round, parameters, client_manager):
+        started = time.perf_counter()
+        print(
+            f"INFO: round {server_round}: authenticating evaluation clients", flush=True
+        )
         auth_cm = FilteredAuthenticatedClientManager(
             client_manager, server_round, self.swarm
         )
         authenticated_clients = auth_cm.num_available()
+        self._write_authentication_audit(server_round, "evaluate", auth_cm)
         raw_clients = client_manager.num_available()
         print(
             "INFO: authenticated evaluate clients: "
-            f"{authenticated_clients} / raw connected clients: {raw_clients}"
+            f"{authenticated_clients} / raw connected clients: {raw_clients}; "
+            f"authentication seconds: {time.perf_counter() - started:.3f}",
+            flush=True,
         )
         return self.strat.configure_evaluate(server_round, parameters, auth_cm)
+
+    def _write_authentication_audit(self, server_round, phase, manager):
+        from src.v7_bundle import write
+
+        for candidate in EarlyStoppingServer._iter_strategy_chain(self.strat):
+            if hasattr(candidate, "bundle") and hasattr(candidate, "output_dir"):
+                directory = candidate.output_dir / "authentication"
+                directory.mkdir(parents=True, exist_ok=True)
+                write(
+                    directory / f"round_{server_round:03d}_{phase}.json",
+                    manager.observations,
+                )
+                break
 
 
 class EarlyStoppingServer(Server):
@@ -579,7 +641,11 @@ class EarlyStoppingServer(Server):
 
             if self._stopped_early(self.strategy):
                 self._truncate_config_rounds(current_round)
-                log(INFO, "Early stop triggered at round %s, terminating run.", current_round)
+                log(
+                    INFO,
+                    "Early stop triggered at round %s, terminating run.",
+                    current_round,
+                )
                 break
 
         elapsed = time.perf_counter() - start_time
@@ -851,222 +917,10 @@ def weighted_aggregated_coalition_metrics(
     return {key: float(value) for key, value in aggregated.items()}
 
 
-def _resolve_artifact_dir() -> Path:
-    candidates: list[Path] = []
-    env_value = os.environ.get("CARBON_ARTIFACTS_DIR")
-    if env_value:
-        candidates.append(Path(env_value).expanduser())
-    candidates.extend(
-        [
-            Path("/app/artifacts"),
-            Path.cwd() / "artifacts",
-            Path(__file__).resolve().parents[1] / "artifacts",
-            Path(__file__).resolve().parents[2] / "artifacts",
-        ]
-    )
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
-    return candidates[0]
-
-
-def _slugify(value: object) -> str:
-    text = str(value).strip().lower()
-    cleaned = "".join(ch if ch.isalnum() else "-" for ch in text)
-    while "--" in cleaned:
-        cleaned = cleaned.replace("--", "-")
-    return cleaned.strip("-") or "run"
-
-
-def _reserve_run_output_dir(
-    artifact_root: Path,
-    experiment_name: str,
-    run_name: str,
-) -> Path:
-    export_root = artifact_root / "exports" / _slugify(experiment_name)
-    export_root.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    base_dir = export_root / f"{timestamp}__{_slugify(run_name)}"
-    reserved_dir = base_dir
-    suffix = 2
-    while reserved_dir.exists():
-        reserved_dir = export_root / f"{base_dir.name}_{suffix}"
-        suffix += 1
-    return reserved_dir
-
-
 def server_fn(context: Context):
-    num_rounds = int(context.run_config["num-server-rounds"])
-    fraction_train = float(context.run_config.get("fraction-train", 1.0))
-    fraction_evaluate = float(context.run_config.get("fraction-evaluate", 1.0))
-    local_epochs = _to_int(context.run_config.get("local-epochs"), 1)
+    from src.v7_runtime import server_components
 
-    partition_type = str(context.run_config.get("partition-type", "iid"))
-    active_agencies = str(context.run_config.get("active-agencies", "all"))
-    agency_test_scope = str(context.run_config.get("agency-test-scope", "selected"))
-    agency_data_mode = str(context.run_config.get("agency-data-mode", "default"))
-    agency_nodes_per_agency = _to_int(
-        context.run_config.get("agency-nodes-per-agency"),
-        1,
-    )
-
-    cfg = replace_keys(unflatten_dict(dict(context.run_config)))
-    params = dict(cfg["params"])
-    num_class = ensure_num_class(
-        params,
-        partition_type=partition_type,
-        agency_data_mode=agency_data_mode,
-    )
-
-    early_stop_enabled = _to_bool(
-        context.run_config.get("early-stop-enabled"),
-        False,
-    )
-    early_stop_metric = str(
-        context.run_config.get("early-stop-metric", "val_f1_macro")
-    )
-    early_stop_patience = _to_int(
-        context.run_config.get("early-stop-patience"),
-        10,
-    )
-    early_stop_min_delta = _to_float(
-        context.run_config.get("early-stop-min-delta"),
-        1e-3,
-    )
-    early_stop_min_rounds = _to_int(
-        context.run_config.get("early-stop-min-rounds"),
-        10,
-    )
-
-    min_train_nodes = _to_int(context.run_config.get("min-train-nodes"), 1)
-    min_evaluate_nodes = _to_int(context.run_config.get("min-evaluate-nodes"), 1)
-    min_available_nodes = _to_int(context.run_config.get("min-available-nodes"), 1)
-    agency_auto_min_nodes = _to_bool(
-        context.run_config.get("agency-auto-min-nodes"),
-        True,
-    )
-
-    if _normalize_partition_type(partition_type) == "agency" and agency_auto_min_nodes:
-        active_agency_count = len(
-            resolve_active_agencies(active_agencies, agency_data_mode=agency_data_mode)
-        )
-        total_required_nodes = active_agency_count * max(1, agency_nodes_per_agency)
-        min_train_nodes = total_required_nodes
-        min_evaluate_nodes = total_required_nodes
-        min_available_nodes = total_required_nodes
-
-    dval = load_global_validation(
-        partition_type=partition_type,
-        active_agencies=active_agencies,
-        agency_test_scope=agency_test_scope,
-        agency_data_mode=agency_data_mode,
-    )
-    dtest = load_global_test(
-        partition_type=partition_type,
-        active_agencies=active_agencies,
-        agency_test_scope=agency_test_scope,
-        agency_data_mode=agency_data_mode,
-    )
-
-    toml_config = load_runtime_toml_config(run_config=context.run_config)
-    num_supernodes = int(context.run_config["num-supernodes"])
-    network_name = selected_rizemind_network(toml_config)
-
-    _auth_config, account, members = build_server_account_bundle(
-        toml_config,
-        num_supernodes=num_supernodes,
-    )
-
-    web3_config = Web3Config(**toml_config.get("tool.web3"))
-    w3 = web3_config.get_web3()
-    swarm_config = SwarmConfig(**toml_config.get("tool.web3.swarm"))
-    swarm = _get_or_deploy_swarm(
-        swarm_config=swarm_config,
-        account=account,
-        members=members,
-        w3=w3,
-    )
-    print(f"INFO: Rizemind network profile: {network_name}")
-    print(f"INFO: aggregator address: {account.address}")
-    print(f"INFO: swarm contract address: {swarm.address}")
-
-    mlflow_config = MLFlowConfig(**toml_config.get("tool.mlflow.config"))
-    output_dir = _reserve_run_output_dir(
-        artifact_root=_resolve_artifact_dir(),
-        experiment_name=mlflow_config.experiment_name,
-        run_name=mlflow_config.run_name,
-    )
-    print(f"INFO: reserved run export directory: {output_dir}")
-
-    strategy = CarbonFedXgbBagging(
-        params=params,
-        dval=dval,
-        dtest=dtest,
-        num_class=num_class,
-        output_dir=output_dir,
-        experiment_name=mlflow_config.experiment_name,
-        run_name=mlflow_config.run_name,
-        partition_type=partition_type,
-        active_agencies=active_agencies,
-        agency_test_scope=agency_test_scope,
-        agency_data_mode=agency_data_mode,
-        agency_nodes_per_agency=agency_nodes_per_agency,
-        num_rounds=num_rounds,
-        local_epochs=local_epochs,
-        early_stop_enabled=early_stop_enabled,
-        early_stop_metric=early_stop_metric,
-        early_stop_patience=early_stop_patience,
-        early_stop_min_delta=early_stop_min_delta,
-        early_stop_min_rounds=early_stop_min_rounds,
-        fraction_fit=fraction_train,
-        fraction_evaluate=fraction_evaluate,
-        min_fit_clients=min_train_nodes,
-        min_evaluate_clients=min_evaluate_nodes,
-        min_available_clients=min_available_nodes,
-        evaluate_metrics_aggregation_fn=weighted_metrics,
-        initial_parameters=ndarrays_to_parameters([np.array([], dtype=np.uint8)]),
-    )
-    strategy.set_rizemind_audit_metadata(
-        {
-            "network_name": network_name,
-            "account_source": describe_account_source(toml_config),
-            "aggregator_address": account.address,
-            "trainer_addresses": members,
-            "swarm_address": swarm.address,
-            "web3_url": str(web3_config.url) if web3_config.url is not None else None,
-            "chain_id": int(w3.eth.chain_id),
-            "num_supernodes": int(num_supernodes),
-        }
-    )
-
-    shapley_strategy = StableDecentralShapleyValueStrategy(
-        strategy,
-        swarm,
-        aggregate_coalition_metrics_fn=weighted_aggregated_coalition_metrics,
-    )
-    auth_strategy = StableEthAccountStrategy(shapley_strategy, swarm, account)
-
-    mlflow_metrics_storage = MLFLowMetricStorage(
-        experiment_name=mlflow_config.experiment_name,
-        run_name=mlflow_config.run_name,
-        mlflow_uri=mlflow_config.mlflow_uri,
-    )
-    metrics_storage_strategy = StableMetricsStorageStrategy(
-        strategy=auth_strategy,
-        metrics_storage=mlflow_metrics_storage,
-        enabled_metric_phases=[MetricPhases.AGGREGATE_EVALUATE],
-        save_best_model=False,
-        evaluate_retry_attempts=6,
-        evaluate_retry_delay=2.0,
-    )
-
-    config = ServerConfig(num_rounds=num_rounds)
-    server = EarlyStoppingServer(
-        client_manager=SimpleClientManager(),
-        strategy=metrics_storage_strategy,
-        config_ref=config,
-    )
-    return ServerAppComponents(server=server, config=config)
+    return server_components(context)
 
 
 app = ServerApp(server_fn=server_fn)

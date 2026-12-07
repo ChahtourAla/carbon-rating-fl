@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "verified_documentation_date": "2026-10-31",
+  "profiles": {
+    "base-public": {"network":"base-sepolia","provider":"Base","endpoint_id":"base-public-v1","version":1,"tier":"public","url":"https://sepolia.base.org","documentation":"https://docs.base.org/get-started/connect-to-base"},
+    "base-alchemy": {"network":"base-sepolia","provider":"Alchemy","endpoint_id":"base-alchemy-v1","version":1,"tier":"user-plan-unspecified","url_env":"RPC_BASE_ALCHEMY_URL","documentation":"https://www.alchemy.com/rpc/base-sepolia"},
+    "base-quicknode": {"network":"base-sepolia","provider":"QuickNode","endpoint_id":"base-quicknode-v1","version":1,"tier":"user-plan-unspecified","url_env":"RPC_BASE_QUICKNODE_URL","documentation":"https://www.quicknode.com/docs/base/quickstart"},
+    "arc-circle": {"network":"arc-testnet","provider":"Circle","endpoint_id":"arc-circle-v1","version":1,"tier":"public","url":"https://rpc.testnet.arc.io","documentation":"https://docs.arc.io/arc/references/rpc-endpoints"},
+    "arc-drpc": {"network":"arc-testnet","provider":"dRPC","endpoint_id":"arc-drpc-v1","version":1,"tier":"public","aggregator":true,"url":"https://rpc.drpc.testnet.arc.io","documentation":"https://docs.arc.io/arc/references/rpc-endpoints"},
+    "arc-quicknode": {"network":"arc-testnet","provider":"QuickNode","endpoint_id":"arc-quicknode-v1","version":1,"tier":"public","url":"https://rpc.quicknode.testnet.arc.io","documentation":"https://docs.arc.io/arc/references/rpc-endpoints"},
+    "hedera-hashio": {"network":"hedera-testnet","provider":"Hashio","endpoint_id":"hedera-hashio-v1","version":1,"tier":"public","url":"https://testnet.hashio.io/api","documentation":"https://docs.hedera.com/evm/development/json-rpc"},
+    "hedera-hgraph": {"network":"hedera-testnet","provider":"Hgraph","endpoint_id":"hedera-hgraph-v1","version":1,"tier":"user-plan-unspecified","url":"https://hedera-testnet.hgraph.com/rpc","headers_env":{"X-API-KEY":"RPC_HGRAPH_API_KEY"},"documentation":"https://docs.hgraph.com/overview/endpoints"},
+    "hedera-quicknode": {"network":"hedera-testnet","provider":"QuickNode","endpoint_id":"hedera-quicknode-v1","version":1,"tier":"user-plan-unspecified","url_env":"RPC_HEDERA_QUICKNODE_URL","documentation":"https://www.quicknode.com/docs/hedera/quickstart"},
+    "local": {"network":"localnet","provider":"Anvil","endpoint_id":"local-v1","version":1,"tier":"local","url":"http://127.0.0.1:8545","excluded_from_default":true}
+  }
+}

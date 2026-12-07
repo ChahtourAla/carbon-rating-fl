@@ -1,0 +1,35 @@
+{
+  "verified_date": "2026-10-09",
+  "full_repository_tests": {
+    "passed": 364,
+    "skipped": 1,
+    "subtests_passed": 33,
+    "skip_reason": "Historical validation-smoke evidence removed during earlier v5 cleanup; tests/test_protocol_stability.py::test_report_is_evidence_backed_and_stable."
+  },
+  "latest_diagnostic_tests": {
+    "passed": 20
+  },
+  "smoke": {
+    "run": "carbon_fl_xgboost_app\\artifacts\\diagnostics\\diag_verified_suite_20261009",
+    "completed_configurations": 40,
+    "seeds": [
+      42
+    ],
+    "cycles": 2,
+    "maximum_cadt_rows": 180,
+    "bootstrap_repetitions": 30,
+    "scientific_results": false,
+    "resume_no_extra_attempts": true
+  },
+  "reference_export": {
+    "seed": 42,
+    "models_reconciled": 12,
+    "retraining": false
+  },
+  "preserved_reference_and_data_hashes": 63,
+  "full_five_seed_matrix_run": false,
+  "new_diagnostic_models_evaluated_on_real_test": false,
+  "synthetic_final_evaluation_test_passed": true,
+  "report": "C:\\Users\\AV11150\\Desktop\\RESEARCH\\DATA\\carbon_fl_xgboost_app\\artifacts\\diagnostics\\diag_verified_suite_20261009\\reports\\1791529885351949000",
+  "manifest_signature": "be1307727974c9958cc159b23180f18cbbad09c24b500d0e89f221c65a28437c"
+}
