@@ -12,7 +12,9 @@ $V7Root = (Resolve-Path -LiteralPath $V7Root).Path
 $DiagnosticRoot = (Resolve-Path -LiteralPath $DiagnosticRoot).Path
 $RunsRoot = (Resolve-Path -LiteralPath $RunsRoot).Path
 $manifestPath = Join-Path $RunsRoot "$RunId.manifest.json"
-if (Test-Path -LiteralPath $manifestPath) { throw 'Refusing to overwrite study manifest.' }
+$progressPath = Join-Path $RunsRoot "$RunId.progress.jsonl"
+if ((Test-Path -LiteralPath $manifestPath) -or (Test-Path -LiteralPath $progressPath)) { throw 'Refusing to overwrite study metadata.' }
+New-Item -ItemType File -Path $progressPath | Out-Null
 $manifest = [ordered]@{ study = $RunId; A = [ordered]@{}; B = [ordered]@{} }
 Push-Location $AppRoot
 try {
@@ -58,7 +60,18 @@ try {
                     --experiment-id "flower_${scenario}_$seed" --authorization-token I_AUTHORIZE_ONE_TIME_FINAL_TEST_EVALUATION
                 if ($LASTEXITCODE -ne 0) { throw "Final evaluation failed for $scenario $seed" }
             }
+            if ($scenario -eq 'A') {
+                $referenceMetrics = Join-Path $V7Root 'reports/final_test_all_seed_results.csv'
+            } else {
+                $analysis = Get-Content -LiteralPath (Join-Path $DiagnosticRoot 'analyses/test/49f577cfd58fabfd/status.json') -Raw | ConvertFrom-Json
+                $referenceMetrics = Join-Path $analysis.attempt 'per_seed_metrics.csv'
+            }
+            & $Python -B (Join-Path $PSScriptRoot 'verify_final_metrics.py') --final-csv "$output/final/final_test_metrics.csv" `
+                --reference-csv $referenceMetrics --scenario $scenario --seed $seed --output "$output/final/reference_comparison_current.json"
+            if ($LASTEXITCODE -ne 0) { throw "Final metrics differ from the saved reference for $scenario $seed" }
             $manifest[$scenario]["$seed"] = $output
+            @{ scenario = $scenario; seed = $seed; output = $output; status = 'verified' } |
+                ConvertTo-Json -Compress | Add-Content -LiteralPath $progressPath -Encoding utf8
             # No summary is written until all ten runs have passed.
             Write-Output "Completed and checked scenario $scenario seed $seed"
         }

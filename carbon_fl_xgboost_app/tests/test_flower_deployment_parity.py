@@ -16,6 +16,7 @@ from carbon_fl_xgboost.federated_selection import persist_and_freeze_federated_r
 from carbon_fl_xgboost.task import local_boost_and_slice
 from scripts.flower_deployment.split_bundle_per_agency import split_bundle
 from scripts.flower_deployment.verify_parity import compare
+from scripts.flower_deployment.verify_final_metrics import verify
 from flwr.cli.build import get_fab_exclude_pathspec
 from carbon_fl_xgboost.embedded_deployment_config import CONFIGS
 
@@ -163,8 +164,11 @@ def test_split_bundle_copies_one_agency_per_directory(tmp_path, scenario):
 
 def test_parity_verifier_detects_hash_and_prediction_mismatch(tmp_path):
     paths = [tmp_path / "flower", tmp_path / "emulation"]
+    config = {"seed": 42, "scenario-a-artifact-root": "fake-bundle", "parity-params-json": "{}", "parity-partition-order": "0,1,2",
+              "local-epochs": 1, "strategy-comparison-cycles": 1, "early-stop-patience": 2,
+              "early-stop-min-rounds": 1, "early-stop-min-delta": 1e-12, "class-weight-enabled": False}
     frozen = {"scenario": "fully_federated_human_only", "best_round": 1,
-              "trial_config": {"run_config": {"seed": 42}}}
+              "trial_config": {"run_config": config}}
     for path in paths:
         (path / "frozen").mkdir(parents=True)
         (path / "frozen" / "frozen_configuration.json").write_text(json.dumps(frozen))
@@ -172,11 +176,52 @@ def test_parity_verifier_detects_hash_and_prediction_mismatch(tmp_path):
             {"round": 1, "validation_macro_f1": .5, "model_sha256": "abc"}]))
         np.save(path / "validation_probabilities.npy", np.array([[.2, .3, .5]]))
     assert compare(*paths)["status"] == "PASS"
+    modified = json.loads((paths[1] / "frozen" / "frozen_configuration.json").read_text())
+    modified["trial_config"]["run_config"]["local-epochs"] = 2
+    (paths[1] / "frozen" / "frozen_configuration.json").write_text(json.dumps(modified))
+    assert compare(*paths)["checks"]["same_training_configuration"] is False
+    (paths[1] / "frozen" / "frozen_configuration.json").write_text(json.dumps(frozen))
     np.save(paths[1] / "validation_probabilities.npy", np.array([[.5, .3, .2]]))
     assert compare(*paths)["checks"]["same_predicted_labels"] is False
     (paths[1] / "round_telemetry.json").write_text(json.dumps([
         {"round": 1, "validation_macro_f1": .5, "model_sha256": "different"}]))
     assert compare(*paths)["checks"]["per_round_models_equal"] is False
+
+
+def test_parity_verifier_accepts_only_verified_numeric_json_equivalence(tmp_path):
+    paths = [tmp_path / "flower", tmp_path / "emulation"]
+    config = {"seed": 42, "scenario-a-artifact-root": "fake-bundle", "parity-params-json": "{}", "parity-partition-order": "0,1,2",
+              "local-epochs": 1, "strategy-comparison-cycles": 1, "early-stop-patience": 2,
+              "early-stop-min-rounds": 1, "early-stop-min-delta": 1e-12, "class-weight-enabled": False}
+    frozen = {"scenario": "fully_federated_human_only", "best_round": 1,
+              "trial_config": {"run_config": config}}
+    for path, raw in zip(paths, (b'{"value":1.00}', b'{"value":1.0}')):
+        (path / "frozen").mkdir(parents=True)
+        (path / "round_models").mkdir()
+        (path / "frozen" / "frozen_configuration.json").write_text(json.dumps(frozen))
+        (path / "round_models" / "round_0001.json").write_bytes(raw)
+        (path / "round_telemetry.json").write_text(json.dumps([{"round": 1,
+            "validation_macro_f1": .5, "model_sha256": hashlib.sha256(raw).hexdigest()}]))
+        np.save(path / "validation_probabilities.npy", np.array([[.2, .3, .5]]))
+    report = compare(*paths)
+    assert report["status"] == "PASS" and report["model_hashes_equal"] is False
+    (paths[1] / "round_models" / "round_0001.json").write_bytes(b'{"value":2.0}')
+    with pytest.raises(ValueError, match="do not match"):
+        compare(*paths)
+
+
+def test_final_metric_comparison_requires_correct_seed_and_values(tmp_path):
+    final = tmp_path / "final.csv"
+    reference = tmp_path / "reference.csv"
+    final.write_text("seed,accuracy,macro_f1,weighted_f1,balanced_accuracy\n42,.7,.5,.6,.4\n")
+    reference.write_text("experiment_family,method,seed,accuracy,macro_f1,weighted_f1,balanced_accuracy\n"
+                         "agency_federation,fedxgb_bagging,42,.7,.5,.6,.4\n")
+    assert verify(final, reference, 42, "A")["status"] == "PASS"
+    with pytest.raises(ValueError, match="wrong seed"):
+        verify(final, reference, 123, "A")
+    reference.write_text("experiment_family,method,seed,accuracy,macro_f1,weighted_f1,balanced_accuracy\n"
+                         "agency_federation,fedxgb_bagging,42,.7,.51,.6,.4\n")
+    assert verify(final, reference, 42, "A")["status"] == "FAIL"
 
 
 def test_strict_selection_freezes_first_tied_round(tmp_path):

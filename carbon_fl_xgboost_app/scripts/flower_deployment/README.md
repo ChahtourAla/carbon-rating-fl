@@ -1,8 +1,9 @@
-# Flower deployment work in progress
+# Flower deployment
 
 This workflow targets Flower 1.25.0. A local two-round Scenario A smoke run
-completed with one SuperLink and three SuperNodes; the full multi-seed study
-and cross-machine setup have not yet been verified. The current output records
+completed with one SuperLink and three SuperNodes; all ten full multi-seed
+runs have passed local parity checks. The cross-machine setup has not been
+verified. The current output records
 serialized Flower Message sizes, not TCP, TLS, HTTP/2, retransmission, or other
 transport overhead. Earlier smoke runs record model payload sizes only.
 

@@ -19,6 +19,10 @@ def read_run(path: Path) -> tuple[list[dict], dict, np.ndarray]:
         probabilities = np.load(handle, allow_pickle=False)
     if not telemetry or probabilities.ndim != 2 or probabilities.shape[1] != 3:
         raise ValueError("Incomplete round telemetry or invalid validation probabilities")
+    if [int(item["round"]) for item in telemetry] != list(range(1, len(telemetry) + 1)):
+        raise ValueError("Round telemetry must be contiguous, unique, and start at one")
+    if any(not np.isfinite(float(item["validation_macro_f1"])) for item in telemetry):
+        raise ValueError("Non-finite validation score")
     model_dir = path / "round_models"
     if model_dir.is_dir():
         for item in telemetry:
@@ -36,9 +40,25 @@ def compare(flower: Path, emulation: Path) -> dict:
     def identity(item):
         run = item.get("trial_config", {}).get("run_config", {})
         return run.get("seed"), item.get("scenario")
+    def configuration(item):
+        run = item.get("trial_config", {}).get("run_config", {})
+        keys = ("parity-params-json", "parity-partition-order", "local-epochs",
+                "strategy-comparison-cycles", "early-stop-patience", "early-stop-min-rounds",
+                "early-stop-min-delta", "class-weight-enabled")
+        if any(key not in run for key in keys):
+            return None
+        scenario = item.get("scenario")
+        bundle_key = ("scenario-a-artifact-root" if scenario == "fully_federated_human_only" else
+                      "scenario-b-artifact-root" if scenario == "cadt_augmented_federated" else None)
+        if bundle_key is None or not run.get(bundle_key):
+            return None
+        return ((str(Path(run[bundle_key]).resolve()),) + tuple(run[key] for key in keys) +
+                tuple(run.get(f"class-weight-{i}", 1.0) for i in range(3)))
     checks = {"same_seed_and_scenario": identity(left_frozen) == identity(right_frozen),
               "same_round_count": len(left) == len(right),
-              "same_best_round": left_frozen.get("best_round") == right_frozen.get("best_round")}
+              "same_best_round": left_frozen.get("best_round") == right_frozen.get("best_round"),
+              "same_training_configuration": configuration(left_frozen) is not None and
+                  configuration(left_frozen) == configuration(right_frozen)}
     if None in identity(left_frozen) or None in identity(right_frozen):
         checks["same_seed_and_scenario"] = False
     max_score_diff = None
