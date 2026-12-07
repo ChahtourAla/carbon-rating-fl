@@ -176,7 +176,7 @@ def test_parity_verifier_detects_hash_and_prediction_mismatch(tmp_path):
     assert compare(*paths)["checks"]["same_predicted_labels"] is False
     (paths[1] / "round_telemetry.json").write_text(json.dumps([
         {"round": 1, "validation_macro_f1": .5, "model_sha256": "different"}]))
-    assert compare(*paths)["checks"]["per_round_model_hashes_equal"] is False
+    assert compare(*paths)["checks"]["per_round_models_equal"] is False
 
 
 def test_strict_selection_freezes_first_tied_round(tmp_path):

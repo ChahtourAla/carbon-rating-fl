@@ -39,6 +39,9 @@ def replay(deployment: Path, output: Path) -> None:
     order = tuple(int(value) for value in config["parity-partition-order"].split(","))
     if sorted(order) != [0, 1, 2]:
         raise ValueError("Invalid partition order")
+    output.mkdir(parents=True, exist_ok=False)
+    round_models = output / "round_models"
+    round_models.mkdir()
     history, common_history, telemetry = [], [], []
     raw, best_raw, best_score, best_round, stale = None, None, -1.0, 0, 0
     for cycle in range(1, int(config["strategy-comparison-cycles"]) + 1):
@@ -54,6 +57,8 @@ def replay(deployment: Path, output: Path) -> None:
                 update = local_boost_and_slice(model, config["local-epochs"], matrices[partition])
             next_raw = _aggregate_multiclass_bagging(next_raw, bytes(update.save_raw("json")))
         raw = next_raw
+        with (round_models / f"round_{cycle:04d}.json").open("xb") as handle:
+            handle.write(raw)
         model = xgb.Booster(params=params); model.load_model(bytearray(raw))
         common, flat = _validation_metrics(model, validation)
         history.append({"round": cycle, **flat})
@@ -68,7 +73,6 @@ def replay(deployment: Path, output: Path) -> None:
             break
     if best_raw is None:
         raise ValueError("No best model produced")
-    output.mkdir(parents=True, exist_ok=False)
     best = xgb.Booster(params=params); best.load_model(bytearray(best_raw))
     resolved = dict(config, seed=config["partition-seed"])
     persist_and_freeze_federated_run(run_directory=output, best_booster=best, history=history,

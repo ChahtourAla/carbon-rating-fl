@@ -47,3 +47,5 @@ The local runner creates all three bundles on one host and therefore does not
 establish agency data custody. A real network deployment must configure TLS,
 authentication, and appropriate access controls; the local insecure setting
 is not a production configuration.
+`start_superlink.ps1` binds the Fleet API to loopback by default; a network
+deployment must explicitly supply a reachable server interface via `-FleetBind`.

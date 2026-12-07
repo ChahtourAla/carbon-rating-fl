@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +19,12 @@ def read_run(path: Path) -> tuple[list[dict], dict, np.ndarray]:
         probabilities = np.load(handle, allow_pickle=False)
     if not telemetry or probabilities.ndim != 2 or probabilities.shape[1] != 3:
         raise ValueError("Incomplete round telemetry or invalid validation probabilities")
+    model_dir = path / "round_models"
+    if model_dir.is_dir():
+        for item in telemetry:
+            raw = (model_dir / f"round_{int(item['round']):04d}.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest() != item.get("model_sha256"):
+                raise ValueError("Round model bytes do not match recorded SHA-256")
     if not np.isfinite(probabilities).all():
         raise ValueError("Non-finite validation probabilities")
     return telemetry, frozen, probabilities
@@ -35,6 +43,7 @@ def compare(flower: Path, emulation: Path) -> dict:
         checks["same_seed_and_scenario"] = False
     max_score_diff = None
     hashes_match = False
+    json_equivalent = False
     if checks["same_round_count"]:
         aligned = all(int(a["round"]) == int(b["round"]) for a, b in zip(left, right))
         checks["same_round_numbers"] = aligned
@@ -42,8 +51,26 @@ def compare(flower: Path, emulation: Path) -> dict:
             diffs = [abs(float(a["validation_macro_f1"]) - float(b["validation_macro_f1"])) for a, b in zip(left, right)]
             max_score_diff = max(diffs)
             hashes_match = all(a.get("model_sha256") and a.get("model_sha256") == b.get("model_sha256") for a, b in zip(left, right))
+            if not hashes_match:
+                json_equivalent = True
+                for a, b in zip(left, right):
+                    if not a.get("model_sha256") or not b.get("model_sha256"):
+                        json_equivalent = False
+                        break
+                    if a["model_sha256"] == b["model_sha256"]:
+                        continue
+                    name = f"round_{int(a['round']):04d}.json"
+                    try:
+                        first = json.loads((flower / "round_models" / name).read_text(encoding="utf-8"), parse_float=Decimal)
+                        second = json.loads((emulation / "round_models" / name).read_text(encoding="utf-8"), parse_float=Decimal)
+                    except (OSError, ValueError):
+                        json_equivalent = False
+                        break
+                    if first != second:
+                        json_equivalent = False
+                        break
     checks["validation_macro_f1_within_1e-9"] = max_score_diff is not None and max_score_diff <= 1e-9
-    checks["per_round_model_hashes_equal"] = hashes_match
+    checks["per_round_models_equal"] = hashes_match or json_equivalent
     max_probability_diff = None
     checks["same_probability_shape"] = left_prob.shape == right_prob.shape
     if checks["same_probability_shape"]:
@@ -54,7 +81,9 @@ def compare(flower: Path, emulation: Path) -> dict:
     checks["probabilities_within_1e-6"] = max_probability_diff is not None and max_probability_diff <= 1e-6
     return {"status": "PASS" if all(checks.values()) else "FAIL", "checks": checks,
             "max_validation_f1_difference": max_score_diff, "max_probability_difference": max_probability_diff,
-            "hash_note": "Hashes are compared byte-for-byte; no formatting-only equivalence is inferred."}
+            "model_hashes_equal": hashes_match,
+            "hash_note": ("Hashes differ, but parsed model JSON structures and exact decimal values match."
+                          if json_equivalent else "Hashes are compared byte-for-byte; no formatting-only equivalence is inferred.")}
 
 
 def main() -> None:

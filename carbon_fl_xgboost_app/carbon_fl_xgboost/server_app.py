@@ -98,6 +98,8 @@ def run_fed_with_early_stopping(
     central_evaluation_interval: int = 1,
     parity_mode: bool = False,
     round_records: list[dict] | None = None,
+    round_sink: Callable[[dict], None] | None = None,
+    round_model_directory: Path | None = None,
 ) -> tuple[Result, ArrayRecord, int, bool]:
     train_config = ConfigRecord() if train_config is None else train_config
     evaluate_config = ConfigRecord() if evaluate_config is None else evaluate_config
@@ -154,6 +156,9 @@ def run_fed_with_early_stopping(
             if server_metrics is not None:
                 if round_records is not None:
                     raw_model = arrays["0"].numpy().tobytes()
+                    if round_model_directory is not None:
+                        with (round_model_directory / f"round_{current_round:04d}.json").open("xb") as handle:
+                            handle.write(raw_model)
                     tree_model = json.loads(raw_model)["learner"]["gradient_booster"]["model"]
                     clients = []
                     def encoded_sizes(messages, *, outgoing):
@@ -186,6 +191,8 @@ def run_fed_with_early_stopping(
                         "model_sha256": hashlib.sha256(raw_model).hexdigest(),
                         "tree_count": int(tree_model["gbtree_model_param"]["num_trees"]),
                         "clients": clients})
+                    if round_sink is not None:
+                        round_sink(round_records[-1])
                 result.evaluate_metrics_serverapp[current_round] = server_metrics
                 score = _metric_from_record(server_metrics, early_stop_metric)
                 if score is not None:
@@ -372,6 +379,22 @@ def main(grid: Grid, context: Context) -> None:
 
     common_history: list[dict] = []
     round_records: list[dict] = []
+    project_root = Path(__file__).resolve().parents[1]
+    experiment_id = MODEL_NAME if scenario == SCENARIO_B_NAME else partition_type
+    out_dir = configured_run_directory(project_root, experiment_id=experiment_id) if parity_mode else None
+    round_sink = None
+    round_model_directory = None
+    if out_dir is not None:
+        telemetry_jsonl = out_dir / "round_telemetry.jsonl"
+        require_absent(telemetry_jsonl, out_dir / "round_telemetry.json", out_dir / "run_summary.json")
+        with telemetry_jsonl.open("x", encoding="utf-8"):
+            pass
+        round_model_directory = out_dir / "round_models"
+        round_model_directory.mkdir(exist_ok=False)
+
+        def round_sink(record: dict) -> None:
+            with telemetry_jsonl.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, sort_keys=True, allow_nan=False) + "\n")
     evaluate_fn = make_central_eval(
         params,
         history,
@@ -394,6 +417,8 @@ def main(grid: Grid, context: Context) -> None:
         central_evaluation_interval=int(strategy_plan["central_validation_interval_server_rounds"]),
         parity_mode=parity_mode,
         round_records=round_records if parity_mode else None,
+        round_sink=round_sink,
+        round_model_directory=round_model_directory,
     )
     final_rounds = max((int(row["round"]) for row in history), default=0)
     strategy_plan = dict(strategy_plan)
@@ -402,9 +427,8 @@ def main(grid: Grid, context: Context) -> None:
     bst = xgb.Booster(params=params)
     final_bytes = final_arrays["0"].numpy().tobytes() if isinstance(final_arrays, ArrayRecord) else np.asarray(final_arrays).tobytes()
     bst.load_model(bytearray(final_bytes))
-    project_root = Path(__file__).resolve().parents[1]
-    experiment_id = MODEL_NAME if scenario == SCENARIO_B_NAME else partition_type
-    out_dir = configured_run_directory(project_root, experiment_id=experiment_id)
+    if out_dir is None:
+        out_dir = configured_run_directory(project_root, experiment_id=experiment_id)
     run_summary_path = out_dir / "run_summary.json"
     require_absent(run_summary_path)
     if parity_mode:
