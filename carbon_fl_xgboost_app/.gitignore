@@ -1,0 +1,18 @@
+# Flower 1.25 also reads this file when building the app bundle.
+# Keep local data, saved results, environments and the separate blockchain
+# project out of any bundle sent to SuperNodes.
+/.venv*/
+/.deps/
+/.agents/
+/.vscode/
+/.pytest_cache/
+/.flwr/
+/artifacts/
+/data/
+/presentations/
+/rizemind-carbon-blueprint/
+/scripts/
+/tests/
+/flower_deployment_runs/
+__pycache__/
+*.py[cod]

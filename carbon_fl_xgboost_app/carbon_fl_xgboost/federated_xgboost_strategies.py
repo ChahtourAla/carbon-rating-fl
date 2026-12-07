@@ -21,7 +21,12 @@ class FederatedStrategyError(ValueError):
 
 
 def load_federated_strategy_config(path: Path = DEFAULT_CONFIG, *, verify_installed: bool = True) -> dict[str, Any]:
-    config = json.loads(path.read_text(encoding="utf-8"))
+    from .embedded_deployment_config import enabled
+    if enabled() and path == DEFAULT_CONFIG and not path.is_file():
+        from .embedded_deployment_config import CONFIGS
+        config = CONFIGS["federated_xgboost_strategies_v1"]
+    else:
+        config = json.loads(path.read_text(encoding="utf-8"))
     if config.get("schema_version") != "1.0" or config.get("configuration_id") != "federated_xgboost_strategies_v1":
         raise FederatedStrategyError("Unsupported federated XGBoost strategy configuration")
     if config.get("strategies") != ["fedxgb_bagging", "fedxgb_cyclic"] or config.get("client_count") != 3:

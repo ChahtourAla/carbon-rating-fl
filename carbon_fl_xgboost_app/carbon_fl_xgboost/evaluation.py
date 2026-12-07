@@ -18,7 +18,12 @@ class EvaluationError(ValueError):
 
 
 def load_evaluation_config(path: Path = DEFAULT_CONFIG) -> dict[str, Any]:
-    config = json.loads(path.read_text(encoding="utf-8"))
+    from .embedded_deployment_config import enabled
+    if enabled() and path == DEFAULT_CONFIG and not path.is_file():
+        from .embedded_deployment_config import CONFIGS
+        config = CONFIGS["evaluation_v1"]
+    else:
+        config = json.loads(path.read_text(encoding="utf-8"))
     if config.get("schema_version") != "1.0":
         raise EvaluationError("Evaluation configuration schema_version must be 1.0")
     if config.get("class_order") != ["Tier 1", "Tier 2", "Tier 3"]:

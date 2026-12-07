@@ -222,12 +222,17 @@ def _to_dmatrix(frame: pd.DataFrame, preprocessor, *, use_weights: bool) -> xgb.
     return xgb.DMatrix(preprocessor.transform(select_predictive_features(frame)), label=labels, weight=weights)
 
 
-def load_scenario_b_data(bundle_directory: Path, partition_id: int) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
+def load_scenario_b_data(bundle_directory: Path, partition_id: int, *, local_preprocessor_path: str | None = None,
+                         isolated: bool = False) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
+    from .deployment_bundle import assert_isolated_client, verified_preprocessor
     snapshot, manifest = _load_bundle(bundle_directory); row = manifest.loc[pd.to_numeric(manifest["partition_id"]).eq(partition_id)]
     if len(row) != 1: raise ScenarioBError(f"Scenario B requires one manifest row for partition {partition_id}")
-    agency = row.iloc[0]["agency"]; train = pd.read_csv(bundle_directory / "clients" / f"{partition_id}_{agency}_train.csv", low_memory=False)
+    agency = row.iloc[0]["agency"]
+    if isolated:
+        assert_isolated_client(bundle_directory, partition_id, str(agency))
+    train = pd.read_csv(bundle_directory / "clients" / f"{partition_id}_{agency}_train.csv", low_memory=False)
     validation = pd.read_csv(bundle_directory / "shared_human_validation.csv", low_memory=False); assert_human_only(validation, role="validation")
-    preprocessor = joblib.load(snapshot["preprocessor_path"]); assert_preprocessor_safe(preprocessor)
+    preprocessor = joblib.load(verified_preprocessor(snapshot, local_preprocessor_path)); assert_preprocessor_safe(preprocessor)
     return _to_dmatrix(train, preprocessor, use_weights=True), _to_dmatrix(validation, preprocessor, use_weights=False), len(train), len(validation)
 
 

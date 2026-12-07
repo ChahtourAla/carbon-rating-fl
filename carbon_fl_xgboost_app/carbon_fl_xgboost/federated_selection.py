@@ -21,7 +21,12 @@ class FederatedSelectionError(ValueError):
 
 
 def load_federated_selection_config(path: Path = DEFAULT_CONFIG) -> dict[str, Any]:
-    config = json.loads(path.read_text(encoding="utf-8"))
+    from .embedded_deployment_config import enabled
+    if enabled() and path == DEFAULT_CONFIG and not path.is_file():
+        from .embedded_deployment_config import CONFIGS
+        config = CONFIGS["federated_model_selection_v1"]
+    else:
+        config = json.loads(path.read_text(encoding="utf-8"))
     if config.get("schema_version") != "1.0" or config.get("selection_metric") != "val_f1_macro":
         raise FederatedSelectionError("Unsupported federated selection configuration")
     policy = config.get("data_policy", {})
@@ -64,10 +69,26 @@ def persist_and_freeze_federated_run(
     resolved_run_config: dict[str, Any], best_round: int, scenario: str,
     repo_root: Path = REPO_ROOT, selection_config: dict[str, Any] | None = None,
     common_history: list[dict[str, Any]] | None = None,
+    strict_improvement_delta: float | None = None,
 ) -> dict[str, Path]:
     config = selection_config or load_federated_selection_config()
     reject_test_metrics(list(resolved_run_config))
     selected = select_best_validation_round(history)
+    tie_breakers = ["val_accuracy", "earliest_round"]
+    artifact_tie_breakers = ["accuracy", "earliest_round"]
+    if strict_improvement_delta is not None:
+        if strict_improvement_delta < 0:
+            raise FederatedSelectionError("Strict improvement delta must be nonnegative")
+        selected = None
+        for row in sorted(history, key=lambda item: int(item["round"])):
+            if int(row["round"]) < 1:
+                continue
+            if selected is None or float(row["val_f1_macro"]) > float(selected["val_f1_macro"]) + strict_improvement_delta:
+                selected = row
+        if selected is None:
+            raise FederatedSelectionError("No trained round has usable validation metrics")
+        tie_breakers = ["earliest_strict_improvement"]
+        artifact_tie_breakers = ["earliest_strict_improvement"]
     if int(selected["round"]) != int(best_round):
         raise FederatedSelectionError(
             f"Preserved best model round {best_round} disagrees with validation-selected round {selected['round']}"
@@ -90,7 +111,7 @@ def persist_and_freeze_federated_run(
         indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     selected_payload = {
         "selection_source": "centralized_human_validation_only", "selection_metric": "val_f1_macro",
-        "tie_breakers": ["val_accuracy", "earliest_round"], "best_round": int(best_round),
+        "tie_breakers": tie_breakers, "best_round": int(best_round),
         "selected_validation_metrics": selected, "resolved_run_config": resolved_run_config,
         "final_test_accessed": False,
     }
@@ -108,7 +129,7 @@ def persist_and_freeze_federated_run(
         "artifact_schema_version": "1.0", "workflow_version": "development_workflow_v1",
         "model_family": "federated_xgboost", "scenario": scenario, "status": "frozen",
         "frozen_at_utc": datetime.now(timezone.utc).isoformat(), "selection_metric": "macro_f1",
-        "selection_direction": "maximize", "tie_breakers": ["accuracy", "earliest_round"],
+        "selection_direction": "maximize", "tie_breakers": artifact_tie_breakers,
         "selected_trial_id": None, "best_round": int(best_round),
         "selected_validation_metrics": selected, "model_path": stored_model_path,
         "model_sha256": sha256_file(model_path), "trial_config": trial_payload,

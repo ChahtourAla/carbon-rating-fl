@@ -141,6 +141,8 @@ class MulticlassFedXgbBagging(FedXgbBagging):
     """FedXgbBagging with correct multiclass update aggregation."""
 
     current_bst: bytes | None = None
+    parity_order: bool = False
+    parity_partition_order: tuple[int, ...] = (0, 1, 2)
 
     def _ensure_single_array(self, arrays: ArrayRecord) -> None:
         n = len(arrays)
@@ -163,6 +165,9 @@ class MulticlassFedXgbBagging(FedXgbBagging):
     ) -> tuple[ArrayRecord | None, MetricRecord | None]:
         valid_replies, _ = self._check_and_log_replies(replies, is_train=True)
 
+        if self.parity_order:
+            valid_replies = _ordered_partition_replies(valid_replies, self.parity_partition_order)
+
         arrays, metrics = None, None
         if valid_replies:
             reply_contents = [msg.content for msg in valid_replies]
@@ -181,3 +186,22 @@ class MulticlassFedXgbBagging(FedXgbBagging):
                 self.weighted_by_key,
             )
         return arrays, metrics
+
+
+def _ordered_partition_replies(replies: Iterable[Message], order: tuple[int, ...] = (0, 1, 2)) -> list[Message]:
+    """Require one successful reply from each fixed agency before aggregation."""
+    if sorted(order) != [0, 1, 2]:
+        raise ValueError("Parity partition order must be a permutation of 0, 1 and 2")
+    ordered = []
+    for reply in replies:
+        records = reply.content.metric_records
+        if "metrics" not in records or "partition-id" not in records["metrics"]:
+            raise ValueError("Parity aggregation requires a partition-id in every reply")
+        value = records["metrics"]["partition-id"]
+        if isinstance(value, bool) or not isinstance(value, int) or value not in (0, 1, 2):
+            raise ValueError("Invalid parity partition-id")
+        ordered.append((value, reply))
+    if sorted(partition for partition, _ in ordered) != [0, 1, 2]:
+        raise ValueError("Parity aggregation requires exactly one reply for each partition 0, 1 and 2")
+    position = {partition: index for index, partition in enumerate(order)}
+    return [reply for _, reply in sorted(ordered, key=lambda item: position[item[0]])]

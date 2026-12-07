@@ -21,6 +21,8 @@ dependencies = [
   "optuna>=3.6.0",
   "python-docx>=1.2.0",
   "tabulate>=0.9.0",
+  "tomli>=2.0.1",
+  "tomli-w>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -48,6 +50,14 @@ clientapp = "carbon_fl_xgboost.client_app:app"
 scenario = "legacy"
 scenario-a-artifact-root = ""
 scenario-b-artifact-root = ""
+emulation-parity = false
+parity-partition-order = "0,1,2"
+parity-params-json = ""
+class-weight-enabled = false
+class-weight-0 = 1.0
+class-weight-1 = 1.0
+class-weight-2 = 1.0
+strategy-comparison-cycles = 0
 federated-strategy = "fedxgb_bagging"
 num-server-rounds = 30
 fraction-train = 1.0
@@ -94,3 +104,7 @@ default = "local-simulation"
 
 [tool.flwr.federations.local-simulation]
 options.num-supernodes = 4
+
+[tool.flwr.federations.local-deployment]
+address = "127.0.0.1:9093"
+insecure = true

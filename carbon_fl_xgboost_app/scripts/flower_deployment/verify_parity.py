@@ -1,0 +1,80 @@
+"""Compare complete deployment and independently recorded emulation runs."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def read_run(path: Path) -> tuple[list[dict], dict, np.ndarray]:
+    # All three files are required. In particular, the original historical V7
+    # histories have no per-round model hashes; they cannot establish hash parity.
+    telemetry = json.loads((path / "round_telemetry.json").read_text(encoding="utf-8"))
+    frozen = json.loads((path / "frozen" / "frozen_configuration.json").read_text(encoding="utf-8"))
+    with (path / "validation_probabilities.npy").open("rb") as handle:
+        probabilities = np.load(handle, allow_pickle=False)
+    if not telemetry or probabilities.ndim != 2 or probabilities.shape[1] != 3:
+        raise ValueError("Incomplete round telemetry or invalid validation probabilities")
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Non-finite validation probabilities")
+    return telemetry, frozen, probabilities
+
+
+def compare(flower: Path, emulation: Path) -> dict:
+    left, left_frozen, left_prob = read_run(flower)
+    right, right_frozen, right_prob = read_run(emulation)
+    def identity(item):
+        run = item.get("trial_config", {}).get("run_config", {})
+        return run.get("seed"), item.get("scenario")
+    checks = {"same_seed_and_scenario": identity(left_frozen) == identity(right_frozen),
+              "same_round_count": len(left) == len(right),
+              "same_best_round": left_frozen.get("best_round") == right_frozen.get("best_round")}
+    if None in identity(left_frozen) or None in identity(right_frozen):
+        checks["same_seed_and_scenario"] = False
+    max_score_diff = None
+    hashes_match = False
+    if checks["same_round_count"]:
+        aligned = all(int(a["round"]) == int(b["round"]) for a, b in zip(left, right))
+        checks["same_round_numbers"] = aligned
+        if aligned:
+            diffs = [abs(float(a["validation_macro_f1"]) - float(b["validation_macro_f1"])) for a, b in zip(left, right)]
+            max_score_diff = max(diffs)
+            hashes_match = all(a.get("model_sha256") and a.get("model_sha256") == b.get("model_sha256") for a, b in zip(left, right))
+    checks["validation_macro_f1_within_1e-9"] = max_score_diff is not None and max_score_diff <= 1e-9
+    checks["per_round_model_hashes_equal"] = hashes_match
+    max_probability_diff = None
+    checks["same_probability_shape"] = left_prob.shape == right_prob.shape
+    if checks["same_probability_shape"]:
+        max_probability_diff = float(np.max(np.abs(left_prob - right_prob)))
+        checks["same_predicted_labels"] = bool(np.array_equal(left_prob.argmax(axis=1), right_prob.argmax(axis=1)))
+    else:
+        checks["same_predicted_labels"] = False
+    checks["probabilities_within_1e-6"] = max_probability_diff is not None and max_probability_diff <= 1e-6
+    return {"status": "PASS" if all(checks.values()) else "FAIL", "checks": checks,
+            "max_validation_f1_difference": max_score_diff, "max_probability_difference": max_probability_diff,
+            "hash_note": "Hashes are compared byte-for-byte; no formatting-only equivalence is inferred."}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--flower-run", type=Path, required=True)
+    parser.add_argument("--emulation-run", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        report = compare(args.flower_run, args.emulation_run)
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        report = {"status": "FAIL", "error": str(exc)}
+    output = args.flower_run / "parity_report.json"
+    markdown = args.flower_run / "parity_report.md"
+    if output.exists() or markdown.exists():
+        raise FileExistsError("Refusing to overwrite an existing parity report")
+    output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    markdown.write_text("# Flower parity\n\n```json\n" + json.dumps(report, indent=2) + "\n```\n", encoding="utf-8")
+    if report["status"] != "PASS":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

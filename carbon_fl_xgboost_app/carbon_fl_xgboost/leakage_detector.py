@@ -16,7 +16,12 @@ class FeatureLeakageError(ValueError):
 
 
 def load_forbidden_policy(path: Path = DEFAULT_POLICY) -> dict[str, Any]:
-    policy = json.loads(path.read_text(encoding="utf-8"))
+    from .embedded_deployment_config import enabled
+    if enabled() and path == DEFAULT_POLICY and not path.is_file():
+        from .embedded_deployment_config import CONFIGS
+        policy = CONFIGS["forbidden_features_v1"]
+    else:
+        policy = json.loads(path.read_text(encoding="utf-8"))
     if policy.get("schema_version") != "1.0" or not policy.get("categories"):
         raise FeatureLeakageError("Forbidden-feature policy is missing or invalid")
     return policy

@@ -12,7 +12,12 @@ ROLES = ["included_numeric", "included_categorical", "audit_only", "target", "id
 class FeatureSchemaError(ValueError): pass
 
 def load_feature_schema(path: Path = DEFAULT_SCHEMA) -> dict[str, Any]:
-    schema=json.loads(path.read_text(encoding="utf-8"))
+    from .embedded_deployment_config import enabled
+    if enabled() and path == DEFAULT_SCHEMA and not path.is_file():
+        from .embedded_deployment_config import CONFIGS
+        schema = CONFIGS["feature_schema_v1"]
+    else:
+        schema=json.loads(path.read_text(encoding="utf-8"))
     if schema.get("schema_version")!="1.0": raise FeatureSchemaError("Feature schema version must be 1.0")
     seen={}
     for role in ROLES:

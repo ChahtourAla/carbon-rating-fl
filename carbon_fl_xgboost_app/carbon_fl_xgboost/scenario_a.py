@@ -16,6 +16,7 @@ from .feature_schema import REPO_ROOT, load_feature_schema, select_predictive_fe
 from .leakage_detector import assert_preprocessor_safe
 from .local_baselines import build_agency_training_frame, build_shared_validation_frame
 from .preprocessing import prepare_project_feature_frame
+from .deployment_bundle import assert_isolated_client, verified_preprocessor
 
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "scenario_a_federated_human_only_v1.json"
 SCENARIO_NAME = "fully_federated_human_only"
@@ -185,16 +186,19 @@ def load_scenario_a_config_from_dict(config: dict[str, Any]) -> dict[str, Any]:
     return config
 
 
-def load_scenario_a_data(bundle_directory: Path, partition_id: int) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
+def load_scenario_a_data(bundle_directory: Path, partition_id: int, *, local_preprocessor_path: str | None = None,
+                         isolated: bool = False) -> tuple[xgb.DMatrix, xgb.DMatrix, int, int]:
     snapshot, manifest = _load_bundle(bundle_directory)
     row = manifest.loc[pd.to_numeric(manifest["partition_id"]).eq(partition_id)]
     if len(row) != 1:
         raise ScenarioAError(f"Scenario A requires exactly one manifest row for partition {partition_id}")
     agency = str(row.iloc[0]["agency"])
+    if isolated:
+        assert_isolated_client(bundle_directory, partition_id, agency)
     train = pd.read_csv(bundle_directory / "clients" / f"{partition_id}_{agency}_train.csv", low_memory=False)
     validation = pd.read_csv(bundle_directory / "shared_human_validation.csv", low_memory=False)
     assert_human_only(train, role=f"client:{agency}"); assert_human_only(validation, role="validation")
-    preprocessor = joblib.load(Path(snapshot["preprocessor_path"]))
+    preprocessor = joblib.load(verified_preprocessor(snapshot, local_preprocessor_path))
     assert_preprocessor_safe(preprocessor)
     dtrain = _to_dmatrix(train, preprocessor)
     dvalidation = _to_dmatrix(validation, preprocessor)

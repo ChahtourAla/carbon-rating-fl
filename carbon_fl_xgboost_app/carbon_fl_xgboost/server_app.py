@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
 import numpy as np
 import xgboost as xgb
 from flwr.common import ArrayRecord, ConfigRecord, Context, Message, MetricRecord
+from flwr.common.serde import message_to_proto
 from flwr.server import ServerApp
 
 try:
@@ -94,6 +96,8 @@ def run_fed_with_early_stopping(
     min_delta: float = 1e-3,
     min_rounds: int = 10,
     central_evaluation_interval: int = 1,
+    parity_mode: bool = False,
+    round_records: list[dict] | None = None,
 ) -> tuple[Result, ArrayRecord, int, bool]:
     train_config = ConfigRecord() if train_config is None else train_config
     evaluate_config = ConfigRecord() if evaluate_config is None else evaluate_config
@@ -110,6 +114,8 @@ def run_fed_with_early_stopping(
     evaluation_count = 0
     if central_evaluation_interval < 1:
         raise ValueError("central_evaluation_interval must be >= 1")
+    if parity_mode and central_evaluation_interval != 1:
+        raise ValueError("Parity mode requires validation every round")
 
     if evaluate_fn is not None:
         initial_metrics = evaluate_fn(0, arrays)
@@ -120,10 +126,12 @@ def run_fed_with_early_stopping(
                 stopping_reference = init_score
 
     for current_round in range(1, num_rounds + 1):
+        train_messages = list(strategy.configure_train(current_round, arrays, train_config, grid))
         train_replies: Iterable[Message] = grid.send_and_receive(
-            messages=strategy.configure_train(current_round, arrays, train_config, grid),
+            messages=train_messages,
             timeout=timeout,
         )
+        train_replies = list(train_replies)
         agg_arrays, agg_train_metrics = strategy.aggregate_train(current_round, train_replies)
         if agg_arrays is not None:
             arrays = agg_arrays
@@ -131,21 +139,68 @@ def run_fed_with_early_stopping(
         if agg_train_metrics is not None:
             result.train_metrics_clientapp[current_round] = agg_train_metrics
 
-        evaluate_replies: Iterable[Message] = grid.send_and_receive(
-            messages=strategy.configure_evaluate(current_round, arrays, evaluate_config, grid),
-            timeout=timeout,
-        )
-        agg_evaluate_metrics = strategy.aggregate_evaluate(current_round, evaluate_replies)
-        if agg_evaluate_metrics is not None:
-            result.evaluate_metrics_clientapp[current_round] = agg_evaluate_metrics
+        evaluation_messages: list[Message] = []
+        evaluate_replies: list[Message] = []
+        if not parity_mode:
+            evaluation_messages = list(strategy.configure_evaluate(current_round, arrays, evaluate_config, grid))
+            evaluate_replies = list(grid.send_and_receive(messages=evaluation_messages, timeout=timeout))
+            agg_evaluate_metrics = strategy.aggregate_evaluate(current_round, evaluate_replies)
+            if agg_evaluate_metrics is not None:
+                result.evaluate_metrics_clientapp[current_round] = agg_evaluate_metrics
 
         if evaluate_fn is not None and current_round % central_evaluation_interval == 0:
             evaluation_count += 1
             server_metrics = evaluate_fn(current_round, arrays)
             if server_metrics is not None:
+                if round_records is not None:
+                    raw_model = arrays["0"].numpy().tobytes()
+                    tree_model = json.loads(raw_model)["learner"]["gradient_booster"]["model"]
+                    clients = []
+                    def encoded_sizes(messages, *, outgoing):
+                        sizes = {}
+                        for message in messages:
+                            node = message.metadata.dst_node_id if outgoing else message.metadata.src_node_id
+                            if node in sizes or message.has_error():
+                                raise ValueError("Missing, failed, or duplicate node message in telemetry")
+                            sizes[node] = message_to_proto(message).ByteSize()
+                        return sizes
+                    train_out = encoded_sizes(train_messages, outgoing=True)
+                    train_in = encoded_sizes(train_replies, outgoing=False)
+                    eval_out = encoded_sizes(evaluation_messages, outgoing=True)
+                    eval_in = encoded_sizes(evaluate_replies, outgoing=False)
+                    if set(train_out) != set(train_in) or set(eval_out) != set(eval_in):
+                        raise ValueError("Incomplete per-client communication telemetry")
+                    for reply in train_replies:
+                        metrics = reply.content.metric_records["metrics"]
+                        node = reply.metadata.src_node_id
+                        clients.append({"partition_id": int(metrics["partition-id"]),
+                            "client_process_id": int(metrics["client-process-id"]),
+                            "training_seconds": float(metrics["training-seconds"]),
+                            "model_bytes_sent": int(metrics["model-bytes-sent"]),
+                            "model_bytes_received": int(metrics["model-bytes-received"]),
+                            "protobuf_bytes_received": train_out[node] + eval_out.get(node, 0),
+                            "protobuf_bytes_sent": train_in[node] + eval_in.get(node, 0),
+                            "node_id": str(node)})
+                    round_records.append({"round": current_round,
+                        "validation_macro_f1": _metric_from_record(server_metrics, early_stop_metric),
+                        "model_sha256": hashlib.sha256(raw_model).hexdigest(),
+                        "tree_count": int(tree_model["gbtree_model_param"]["num_trees"]),
+                        "clients": clients})
                 result.evaluate_metrics_serverapp[current_round] = server_metrics
                 score = _metric_from_record(server_metrics, early_stop_metric)
                 if score is not None:
+                    if parity_mode:
+                        if score > best_score + min_delta:
+                            best_score = score
+                            best_arrays = _clone_arrays(arrays)
+                            best_round = current_round
+                            no_improve = 0
+                        else:
+                            no_improve += 1
+                        if current_round >= min_rounds and no_improve >= patience:
+                            stopped_early = True
+                            break
+                        continue
                     accuracy = _metric_from_record(server_metrics, "val_accuracy")
                     accuracy = float("-inf") if accuracy is None else accuracy
                     if score > best_score or (score == best_score and accuracy > best_accuracy):
@@ -250,6 +305,8 @@ def main(grid: Grid, context: Context) -> None:
     strategy_name = normalize_strategy_name(context.run_config.get("federated-strategy", "fedxgb_bagging"))
     local_boosting_rounds = _to_int(context.run_config.get("local-epochs"), 3)
     comparison_cycles = _to_int(context.run_config.get("strategy-comparison-cycles"), requested_num_rounds)
+    if comparison_cycles == 0:
+        comparison_cycles = requested_num_rounds
     fair_plans = validate_fair_strategy_pair(local_boosting_rounds=local_boosting_rounds,
         comparison_cycles=comparison_cycles)
     strategy_plan = fair_plans[strategy_name]
@@ -262,6 +319,11 @@ def main(grid: Grid, context: Context) -> None:
 
     cfg = replace_keys(unflatten_dict(dict(context.run_config)))
     params = cfg["params"]
+    if _as_bool(context.run_config.get("emulation-parity"), False):
+        raw_params = str(context.run_config.get("parity-params-json", ""))
+        if not raw_params:
+            raise ValueError("Parity mode requires explicitly resolved XGBoost parameters")
+        params = json.loads(raw_params)
     if scenario in {SCENARIO_NAME, SCENARIO_B_NAME}:
         if int(params.get("num_class", 3)) != 3:
             raise ValueError("Scenario A requires params.num_class=3")
@@ -298,8 +360,18 @@ def main(grid: Grid, context: Context) -> None:
         min_evaluate_nodes=min_evaluate_nodes,
         min_available_nodes=min_available_nodes,
     )
+    parity_mode = _as_bool(context.run_config.get("emulation-parity"), False)
+    if parity_mode:
+        if not isinstance(strategy, MulticlassFedXgbBagging):
+            raise ValueError("Parity mode supports multiclass FedXgbBagging only")
+        strategy.parity_order = True
+        strategy.parity_partition_order = tuple(int(value) for value in
+            str(context.run_config.get("parity-partition-order", "0,1,2")).split(","))
+        if sorted(strategy.parity_partition_order) != [0, 1, 2]:
+            raise ValueError("parity-partition-order must be a permutation of 0,1,2")
 
     common_history: list[dict] = []
+    round_records: list[dict] = []
     evaluate_fn = make_central_eval(
         params,
         history,
@@ -320,6 +392,8 @@ def main(grid: Grid, context: Context) -> None:
         min_delta=early_stop_min_delta,
         min_rounds=early_stop_min_rounds if early_stop_enabled else num_rounds + 1,
         central_evaluation_interval=int(strategy_plan["central_validation_interval_server_rounds"]),
+        parity_mode=parity_mode,
+        round_records=round_records if parity_mode else None,
     )
     final_rounds = max((int(row["round"]) for row in history), default=0)
     strategy_plan = dict(strategy_plan)
@@ -333,8 +407,13 @@ def main(grid: Grid, context: Context) -> None:
     out_dir = configured_run_directory(project_root, experiment_id=experiment_id)
     run_summary_path = out_dir / "run_summary.json"
     require_absent(run_summary_path)
+    if parity_mode:
+        telemetry_path = out_dir / "round_telemetry.json"
+        require_absent(telemetry_path)
+        telemetry_path.write_text(json.dumps(round_records, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     resolved_run_config = dict(context.run_config)
     resolved_run_config.update({"federated-strategy": strategy_name,
+        "seed": int(context.run_config.get("partition-seed", 42)),
         "requested-num-server-rounds": requested_num_rounds, "effective-num-server-rounds": num_rounds,
         "strategy-comparison-cycles": comparison_cycles, "strategy-budget": strategy_plan})
     persist_and_freeze_federated_run(
@@ -342,8 +421,17 @@ def main(grid: Grid, context: Context) -> None:
         resolved_run_config=resolved_run_config, best_round=best_round,
         scenario=scenario, repo_root=project_root.parent,
         common_history=common_history if scenario in {SCENARIO_NAME, SCENARIO_B_NAME} else None,
+        strict_improvement_delta=early_stop_min_delta if parity_mode else None,
     )
-    selected = select_best_validation_round(history)
+    if parity_mode:
+        validation = (load_scenario_b_validation(Path(scenario_b_artifact_root))
+                      if scenario == SCENARIO_B_NAME else load_scenario_a_validation(Path(scenario_a_artifact_root)))
+        probability_path = out_dir / "validation_probabilities.npy"
+        require_absent(probability_path)
+        with probability_path.open("xb") as handle:
+            np.save(handle, np.asarray(bst.predict(validation)), allow_pickle=False)
+    selected = (next(row for row in history if int(row["round"]) == best_round)
+                if parity_mode else select_best_validation_round(history))
 
     run_summary = {
         "workflow_stage": "tune",
